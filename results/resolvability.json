@@ -1,0 +1,903 @@
+{
+  "coordinates": {
+    "C": {
+      "known_answer": "no -- the classical parity problem; the obstacle is quantified by the beta_2 sifting limits (4.26645 DHR, 4.516 Lambda^2 Lambda^-)",
+      "labelling": "parity-like weight sequences",
+      "observation_family": "sifting functional X(weights)",
+      "question": "does X separate an even-Omega-like sequence from an odd-Omega-like one?"
+    },
+    "E/M2": {
+      "known_answer": "yes -- and the margin rho_q = (q - nu_q)/q is graded, which is the M2 refinement of the binary admissibility test",
+      "labelling": "admissibility of the k-tuple",
+      "observation_family": "residue cover nu_q of a k-tuple",
+      "question": "does nu_q < q certify admissibility?"
+    },
+    "J": {
+      "known_answer": "no -- the zero theorem (R(F_level, lambda) = 0 for every lambda)",
+      "labelling": "Omega-parity of the survivors",
+      "observation_family": "sieve data A_d for d | P(z), d <= D",
+      "question": "does the sieve data determine the parity labelling?"
+    }
+  },
+  "grey_zone_scans": [
+    {
+      "acceptance": {
+        "active": 34676,
+        "checks": {
+          "flat_rate_not_worse_than_null": true,
+          "has_nontrivial_separating": true,
+          "separates_some": true
+        },
+        "flat": 409,
+        "flat_rate": 0.011794901372707348,
+        "note": "this is a *necessary* condition on this axis only; passing it is not a proof of anything",
+        "null_flat_rate": 0.014396094678865066,
+        "separating": 2327,
+        "trivial": 31940,
+        "verdict": "PASS"
+      },
+      "active_primes": 34676,
+      "branch_A": {
+        "even": 30660,
+        "even_rate": 0.6001761769599687,
+        "odd": 20425,
+        "primes": 18491
+      },
+      "branch_B": {
+        "even": 23531,
+        "even_rate": 0.4614735933792238,
+        "odd": 27460,
+        "primes": 18512
+      },
+      "conclusion": "the converse of the zero theorem fails: a modulus carrying a prime factor above z can still be blind to the labelling",
+      "flat": 409,
+      "flat_examples": [
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 4957
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 5351
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 6143
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 6269
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 7151
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 7333
+        },
+        {
+          "even": 4,
+          "kind": "flat",
+          "n": 8,
+          "odd": 4,
+          "p": 7393
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 7411
+        },
+        {
+          "even": 4,
+          "kind": "flat",
+          "n": 8,
+          "odd": 4,
+          "p": 7793
+        },
+        {
+          "even": 4,
+          "kind": "flat",
+          "n": 8,
+          "odd": 4,
+          "p": 7879
+        },
+        {
+          "even": 4,
+          "kind": "flat",
+          "n": 8,
+          "odd": 4,
+          "p": 8171
+        },
+        {
+          "even": 3,
+          "kind": "flat",
+          "n": 6,
+          "odd": 3,
+          "p": 8219
+        }
+      ],
+      "flat_rate": 0.011794901372707348,
+      "gap": 2,
+      "label": "omega",
+      "null_random_parity_expectation": 499.19897908432506,
+      "primes_scanned": 78488,
+      "separating": 2327,
+      "survivors": 33185,
+      "trivial": 31940,
+      "trivial_rate": 0.9210981658784173,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "acceptance": {
+        "active": 34691,
+        "checks": {
+          "flat_rate_not_worse_than_null": true,
+          "has_nontrivial_separating": true,
+          "separates_some": true
+        },
+        "flat": 419,
+        "flat_rate": 0.012078060592084402,
+        "note": "this is a *necessary* condition on this axis only; passing it is not a proof of anything",
+        "null_flat_rate": 0.01384227933790421,
+        "separating": 2300,
+        "trivial": 31972,
+        "verdict": "PASS"
+      },
+      "active_primes": 34691,
+      "branch_A": {
+        "even": 30519,
+        "even_rate": 0.5980834051893078,
+        "odd": 20509,
+        "primes": 18487
+      },
+      "branch_B": {
+        "even": 23448,
+        "even_rate": 0.4593054004818711,
+        "odd": 27603,
+        "primes": 18527
+      },
+      "conclusion": "the converse of the zero theorem fails: a modulus carrying a prime factor above z can still be blind to the labelling",
+      "flat": 419,
+      "flat_examples": [
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 6089
+        },
+        {
+          "even": 4,
+          "kind": "flat",
+          "n": 8,
+          "odd": 4,
+          "p": 6221
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 6397
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 6679
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 6763
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 6911
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 6997
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 7001
+        },
+        {
+          "even": 7,
+          "kind": "flat",
+          "n": 14,
+          "odd": 7,
+          "p": 7177
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 8191
+        },
+        {
+          "even": 4,
+          "kind": "flat",
+          "n": 8,
+          "odd": 4,
+          "p": 8243
+        },
+        {
+          "even": 4,
+          "kind": "flat",
+          "n": 8,
+          "odd": 4,
+          "p": 8543
+        }
+      ],
+      "flat_rate": 0.012078060592084402,
+      "gap": 4,
+      "label": "omega",
+      "null_random_parity_expectation": 480.20251251123494,
+      "primes_scanned": 78488,
+      "separating": 2300,
+      "survivors": 33179,
+      "trivial": 31972,
+      "trivial_rate": 0.9216223227926551,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "acceptance": {
+        "active": 25766,
+        "checks": {
+          "flat_rate_not_worse_than_null": true,
+          "has_nontrivial_separating": true,
+          "separates_some": true
+        },
+        "flat": 125,
+        "flat_rate": 0.004851354498175891,
+        "note": "this is a *necessary* condition on this axis only; passing it is not a proof of anything",
+        "null_flat_rate": 0.006023226486909267,
+        "separating": 920,
+        "trivial": 24721,
+        "verdict": "PASS"
+      },
+      "active_primes": 25766,
+      "branch_A": {
+        "even": 13606,
+        "even_rate": 0.5213226560404614,
+        "odd": 12493,
+        "primes": 13373
+      },
+      "branch_B": {
+        "even": 9241,
+        "even_rate": 0.35505436661927997,
+        "odd": 16786,
+        "primes": 13399
+      },
+      "conclusion": "the converse of the zero theorem fails: a modulus carrying a prime factor above z can still be blind to the labelling",
+      "flat": 125,
+      "flat_examples": [
+        {
+          "even": 12,
+          "kind": "flat",
+          "n": 24,
+          "odd": 12,
+          "p": 1567
+        },
+        {
+          "even": 12,
+          "kind": "flat",
+          "n": 24,
+          "odd": 12,
+          "p": 1997
+        },
+        {
+          "even": 9,
+          "kind": "flat",
+          "n": 18,
+          "odd": 9,
+          "p": 2053
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 2237
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 2549
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 2749
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 2927
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 2971
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 3067
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 3359
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 3457
+        },
+        {
+          "even": 7,
+          "kind": "flat",
+          "n": 14,
+          "odd": 7,
+          "p": 3539
+        }
+      ],
+      "flat_rate": 0.004851354498175891,
+      "gap": 2,
+      "label": "omega",
+      "null_random_parity_expectation": 155.19445366170416,
+      "primes_scanned": 78473,
+      "separating": 920,
+      "survivors": 19296,
+      "trivial": 24721,
+      "trivial_rate": 0.9594426763952496,
+      "x": 1000000,
+      "z": 100
+    },
+    {
+      "acceptance": {
+        "active": 19831,
+        "checks": {
+          "flat_rate_not_worse_than_null": true,
+          "has_nontrivial_separating": true,
+          "separates_some": true
+        },
+        "flat": 45,
+        "flat_rate": 0.0022691745247340024,
+        "note": "this is a *necessary* condition on this axis only; passing it is not a proof of anything",
+        "null_flat_rate": 0.002288743834384642,
+        "separating": 321,
+        "trivial": 19465,
+        "verdict": "PASS"
+      },
+      "active_primes": 19831,
+      "branch_A": {
+        "even": 4166,
+        "even_rate": 0.29883078688759773,
+        "odd": 9775,
+        "primes": 10079
+      },
+      "branch_B": {
+        "even": 2512,
+        "even_rate": 0.180901627538528,
+        "odd": 11374,
+        "primes": 10107
+      },
+      "conclusion": "the converse of the zero theorem fails: a modulus carrying a prime factor above z can still be blind to the labelling",
+      "flat": 45,
+      "flat_examples": [
+        {
+          "even": 31,
+          "kind": "flat",
+          "n": 62,
+          "odd": 31,
+          "p": 449
+        },
+        {
+          "even": 16,
+          "kind": "flat",
+          "n": 32,
+          "odd": 16,
+          "p": 839
+        },
+        {
+          "even": 14,
+          "kind": "flat",
+          "n": 28,
+          "odd": 14,
+          "p": 941
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 1571
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 1621
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 1721
+        },
+        {
+          "even": 3,
+          "kind": "flat",
+          "n": 6,
+          "odd": 3,
+          "p": 1777
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 1783
+        },
+        {
+          "even": 6,
+          "kind": "flat",
+          "n": 12,
+          "odd": 6,
+          "p": 1901
+        },
+        {
+          "even": 2,
+          "kind": "flat",
+          "n": 4,
+          "odd": 2,
+          "p": 2039
+        },
+        {
+          "even": 3,
+          "kind": "flat",
+          "n": 6,
+          "odd": 3,
+          "p": 2053
+        },
+        {
+          "even": 4,
+          "kind": "flat",
+          "n": 8,
+          "odd": 4,
+          "p": 2083
+        }
+      ],
+      "flat_rate": 0.0022691745247340024,
+      "gap": 2,
+      "label": "omega",
+      "null_random_parity_expectation": 45.388078979681836,
+      "primes_scanned": 78436,
+      "separating": 321,
+      "survivors": 11858,
+      "trivial": 19465,
+      "trivial_rate": 0.9815440471988301,
+      "x": 1000000,
+      "z": 300
+    },
+    {
+      "acceptance": {
+        "active": 293253,
+        "checks": {
+          "flat_rate_not_worse_than_null": true,
+          "has_nontrivial_separating": true,
+          "separates_some": true
+        },
+        "flat": 3312,
+        "flat_rate": 0.011294002107395321,
+        "note": "this is a *necessary* condition on this axis only; passing it is not a proof of anything",
+        "null_flat_rate": 0.013659849847223144,
+        "separating": 18456,
+        "trivial": 271485,
+        "verdict": "PASS"
+      },
+      "active_primes": 293253,
+      "branch_A": {
+        "even": 323843,
+        "even_rate": 0.5854121925999841,
+        "odd": 229345,
+        "primes": 155856
+      },
+      "branch_B": {
+        "even": 269541,
+        "even_rate": 0.4874441197320641,
+        "odd": 283427,
+        "primes": 155901
+      },
+      "conclusion": "the converse of the zero theorem fails: a modulus carrying a prime factor above z can still be blind to the labelling",
+      "flat": 3312,
+      "flat_examples": [
+        {
+          "even": 12,
+          "kind": "flat",
+          "n": 24,
+          "odd": 12,
+          "p": 30643
+        },
+        {
+          "even": 11,
+          "kind": "flat",
+          "n": 22,
+          "odd": 11,
+          "p": 32303
+        },
+        {
+          "even": 9,
+          "kind": "flat",
+          "n": 18,
+          "odd": 9,
+          "p": 36929
+        },
+        {
+          "even": 10,
+          "kind": "flat",
+          "n": 20,
+          "odd": 10,
+          "p": 37907
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 42019
+        },
+        {
+          "even": 10,
+          "kind": "flat",
+          "n": 20,
+          "odd": 10,
+          "p": 42223
+        },
+        {
+          "even": 9,
+          "kind": "flat",
+          "n": 18,
+          "odd": 9,
+          "p": 44293
+        },
+        {
+          "even": 7,
+          "kind": "flat",
+          "n": 14,
+          "odd": 7,
+          "p": 45569
+        },
+        {
+          "even": 7,
+          "kind": "flat",
+          "n": 14,
+          "odd": 7,
+          "p": 46807
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 47189
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 49921
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 50627
+        }
+      ],
+      "flat_rate": 0.011294002107395321,
+      "gap": 2,
+      "label": "omega",
+      "null_random_parity_expectation": 4005.791947247729,
+      "primes_scanned": 664569,
+      "separating": 18456,
+      "survivors": 331872,
+      "trivial": 271485,
+      "trivial_rate": 0.9257705803521191,
+      "x": 10000000,
+      "z": 30
+    },
+    {
+      "acceptance": {
+        "active": 218117,
+        "checks": {
+          "flat_rate_not_worse_than_null": true,
+          "has_nontrivial_separating": true,
+          "separates_some": true
+        },
+        "flat": 856,
+        "flat_rate": 0.003924499236648221,
+        "note": "this is a *necessary* condition on this axis only; passing it is not a proof of anything",
+        "null_flat_rate": 0.005725727615811422,
+        "separating": 7504,
+        "trivial": 209757,
+        "verdict": "PASS"
+      },
+      "active_primes": 218117,
+      "branch_A": {
+        "even": 166670,
+        "even_rate": 0.5962401845922694,
+        "odd": 112865,
+        "primes": 113001
+      },
+      "branch_B": {
+        "even": 121805,
+        "even_rate": 0.4361893370767203,
+        "odd": 157443,
+        "primes": 113083
+      },
+      "conclusion": "the converse of the zero theorem fails: a modulus carrying a prime factor above z can still be blind to the labelling",
+      "flat": 856,
+      "flat_examples": [
+        {
+          "even": 14,
+          "kind": "flat",
+          "n": 28,
+          "odd": 14,
+          "p": 13759
+        },
+        {
+          "even": 10,
+          "kind": "flat",
+          "n": 20,
+          "odd": 10,
+          "p": 19319
+        },
+        {
+          "even": 10,
+          "kind": "flat",
+          "n": 20,
+          "odd": 10,
+          "p": 21013
+        },
+        {
+          "even": 10,
+          "kind": "flat",
+          "n": 20,
+          "odd": 10,
+          "p": 21611
+        },
+        {
+          "even": 10,
+          "kind": "flat",
+          "n": 20,
+          "odd": 10,
+          "p": 22073
+        },
+        {
+          "even": 13,
+          "kind": "flat",
+          "n": 26,
+          "odd": 13,
+          "p": 22283
+        },
+        {
+          "even": 10,
+          "kind": "flat",
+          "n": 20,
+          "odd": 10,
+          "p": 23189
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 25633
+        },
+        {
+          "even": 5,
+          "kind": "flat",
+          "n": 10,
+          "odd": 5,
+          "p": 26029
+        },
+        {
+          "even": 9,
+          "kind": "flat",
+          "n": 18,
+          "odd": 9,
+          "p": 26297
+        },
+        {
+          "even": 7,
+          "kind": "flat",
+          "n": 14,
+          "odd": 7,
+          "p": 26731
+        },
+        {
+          "even": 8,
+          "kind": "flat",
+          "n": 16,
+          "odd": 8,
+          "p": 27073
+        }
+      ],
+      "flat_rate": 0.003924499236648221,
+      "gap": 2,
+      "label": "omega",
+      "null_random_parity_expectation": 1248.8785303779398,
+      "primes_scanned": 664554,
+      "separating": 7504,
+      "survivors": 191664,
+      "trivial": 209757,
+      "trivial_rate": 0.961671946707501,
+      "x": 10000000,
+      "z": 100
+    }
+  ],
+  "meta": {
+    "elapsed_s": 24.988,
+    "generated_at": "2026-12-22T20:26:37.104539+00:00",
+    "mode": "single process, sequential",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "production_line": "R (resolvability spectrum -- meta-structure)",
+    "python": "3.13.13",
+    "sources": {
+      "coordinates": "cross-line map J / C / E-M2 into the shared coordinate; the C-line beta_2 constants are external (Booker-Browning 2016, doi:10.19086/da.732; Franze, arXiv:1012.3809v1)",
+      "grey_zone": "own measurement (J3.1); the random-parity null is an exact combinatorial quantity C(n, n/2)/2^n, not a fitted model",
+      "zero_theorem": "own proof (module docstring of twinsieve/resolvability.py); machine-checked by tests/test_resolvability.py"
+    }
+  },
+  "profile": {
+    "D": 10000,
+    "coordinates": {
+      "C": {
+        "known_answer": "no -- the classical parity problem; the obstacle is quantified by the beta_2 sifting limits (4.26645 DHR, 4.516 Lambda^2 Lambda^-)",
+        "labelling": "parity-like weight sequences",
+        "observation_family": "sifting functional X(weights)",
+        "question": "does X separate an even-Omega-like sequence from an odd-Omega-like one?"
+      },
+      "E/M2": {
+        "known_answer": "yes -- and the margin rho_q = (q - nu_q)/q is graded, which is the M2 refinement of the binary admissibility test",
+        "labelling": "admissibility of the k-tuple",
+        "observation_family": "residue cover nu_q of a k-tuple",
+        "question": "does nu_q < q certify admissibility?"
+      },
+      "J": {
+        "known_answer": "no -- the zero theorem (R(F_level, lambda) = 0 for every lambda)",
+        "labelling": "Omega-parity of the survivors",
+        "observation_family": "sieve data A_d for d | P(z), d <= D",
+        "question": "does the sieve data determine the parity labelling?"
+      }
+    },
+    "extended_moduli": [
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61
+    ],
+    "gap": 2,
+    "level_moduli": 305,
+    "rows": {
+      "omega": {
+        "extended": {
+          "index": 0.3786407766990291,
+          "max_abs_diff": 62,
+          "n_measurements": 8,
+          "separates": true
+        },
+        "extended_flat_primes": [],
+        "label_counts": {
+          "even": 1271,
+          "odd": 2055,
+          "rest": 0
+        },
+        "level": {
+          "index": 0.0,
+          "max_abs_diff": 0,
+          "n_measurements": 305,
+          "separates": false
+        }
+      },
+      "pair": {
+        "extended": {
+          "index": 0.37579617834394907,
+          "max_abs_diff": 59,
+          "n_measurements": 8,
+          "separates": true
+        },
+        "extended_flat_primes": [],
+        "label_counts": {
+          "even": 1735,
+          "odd": 1591,
+          "rest": 0
+        },
+        "level": {
+          "index": 0.0,
+          "max_abs_diff": 0,
+          "n_measurements": 305,
+          "separates": false
+        }
+      }
+    },
+    "x": 100000,
+    "z": 30
+  },
+  "zero_theorem": {
+    "D": 10000,
+    "gap": 2,
+    "moduli_count": 305,
+    "survivor_data_all_zero": true,
+    "survivors": 3326,
+    "theorem": "for every d with all prime factors <= z, A_d vanishes on the survivor set -- hence R(F_level, lambda) = 0 for every labelling lambda",
+    "universe_moduli_with_nonzero_data": 96,
+    "universe_size": 16666,
+    "violations": [],
+    "x": 100000,
+    "z": 30
+  }
+}

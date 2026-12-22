@@ -1,0 +1,73 @@
+{
+  "barrier": {
+    "beta_known_dhr": 4.266450284148642,
+    "beta_known_dhr_rounded_franze": 4.266,
+    "beta_known_selberg": 4.516,
+    "beta_needed": 2.0,
+    "sifting_depth_known": 0.2343868868495551,
+    "sifting_depth_needed": 0.5,
+    "depth_shortfall": 0.2656131131504449,
+    "required_level_theta": 2.133225142074321,
+    "required_level": "x^2.1332",
+    "levels": [
+      {
+        "name": "Bombieri-Vinogradov",
+        "theta": 0.5,
+        "s_logD_over_logz": 1.0,
+        "max_sifting_depth": 0.11719344342477755,
+        "sufficient": false
+      },
+      {
+        "name": "Bombieri-Friedlander-Iwaniec",
+        "theta": 0.5714285714285714,
+        "s_logD_over_logz": 1.1428571428571428,
+        "max_sifting_depth": 0.13393536391403146,
+        "sufficient": false
+      },
+      {
+        "name": "Maynard",
+        "theta": 0.5833333333333334,
+        "s_logD_over_logz": 1.1666666666666667,
+        "max_sifting_depth": 0.1367256839955738,
+        "sufficient": false
+      },
+      {
+        "name": "Lichtman 2025 (modified linear sieve)",
+        "theta": 0.5882352941176471,
+        "s_logD_over_logz": 1.1764705882352942,
+        "max_sifting_depth": 0.1378746393232677,
+        "sufficient": false
+      },
+      {
+        "name": "Elliott-Halberstam (conjectural)",
+        "theta": 0.6666666666666666,
+        "s_logD_over_logz": 1.3333333333333333,
+        "max_sifting_depth": 0.15625792456637005,
+        "sufficient": false
+      },
+      {
+        "name": "perfect equidistribution (D = x)",
+        "theta": 1.0,
+        "s_logD_over_logz": 2.0,
+        "max_sifting_depth": 0.2343868868495551,
+        "sufficient": false
+      }
+    ],
+    "verdict": "Even with perfect equidistribution (D = x) the linear sieve in dimension 2 only reaches z = x^0.2344; the twin prime conjecture needs z = x^0.5. Improving the level of distribution cannot close this gap -- only a better sifting limit (beta_2 -> 2) or a parity-breaking method can."
+  },
+  "selberg_sifting_limit": {
+    "kappa": 2,
+    "beta_recomputed": 4.516052544960121,
+    "u_recomputed": 1.7580262724800604,
+    "a_recomputed": 0.26757324001297894,
+    "I_at_u": -5.6565863104651726e-14,
+    "published_reference": {
+      "beta": 4.516,
+      "u": 1.7581,
+      "a": 0.267671,
+      "I": 2.9e-05
+    },
+    "abs_beta_error": 5.2544960120748385e-05,
+    "matches_published": true
+  }
+}

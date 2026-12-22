@@ -1,0 +1,691 @@
+{
+  "x": 10000000,
+  "thetas": [
+    0.2,
+    0.25,
+    0.3,
+    0.3333333333333333,
+    0.4,
+    0.45,
+    0.5
+  ],
+  "gaps": [
+    2,
+    4
+  ],
+  "rows_by_gap": {
+    "2": [
+      {
+        "x": 10000000,
+        "z": 25,
+        "gap": 2,
+        "theta": 0.19970571552457678,
+        "survivors": 356443,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58976,
+            70359,
+            15167,
+            348
+          ],
+          [
+            0,
+            70326,
+            84715,
+            18138,
+            373
+          ],
+          [
+            0,
+            15194,
+            18102,
+            3863,
+            75
+          ],
+          [
+            0,
+            328,
+            401,
+            76,
+            2
+          ]
+        ],
+        "m11": 58976,
+        "leak": 0.8345429704048053,
+        "p11": 0.16545702959519473,
+        "p1_single": 0.40624692443258265,
+        "p1_independence": 0.16503656361093252,
+        "excess_correlation": 0.00042046598426220827,
+        "n_rough_integers": 1635877,
+        "pi_x": 664579,
+        "pi_z": 9,
+        "omega_n_even": 174359,
+        "omega_n2_even": 174375,
+        "both_odd": 93200,
+        "both_odd_fraction": 0.26147238127835304,
+        "omega_max": 4,
+        "brun_main_finite": 356451.3289913747,
+        "brun_main_asymptotic": 401706.4397473002,
+        "brun_ratio_finite": 0.9999766335802471,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 56,
+        "gap": 2,
+        "theta": 0.2497411467151715,
+        "survivors": 245372,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58974,
+            55894,
+            4989
+          ],
+          [
+            0,
+            55960,
+            54032,
+            5025
+          ],
+          [
+            0,
+            5061,
+            4934,
+            503
+          ]
+        ],
+        "m11": 58974,
+        "leak": 0.7596547283308609,
+        "p11": 0.2403452716691391,
+        "p1_single": 0.4884003959746982,
+        "p1_independence": 0.238534946788242,
+        "excess_correlation": 0.0018103248808971073,
+        "n_rough_integers": 1360693,
+        "pi_x": 664579,
+        "pi_z": 16,
+        "omega_n_even": 115017,
+        "omega_n2_even": 114860,
+        "both_odd": 69527,
+        "both_odd_fraction": 0.28335343886017966,
+        "omega_max": 3,
+        "brun_main_finite": 245399.53907095268,
+        "brun_main_asymptotic": 256867.74896515135,
+        "brun_ratio_finite": 0.9998877786361908,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 126,
+        "gap": 2,
+        "theta": 0.3000529350167947,
+        "survivors": 174682,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58970,
+            41630,
+            474
+          ],
+          [
+            0,
+            41746,
+            30539,
+            414
+          ],
+          [
+            0,
+            511,
+            394,
+            4
+          ]
+        ],
+        "m11": 58970,
+        "leak": 0.66241513149609,
+        "p11": 0.33758486850390995,
+        "p1_single": 0.578271977500831,
+        "p1_independence": 0.33439847996272165,
+        "excess_correlation": 0.003186388541188301,
+        "n_rough_integers": 1149198,
+        "pi_x": 664579,
+        "pi_z": 30,
+        "omega_n_even": 72699,
+        "omega_n2_even": 72563,
+        "both_odd": 59959,
+        "both_odd_fraction": 0.3432465852234346,
+        "omega_max": 3,
+        "brun_main_finite": 174156.83822399794,
+        "brun_main_asymptotic": 177948.3741413566,
+        "brun_ratio_finite": 1.0030154530902002,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 215,
+        "gap": 2,
+        "theta": 0.33320549427365787,
+        "survivors": 142907,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58965,
+            32413
+          ],
+          [
+            0,
+            32455,
+            19074
+          ]
+        ],
+        "m11": 58965,
+        "leak": 0.5873890012385677,
+        "p11": 0.41261099876143226,
+        "p1_single": 0.639341928035405,
+        "p1_independence": 0.408758100944029,
+        "excess_correlation": 0.003852897817403278,
+        "n_rough_integers": 1039400,
+        "pi_x": 664579,
+        "pi_z": 47,
+        "omega_n_even": 51529,
+        "omega_n2_even": 51487,
+        "both_odd": 58965,
+        "both_odd_fraction": 0.41261099876143226,
+        "omega_max": 2,
+        "brun_main_finite": 141272.2766845687,
+        "brun_main_asymptotic": 144299.715538415,
+        "brun_ratio_finite": 1.0115714374666822,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 631,
+        "gap": 2,
+        "theta": 0.4000041941777334,
+        "survivors": 95612,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58952,
+            15786
+          ],
+          [
+            0,
+            15781,
+            5093
+          ]
+        ],
+        "m11": 58952,
+        "leak": 0.3834246747270217,
+        "p11": 0.6165753252729783,
+        "p1_single": 0.7817922543662728,
+        "p1_independence": 0.6111991289870989,
+        "excess_correlation": 0.0053761962858793755,
+        "n_rough_integers": 849924,
+        "pi_x": 664579,
+        "pi_z": 115,
+        "omega_n_even": 20874,
+        "omega_n2_even": 20879,
+        "both_odd": 58952,
+        "both_odd_fraction": 0.6165753252729783,
+        "omega_max": 2,
+        "brun_main_finite": 98848.66172271526,
+        "brun_main_asymptotic": 100129.18763755966,
+        "brun_ratio_finite": 0.9672563930931654,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 1413,
+        "gap": 2,
+        "theta": 0.45002030883550836,
+        "survivors": 70911,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58934,
+            5578
+          ],
+          [
+            0,
+            5540,
+            859
+          ]
+        ],
+        "m11": 58934,
+        "leak": 0.16890186289856302,
+        "p11": 0.831098137101437,
+        "p1_single": 0.90931687220268,
+        "p1_independence": 0.8268571740724651,
+        "excess_correlation": 0.0042409630289719225,
+        "n_rough_integers": 730610,
+        "pi_x": 664579,
+        "pi_z": 223,
+        "omega_n_even": 6399,
+        "omega_n2_even": 6437,
+        "both_odd": 58934,
+        "both_odd_fraction": 0.831098137101437,
+        "omega_max": 2,
+        "brun_main_finite": 78855.63843265596,
+        "brun_main_asymptotic": 79108.938318301,
+        "brun_ratio_finite": 0.8992508514221108,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 3162,
+        "gap": 2,
+        "theta": 0.49999455222802713,
+        "survivors": 58897,
+        "class_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            58897
+          ]
+        ],
+        "m11": 58897,
+        "leak": 0.0,
+        "p11": 1.0,
+        "p1_single": 0.9999984942797688,
+        "p1_independence": 0.9999969885618049,
+        "excess_correlation": 3.011438195144045e-06,
+        "n_rough_integers": 664134,
+        "pi_x": 664579,
+        "pi_z": 446,
+        "omega_n_even": 0,
+        "omega_n2_even": 0,
+        "both_odd": 58897,
+        "both_odd_fraction": 1.0,
+        "omega_max": 1,
+        "brun_main_finite": 63963.41667785387,
+        "brun_main_asymptotic": 64085.42044925516,
+        "brun_ratio_finite": 0.9207919629532857,
+        "hl_twin_prediction": 50822.13893434557
+      }
+    ],
+    "4": [
+      {
+        "x": 10000000,
+        "z": 25,
+        "gap": 4,
+        "theta": 0.19970571552457678,
+        "survivors": 356445,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58618,
+            70440,
+            15275,
+            364
+          ],
+          [
+            0,
+            70624,
+            84572,
+            18153,
+            375
+          ],
+          [
+            0,
+            15321,
+            18072,
+            3758,
+            64
+          ],
+          [
+            0,
+            334,
+            403,
+            72,
+            0
+          ]
+        ],
+        "m11": 58618,
+        "leak": 0.8355482613025853,
+        "p11": 0.16445173869741475,
+        "p1_single": 0.40624692443258265,
+        "p1_independence": 0.16503656361093252,
+        "excess_correlation": -0.000584824913517773,
+        "n_rough_integers": 1635877,
+        "pi_x": 664579,
+        "pi_z": 9,
+        "omega_n_even": 174533,
+        "omega_n2_even": 174290,
+        "both_odd": 92972,
+        "both_odd_fraction": 0.26083126429042347,
+        "omega_max": 4,
+        "brun_main_finite": 356451.3289913747,
+        "brun_main_asymptotic": 401706.4397473002,
+        "brun_ratio_finite": 0.9999822444444446,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 56,
+        "gap": 4,
+        "theta": 0.2497411467151715,
+        "survivors": 245318,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58616,
+            55957,
+            5156
+          ],
+          [
+            0,
+            56084,
+            53986,
+            4969
+          ],
+          [
+            0,
+            5190,
+            4915,
+            445
+          ]
+        ],
+        "m11": 58616,
+        "leak": 0.7610611532786017,
+        "p11": 0.23893884672139834,
+        "p1_single": 0.4884003959746982,
+        "p1_independence": 0.238534946788242,
+        "excess_correlation": 0.0004038999331563431,
+        "n_rough_integers": 1360693,
+        "pi_x": 664579,
+        "pi_z": 16,
+        "omega_n_even": 115039,
+        "omega_n2_even": 114858,
+        "both_odd": 69407,
+        "both_odd_fraction": 0.2829266503069485,
+        "omega_max": 3,
+        "brun_main_finite": 245399.53907095268,
+        "brun_main_asymptotic": 256867.74896515135,
+        "brun_ratio_finite": 0.9996677293231219,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 126,
+        "gap": 4,
+        "theta": 0.3000529350167947,
+        "survivors": 174613,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58611,
+            41786,
+            504
+          ],
+          [
+            0,
+            41936,
+            30457,
+            407
+          ],
+          [
+            0,
+            511,
+            398,
+            3
+          ]
+        ],
+        "m11": 58611,
+        "leak": 0.6643377068144983,
+        "p11": 0.33566229318550167,
+        "p1_single": 0.578271977500831,
+        "p1_independence": 0.33439847996272165,
+        "excess_correlation": 0.0012638132227800192,
+        "n_rough_integers": 1149198,
+        "pi_x": 664579,
+        "pi_z": 30,
+        "omega_n_even": 72800,
+        "omega_n2_even": 72641,
+        "both_odd": 59629,
+        "both_odd_fraction": 0.34149232874986396,
+        "omega_max": 3,
+        "brun_main_finite": 174156.83822399794,
+        "brun_main_asymptotic": 177948.3741413566,
+        "brun_ratio_finite": 1.0026192584836395,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 215,
+        "gap": 4,
+        "theta": 0.33320549427365787,
+        "survivors": 142683,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58608,
+            32494
+          ],
+          [
+            0,
+            32738,
+            18843
+          ]
+        ],
+        "m11": 58608,
+        "leak": 0.5892432875675448,
+        "p11": 0.41075671243245515,
+        "p1_single": 0.639341928035405,
+        "p1_independence": 0.408758100944029,
+        "excess_correlation": 0.001998611488426172,
+        "n_rough_integers": 1039400,
+        "pi_x": 664579,
+        "pi_z": 47,
+        "omega_n_even": 51581,
+        "omega_n2_even": 51337,
+        "both_odd": 58608,
+        "both_odd_fraction": 0.41075671243245515,
+        "omega_max": 2,
+        "brun_main_finite": 141272.2766845687,
+        "brun_main_asymptotic": 144299.715538415,
+        "brun_ratio_finite": 1.0099858468238687,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 631,
+        "gap": 4,
+        "theta": 0.4000041941777334,
+        "survivors": 95430,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58594,
+            15901
+          ],
+          [
+            0,
+            15930,
+            5005
+          ]
+        ],
+        "m11": 58594,
+        "leak": 0.386000209577701,
+        "p11": 0.613999790422299,
+        "p1_single": 0.7817922543662728,
+        "p1_independence": 0.6111991289870989,
+        "excess_correlation": 0.0028006614352000803,
+        "n_rough_integers": 849924,
+        "pi_x": 664579,
+        "pi_z": 115,
+        "omega_n_even": 20935,
+        "omega_n2_even": 20906,
+        "both_odd": 58594,
+        "both_odd_fraction": 0.613999790422299,
+        "omega_max": 2,
+        "brun_main_finite": 98848.66172271526,
+        "brun_main_asymptotic": 100129.18763755966,
+        "brun_ratio_finite": 0.9654151946709698,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 1413,
+        "gap": 4,
+        "theta": 0.45002030883550836,
+        "survivors": 70591,
+        "class_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            58574,
+            5653
+          ],
+          [
+            0,
+            5581,
+            783
+          ]
+        ],
+        "m11": 58574,
+        "leak": 0.17023416582850504,
+        "p11": 0.829765834171495,
+        "p1_single": 0.90931687220268,
+        "p1_independence": 0.8268571740724651,
+        "excess_correlation": 0.0029086600990299027,
+        "n_rough_integers": 730610,
+        "pi_x": 664579,
+        "pi_z": 223,
+        "omega_n_even": 6364,
+        "omega_n2_even": 6436,
+        "both_odd": 58574,
+        "both_odd_fraction": 0.829765834171495,
+        "omega_max": 2,
+        "brun_main_finite": 78855.63843265596,
+        "brun_main_asymptotic": 79108.938318301,
+        "brun_ratio_finite": 0.8951928029887919,
+        "hl_twin_prediction": 50822.13893434557
+      },
+      {
+        "x": 10000000,
+        "z": 3162,
+        "gap": 4,
+        "theta": 0.49999455222802713,
+        "survivors": 58532,
+        "class_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            58532
+          ]
+        ],
+        "m11": 58532,
+        "leak": 0.0,
+        "p11": 1.0,
+        "p1_single": 0.9999984942797688,
+        "p1_independence": 0.9999969885618049,
+        "excess_correlation": 3.011438195144045e-06,
+        "n_rough_integers": 664134,
+        "pi_x": 664579,
+        "pi_z": 446,
+        "omega_n_even": 0,
+        "omega_n2_even": 0,
+        "both_odd": 58532,
+        "both_odd_fraction": 1.0,
+        "omega_max": 1,
+        "brun_main_finite": 63963.41667785387,
+        "brun_main_asymptotic": 64085.42044925516,
+        "brun_ratio_finite": 0.9150855761003399,
+        "hl_twin_prediction": 50822.13893434557
+      }
+    ]
+  },
+  "verdict": {
+    "leak_monotone_decreasing": true,
+    "leak_zero_at_threshold": true,
+    "max_abs_excess_correlation": 0.0053761962858793755,
+    "max_abs_excess_correlation_by_gap": {
+      "2": 0.0053761962858793755,
+      "4": 0.0029086600990299027
+    },
+    "brun_ratio_min": 0.8992508514221108,
+    "brun_ratio_max": 1.0115714374666822
+  },
+  "notes": [
+    "all counts are exact integers (no sampling, no heuristic)",
+    "z-rough survivor set: gcd(n*(n+gap), P(z)) = 1",
+    "leak = 1 - M[1][1]/|S|; M[a][b] counts Omega(n)=a, Omega(n+gap)=b",
+    "excess_correlation = P11 - P1^2 (P1 = prime fraction among z-rough integers <= x)",
+    "gap 4 (cousin primes) is the negative control: same singular series, so the leak curve must look the same"
+  ],
+  "elapsed_s": 55.84440994262695
+}

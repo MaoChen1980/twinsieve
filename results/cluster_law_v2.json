@@ -1,0 +1,7691 @@
+{
+ "generated": "2026-12-22T20:03:51",
+ "k_max": 12,
+ "x": 10000000,
+ "P1_density_decomposition": {
+  "n=2": {
+   "x=1000000": {
+    "exact": 6246.975735221871,
+    "asympt": 6245.483924023725,
+    "contamination": 1.4918111981460243,
+    "contamination_relative": 0.00023886238701338418
+   },
+   "x=10000000": {
+    "exact": 44499.55684165368,
+    "asympt": 44498.47687394035,
+    "contamination": 1.079967713325459,
+    "contamination_relative": 2.426976807284657e-05
+   },
+   "x=100000000": {
+    "exact": 333530.1918836853,
+    "asympt": 333528.8841229168,
+    "contamination": 1.3077607685117982,
+    "contamination_relative": 3.920982052126687e-06
+   },
+   "x=1000000000": {
+    "exact": 2594294.363533452,
+    "asympt": 2594292.8586613503,
+    "contamination": 1.5048721018247306,
+    "contamination_relative": 5.800702479677802e-07
+   },
+   "x=10000000000": {
+    "exact": 20761134.52359755,
+    "asympt": 20761133.367978714,
+    "contamination": 1.1556188352406025,
+    "contamination_relative": 5.5662608334427e-08
+   }
+  },
+  "n=3": {
+   "x=1000000": {
+    "exact": 505.9623336528588,
+    "asympt": 503.13505907278005,
+    "contamination": 2.827274580078722,
+    "contamination_relative": 0.005619315388772675
+   },
+   "x=10000000": {
+    "exact": 3005.7682580105043,
+    "asympt": 3003.1469051728345,
+    "contamination": 2.621352837669747,
+    "contamination_relative": 0.0008728686675815098
+   },
+   "x=100000000": {
+    "exact": 19414.289020500262,
+    "asympt": 19411.55377113508,
+    "contamination": 2.7352493651815166,
+    "contamination_relative": 0.00014090831663608627
+   },
+   "x=1000000000": {
+    "exact": 132879.52849611492,
+    "asympt": 132876.69469108296,
+    "contamination": 2.833805031958036,
+    "contamination_relative": 2.1326576782679454e-05
+   },
+   "x=10000000000": {
+    "exact": 949984.4925870594,
+    "asympt": 949981.8334086628,
+    "contamination": 2.6591783965704963,
+    "contamination_relative": 2.799188682407753e-06
+   }
+  },
+  "n=4": {
+   "x=1000000": {
+    "exact": 44.24698472215633,
+    "asympt": 41.302706057358726,
+    "contamination": 2.9442786647976007,
+    "contamination_relative": 0.07128536955202797
+   },
+   "x=10000000": {
+    "exact": 207.87971595451182,
+    "asympt": 205.00407787051762,
+    "contamination": 2.875638083994204,
+    "contamination_relative": 0.014027223818496344
+   },
+   "x=100000000": {
+    "exact": 1140.5526708887148,
+    "asympt": 1137.6390672955506,
+    "contamination": 2.9136035931642255,
+    "contamination_relative": 0.0025610966403347784
+   },
+   "x=1000000000": {
+    "exact": 6840.665337625437,
+    "asympt": 6837.718882143348,
+    "contamination": 2.9464554820888225,
+    "contamination_relative": 0.0004309120531093299
+   },
+   "x=10000000000": {
+    "exact": 43620.10193431795,
+    "asympt": 43617.213687714386,
+    "contamination": 2.8882466035647667,
+    "contamination_relative": 6.621804465190531e-05
+   }
+  },
+  "n=5": {
+   "x=1000000": {
+    "exact": 6.365454272159152,
+    "asympt": 3.463336188413591,
+    "contamination": 2.902118083745561,
+    "contamination_relative": 0.8379544825750512
+   },
+   "x=10000000": {
+    "exact": 17.094773481141992,
+    "asympt": 14.2098155425973,
+    "contamination": 2.8849579385446926,
+    "contamination_relative": 0.20302571345112436
+   },
+   "x=100000000": {
+    "exact": 70.17547926471964,
+    "asympt": 67.2810299488825,
+    "contamination": 2.894449315837136,
+    "contamination_relative": 0.04302028845331626
+   },
+   "x=1000000000": {
+    "exact": 356.80836782615916,
+    "asympt": 353.9057055380909,
+    "contamination": 2.9026622880682567,
+    "contamination_relative": 0.008201795683556288
+   },
+   "x=10000000000": {
+    "exact": 2013.5984695968198,
+    "asympt": 2010.710359528385,
+    "contamination": 2.8881100684347984,
+    "contamination_relative": 0.001436363051868002
+   }
+  },
+  "n=6": {
+   "x=1000000": {
+    "exact": 3.375678497821635,
+    "asympt": 0.2952970328171364,
+    "contamination": 3.080381465004499,
+    "contamination_relative": 10.431467717835265
+   },
+   "x=10000000": {
+    "exact": 4.080422205318696,
+    "asympt": 1.0034727693543717,
+    "contamination": 3.076949435964324,
+    "contamination_relative": 3.066300880236157
+   },
+   "x=100000000": {
+    "exact": 7.1052724724555265,
+    "asympt": 4.026424761032716,
+    "contamination": 3.07884771142281,
+    "contamination_relative": 0.7646604355356519
+   },
+   "x=1000000000": {
+    "exact": 21.533044764521712,
+    "asympt": 18.452554458652664,
+    "contamination": 3.0804903058690485,
+    "contamination_relative": 0.1669411307129113
+   },
+   "x=10000000000": {
+    "exact": 96.22458046414283,
+    "asympt": 93.14700060220058,
+    "contamination": 3.0775798619422545,
+    "contamination_relative": 0.0330400317996879
+   }
+  },
+  "n=7": {
+   "x=1000000": {
+    "exact": 3.544208229277363,
+    "asympt": 0.02524732668537176,
+    "contamination": 3.5189609025919912,
+    "contamination_relative": 139.37954487002654
+   },
+   "x=10000000": {
+    "exact": 3.590581239152472,
+    "asympt": 0.07219234140051001,
+    "contamination": 3.518388897751962,
+    "contamination_relative": 48.736317862757474
+   },
+   "x=100000000": {
+    "exact": 3.76318211704234,
+    "asympt": 0.24447684004729747,
+    "contamination": 3.518705276995042,
+    "contamination_relative": 14.392795965107776
+   },
+   "x=1000000000": {
+    "exact": 4.490144005526166,
+    "asympt": 0.9711649627900832,
+    "contamination": 3.518979042736083,
+    "contamination_relative": 3.6234616955561525
+   },
+   "x=10000000000": {
+    "exact": 7.860089535581574,
+    "asympt": 4.341595566833296,
+    "contamination": 3.5184939687482784,
+    "contamination_relative": 0.8104149533473526
+   }
+  },
+  "n=8": {
+   "x=1000000": {
+    "exact": 4.221496041123131,
+    "asympt": 0.0021196841954985437,
+    "contamination": 4.219376356927632,
+    "contamination_relative": 1990.5683902762914
+   },
+   "x=10000000": {
+    "exact": 4.224553011672287,
+    "asympt": 0.005258369721801943,
+    "contamination": 4.219294641950485,
+    "contamination_relative": 802.3959639917853
+   },
+   "x=100000000": {
+    "exact": 4.2344150232776645,
+    "asympt": 0.015075184292452913,
+    "contamination": 4.219339838985212,
+    "contamination_relative": 279.88645161024925
+   },
+   "x=1000000000": {
+    "exact": 4.271081672072721,
+    "asympt": 0.05170272369593191,
+    "contamination": 4.2193789483767885,
+    "contamination_relative": 81.60844626274069
+   },
+   "x=10000000000": {
+    "exact": 4.4232512704491915,
+    "asympt": 0.20394161835637553,
+    "contamination": 4.219309652092816,
+    "contamination_relative": 20.688811269114428
+   }
+  }
+ },
+ "clusters_r=1": {
+  "r": 1,
+  "n_members": 6,
+  "x": 10000000,
+  "n_shapes": 66,
+  "obstruction_split": {
+   "admissible": 47,
+   "only_5": 19,
+   "only_7": 0,
+   "only_11": 0,
+   "both_5_and_7": 0,
+   "other": 0
+  },
+  "total_instances_all_shapes": 3603,
+  "admissible_aggregate": {
+   "measured": 3594,
+   "predicted_asympt": 3552.0999933666967,
+   "predicted_exact": 14443.907329713846,
+   "ratio_asympt": 1.0117958409705663,
+   "ratio_exact": 0.24882463712616482
+  },
+  "decades": [
+   {
+    "decade": "[100,1000)",
+    "measured": 53.0,
+    "predicted": 23.768347112096457,
+    "ratio": 2.22985636106882
+   },
+   {
+    "decade": "[1000,10000)",
+    "measured": 100.0,
+    "predicted": 112.89455699506874,
+    "ratio": 0.8857822968769701
+   },
+   {
+    "decade": "[10000,100000)",
+    "measured": 192.0,
+    "predicted": 209.69157289696906,
+    "ratio": 0.9156305012521332
+   },
+   {
+    "decade": "[100000,1000000)",
+    "measured": 667.0,
+    "predicted": 661.8288028844105,
+    "ratio": 1.0078134966218637
+   },
+   {
+    "decade": "[1000000,10000000)",
+    "measured": 2542.0,
+    "predicted": 2506.805471836405,
+    "ratio": 1.0140395928439603
+   }
+  ],
+  "blocked_total_instances": 9,
+  "blocked_exception_instances": 9,
+  "rows": [
+   {
+    "blocks": [
+     0,
+     1,
+     2
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       17,
+       19
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 34.59722462325644,
+    "count": 35,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 34.59722462325644,
+    "count": 34,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       29,
+       31
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 71.1714335106885,
+    "count": 71,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     30,
+     32
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 47.44762234046595,
+    "count": 37,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     30,
+     32
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 103.79167386975422,
+    "count": 102,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     30,
+     32
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 103.79167386975422,
+    "count": 114,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     30,
+     32
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 47.44762234046595,
+    "count": 57,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     36,
+     38
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 40.64569046648309,
+    "count": 53,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       17,
+       19,
+       41,
+       43
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     36,
+     38
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 20.322845233241544,
+    "count": 16,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       29,
+       31,
+       41,
+       43
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     36,
+     38
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 40.64569046648309,
+    "count": 39,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 166.06667819160663,
+    "count": 187,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 83.03333909580331,
+    "count": 77,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 83.03333909580331,
+    "count": 104,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 166.06667819160663,
+    "count": 151,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 65.9382398701968,
+    "count": 54,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 43.03661343509973,
+    "count": 51,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 73.26471096688549,
+    "count": 66,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 73.26471096688549,
+    "count": 73,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 43.03661343509973,
+    "count": 48,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 65.9382398701968,
+    "count": 58,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       59,
+       61
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 94.89524468091807,
+    "count": 90,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 80.0678626995246,
+    "count": 92,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 80.0678626995246,
+    "count": 84,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       41,
+       43,
+       59,
+       61
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 94.89524468091807,
+    "count": 103,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 42.90915411659535,
+    "count": 48,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 79.50813851015045,
+    "count": 65,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 135.1638354672555,
+    "count": 133,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 30.246452691977687,
+    "count": 32,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 168.9547943340695,
+    "count": 154,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 30.246452691977687,
+    "count": 41,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 135.1638354672555,
+    "count": 127,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 79.50813851015045,
+    "count": 89,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 42.90915411659535,
+    "count": 49,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 28.67111661427051,
+    "count": 26,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       17,
+       19,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 27.973798732814807,
+    "count": 29,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       29,
+       31,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 61.64596387415704,
+    "count": 56,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 61.64596387415704,
+    "count": 71,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 27.973798732814807,
+    "count": 21,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       59,
+       61,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 28.67111661427051,
+    "count": 26,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 116.26996599333818,
+    "count": 123,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 61.22273850381813,
+    "count": 71,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 51.8592608503005,
+    "count": 53,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 171.42366781069094,
+    "count": 177,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 171.42366781069094,
+    "count": 177,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 51.8592608503005,
+    "count": 56,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 61.22273850381813,
+    "count": 59,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 116.26996599333818,
+    "count": 115,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   }
+  ]
+ },
+ "clusters_r=2": {
+  "r": 2,
+  "n_members": 8,
+  "x": 10000000,
+  "n_shapes": 220,
+  "obstruction_split": {
+   "admissible": 83,
+   "only_5": 113,
+   "only_7": 8,
+   "only_11": 0,
+   "both_5_and_7": 16,
+   "other": 0
+  },
+  "total_instances_all_shapes": 339,
+  "admissible_aggregate": {
+   "measured": 321,
+   "predicted_asympt": 281.8095960666859,
+   "predicted_exact": 226404.69209413073,
+   "ratio_asympt": 1.1390669603885322,
+   "ratio_exact": 0.0014178151390366947
+  },
+  "decades": [
+   {
+    "decade": "[100,1000)",
+    "measured": 22.0,
+    "predicted": -16.15614333782196,
+    "ratio": null
+   },
+   {
+    "decade": "[1000,10000)",
+    "measured": 25.0,
+    "predicted": 17.784474678321093,
+    "ratio": 1.4057204641796073
+   },
+   {
+    "decade": "[10000,100000)",
+    "measured": 16.0,
+    "predicted": 26.756529470513126,
+    "ratio": 0.5979848775840941
+   },
+   {
+    "decade": "[100000,1000000)",
+    "measured": 64.0,
+    "predicted": 58.72099169420202,
+    "ratio": 1.089899849329677
+   },
+   {
+    "decade": "[1000000,10000000)",
+    "measured": 168.0,
+    "predicted": 168.2102528242934,
+    "ratio": 0.998750059400285
+   }
+  ],
+  "blocked_total_instances": 18,
+  "blocked_exception_instances": 18,
+  "rows": [
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     18,
+     20
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     24,
+     26
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       17,
+       19,
+       29,
+       31
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     4
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     24,
+     26
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     4
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     24,
+     26
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     30,
+     32
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     30,
+     32
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 475.36521172686133,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26,
+     30,
+     32
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     30,
+     32
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 297.1032573292883,
+    "count": 1,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26,
+     30,
+     32
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 475.36521172686133,
+    "count": 5,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4,
+     5
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26,
+     30,
+     32
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       17,
+       19,
+       41,
+       43
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     36,
+     38
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 180.0625801995685,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       29,
+       31,
+       41,
+       43
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     5,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     30,
+     32,
+     36,
+     38
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 288.1001283193096,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       17,
+       19,
+       29,
+       31,
+       41,
+       43
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     5,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     30,
+     32,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     5,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     30,
+     32,
+     36,
+     38
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 180.0625801995685,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     5,
+     6
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     30,
+     32,
+     36,
+     38
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     5,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     30,
+     32,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     6,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     36,
+     38,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 594.2065146585761,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 891.3097719878651,
+    "count": 8,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     5,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     30,
+     32,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1188.4130293171513,
+    "count": 10,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     6,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     36,
+     38,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     5,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     30,
+     32,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 891.3097719878651,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     6,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     36,
+     38,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     5,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     30,
+     32,
+     42,
+     44
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 594.2065146585761,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     6,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     36,
+     38,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     6,
+     7
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     36,
+     38,
+     42,
+     44
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 422.546854868321,
+    "count": 1,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     5,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     30,
+     32,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 633.8202823024811,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     6,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     36,
+     38,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 512.1780059009947,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     7,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     42,
+     44,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 192.066752212873,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     5,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     30,
+     32,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 192.066752212873,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     6,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     36,
+     38,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     7,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     42,
+     44,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 512.1780059009947,
+    "count": 5,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     5,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     30,
+     32,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 633.8202823024817,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     6,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     36,
+     38,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 192.066752212873,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     7,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     42,
+     44,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 633.8202823024811,
+    "count": 6,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     5,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     30,
+     32,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     6,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     36,
+     38,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     7,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     42,
+     44,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     6,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     36,
+     38,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 192.066752212873,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     7,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     42,
+     44,
+     48,
+     50
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 422.546854868321,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     7,
+     8
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     42,
+     44,
+     48,
+     50
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       17,
+       19,
+       59,
+       61
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       29,
+       31,
+       59,
+       61
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     5,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     30,
+     32,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     6,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     36,
+     38,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       41,
+       43,
+       59,
+       61
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     7,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     42,
+     44,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     8,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     48,
+     50,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1039.861400652509,
+    "count": 6,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     5,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     30,
+     32,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1039.861400652509,
+    "count": 13,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     6,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     36,
+     38,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       17,
+       19,
+       41,
+       43,
+       59,
+       61
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     7,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     42,
+     44,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1188.4130293171522,
+    "count": 12,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     8,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     48,
+     50,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     5,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     30,
+     32,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     6,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     36,
+     38,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     7,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     42,
+     44,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     8,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     48,
+     50,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     5,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     30,
+     32,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 792.2753528781021,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     6,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     36,
+     38,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       29,
+       31,
+       41,
+       43,
+       59,
+       61
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     7,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     42,
+     44,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1039.861400652509,
+    "count": 9,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     8,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     48,
+     50,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     6,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     36,
+     38,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     7,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     42,
+     44,
+     54,
+     56
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1039.861400652509,
+    "count": 5,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     8,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     48,
+     50,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     7,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     42,
+     44,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     8,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     48,
+     50,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     8,
+     9
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     48,
+     50,
+     54,
+     56
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 519.6538960492394,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     5,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     30,
+     32,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 606.2628787241125,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     6,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     36,
+     38,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 367.432047711583,
+    "count": 5,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     7,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     42,
+     44,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     8,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     48,
+     50,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 554.2974891191886,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 461.91457426599044,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 335.93787219344733,
+    "count": 1,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     5,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     30,
+     32,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 692.8718613989859,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     6,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     36,
+     38,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     7,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     42,
+     44,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 923.829148531981,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     8,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     48,
+     50,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 223.08374325346102,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 554.2974891191886,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     5,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     30,
+     32,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1299.1347401230964,
+    "count": 9,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     6,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     36,
+     38,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 393.6771939766958,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     7,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     42,
+     44,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1169.2212661107892,
+    "count": 6,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     8,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     48,
+     50,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 923.829148531981,
+    "count": 6,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     5,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     30,
+     32,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 314.94175518135694,
+    "count": 1,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     6,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     36,
+     38,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     7,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     42,
+     44,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 393.6771939766958,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     8,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     48,
+     50,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 367.432047711583,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     6,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     36,
+     38,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 314.94175518135694,
+    "count": 1,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     7,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     42,
+     44,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1299.1347401230964,
+    "count": 9,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     8,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     48,
+     50,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 692.8718613989859,
+    "count": 5,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 606.2628787241125,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     7,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     42,
+     44,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     8,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     48,
+     50,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 335.93787219344733,
+    "count": 1,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     8,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     48,
+     50,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 461.91457426599044,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 519.6538960492394,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     9,
+     10
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     54,
+     56,
+     60,
+     62
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       17,
+       19,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       29,
+       31,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     5,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     30,
+     32,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     6,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     36,
+     38,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 360.87076114530464,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     7,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     42,
+     44,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     8,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     48,
+     50,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 384.92881188832524,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       11,
+       13,
+       59,
+       61,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       17,
+       19,
+       29,
+       31,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     5,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     30,
+     32,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     6,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     36,
+     38,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       17,
+       19,
+       41,
+       43,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     7,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     42,
+     44,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     8,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     48,
+     50,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       17,
+       19,
+       59,
+       61,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     5,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     30,
+     32,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 352.12237905693377,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     6,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     36,
+     38,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     7,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     42,
+     44,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     8,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     48,
+     50,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 384.92881188832524,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     5,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     30,
+     32,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     6,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     36,
+     38,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       29,
+       31,
+       41,
+       43,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     7,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     42,
+     44,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     8,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     48,
+     50,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       29,
+       31,
+       59,
+       61,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     6,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     36,
+     38,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 390.1355904323984,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     7,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     42,
+     44,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     8,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     48,
+     50,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 360.87076114530464,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     7,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     42,
+     44,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     8,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     48,
+     50,
+     66,
+     68
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 352.12237905693377,
+    "count": 1,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 1,
+    "exceptions": [
+     {
+      "p": 5,
+      "members": [
+       5,
+       7,
+       41,
+       43,
+       59,
+       61,
+       71,
+       73
+      ]
+     }
+    ]
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     8,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     48,
+     50,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     9,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     54,
+     56,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     9,
+     10,
+     11
+    ],
+    "offsets": [
+     0,
+     2,
+     54,
+     56,
+     60,
+     62,
+     66,
+     68
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     2,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     3,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     18,
+     20,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     4,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     24,
+     26,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     5,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     30,
+     32,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     6,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     36,
+     38,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     7,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     42,
+     44,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     8,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     48,
+     50,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     1,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     6,
+     8,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     3,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     18,
+     20,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 403.1797469347544,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     4,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     24,
+     26,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 573.41119564054,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     5,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     30,
+     32,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1343.9324897825134,
+    "count": 6,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     6,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     36,
+     38,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     7,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     42,
+     44,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1343.9324897825134,
+    "count": 11,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     8,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     48,
+     50,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 347.5219367518421,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 806.3594938695089,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 780.5668501262088,
+    "count": 1,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     2,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     12,
+     14,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     4,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     24,
+     26,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     5,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     30,
+     32,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 737.6356733692671,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     6,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     36,
+     38,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     7,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     42,
+     44,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1075.7186903301817,
+    "count": 10,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     8,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     48,
+     50,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 611.9644104989477,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 806.3594938695089,
+    "count": 7,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     3,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     18,
+     20,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     5,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     30,
+     32,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 655.6761541060149,
+    "count": 5,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     6,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     36,
+     38,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     7,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     42,
+     44,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 655.6761541060149,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     8,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     48,
+     50,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 611.9644104989477,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 347.5219367518421,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     4,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     24,
+     26,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     6,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     36,
+     38,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     7,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     42,
+     44,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 2048.9879815812947,
+    "count": 12,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     8,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     48,
+     50,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 655.6761541060149,
+    "count": 2,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1075.7186903301817,
+    "count": 10,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1343.9324897825134,
+    "count": 5,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     5,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     30,
+     32,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     7,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     42,
+     44,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     8,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     48,
+     50,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     6,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     36,
+     38,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     8,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     48,
+     50,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 655.6761541060149,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 737.6356733692671,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 1343.9324897825134,
+    "count": 6,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     7,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     42,
+     44,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     9,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     54,
+     56,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 573.41119564054,
+    "count": 3,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     8,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     48,
+     50,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5,
+     7
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     9,
+     10,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     54,
+     56,
+     60,
+     62,
+     72,
+     74
+    ],
+    "obstruction_primes": [],
+    "admissible": true,
+    "S": 403.1797469347544,
+    "count": 4,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     9,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     54,
+     56,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   },
+   {
+    "blocks": [
+     0,
+     10,
+     11,
+     12
+    ],
+    "offsets": [
+     0,
+     2,
+     60,
+     62,
+     66,
+     68,
+     72,
+     74
+    ],
+    "obstruction_primes": [
+     5
+    ],
+    "admissible": false,
+    "S": 0.0,
+    "count": 0,
+    "exceptions": []
+   }
+  ]
+ },
+ "P5_closed_form": {
+  "layers": [
+   {
+    "r": 1,
+    "n_members": 6,
+    "k_max": 8,
+    "n_shapes": 28,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5": 8,
+     "-": 20
+    }
+   },
+   {
+    "r": 1,
+    "n_members": 6,
+    "k_max": 12,
+    "n_shapes": 66,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5": 19,
+     "-": 47
+    }
+   },
+   {
+    "r": 1,
+    "n_members": 6,
+    "k_max": 16,
+    "n_shapes": 120,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5": 33,
+     "-": 87
+    }
+   },
+   {
+    "r": 2,
+    "n_members": 8,
+    "k_max": 8,
+    "n_shapes": 56,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5": 28,
+     "5,7": 6,
+     "-": 22
+    }
+   },
+   {
+    "r": 2,
+    "n_members": 8,
+    "k_max": 12,
+    "n_shapes": 220,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5": 113,
+     "5,7": 16,
+     "-": 83,
+     "7": 8
+    }
+   },
+   {
+    "r": 2,
+    "n_members": 8,
+    "k_max": 16,
+    "n_shapes": 560,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5": 290,
+     "5,7": 22,
+     "-": 226,
+     "7": 22
+    }
+   },
+   {
+    "r": 3,
+    "n_members": 10,
+    "k_max": 8,
+    "n_shapes": 70,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5,7": 25,
+     "5": 34,
+     "-": 11
+    }
+   },
+   {
+    "r": 3,
+    "n_members": 10,
+    "k_max": 12,
+    "n_shapes": 495,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5,7": 142,
+     "5": 254,
+     "-": 81,
+     "7": 18
+    }
+   },
+   {
+    "r": 3,
+    "n_members": 10,
+    "k_max": 16,
+    "n_shapes": 1820,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5,7": 339,
+     "5": 1049,
+     "-": 319,
+     "7": 113
+    }
+   },
+   {
+    "r": 4,
+    "n_members": 12,
+    "k_max": 8,
+    "n_shapes": 56,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5,7": 36,
+     "5": 17,
+     "-": 2,
+     "5,7,11": 1
+    }
+   },
+   {
+    "r": 4,
+    "n_members": 12,
+    "k_max": 12,
+    "n_shapes": 792,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5,7": 421,
+     "5": 303,
+     "-": 45,
+     "5,7,11": 6,
+     "11": 2,
+     "7": 15
+    }
+   },
+   {
+    "r": 4,
+    "n_members": 12,
+    "k_max": 16,
+    "n_shapes": 4368,
+    "mismatch": 0,
+    "obstruction_histogram": {
+     "5,7": 1744,
+     "5": 2103,
+     "-": 264,
+     "5,7,11": 16,
+     "11": 5,
+     "7": 221,
+     "5,11": 13,
+     "7,11": 2
+    }
+   }
+  ],
+  "total_shapes": 8651,
+  "total_mismatch": 0,
+  "mod7_rule": [
+   {
+    "k_max": 12,
+    "n_shapes": 220,
+    "rule_agree": 220,
+    "mismatch": 0
+   },
+   {
+    "k_max": 20,
+    "n_shapes": 1140,
+    "rule_agree": 1140,
+    "mismatch": 0
+   },
+   {
+    "k_max": 24,
+    "n_shapes": 2024,
+    "rule_agree": 2024,
+    "mismatch": 0
+   }
+  ],
+  "candidate_primes": {
+   "P=3 (N=6)": [
+    5
+   ],
+   "P=4 (N=8)": [
+    5,
+    7
+   ],
+   "P=5 (N=10)": [
+    5,
+    7
+   ],
+   "P=6 (N=12)": [
+    5,
+    7,
+    11
+   ],
+   "P=7 (N=14)": [
+    5,
+    7,
+    11,
+    13
+   ],
+   "P=8 (N=16)": [
+    5,
+    7,
+    11,
+    13
+   ]
+  },
+  "q11_layer": {
+   "r=3 (N=10) k_max=14": {
+    "n_shapes": 1001,
+    "obstructed_mod11": 0,
+    "examples": []
+   },
+   "r=4 (N=12) k_max=14": {
+    "n_shapes": 2002,
+    "obstructed_mod11": 20,
+    "examples": [
+     [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8
+     ],
+     [
+      0,
+      1,
+      3,
+      4,
+      6,
+      9
+     ],
+     [
+      0,
+      1,
+      3,
+      6,
+      8,
+      9
+     ],
+     [
+      0,
+      3,
+      5,
+      6,
+      8,
+      9
+     ],
+     [
+      0,
+      2,
+      3,
+      5,
+      8,
+      10
+     ]
+    ]
+   }
+  },
+  "hand_example_blocks_0_2_3_5_6_8": {
+   "closed_form": [
+    5,
+    7,
+    11
+   ],
+   "brute_force": [
+    5,
+    7,
+    11
+   ]
+  }
+ },
+ "seconds": 22.562483310699463
+}

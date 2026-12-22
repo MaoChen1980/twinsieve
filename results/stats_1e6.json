@@ -1,0 +1,80 @@
+{
+  "sieve_json": "results/sieve_1e6.json",
+  "c2": {
+    "recomputed": 0.6601618197154626,
+    "reference": 0.6601618158468695,
+    "abs_error": 3.868593112521523e-09,
+    "truncation_error_estimate": 6.204206884332169e-09,
+    "prime_cutoff": 10000000
+  },
+  "hardy_littlewood": [
+    {
+      "x": 10,
+      "pi2_computed": 2,
+      "pi2_hl_predicted": 4.836188356106396,
+      "rel_deviation": -0.5864511775115816,
+      "poisson_z": -1.2896844579521118,
+      "ratio": 0.4135488224884184
+    },
+    {
+      "x": 100,
+      "pi2_computed": 8,
+      "pi2_hl_predicted": 13.535487639724693,
+      "rel_deviation": -0.4089610797234109,
+      "poisson_z": -1.5045926365423319,
+      "ratio": 0.5910389202765891
+    },
+    {
+      "x": 1000,
+      "pi2_computed": 35,
+      "pi2_hl_predicted": 45.795500679868,
+      "rel_deviation": -0.23573277984956656,
+      "poisson_z": -1.5952596607239742,
+      "ratio": 0.7642672201504335
+    },
+    {
+      "x": 10000,
+      "pi2_computed": 205,
+      "pi2_hl_predicted": 214.21094108641213,
+      "rel_deviation": -0.042999396014494255,
+      "poisson_z": -0.6293368759581877,
+      "ratio": 0.9570006039855058
+    },
+    {
+      "x": 100000,
+      "pi2_computed": 1224,
+      "pi2_hl_predicted": 1248.7087429546664,
+      "rel_deviation": -0.019787434895507425,
+      "poisson_z": -0.699230035514271,
+      "ratio": 0.9802125651044926
+    },
+    {
+      "x": 1000000,
+      "pi2_computed": 8169,
+      "pi2_hl_predicted": 8248.029738164822,
+      "rel_deviation": -0.009581650487890406,
+      "poisson_z": -0.8701926966165674,
+      "ratio": 0.9904183495121096
+    }
+  ],
+  "collection": {
+    "max_n": 10000000,
+    "twin_pairs": 58980,
+    "first_twin": 3,
+    "last_twin": 9999971
+  },
+  "brun": {
+    "partial_sum": 1.7383570439172709,
+    "predicted_tail": 0.16383122026607702,
+    "partial_plus_tail": 1.9021882641833479,
+    "reference": 1.902160583209,
+    "abs_error": 2.7680974347799037e-05
+  },
+  "gap_test": {
+    "n": 58979,
+    "statistic": 0.05182824089857571,
+    "pvalue": 3.944250597672081e-138,
+    "mean_z": 0.9961464616424549,
+    "std_z": 0.9086050221780269
+  }
+}

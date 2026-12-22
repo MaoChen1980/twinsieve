@@ -1,0 +1,442 @@
+{
+ "meta": {
+  "tool": "run_functionfield.py",
+  "line": "K（函数域 F_q[T] 跨域检验台）",
+  "started_at": "2026-12-23T00:51:47.643732+08:00",
+  "python": "3.13.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "scope": "精确计数 = 枚举所得；c_q(h) 与 2C_2 = Euler 乘积模型，非定理；覆盖 q in {2,3,5,7}、d <= max_d、h in {1, x, x+1, x^2, x(x+1)}、d0 in {1,2}",
+  "elapsed_s": 14.08
+ },
+ "zeta_twin_constant": {
+  "target_2C2": 1.320323631693739,
+  "target_source": "OEIS A005597 (C_2 = 0.6601618158468695...); 2C_2 = 2 x A005597",
+  "rows": [
+   {
+    "X": 10000,
+    "value": 1.3203365930110174,
+    "diff": 1.2961317278348261e-05,
+    "tail_model_1_over_XlogX": 1.0857362047581295e-05,
+    "diff_over_tail": 1.1937814380276346,
+    "extrapolated": 1.3203257356489697,
+    "extrapolated_abs_err": 2.1039552307033915e-06
+   },
+   {
+    "X": 100000,
+    "value": 1.3203246909334931,
+    "diff": 1.059239754130914e-06,
+    "tail_model_1_over_XlogX": 8.685889638065036e-07,
+    "diff_over_tail": 1.2194948338842604,
+    "extrapolated": 1.3203238223445293,
+    "extrapolated_abs_err": 1.906507902660337e-07
+   },
+   {
+    "X": 1000000,
+    "value": 1.3203237211803225,
+    "diff": 8.948658347662786e-08,
+    "tail_model_1_over_XlogX": 7.238241365054197e-08,
+    "diff_over_tail": 1.2363028388175035,
+    "extrapolated": 1.3203236487979089,
+    "extrapolated_abs_err": 1.7104169858228602e-08
+   }
+  ],
+  "law": "V(X) - 2C_2 ~ 1/(X log X); 截断值从上方单调趋近极限"
+ },
+ "function_field": {
+  "irreducible_counts": [
+   {
+    "q": 2,
+    "d": 1,
+    "enumerated": 2,
+    "closed_form": 2
+   },
+   {
+    "q": 2,
+    "d": 2,
+    "enumerated": 1,
+    "closed_form": 1
+   },
+   {
+    "q": 2,
+    "d": 3,
+    "enumerated": 2,
+    "closed_form": 2
+   },
+   {
+    "q": 2,
+    "d": 4,
+    "enumerated": 3,
+    "closed_form": 3
+   },
+   {
+    "q": 3,
+    "d": 1,
+    "enumerated": 3,
+    "closed_form": 3
+   },
+   {
+    "q": 3,
+    "d": 2,
+    "enumerated": 3,
+    "closed_form": 3
+   },
+   {
+    "q": 3,
+    "d": 3,
+    "enumerated": 8,
+    "closed_form": 8
+   },
+   {
+    "q": 3,
+    "d": 4,
+    "enumerated": 18,
+    "closed_form": 18
+   },
+   {
+    "q": 5,
+    "d": 1,
+    "enumerated": 5,
+    "closed_form": 5
+   },
+   {
+    "q": 5,
+    "d": 2,
+    "enumerated": 10,
+    "closed_form": 10
+   },
+   {
+    "q": 5,
+    "d": 3,
+    "enumerated": 40,
+    "closed_form": 40
+   },
+   {
+    "q": 5,
+    "d": 4,
+    "enumerated": 150,
+    "closed_form": 150
+   }
+  ],
+  "closed_form_equals_enumeration": true,
+  "two_criteria_agree": true,
+  "constants": [
+   {
+    "q": 3,
+    "h": "1",
+    "tag": "h=1",
+    "deg_cut": 60,
+    "c_q_h": 0.46134976711187564
+   },
+   {
+    "q": 3,
+    "h": "01",
+    "tag": "h=x",
+    "deg_cut": 60,
+    "c_q_h": 0.9226995342237514
+   },
+   {
+    "q": 3,
+    "h": "11",
+    "tag": "h=x+1",
+    "deg_cut": 60,
+    "c_q_h": 0.9226995342237514
+   },
+   {
+    "q": 3,
+    "h": "001",
+    "tag": "h=x^2",
+    "deg_cut": 60,
+    "c_q_h": 0.9226995342237514
+   },
+   {
+    "q": 5,
+    "h": "1",
+    "tag": "h=1",
+    "deg_cut": 60,
+    "c_q_h": 0.709170385937915
+   },
+   {
+    "q": 5,
+    "h": "01",
+    "tag": "h=x",
+    "deg_cut": 60,
+    "c_q_h": 0.945560514583887
+   },
+   {
+    "q": 7,
+    "h": "1",
+    "tag": "h=1",
+    "deg_cut": 60,
+    "c_q_h": 0.8317290872506163
+   },
+   {
+    "q": 2,
+    "h": "01",
+    "tag": "h=x (inadmissible)",
+    "deg_cut": 60,
+    "c_q_h": 0.0
+   },
+   {
+    "q": 2,
+    "h": "011",
+    "tag": "h=x(x+1)",
+    "deg_cut": 60,
+    "c_q_h": 3.210381190202189
+   }
+  ],
+  "twin_counts": [
+   {
+    "q": 3,
+    "h": "h=1",
+    "d": 1,
+    "twin_count": 3,
+    "model_c_q_d2": 1.384049301335627,
+    "ratio_measured_over_model": 2.167552844472345
+   },
+   {
+    "q": 3,
+    "h": "h=1",
+    "d": 2,
+    "twin_count": 0,
+    "model_c_q_d2": 1.0380369760017203,
+    "ratio_measured_over_model": 0.0
+   },
+   {
+    "q": 3,
+    "h": "h=1",
+    "d": 3,
+    "twin_count": 1,
+    "model_c_q_d2": 1.3840493013356268,
+    "ratio_measured_over_model": 0.7225176148241151
+   },
+   {
+    "q": 3,
+    "h": "h=1",
+    "d": 4,
+    "twin_count": 0,
+    "model_c_q_d2": 2.3355831960038707,
+    "ratio_measured_over_model": 0.0
+   },
+   {
+    "q": 3,
+    "h": "h=1",
+    "d": 5,
+    "twin_count": 6,
+    "model_c_q_d2": 4.484319736327431,
+    "ratio_measured_over_model": 1.3379955830076204
+   },
+   {
+    "q": 3,
+    "h": "h=1",
+    "d": 6,
+    "twin_count": 6,
+    "model_c_q_d2": 9.34233278401548,
+    "ratio_measured_over_model": 0.6422378798436579
+   },
+   {
+    "q": 3,
+    "h": "h=1",
+    "d": 7,
+    "twin_count": 15,
+    "model_c_q_d2": 20.591264095381064,
+    "ratio_measured_over_model": 0.7284642618597044
+   },
+   {
+    "q": 3,
+    "h": "h=1",
+    "d": 8,
+    "twin_count": 36,
+    "model_c_q_d2": 47.295559719078376,
+    "ratio_measured_over_model": 0.7611708205554463
+   },
+   {
+    "q": 2,
+    "h": "h=x(x+1)",
+    "d": 1,
+    "twin_count": 0,
+    "model_c_q_d2": 6.420762380404378,
+    "ratio_measured_over_model": 0.0
+   },
+   {
+    "q": 2,
+    "h": "h=x(x+1)",
+    "d": 2,
+    "twin_count": 0,
+    "model_c_q_d2": 3.210381190202189,
+    "ratio_measured_over_model": 0.0
+   },
+   {
+    "q": 2,
+    "h": "h=x(x+1)",
+    "d": 3,
+    "twin_count": 2,
+    "model_c_q_d2": 2.8536721690686124,
+    "ratio_measured_over_model": 0.7008513527511341
+   },
+   {
+    "q": 2,
+    "h": "h=x(x+1)",
+    "d": 4,
+    "twin_count": 2,
+    "model_c_q_d2": 3.210381190202189,
+    "ratio_measured_over_model": 0.6229789802232303
+   },
+   {
+    "q": 2,
+    "h": "h=x(x+1)",
+    "d": 5,
+    "twin_count": 4,
+    "model_c_q_d2": 4.109287923458802,
+    "ratio_measured_over_model": 0.9734046565987973
+   },
+   {
+    "q": 2,
+    "h": "h=x(x+1)",
+    "d": 6,
+    "twin_count": 4,
+    "model_c_q_d2": 5.707344338137225,
+    "ratio_measured_over_model": 0.7008513527511341
+   },
+   {
+    "q": 2,
+    "h": "h=x(x+1)",
+    "d": 7,
+    "twin_count": 8,
+    "model_c_q_d2": 8.3863018846098,
+    "ratio_measured_over_model": 0.9539365634668213
+   }
+  ],
+  "zrough_parity": [
+   {
+    "q": 3,
+    "d0": 1,
+    "d": 3,
+    "survivors": 8,
+    "even_omega": 0,
+    "odd_omega": 8,
+    "leak_even": 0.0,
+    "mean_omega": 1.0
+   },
+   {
+    "q": 3,
+    "d0": 1,
+    "d": 4,
+    "survivors": 24,
+    "even_omega": 6,
+    "odd_omega": 18,
+    "leak_even": 0.25,
+    "mean_omega": 1.25
+   },
+   {
+    "q": 3,
+    "d0": 1,
+    "d": 5,
+    "survivors": 72,
+    "even_omega": 24,
+    "odd_omega": 48,
+    "leak_even": 0.3333333333333333,
+    "mean_omega": 1.3333333333333333
+   },
+   {
+    "q": 3,
+    "d0": 1,
+    "d": 6,
+    "survivors": 216,
+    "even_omega": 90,
+    "odd_omega": 126,
+    "leak_even": 0.4166666666666667,
+    "mean_omega": 1.5092592592592593
+   },
+   {
+    "q": 3,
+    "d0": 1,
+    "d": 7,
+    "survivors": 648,
+    "even_omega": 288,
+    "odd_omega": 360,
+    "leak_even": 0.4444444444444444,
+    "mean_omega": 1.5925925925925926
+   },
+   {
+    "q": 3,
+    "d0": 2,
+    "d": 3,
+    "survivors": 8,
+    "even_omega": 0,
+    "odd_omega": 8,
+    "leak_even": 0.0,
+    "mean_omega": 1.0
+   },
+   {
+    "q": 3,
+    "d0": 2,
+    "d": 4,
+    "survivors": 18,
+    "even_omega": 0,
+    "odd_omega": 18,
+    "leak_even": 0.0,
+    "mean_omega": 1.0
+   },
+   {
+    "q": 3,
+    "d0": 2,
+    "d": 5,
+    "survivors": 48,
+    "even_omega": 0,
+    "odd_omega": 48,
+    "leak_even": 0.0,
+    "mean_omega": 1.0
+   },
+   {
+    "q": 3,
+    "d0": 2,
+    "d": 6,
+    "survivors": 152,
+    "even_omega": 36,
+    "odd_omega": 116,
+    "leak_even": 0.23684210526315788,
+    "mean_omega": 1.236842105263158
+   },
+   {
+    "q": 5,
+    "d0": 1,
+    "d": 3,
+    "survivors": 40,
+    "even_omega": 0,
+    "odd_omega": 40,
+    "leak_even": 0.0,
+    "mean_omega": 1.0
+   },
+   {
+    "q": 5,
+    "d0": 1,
+    "d": 4,
+    "survivors": 205,
+    "even_omega": 55,
+    "odd_omega": 150,
+    "leak_even": 0.2682926829268293,
+    "mean_omega": 1.2682926829268293
+   },
+   {
+    "q": 5,
+    "d0": 1,
+    "d": 5,
+    "survivors": 1024,
+    "even_omega": 400,
+    "odd_omega": 624,
+    "leak_even": 0.390625,
+    "mean_omega": 1.390625
+   }
+  ]
+ },
+ "admissibility": {
+  "cases": 132,
+  "mismatches": [],
+  "all_match": true,
+  "hand_derived": {
+   "q2_H_0_1_obstructions": 2,
+   "q3_H_0_1_2_obstructions": 3,
+   "q3_k2_always_admissible": true
+  }
+ }
+}

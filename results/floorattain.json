@@ -1,0 +1,1628 @@
+{
+  "meta": {
+    "production_line": "M2.13 - M2.16 -- floor attainment, diameter gap, density vs diameter",
+    "normalised_margin": "rho_q = (q - nu_q)/q = 1 - nu_q/q in (0,1]",
+    "floor": "B(k) = min(1/P(k), 1 - k/P+(k)); the q<=k branch is dropped when no odd prime is <= k (k=2)",
+    "attainment_criterion_M2_16": "branch q<=k: nu_{P(k)} == P(k)-1; branch q>k: the offsets are pairwise distinct modulo P+(k)",
+    "comparison_rule_M2_15": "for fixed k and fixed diameter D the singular-series denominator (1-1/q)^k and all factors q>D are common to every tuple of that D, so ordering by prod_{q<=D}(1-nu_q/q) is equivalent to ordering by the singular series",
+    "external_expected_values": "OEIS A008407 (fetched 2026-12-23) for the published minimum diameters; B(k) is derived here by element counting",
+    "scope": "finite-range enumeration plus elementary counting; not a new sieve principle; the twin-prime conjecture remains open and nothing here proves or disproves it; 'first observation' of M2.13-M2.15 is a project-internal measurement, not checked against the primary literature",
+    "n_criterion_rows": 22,
+    "criterion_disagreements": 0
+  },
+  "floor_attainment": [
+    {
+      "k": 2,
+      "B": {
+        "num": 1,
+        "den": 3,
+        "float": 0.3333333333333333
+      },
+      "B_branch": "q>k",
+      "d_min": 2,
+      "d_min_witness": [
+        0,
+        2
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 2,
+      "d_floor_witness": [
+        0,
+        2
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 3,
+      "B": {
+        "num": 1,
+        "den": 3,
+        "float": 0.3333333333333333
+      },
+      "B_branch": "q<=k",
+      "d_min": 6,
+      "d_min_witness": [
+        0,
+        2,
+        6
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 6,
+      "d_floor_witness": [
+        0,
+        2,
+        6
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 4,
+      "B": {
+        "num": 1,
+        "den": 5,
+        "float": 0.2
+      },
+      "B_branch": "q>k",
+      "d_min": 8,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 8,
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 5,
+      "B": {
+        "num": 1,
+        "den": 5,
+        "float": 0.2
+      },
+      "B_branch": "q<=k",
+      "d_min": 12,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 12,
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 6,
+      "B": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "B_branch": "q>k",
+      "d_min": 16,
+      "d_min_witness": [
+        0,
+        4,
+        6,
+        10,
+        12,
+        16
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 16,
+      "d_floor_witness": [
+        0,
+        4,
+        6,
+        10,
+        12,
+        16
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 7,
+      "B": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "B_branch": "q<=k",
+      "d_min": 20,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 20,
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 8,
+      "B": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "B_branch": "q<=k",
+      "d_min": 26,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 26,
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 9,
+      "B": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "B_branch": "q<=k",
+      "d_min": 30,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 30,
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 10,
+      "B": {
+        "num": 1,
+        "den": 11,
+        "float": 0.09090909090909091
+      },
+      "B_branch": "q>k",
+      "d_min": 32,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32
+      ],
+      "d_min_attains_floor": false,
+      "d_min_condition_holds": false,
+      "d_floor": 36,
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        32,
+        36
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 4
+    },
+    {
+      "k": 11,
+      "B": {
+        "num": 1,
+        "den": 11,
+        "float": 0.09090909090909091
+      },
+      "B_branch": "q<=k",
+      "d_min": 36,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36
+      ],
+      "d_min_attains_floor": true,
+      "d_min_condition_holds": true,
+      "d_floor": 36,
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 0
+    },
+    {
+      "k": 12,
+      "B": {
+        "num": 1,
+        "den": 13,
+        "float": 0.07692307692307693
+      },
+      "B_branch": "q>k",
+      "d_min": 42,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36,
+        42
+      ],
+      "d_min_attains_floor": false,
+      "d_min_condition_holds": false,
+      "d_floor": 48,
+      "d_floor_witness": [
+        0,
+        2,
+        8,
+        14,
+        18,
+        20,
+        24,
+        30,
+        32,
+        38,
+        42,
+        48
+      ],
+      "d_floor_found": true,
+      "d_floor_attains_floor": true,
+      "diameter_gap": 6
+    }
+  ],
+  "diameter_gap": [
+    {
+      "k": 2,
+      "d_min": 2,
+      "d_floor": 2,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        2
+      ],
+      "d_floor_witness": [
+        0,
+        2
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 3,
+      "d_min": 6,
+      "d_floor": 6,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        2,
+        6
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        6
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 4,
+      "d_min": 8,
+      "d_floor": 8,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 5,
+      "d_min": 12,
+      "d_floor": 12,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 6,
+      "d_min": 16,
+      "d_floor": 16,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        4,
+        6,
+        10,
+        12,
+        16
+      ],
+      "d_floor_witness": [
+        0,
+        4,
+        6,
+        10,
+        12,
+        16
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 7,
+      "d_min": 20,
+      "d_floor": 20,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 8,
+      "d_min": 26,
+      "d_floor": 26,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 9,
+      "d_min": 30,
+      "d_floor": 30,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 10,
+      "d_min": 32,
+      "d_floor": 36,
+      "gap": 4,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        32,
+        36
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 11,
+      "d_min": 36,
+      "d_floor": 36,
+      "gap": 0,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36
+      ],
+      "d_floor_found": true
+    },
+    {
+      "k": 12,
+      "d_min": 42,
+      "d_floor": 48,
+      "gap": 6,
+      "d_min_witness": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36,
+        42
+      ],
+      "d_floor_witness": [
+        0,
+        2,
+        8,
+        14,
+        18,
+        20,
+        24,
+        30,
+        32,
+        38,
+        42,
+        48
+      ],
+      "d_floor_found": true
+    }
+  ],
+  "density": [
+    {
+      "k": 2,
+      "diameter": 2,
+      "canonical_offsets": [
+        0,
+        2
+      ],
+      "canonical_numerator": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "densest_offsets": [
+        0,
+        2
+      ],
+      "densest_numerator": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "n_admissible_at_diameter": 1,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    },
+    {
+      "k": 3,
+      "diameter": 6,
+      "canonical_offsets": [
+        0,
+        2,
+        6
+      ],
+      "canonical_numerator": {
+        "num": 2,
+        "den": 15,
+        "float": 0.13333333333333333
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6
+      ],
+      "densest_numerator": {
+        "num": 2,
+        "den": 15,
+        "float": 0.13333333333333333
+      },
+      "n_admissible_at_diameter": 2,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    },
+    {
+      "k": 4,
+      "diameter": 8,
+      "canonical_offsets": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "canonical_numerator": {
+        "num": 1,
+        "den": 35,
+        "float": 0.02857142857142857
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "densest_numerator": {
+        "num": 1,
+        "den": 35,
+        "float": 0.02857142857142857
+      },
+      "n_admissible_at_diameter": 1,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    },
+    {
+      "k": 5,
+      "diameter": 12,
+      "canonical_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12
+      ],
+      "canonical_numerator": {
+        "num": 4,
+        "den": 385,
+        "float": 0.01038961038961039
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12
+      ],
+      "densest_numerator": {
+        "num": 4,
+        "den": 385,
+        "float": 0.01038961038961039
+      },
+      "n_admissible_at_diameter": 2,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    },
+    {
+      "k": 6,
+      "diameter": 16,
+      "canonical_offsets": [
+        0,
+        4,
+        6,
+        10,
+        12,
+        16
+      ],
+      "canonical_numerator": {
+        "num": 1,
+        "den": 429,
+        "float": 0.002331002331002331
+      },
+      "densest_offsets": [
+        0,
+        4,
+        6,
+        10,
+        12,
+        16
+      ],
+      "densest_numerator": {
+        "num": 1,
+        "den": 429,
+        "float": 0.002331002331002331
+      },
+      "n_admissible_at_diameter": 1,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    },
+    {
+      "k": 7,
+      "diameter": 20,
+      "canonical_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20
+      ],
+      "canonical_numerator": {
+        "num": 192,
+        "den": 323323,
+        "float": 0.0005938334111708725
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20
+      ],
+      "densest_numerator": {
+        "num": 192,
+        "den": 323323,
+        "float": 0.0005938334111708725
+      },
+      "n_admissible_at_diameter": 2,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    },
+    {
+      "k": 8,
+      "diameter": 26,
+      "canonical_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26
+      ],
+      "canonical_numerator": {
+        "num": 162,
+        "den": 676039,
+        "float": 0.00023963114554042002
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6,
+        12,
+        14,
+        20,
+        24,
+        26
+      ],
+      "densest_numerator": {
+        "num": 432,
+        "den": 676039,
+        "float": 0.0006390163881077866
+      },
+      "n_admissible_at_diameter": 3,
+      "ratio_densest_over_canonical": {
+        "num": 8,
+        "den": 3,
+        "float": 2.6666666666666665
+      },
+      "same_tuple": false
+    },
+    {
+      "k": 9,
+      "diameter": 30,
+      "canonical_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30
+      ],
+      "canonical_numerator": {
+        "num": 3200,
+        "den": 30808063,
+        "float": 0.00010386891249865335
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6,
+        12,
+        14,
+        20,
+        24,
+        26,
+        30
+      ],
+      "densest_numerator": {
+        "num": 6400,
+        "den": 30808063,
+        "float": 0.0002077378249973067
+      },
+      "n_admissible_at_diameter": 4,
+      "ratio_densest_over_canonical": {
+        "num": 2,
+        "den": 1,
+        "float": 2.0
+      },
+      "same_tuple": false
+    },
+    {
+      "k": 10,
+      "diameter": 32,
+      "canonical_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32
+      ],
+      "canonical_numerator": {
+        "num": 126,
+        "den": 3866599,
+        "float": 3.2586777165152114e-05
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32
+      ],
+      "densest_numerator": {
+        "num": 126,
+        "den": 3866599,
+        "float": 3.2586777165152114e-05
+      },
+      "n_admissible_at_diameter": 2,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    },
+    {
+      "k": 11,
+      "diameter": 36,
+      "canonical_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36
+      ],
+      "canonical_numerator": {
+        "num": 9216,
+        "den": 955049953,
+        "float": 9.649757032132957e-06
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36
+      ],
+      "densest_numerator": {
+        "num": 9216,
+        "den": 955049953,
+        "float": 9.649757032132957e-06
+      },
+      "n_admissible_at_diameter": 2,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    },
+    {
+      "k": 12,
+      "diameter": 42,
+      "canonical_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36,
+        42
+      ],
+      "canonical_numerator": {
+        "num": 35,
+        "den": 14061073,
+        "float": 2.4891414759030123e-06
+      },
+      "densest_offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36,
+        42
+      ],
+      "densest_numerator": {
+        "num": 35,
+        "den": 14061073,
+        "float": 2.4891414759030123e-06
+      },
+      "n_admissible_at_diameter": 2,
+      "ratio_densest_over_canonical": {
+        "num": 1,
+        "den": 1,
+        "float": 1.0
+      },
+      "same_tuple": true
+    }
+  ],
+  "criterion_check": [
+    {
+      "k": 2,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 3,
+        "float": 0.3333333333333333
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 2,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 3,
+        "float": 0.3333333333333333
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 3,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 3,
+        "float": 0.3333333333333333
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 3,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        6
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 3,
+        "float": 0.3333333333333333
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 4,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 5,
+        "float": 0.2
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 4,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 5,
+        "float": 0.2
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 5,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 5,
+        "float": 0.2
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 5,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 5,
+        "float": 0.2
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 6,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        4,
+        6,
+        10,
+        12,
+        16
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 6,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        4,
+        6,
+        10,
+        12,
+        16
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 7,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 7,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 8,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 8,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 9,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 9,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 10,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": false,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 7,
+        "float": 0.14285714285714285
+      },
+      "rho_min_equals_B": false,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 10,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        32,
+        36
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 11,
+        "float": 0.09090909090909091
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 11,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 11,
+        "float": 0.09090909090909091
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 11,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36
+      ],
+      "branch": "q<=k",
+      "condition": "nu_{P(k)} == P(k) - 1",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 11,
+        "float": 0.09090909090909091
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 12,
+      "witness_kind": "d_min_witness",
+      "offsets": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        18,
+        20,
+        26,
+        30,
+        32,
+        36,
+        42
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": false,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 11,
+        "float": 0.09090909090909091
+      },
+      "rho_min_equals_B": false,
+      "criterion_agrees_with_definition": true
+    },
+    {
+      "k": 12,
+      "witness_kind": "d_floor_witness",
+      "offsets": [
+        0,
+        2,
+        8,
+        14,
+        18,
+        20,
+        24,
+        30,
+        32,
+        38,
+        42,
+        48
+      ],
+      "branch": "q>k",
+      "condition": "offsets pairwise distinct modulo P+(k)",
+      "condition_holds": true,
+      "admissible": true,
+      "rho_min": {
+        "num": 1,
+        "den": 13,
+        "float": 0.07692307692307693
+      },
+      "rho_min_equals_B": true,
+      "criterion_agrees_with_definition": true
+    }
+  ],
+  "elapsed_seconds": 0.57218337059021
+}

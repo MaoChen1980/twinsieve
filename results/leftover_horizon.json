@@ -1,0 +1,4151 @@
+{
+  "gap": 2,
+  "xs": [
+    100000,
+    300000,
+    1000000,
+    3000000,
+    10000000
+  ],
+  "depth": 20,
+  "blocks": [
+    {
+      "x": 100000,
+      "gap": 2,
+      "isqrt_x_plus_2": 316,
+      "L_naive_horizon": 313,
+      "z0_last_leaking_level": 312,
+      "rows": [
+        {
+          "z": 293,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 294,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 295,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 296,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 297,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 298,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 299,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 300,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 301,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 302,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 303,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 304,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 305,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 306,
+          "survivors": 1208,
+          "m11": 1205,
+          "uncertified": 3,
+          "leak": 0.0024834437086092716,
+          "exceptions": [
+            {
+              "n": 95477,
+              "composite_member": "n",
+              "composite_factors": [
+                307,
+                311
+              ],
+              "partner_factors": [
+                95479
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 307,
+          "survivors": 1207,
+          "m11": 1205,
+          "uncertified": 2,
+          "leak": 0.0016570008285004142,
+          "exceptions": [
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 308,
+          "survivors": 1207,
+          "m11": 1205,
+          "uncertified": 2,
+          "leak": 0.0016570008285004142,
+          "exceptions": [
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 309,
+          "survivors": 1207,
+          "m11": 1205,
+          "uncertified": 2,
+          "leak": 0.0016570008285004142,
+          "exceptions": [
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 310,
+          "survivors": 1207,
+          "m11": 1205,
+          "uncertified": 2,
+          "leak": 0.0016570008285004142,
+          "exceptions": [
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 311,
+          "survivors": 1206,
+          "m11": 1204,
+          "uncertified": 2,
+          "leak": 0.001658374792703151,
+          "exceptions": [
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 312,
+          "survivors": 1206,
+          "m11": 1204,
+          "uncertified": 2,
+          "leak": 0.001658374792703151,
+          "exceptions": [
+            {
+              "n": 97967,
+              "composite_member": "n+2",
+              "composite_factors": [
+                313,
+                313
+              ],
+              "partner_factors": [
+                97967
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 99221,
+              "composite_member": "n",
+              "composite_factors": [
+                313,
+                317
+              ],
+              "partner_factors": [
+                99223
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 313,
+          "survivors": 1204,
+          "m11": 1204,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        }
+      ],
+      "last_bad": {
+        "z": 312,
+        "survivors": 1206,
+        "m11": 1204,
+        "uncertified": 2,
+        "leak": 0.001658374792703151,
+        "exceptions": [
+          {
+            "n": 97967,
+            "composite_member": "n+2",
+            "composite_factors": [
+              313,
+              313
+            ],
+            "partner_factors": [
+              97967
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          },
+          {
+            "n": 99221,
+            "composite_member": "n",
+            "composite_factors": [
+              313,
+              317
+            ],
+            "partner_factors": [
+              99223
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          }
+        ]
+      },
+      "claims": {
+        "leak_zero_at_L": true,
+        "last_level_uncertified": 2,
+        "last_level_leak": 0.001658374792703151,
+        "all_exceptions_semiprime": true,
+        "all_partners_prime": true,
+        "z0_below_L": true
+      }
+    },
+    {
+      "x": 300000,
+      "gap": 2,
+      "isqrt_x_plus_2": 547,
+      "L_naive_horizon": 547,
+      "z0_last_leaking_level": 540,
+      "rows": [
+        {
+          "z": 527,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 528,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 529,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 530,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 531,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 532,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 533,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 534,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 535,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 536,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 537,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 538,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 539,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 540,
+          "survivors": 2970,
+          "m11": 2969,
+          "uncertified": 1,
+          "leak": 0.0003367003367003367,
+          "exceptions": [
+            {
+              "n": 292679,
+              "composite_member": "n+2",
+              "composite_factors": [
+                541,
+                541
+              ],
+              "partner_factors": [
+                292679
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 541,
+          "survivors": 2969,
+          "m11": 2969,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 542,
+          "survivors": 2969,
+          "m11": 2969,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 543,
+          "survivors": 2969,
+          "m11": 2969,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 544,
+          "survivors": 2969,
+          "m11": 2969,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 545,
+          "survivors": 2969,
+          "m11": 2969,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 546,
+          "survivors": 2969,
+          "m11": 2969,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 547,
+          "survivors": 2969,
+          "m11": 2969,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        }
+      ],
+      "last_bad": {
+        "z": 540,
+        "survivors": 2970,
+        "m11": 2969,
+        "uncertified": 1,
+        "leak": 0.0003367003367003367,
+        "exceptions": [
+          {
+            "n": 292679,
+            "composite_member": "n+2",
+            "composite_factors": [
+              541,
+              541
+            ],
+            "partner_factors": [
+              292679
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          }
+        ]
+      },
+      "claims": {
+        "leak_zero_at_L": true,
+        "last_level_uncertified": 1,
+        "last_level_leak": 0.0003367003367003367,
+        "all_exceptions_semiprime": true,
+        "all_partners_prime": true,
+        "z0_below_L": true
+      }
+    },
+    {
+      "x": 1000000,
+      "gap": 2,
+      "isqrt_x_plus_2": 1000,
+      "L_naive_horizon": 997,
+      "z0_last_leaking_level": 990,
+      "rows": [
+        {
+          "z": 977,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 978,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 979,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 980,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 981,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 982,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 983,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 984,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 985,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 986,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 987,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 988,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 989,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 990,
+          "survivors": 8135,
+          "m11": 8134,
+          "uncertified": 1,
+          "leak": 0.0001229256299938537,
+          "exceptions": [
+            {
+              "n": 999917,
+              "composite_member": "n+2",
+              "composite_factors": [
+                991,
+                1009
+              ],
+              "partner_factors": [
+                999917
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 991,
+          "survivors": 8134,
+          "m11": 8134,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 992,
+          "survivors": 8134,
+          "m11": 8134,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 993,
+          "survivors": 8134,
+          "m11": 8134,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 994,
+          "survivors": 8134,
+          "m11": 8134,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 995,
+          "survivors": 8134,
+          "m11": 8134,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 996,
+          "survivors": 8134,
+          "m11": 8134,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 997,
+          "survivors": 8134,
+          "m11": 8134,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        }
+      ],
+      "last_bad": {
+        "z": 990,
+        "survivors": 8135,
+        "m11": 8134,
+        "uncertified": 1,
+        "leak": 0.0001229256299938537,
+        "exceptions": [
+          {
+            "n": 999917,
+            "composite_member": "n+2",
+            "composite_factors": [
+              991,
+              1009
+            ],
+            "partner_factors": [
+              999917
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          }
+        ]
+      },
+      "claims": {
+        "leak_zero_at_L": true,
+        "last_level_uncertified": 1,
+        "last_level_leak": 0.0001229256299938537,
+        "all_exceptions_semiprime": true,
+        "all_partners_prime": true,
+        "z0_below_L": true
+      }
+    },
+    {
+      "x": 3000000,
+      "gap": 2,
+      "isqrt_x_plus_2": 1732,
+      "L_naive_horizon": 1723,
+      "z0_last_leaking_level": 1720,
+      "rows": [
+        {
+          "z": 1703,
+          "survivors": 20882,
+          "m11": 20878,
+          "uncertified": 4,
+          "leak": 0.00019155253328225267,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2995877,
+              "composite_member": "n",
+              "composite_factors": [
+                1709,
+                1753
+              ],
+              "partner_factors": [
+                2995879
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1704,
+          "survivors": 20882,
+          "m11": 20878,
+          "uncertified": 4,
+          "leak": 0.00019155253328225267,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2995877,
+              "composite_member": "n",
+              "composite_factors": [
+                1709,
+                1753
+              ],
+              "partner_factors": [
+                2995879
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1705,
+          "survivors": 20882,
+          "m11": 20878,
+          "uncertified": 4,
+          "leak": 0.00019155253328225267,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2995877,
+              "composite_member": "n",
+              "composite_factors": [
+                1709,
+                1753
+              ],
+              "partner_factors": [
+                2995879
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1706,
+          "survivors": 20882,
+          "m11": 20878,
+          "uncertified": 4,
+          "leak": 0.00019155253328225267,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2995877,
+              "composite_member": "n",
+              "composite_factors": [
+                1709,
+                1753
+              ],
+              "partner_factors": [
+                2995879
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1707,
+          "survivors": 20882,
+          "m11": 20878,
+          "uncertified": 4,
+          "leak": 0.00019155253328225267,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2995877,
+              "composite_member": "n",
+              "composite_factors": [
+                1709,
+                1753
+              ],
+              "partner_factors": [
+                2995879
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1708,
+          "survivors": 20882,
+          "m11": 20878,
+          "uncertified": 4,
+          "leak": 0.00019155253328225267,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2995877,
+              "composite_member": "n",
+              "composite_factors": [
+                1709,
+                1753
+              ],
+              "partner_factors": [
+                2995879
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1709,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1710,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1711,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1712,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1713,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1714,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1715,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1716,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1717,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1718,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1719,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1720,
+          "survivors": 20881,
+          "m11": 20878,
+          "uncertified": 3,
+          "leak": 0.00014367128011110578,
+          "exceptions": [
+            {
+              "n": 2961839,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1721
+              ],
+              "partner_factors": [
+                2961839
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2982491,
+              "composite_member": "n+2",
+              "composite_factors": [
+                1721,
+                1733
+              ],
+              "partner_factors": [
+                2982491
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 2996261,
+              "composite_member": "n",
+              "composite_factors": [
+                1721,
+                1741
+              ],
+              "partner_factors": [
+                2996263
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 1721,
+          "survivors": 20877,
+          "m11": 20877,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 1722,
+          "survivors": 20877,
+          "m11": 20877,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        },
+        {
+          "z": 1723,
+          "survivors": 20877,
+          "m11": 20877,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        }
+      ],
+      "last_bad": {
+        "z": 1720,
+        "survivors": 20881,
+        "m11": 20878,
+        "uncertified": 3,
+        "leak": 0.00014367128011110578,
+        "exceptions": [
+          {
+            "n": 2961839,
+            "composite_member": "n+2",
+            "composite_factors": [
+              1721,
+              1721
+            ],
+            "partner_factors": [
+              2961839
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          },
+          {
+            "n": 2982491,
+            "composite_member": "n+2",
+            "composite_factors": [
+              1721,
+              1733
+            ],
+            "partner_factors": [
+              2982491
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          },
+          {
+            "n": 2996261,
+            "composite_member": "n",
+            "composite_factors": [
+              1721,
+              1741
+            ],
+            "partner_factors": [
+              2996263
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          }
+        ]
+      },
+      "claims": {
+        "leak_zero_at_L": true,
+        "last_level_uncertified": 3,
+        "last_level_leak": 0.00014367128011110578,
+        "all_exceptions_semiprime": true,
+        "all_partners_prime": true,
+        "z0_below_L": true
+      }
+    },
+    {
+      "x": 10000000,
+      "gap": 2,
+      "isqrt_x_plus_2": 3162,
+      "L_naive_horizon": 3137,
+      "z0_last_leaking_level": 3136,
+      "rows": [
+        {
+          "z": 3117,
+          "survivors": 58908,
+          "m11": 58898,
+          "uncertified": 10,
+          "leak": 0.00016975623005364296,
+          "exceptions": [
+            {
+              "n": 9740639,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3121,
+                3121
+              ],
+              "partner_factors": [
+                9740639
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9790577,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3137
+              ],
+              "partner_factors": [
+                9790579
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9871721,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3121,
+                3163
+              ],
+              "partner_factors": [
+                9871721
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9884111,
+              "composite_member": "n",
+              "composite_factors": [
+                3119,
+                3169
+              ],
+              "partner_factors": [
+                9884113
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9884207,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3167
+              ],
+              "partner_factors": [
+                9884209
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9952727,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3119,
+                3191
+              ],
+              "partner_factors": [
+                9952727
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9959111,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3191
+              ],
+              "partner_factors": [
+                9959113
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3118,
+          "survivors": 58908,
+          "m11": 58898,
+          "uncertified": 10,
+          "leak": 0.00016975623005364296,
+          "exceptions": [
+            {
+              "n": 9740639,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3121,
+                3121
+              ],
+              "partner_factors": [
+                9740639
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9790577,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3137
+              ],
+              "partner_factors": [
+                9790579
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9871721,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3121,
+                3163
+              ],
+              "partner_factors": [
+                9871721
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9884111,
+              "composite_member": "n",
+              "composite_factors": [
+                3119,
+                3169
+              ],
+              "partner_factors": [
+                9884113
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9884207,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3167
+              ],
+              "partner_factors": [
+                9884209
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9952727,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3119,
+                3191
+              ],
+              "partner_factors": [
+                9952727
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9959111,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3191
+              ],
+              "partner_factors": [
+                9959113
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3119,
+          "survivors": 58905,
+          "m11": 58897,
+          "uncertified": 8,
+          "leak": 0.00013581190051778288,
+          "exceptions": [
+            {
+              "n": 9740639,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3121,
+                3121
+              ],
+              "partner_factors": [
+                9740639
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9790577,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3137
+              ],
+              "partner_factors": [
+                9790579
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9871721,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3121,
+                3163
+              ],
+              "partner_factors": [
+                9871721
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9884207,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3167
+              ],
+              "partner_factors": [
+                9884209
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9959111,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3191
+              ],
+              "partner_factors": [
+                9959113
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3120,
+          "survivors": 58905,
+          "m11": 58897,
+          "uncertified": 8,
+          "leak": 0.00013581190051778288,
+          "exceptions": [
+            {
+              "n": 9740639,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3121,
+                3121
+              ],
+              "partner_factors": [
+                9740639
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9790577,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3137
+              ],
+              "partner_factors": [
+                9790579
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9871721,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3121,
+                3163
+              ],
+              "partner_factors": [
+                9871721
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9884207,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3167
+              ],
+              "partner_factors": [
+                9884209
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9959111,
+              "composite_member": "n",
+              "composite_factors": [
+                3121,
+                3191
+              ],
+              "partner_factors": [
+                9959113
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3121,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3122,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3123,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3124,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3125,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3126,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3127,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3128,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3129,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3130,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3131,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3132,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3133,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3134,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3135,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3136,
+          "survivors": 58900,
+          "m11": 58897,
+          "uncertified": 3,
+          "leak": 5.093378607809847e-05,
+          "exceptions": [
+            {
+              "n": 9934877,
+              "composite_member": "n+2",
+              "composite_factors": [
+                3137,
+                3167
+              ],
+              "partner_factors": [
+                9934877
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9978797,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3181
+              ],
+              "partner_factors": [
+                9978799
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            },
+            {
+              "n": 9997619,
+              "composite_member": "n",
+              "composite_factors": [
+                3137,
+                3187
+              ],
+              "partner_factors": [
+                9997621
+              ],
+              "partner_is_prime": true,
+              "composite_is_semiprime": true
+            }
+          ]
+        },
+        {
+          "z": 3137,
+          "survivors": 58897,
+          "m11": 58897,
+          "uncertified": 0,
+          "leak": 0.0,
+          "exceptions": []
+        }
+      ],
+      "last_bad": {
+        "z": 3136,
+        "survivors": 58900,
+        "m11": 58897,
+        "uncertified": 3,
+        "leak": 5.093378607809847e-05,
+        "exceptions": [
+          {
+            "n": 9934877,
+            "composite_member": "n+2",
+            "composite_factors": [
+              3137,
+              3167
+            ],
+            "partner_factors": [
+              9934877
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          },
+          {
+            "n": 9978797,
+            "composite_member": "n",
+            "composite_factors": [
+              3137,
+              3181
+            ],
+            "partner_factors": [
+              9978799
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          },
+          {
+            "n": 9997619,
+            "composite_member": "n",
+            "composite_factors": [
+              3137,
+              3187
+            ],
+            "partner_factors": [
+              9997621
+            ],
+            "partner_is_prime": true,
+            "composite_is_semiprime": true
+          }
+        ]
+      },
+      "claims": {
+        "leak_zero_at_L": true,
+        "last_level_uncertified": 3,
+        "last_level_leak": 5.093378607809847e-05,
+        "all_exceptions_semiprime": true,
+        "all_partners_prime": true,
+        "z0_below_L": true
+      }
+    }
+  ],
+  "verdict": {
+    "leak_zero_at_L_all": true,
+    "max_last_level_uncertified": 3,
+    "max_last_level_leak": 0.001658374792703151,
+    "all_exceptions_semiprime": true,
+    "all_partners_prime": true,
+    "z0_below_L_all": true
+  },
+  "notes": [
+    "naive horizon L(x) = largest prime p with p^2 <= x+2: above it no z-rough composite m <= x+2 exists at all",
+    "the real horizon z0(x) can be lower: a composite creates a blind spot only if it can be paired with a z-rough neighbour",
+    "at the last leaking level every uncertified survivor has exactly one composite member, that member is a semiprime, and the partner is prime"
+  ],
+  "elapsed_s": 29.517237663269043
+}

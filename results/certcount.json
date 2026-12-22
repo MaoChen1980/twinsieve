@@ -1,0 +1,340 @@
+{
+  "x": 10000000,
+  "z_grid": [
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    25,
+    30,
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000,
+    3162
+  ],
+  "truth_total_twin_pairs": 58980,
+  "constants": {
+    "C2": 0.6601618158468696,
+    "survivor_constant_c_fit": 0.39,
+    "survivor_constant_c_note": "empirical fit of |S| ~ c*x/log^2 z; measured c_eff per row is in certified_curve[*].survivor_c_eff"
+  },
+  "certified_curve": [
+    {
+      "z": 5,
+      "survivors": 999999,
+      "certified": 58978,
+      "truth_total": 58980,
+      "small_start_twins_p2": 2,
+      "error": -2,
+      "rel_error": -3.39097999321804e-05,
+      "certified_fraction_of_survivors": 0.05897805897805898,
+      "hl_local_p2": 2.5486015675349294,
+      "survivor_c_eff": 0.2590287803689841,
+      "predicted_survivors_hl": 5097203.135069859,
+      "identity_holds": true
+    },
+    {
+      "z": 7,
+      "survivors": 714285,
+      "certified": 58978,
+      "truth_total": 58980,
+      "small_start_twins_p2": 2,
+      "error": -2,
+      "rel_error": -3.39097999321804e-05,
+      "certified_fraction_of_survivors": 0.08256928256928257,
+      "hl_local_p2": 2.4408037967934684,
+      "survivor_c_eff": 0.27046875154501165,
+      "predicted_survivors_hl": 3486862.5668478124,
+      "identity_holds": true
+    },
+    {
+      "z": 11,
+      "survivors": 584415,
+      "certified": 58977,
+      "truth_total": 58980,
+      "small_start_twins_p2": 3,
+      "error": -3,
+      "rel_error": -5.08646998982706e-05,
+      "certified_fraction_of_survivors": 0.10091630091630091,
+      "hl_local_p2": 2.5258796770981147,
+      "survivor_c_eff": 0.33603288249781366,
+      "predicted_survivors_hl": 2296254.251907377,
+      "identity_holds": true
+    },
+    {
+      "z": 13,
+      "survivors": 494505,
+      "certified": 58977,
+      "truth_total": 58980,
+      "small_start_twins_p2": 3,
+      "error": -3,
+      "rel_error": -5.08646998982706e-05,
+      "certified_fraction_of_survivors": 0.11926471926471927,
+      "hl_local_p2": 2.6089524224070555,
+      "survivor_c_eff": 0.32533311893623246,
+      "predicted_survivors_hl": 2006886.4787746582,
+      "identity_holds": true
+    },
+    {
+      "z": 17,
+      "survivors": 436325,
+      "certified": 58976,
+      "truth_total": 58980,
+      "small_start_twins_p2": 4,
+      "error": -4,
+      "rel_error": -6.78195998643608e-05,
+      "certified_fraction_of_survivors": 0.13516530109436772,
+      "hl_local_p2": 2.79621628513943,
+      "survivor_c_eff": 0.3502423470683263,
+      "predicted_survivors_hl": 1644833.108905547,
+      "identity_holds": true
+    },
+    {
+      "z": 19,
+      "survivors": 390394,
+      "certified": 58976,
+      "truth_total": 58980,
+      "small_start_twins_p2": 4,
+      "error": -4,
+      "rel_error": -6.78195998643608e-05,
+      "certified_fraction_of_survivors": 0.1510678955106892,
+      "hl_local_p2": 2.8935359379669934,
+      "survivor_c_eff": 0.33846070218289376,
+      "predicted_survivors_hl": 1522913.6515615755,
+      "identity_holds": true
+    },
+    {
+      "z": 23,
+      "survivors": 356443,
+      "certified": 58976,
+      "truth_total": 58980,
+      "small_start_twins_p2": 4,
+      "error": -4,
+      "rel_error": -6.78195998643608e-05,
+      "certified_fraction_of_survivors": 0.16545702959519473,
+      "hl_local_p2": 3.088845774640733,
+      "survivor_c_eff": 0.3504306612734864,
+      "predicted_survivors_hl": 1342976.4237568404,
+      "identity_holds": true
+    },
+    {
+      "z": 25,
+      "survivors": 356443,
+      "certified": 58976,
+      "truth_total": 58980,
+      "small_start_twins_p2": 4,
+      "error": -4,
+      "rel_error": -6.78195998643608e-05,
+      "certified_fraction_of_survivors": 0.16545702959519473,
+      "hl_local_p2": 3.185751959418662,
+      "survivor_c_eff": 0.3693163515605987,
+      "predicted_survivors_hl": 1274300.7837674648,
+      "identity_holds": true
+    },
+    {
+      "z": 30,
+      "survivors": 331872,
+      "certified": 58975,
+      "truth_total": 58980,
+      "small_start_twins_p2": 5,
+      "error": -5,
+      "rel_error": -8.477449983045101e-05,
+      "certified_fraction_of_survivors": 0.17770405457525792,
+      "hl_local_p2": 3.4240332953186963,
+      "survivor_c_eff": 0.38391429624519513,
+      "predicted_survivors_hl": 1141344.4317728989,
+      "identity_holds": true
+    },
+    {
+      "z": 50,
+      "survivors": 254973,
+      "certified": 58974,
+      "truth_total": 58980,
+      "small_start_twins_p2": 6,
+      "error": -6,
+      "rel_error": -0.0001017293997965412,
+      "certified_fraction_of_survivors": 0.2312950783024085,
+      "hl_local_p2": 4.313676780298921,
+      "survivor_c_eff": 0.3902087412776896,
+      "predicted_survivors_hl": 862735.3560597842,
+      "identity_holds": true
+    },
+    {
+      "z": 100,
+      "survivors": 191664,
+      "certified": 58972,
+      "truth_total": 58980,
+      "small_start_twins_p2": 8,
+      "error": -8,
+      "rel_error": -0.0001356391997287216,
+      "certified_fraction_of_survivors": 0.30768428082477667,
+      "hl_local_p2": 6.2257120194573305,
+      "survivor_c_eff": 0.40647319977869273,
+      "predicted_survivors_hl": 622571.201945733,
+      "identity_holds": true
+    },
+    {
+      "z": 200,
+      "survivors": 144231,
+      "certified": 58965,
+      "truth_total": 58980,
+      "small_start_twins_p2": 15,
+      "error": -15,
+      "rel_error": -0.000254323499491353,
+      "certified_fraction_of_survivors": 0.40882334588264657,
+      "hl_local_p2": 9.406638508621533,
+      "survivor_c_eff": 0.40488767065574405,
+      "predicted_survivors_hl": 470331.9254310766,
+      "identity_holds": true
+    },
+    {
+      "z": 500,
+      "survivors": 104370,
+      "certified": 58956,
+      "truth_total": 58980,
+      "small_start_twins_p2": 24,
+      "error": -24,
+      "rel_error": -0.0004069175991861648,
+      "certified_fraction_of_survivors": 0.564874964070135,
+      "hl_local_p2": 17.093181636649884,
+      "survivor_c_eff": 0.40309106978776477,
+      "predicted_survivors_hl": 341863.6327329977,
+      "identity_holds": true
+    },
+    {
+      "z": 1000,
+      "survivors": 80296,
+      "certified": 58945,
+      "truth_total": 58980,
+      "small_start_twins_p2": 35,
+      "error": -35,
+      "rel_error": -0.000593421498813157,
+      "certified_fraction_of_survivors": 0.7340963435289429,
+      "hl_local_p2": 27.66983119758814,
+      "survivor_c_eff": 0.3831490896110761,
+      "predicted_survivors_hl": 276698.31197588146,
+      "identity_holds": true
+    },
+    {
+      "z": 2000,
+      "survivors": 63208,
+      "certified": 58919,
+      "truth_total": 58980,
+      "small_start_twins_p2": 61,
+      "error": -61,
+      "rel_error": -0.0010342488979315021,
+      "certified_fraction_of_survivors": 0.932144665232249,
+      "hl_local_p2": 45.70672177044633,
+      "survivor_c_eff": 0.36517611799522814,
+      "predicted_survivors_hl": 228533.60885223167,
+      "identity_holds": true
+    },
+    {
+      "z": 3162,
+      "survivors": 58897,
+      "certified": 58897,
+      "truth_total": 58980,
+      "small_start_twins_p2": 83,
+      "error": -83,
+      "rel_error": -0.0014072566971854866,
+      "certified_fraction_of_survivors": 1.0,
+      "hl_local_p2": 64.28124207472509,
+      "survivor_c_eff": 0.3825173833345851,
+      "predicted_survivors_hl": 203292.98568856766,
+      "identity_holds": true
+    }
+  ],
+  "p2_asymptotic": [
+    {
+      "z": 100,
+      "p2": 8,
+      "hl_local": 6.2257120194573305,
+      "ratio": 1.2849935838659827,
+      "rel_diff": 0.2849935838659827
+    },
+    {
+      "z": 300,
+      "p2": 19,
+      "hl_local": 12.175189860251294,
+      "ratio": 1.5605506130158897,
+      "rel_diff": 0.5605506130158896
+    },
+    {
+      "z": 1000,
+      "p2": 35,
+      "hl_local": 27.66983119758814,
+      "ratio": 1.2649155591180765,
+      "rel_diff": 0.26491555911807646
+    },
+    {
+      "z": 3000,
+      "p2": 82,
+      "hl_local": 61.79176527730128,
+      "ratio": 1.3270376664594505,
+      "rel_diff": 0.32703766645945065
+    },
+    {
+      "z": 10000,
+      "p2": 205,
+      "hl_local": 155.64280048643326,
+      "ratio": 1.3171184234626323,
+      "rel_diff": 0.31711842346263236
+    },
+    {
+      "z": 30000,
+      "p2": 467,
+      "hl_local": 372.71130047552214,
+      "ratio": 1.252980522469214,
+      "rel_diff": 0.25298052246921415
+    },
+    {
+      "z": 100000,
+      "p2": 1224,
+      "hl_local": 996.113923113173,
+      "ratio": 1.228775114571846,
+      "rel_diff": 0.22877511457184588
+    },
+    {
+      "z": 300000,
+      "p2": 2994,
+      "hl_local": 2490.3796714165337,
+      "ratio": 1.2022263249109346,
+      "rel_diff": 0.2022263249109345
+    },
+    {
+      "z": 1000000,
+      "p2": 8169,
+      "hl_local": 6917.457799397036,
+      "ratio": 1.180925165992636,
+      "rel_diff": 0.18092516599263608
+    },
+    {
+      "z": 3000000,
+      "p2": 20932,
+      "hl_local": 17807.63392493826,
+      "ratio": 1.1754509379646612,
+      "rel_diff": 0.17545093796466116
+    },
+    {
+      "z": 10000000,
+      "p2": 58980,
+      "hl_local": 50822.13893434557,
+      "ratio": 1.1605178616388645,
+      "rel_diff": 0.16051786163886456
+    }
+  ],
+  "asymptotic_limit": 10000000,
+  "best_row": {
+    "z": 7,
+    "error": -2,
+    "survivors": 714285
+  },
+  "elapsed_s": 6.422240257263184,
+  "provenance": "production line H (certified counting); see docs/REPORT.md section 2.8 and ledger group H"
+}

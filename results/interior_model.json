@@ -1,0 +1,5281 @@
+{
+  "generated_at": "2026-12-22T20:15:11+0800",
+  "collect_max": 10000000.0,
+  "k_max": 40,
+  "c2": 0.6601618158468695,
+  "const_rate_factor": 7.921941790162434,
+  "data": {
+    "twin_pairs": 58980,
+    "total_distance_pairs": 83441
+  },
+  "series": {
+    "S_k": [
+      0.0,
+      4.151180863240266,
+      11.069815635307375,
+      8.302361726480532,
+      5.271340778717798,
+      16.604723452961064,
+      4.768535965978562,
+      15.814022336153393,
+      8.739328133137402,
+      6.1498975751707645,
+      13.43137630417295,
+      5.747788887563445,
+      11.405264593953055,
+      10.823819732300546,
+      7.287820411325022,
+      14.981705371092689,
+      5.663626604110751,
+      10.64405349548786,
+      9.682054491522488,
+      6.523811347741147,
+      12.902426262013766,
+      7.174880504365891,
+      12.04877892278354,
+      13.176217800730235,
+      4.2741987689863015,
+      13.686317512743665,
+      7.834383806236587,
+      8.526749881250275,
+      15.090303689805578,
+      5.255121268629434,
+      18.66674793404773,
+      4.80249039529859,
+      8.951076728764674,
+      14.232620102538055,
+      4.8880845480684645,
+      23.5327713335616,
+      4.231402481401821,
+      13.41795834582712,
+      9.995439516187732,
+      5.37255052166918,
+      20.43658271133669
+    ],
+    "S6_blocked_count": 192
+  },
+  "per_k": [
+    {
+      "k": 1,
+      "n_pairs": 899,
+      "n_with_interior": 0,
+      "n_clean": 899,
+      "p_observed": 1.0,
+      "model_arith_independence": 1.0,
+      "model_arith_poisson": 1.0,
+      "model_const_independence": 1.0,
+      "model_const_poisson": 1.0,
+      "z_arith_independence": null,
+      "z_arith_poisson": null,
+      "z_const_independence": null,
+      "z_const_poisson": null,
+      "obstructed_positions": [],
+      "admissible_positions": []
+    },
+    {
+      "k": 2,
+      "n_pairs": 2236,
+      "n_with_interior": 1,
+      "n_clean": 2235,
+      "p_observed": 0.9995527728085868,
+      "model_arith_independence": 1.0,
+      "model_arith_poisson": 1.0,
+      "model_const_independence": 0.9576146518963914,
+      "model_const_poisson": 0.9597188094373154,
+      "z_arith_independence": null,
+      "z_arith_poisson": null,
+      "z_const_independence": 9.843319882243861,
+      "z_const_poisson": 9.580016716489618,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": []
+    },
+    {
+      "k": 3,
+      "n_pairs": 1659,
+      "n_with_interior": 69,
+      "n_clean": 1590,
+      "p_observed": 0.9584086799276673,
+      "model_arith_independence": 0.9563626521079646,
+      "model_arith_poisson": 0.9572486440875771,
+      "model_const_independence": 0.9202949467790743,
+      "model_const_poisson": 0.9225072989615193,
+      "z_arith_independence": 0.40793808201233656,
+      "z_arith_poisson": 0.233564736393214,
+      "z_const_independence": 5.7318951197510835,
+      "z_const_poisson": 5.4691400224254885,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 35
+        },
+        {
+          "m": 2,
+          "observed_interior": 34
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "n_pairs": 1124,
+      "n_with_interior": 71,
+      "n_clean": 1053,
+      "p_observed": 0.9368327402135231,
+      "model_arith_independence": 0.9298068563624977,
+      "model_arith_poisson": 0.932956868502049,
+      "model_const_independence": 0.8848564876433802,
+      "model_const_poisson": 0.887429789740299,
+      "z_arith_independence": 0.922020130048953,
+      "z_arith_poisson": 0.5195706622680201,
+      "z_const_independence": 5.459237187316068,
+      "z_const_poisson": 5.240313897766218,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 3,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 71
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "n_pairs": 3341,
+      "n_with_interior": 302,
+      "n_clean": 3039,
+      "p_observed": 0.9096079018258006,
+      "model_arith_independence": 0.9102266911534692,
+      "model_arith_poisson": 0.9116194760016302,
+      "model_const_independence": 0.851050041849153,
+      "model_const_poisson": 0.8540619005643241,
+      "z_arith_independence": -0.12512170479249274,
+      "z_arith_poisson": -0.4096275952093518,
+      "z_const_independence": 9.506610338485688,
+      "z_const_poisson": 9.094148051350144,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 37
+        },
+        {
+          "m": 2,
+          "observed_interior": 102
+        },
+        {
+          "m": 3,
+          "observed_interior": 114
+        },
+        {
+          "m": 4,
+          "observed_interior": 57
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "n_pairs": 999,
+      "n_with_interior": 101,
+      "n_clean": 898,
+      "p_observed": 0.8988988988988988,
+      "model_arith_independence": 0.8957262011691898,
+      "model_arith_poisson": 0.8979802510997718,
+      "model_const_independence": 0.8187304647057979,
+      "model_const_poisson": 0.8221842890220639,
+      "z_arith_independence": 0.3281226459661926,
+      "z_arith_poisson": 0.09593040215852881,
+      "z_const_independence": 6.577384936599042,
+      "z_const_poisson": 6.341487968448795,
+      "obstructed_positions": [
+        {
+          "m": 2,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 53
+        },
+        {
+          "m": 3,
+          "observed_interior": 16
+        },
+        {
+          "m": 5,
+          "observed_interior": 39
+        }
+      ]
+    },
+    {
+      "k": 7,
+      "n_pairs": 3278,
+      "n_with_interior": 493,
+      "n_clean": 2785,
+      "p_observed": 0.8496034167175107,
+      "model_arith_independence": 0.8514800853355827,
+      "model_arith_poisson": 0.8547809128699976,
+      "model_const_independence": 0.7877923950395915,
+      "model_const_poisson": 0.7916637942759609,
+      "z_arith_independence": -0.3021429556737416,
+      "z_arith_poisson": -0.8413660820102391,
+      "z_const_independence": 8.655338012565853,
+      "z_const_poisson": 8.168218911542223,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 187
+        },
+        {
+          "m": 3,
+          "observed_interior": 77
+        },
+        {
+          "m": 4,
+          "observed_interior": 104
+        },
+        {
+          "m": 5,
+          "observed_interior": 151
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "n_pairs": 1789,
+      "n_with_interior": 321,
+      "n_clean": 1468,
+      "p_observed": 0.820570150922303,
+      "model_arith_independence": 0.8107123757833081,
+      "model_arith_poisson": 0.8139706134220308,
+      "model_const_independence": 0.7581506881675463,
+      "model_const_poisson": 0.7624062172512552,
+      "z_arith_independence": 1.0643625031054855,
+      "z_arith_poisson": 0.7173374940490974,
+      "z_const_independence": 6.165595115310557,
+      "z_const_poisson": 5.780270866605545,
+      "obstructed_positions": [
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 54
+        },
+        {
+          "m": 2,
+          "observed_interior": 51
+        },
+        {
+          "m": 3,
+          "observed_interior": 66
+        },
+        {
+          "m": 5,
+          "observed_interior": 73
+        },
+        {
+          "m": 6,
+          "observed_interior": 48
+        },
+        {
+          "m": 7,
+          "observed_interior": 58
+        }
+      ]
+    },
+    {
+      "k": 9,
+      "n_pairs": 1277,
+      "n_with_interior": 326,
+      "n_clean": 951,
+      "p_observed": 0.7447141738449491,
+      "model_arith_independence": 0.7492127266254384,
+      "model_arith_poisson": 0.7571945979826662,
+      "model_const_independence": 0.729732468162943,
+      "model_const_poisson": 0.7343368861322497,
+      "z_arith_independence": -0.37086252350659005,
+      "z_arith_poisson": -1.0401401662716339,
+      "z_const_independence": 1.2055297628318342,
+      "z_const_poisson": 0.8395875796550702,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 3,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 8,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 90
+        },
+        {
+          "m": 4,
+          "observed_interior": 92
+        },
+        {
+          "m": 5,
+          "observed_interior": 84
+        },
+        {
+          "m": 7,
+          "observed_interior": 103
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "n_pairs": 2743,
+      "n_with_interior": 666,
+      "n_clean": 2077,
+      "p_observed": 0.7572001458257382,
+      "model_arith_independence": 0.7579518692425856,
+      "model_arith_poisson": 0.7624602262015547,
+      "model_const_independence": 0.7024732466044302,
+      "model_const_poisson": 0.707392230581925,
+      "z_arith_independence": -0.09191773247941844,
+      "z_arith_poisson": -0.6473341490086036,
+      "z_const_independence": 6.269542341886748,
+      "z_const_poisson": 5.73374267869644,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 48
+        },
+        {
+          "m": 2,
+          "observed_interior": 65
+        },
+        {
+          "m": 3,
+          "observed_interior": 133
+        },
+        {
+          "m": 4,
+          "observed_interior": 32
+        },
+        {
+          "m": 5,
+          "observed_interior": 154
+        },
+        {
+          "m": 6,
+          "observed_interior": 41
+        },
+        {
+          "m": 7,
+          "observed_interior": 127
+        },
+        {
+          "m": 8,
+          "observed_interior": 89
+        },
+        {
+          "m": 9,
+          "observed_interior": 49
+        }
+      ]
+    },
+    {
+      "k": 11,
+      "n_pairs": 1212,
+      "n_with_interior": 216,
+      "n_clean": 996,
+      "p_observed": 0.8217821782178217,
+      "model_arith_independence": 0.8125316954459073,
+      "model_arith_poisson": 0.8160942805205126,
+      "model_const_independence": 0.6763147639433092,
+      "model_const_poisson": 0.6815158549339423,
+      "z_arith_independence": 0.825147574099775,
+      "z_arith_poisson": 0.511134624623315,
+      "z_const_independence": 10.823834661724696,
+      "z_const_poisson": 10.48148537706673,
+      "obstructed_positions": [
+        {
+          "m": 2,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 7,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 26
+        },
+        {
+          "m": 3,
+          "observed_interior": 29
+        },
+        {
+          "m": 5,
+          "observed_interior": 56
+        },
+        {
+          "m": 6,
+          "observed_interior": 71
+        },
+        {
+          "m": 8,
+          "observed_interior": 21
+        },
+        {
+          "m": 10,
+          "observed_interior": 26
+        }
+      ]
+    },
+    {
+      "k": 12,
+      "n_pairs": 2344,
+      "n_with_interior": 735,
+      "n_clean": 1609,
+      "p_observed": 0.6864334470989761,
+      "model_arith_independence": 0.7040354948598008,
+      "model_arith_poisson": 0.710794850531892,
+      "model_const_independence": 0.6512036661606329,
+      "model_const_poisson": 0.6566565326305601,
+      "z_arith_independence": -1.8669165529716105,
+      "z_arith_poisson": -2.601392958625803,
+      "z_const_independence": 3.57885721861928,
+      "z_const_poisson": 3.036162194346728,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 123
+        },
+        {
+          "m": 3,
+          "observed_interior": 71
+        },
+        {
+          "m": 4,
+          "observed_interior": 53
+        },
+        {
+          "m": 5,
+          "observed_interior": 177
+        },
+        {
+          "m": 7,
+          "observed_interior": 177
+        },
+        {
+          "m": 8,
+          "observed_interior": 56
+        },
+        {
+          "m": 9,
+          "observed_interior": 59
+        },
+        {
+          "m": 10,
+          "observed_interior": 115
+        }
+      ]
+    },
+    {
+      "k": 13,
+      "n_pairs": 2203,
+      "n_with_interior": 667,
+      "n_clean": 1536,
+      "p_observed": 0.6972310485701316,
+      "model_arith_independence": 0.7083193060951072,
+      "model_arith_poisson": 0.7129763585457567,
+      "model_const_independence": 0.6270906297660231,
+      "model_const_poisson": 0.6327670713444634,
+      "z_arith_independence": -1.1449912573880516,
+      "z_arith_poisson": -1.6336614606443276,
+      "z_const_independence": 6.807831522640578,
+      "z_const_poisson": 6.276703324842408,
+      "obstructed_positions": [
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 50
+        },
+        {
+          "m": 2,
+          "observed_interior": 64
+        },
+        {
+          "m": 3,
+          "observed_interior": 52
+        },
+        {
+          "m": 5,
+          "observed_interior": 104
+        },
+        {
+          "m": 6,
+          "observed_interior": 105
+        },
+        {
+          "m": 7,
+          "observed_interior": 99
+        },
+        {
+          "m": 8,
+          "observed_interior": 109
+        },
+        {
+          "m": 10,
+          "observed_interior": 58
+        },
+        {
+          "m": 11,
+          "observed_interior": 78
+        },
+        {
+          "m": 12,
+          "observed_interior": 54
+        }
+      ]
+    },
+    {
+      "k": 14,
+      "n_pairs": 1528,
+      "n_with_interior": 546,
+      "n_clean": 982,
+      "p_observed": 0.6426701570680629,
+      "model_arith_independence": 0.6592327575296079,
+      "model_arith_poisson": 0.6677261951221123,
+      "model_const_independence": 0.6039297473912116,
+      "model_const_poisson": 0.6098036031951078,
+      "z_arith_independence": -1.365972301251468,
+      "z_arith_poisson": -2.079346270302536,
+      "z_const_independence": 3.096325165473787,
+      "z_const_poisson": 2.6337783687179748,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 3,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 8,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 13,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 70
+        },
+        {
+          "m": 4,
+          "observed_interior": 82
+        },
+        {
+          "m": 5,
+          "observed_interior": 97
+        },
+        {
+          "m": 7,
+          "observed_interior": 144
+        },
+        {
+          "m": 9,
+          "observed_interior": 86
+        },
+        {
+          "m": 10,
+          "observed_interior": 102
+        },
+        {
+          "m": 12,
+          "observed_interior": 76
+        }
+      ]
+    },
+    {
+      "k": 15,
+      "n_pairs": 3122,
+      "n_with_interior": 1136,
+      "n_clean": 1986,
+      "p_observed": 0.6361306854580397,
+      "model_arith_independence": 0.6387918371883925,
+      "model_arith_poisson": 0.6442779039892969,
+      "model_const_independence": 0.5816780749149906,
+      "model_const_poisson": 0.5877251008147463,
+      "z_arith_independence": -0.3095477343512542,
+      "z_arith_poisson": -0.9508976518316489,
+      "z_const_independence": 6.167916615694761,
+      "z_const_poisson": 5.49454016753026,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 82
+        },
+        {
+          "m": 2,
+          "observed_interior": 116
+        },
+        {
+          "m": 3,
+          "observed_interior": 88
+        },
+        {
+          "m": 4,
+          "observed_interior": 41
+        },
+        {
+          "m": 5,
+          "observed_interior": 160
+        },
+        {
+          "m": 6,
+          "observed_interior": 59
+        },
+        {
+          "m": 7,
+          "observed_interior": 173
+        },
+        {
+          "m": 8,
+          "observed_interior": 159
+        },
+        {
+          "m": 9,
+          "observed_interior": 57
+        },
+        {
+          "m": 10,
+          "observed_interior": 145
+        },
+        {
+          "m": 11,
+          "observed_interior": 30
+        },
+        {
+          "m": 12,
+          "observed_interior": 88
+        },
+        {
+          "m": 13,
+          "observed_interior": 117
+        },
+        {
+          "m": 14,
+          "observed_interior": 75
+        }
+      ]
+    },
+    {
+      "k": 16,
+      "n_pairs": 1195,
+      "n_with_interior": 415,
+      "n_clean": 780,
+      "p_observed": 0.6527196652719666,
+      "model_arith_independence": 0.6567472264752775,
+      "model_arith_poisson": 0.6637378154448834,
+      "model_const_independence": 0.5602952841791363,
+      "model_const_poisson": 0.5664930241547493,
+      "z_arith_independence": -0.29323779835895003,
+      "z_arith_poisson": -0.8062232980421148,
+      "z_const_independence": 6.436969604677296,
+      "z_const_poisson": 6.014923291975423,
+      "obstructed_positions": [
+        {
+          "m": 2,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 7,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 12,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 48
+        },
+        {
+          "m": 3,
+          "observed_interior": 56
+        },
+        {
+          "m": 5,
+          "observed_interior": 79
+        },
+        {
+          "m": 6,
+          "observed_interior": 42
+        },
+        {
+          "m": 8,
+          "observed_interior": 45
+        },
+        {
+          "m": 10,
+          "observed_interior": 49
+        },
+        {
+          "m": 11,
+          "observed_interior": 83
+        },
+        {
+          "m": 13,
+          "observed_interior": 48
+        },
+        {
+          "m": 15,
+          "observed_interior": 50
+        }
+      ]
+    },
+    {
+      "k": 17,
+      "n_pairs": 2147,
+      "n_with_interior": 912,
+      "n_clean": 1235,
+      "p_observed": 0.5752212389380531,
+      "model_arith_independence": 0.566477810743359,
+      "model_arith_poisson": 0.5759337404158613,
+      "model_const_independence": 0.5397433878804963,
+      "model_const_poisson": 0.5460710491399791,
+      "z_arith_independence": 0.817524266974546,
+      "z_arith_poisson": -0.06680341602568089,
+      "z_const_independence": 3.2982201818876744,
+      "z_const_poisson": 2.712931897014548,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 97
+        },
+        {
+          "m": 3,
+          "observed_interior": 61
+        },
+        {
+          "m": 4,
+          "observed_interior": 36
+        },
+        {
+          "m": 5,
+          "observed_interior": 140
+        },
+        {
+          "m": 7,
+          "observed_interior": 175
+        },
+        {
+          "m": 8,
+          "observed_interior": 58
+        },
+        {
+          "m": 9,
+          "observed_interior": 61
+        },
+        {
+          "m": 10,
+          "observed_interior": 188
+        },
+        {
+          "m": 12,
+          "observed_interior": 134
+        },
+        {
+          "m": 13,
+          "observed_interior": 40
+        },
+        {
+          "m": 14,
+          "observed_interior": 67
+        },
+        {
+          "m": 15,
+          "observed_interior": 114
+        }
+      ]
+    },
+    {
+      "k": 18,
+      "n_pairs": 1970,
+      "n_with_interior": 778,
+      "n_clean": 1192,
+      "p_observed": 0.6050761421319797,
+      "model_arith_independence": 0.6294904876618957,
+      "model_arith_poisson": 0.6352017473080631,
+      "model_const_independence": 0.5199865157115656,
+      "model_const_poisson": 0.5264248510493643,
+      "z_arith_independence": -2.243798910064544,
+      "z_arith_poisson": -2.777708554200971,
+      "z_const_independence": 7.559393805111449,
+      "z_const_poisson": 6.991596003352184,
+      "obstructed_positions": [
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 33
+        },
+        {
+          "m": 2,
+          "observed_interior": 79
+        },
+        {
+          "m": 3,
+          "observed_interior": 48
+        },
+        {
+          "m": 5,
+          "observed_interior": 129
+        },
+        {
+          "m": 6,
+          "observed_interior": 62
+        },
+        {
+          "m": 7,
+          "observed_interior": 105
+        },
+        {
+          "m": 8,
+          "observed_interior": 34
+        },
+        {
+          "m": 10,
+          "observed_interior": 36
+        },
+        {
+          "m": 11,
+          "observed_interior": 107
+        },
+        {
+          "m": 12,
+          "observed_interior": 55
+        },
+        {
+          "m": 13,
+          "observed_interior": 132
+        },
+        {
+          "m": 15,
+          "observed_interior": 53
+        },
+        {
+          "m": 16,
+          "observed_interior": 62
+        },
+        {
+          "m": 17,
+          "observed_interior": 24
+        }
+      ]
+    },
+    {
+      "k": 19,
+      "n_pairs": 1334,
+      "n_with_interior": 635,
+      "n_clean": 699,
+      "p_observed": 0.5239880059970015,
+      "model_arith_independence": 0.527545238830174,
+      "model_arith_poisson": 0.5383183749792742,
+      "model_const_independence": 0.5009907281005881,
+      "model_const_poisson": 0.5075219264686666,
+      "z_arith_independence": -0.26024370791946455,
+      "z_arith_poisson": -1.0498914296531117,
+      "z_const_independence": 1.6799068316041894,
+      "z_const_poisson": 1.2029491479809946,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 3,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 8,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 13,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 18,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 70
+        },
+        {
+          "m": 4,
+          "observed_interior": 82
+        },
+        {
+          "m": 5,
+          "observed_interior": 86
+        },
+        {
+          "m": 7,
+          "observed_interior": 112
+        },
+        {
+          "m": 9,
+          "observed_interior": 78
+        },
+        {
+          "m": 10,
+          "observed_interior": 68
+        },
+        {
+          "m": 12,
+          "observed_interior": 103
+        },
+        {
+          "m": 14,
+          "observed_interior": 90
+        },
+        {
+          "m": 15,
+          "observed_interior": 72
+        },
+        {
+          "m": 17,
+          "observed_interior": 79
+        }
+      ]
+    },
+    {
+      "k": 20,
+      "n_pairs": 2615,
+      "n_with_interior": 1225,
+      "n_clean": 1390,
+      "p_observed": 0.5315487571701721,
+      "model_arith_independence": 0.5525097165171695,
+      "model_arith_poisson": 0.558922051822522,
+      "model_const_independence": 0.48272385833146814,
+      "model_const_poisson": 0.4893314435840186,
+      "z_arith_independence": -2.155684690460542,
+      "z_arith_poisson": -2.8192242585365057,
+      "z_const_independence": 4.996508064875233,
+      "z_const_poisson": 4.318722708934227,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 43
+        },
+        {
+          "m": 2,
+          "observed_interior": 89
+        },
+        {
+          "m": 3,
+          "observed_interior": 53
+        },
+        {
+          "m": 4,
+          "observed_interior": 65
+        },
+        {
+          "m": 5,
+          "observed_interior": 133
+        },
+        {
+          "m": 6,
+          "observed_interior": 57
+        },
+        {
+          "m": 7,
+          "observed_interior": 180
+        },
+        {
+          "m": 8,
+          "observed_interior": 82
+        },
+        {
+          "m": 9,
+          "observed_interior": 73
+        },
+        {
+          "m": 10,
+          "observed_interior": 61
+        },
+        {
+          "m": 11,
+          "observed_interior": 64
+        },
+        {
+          "m": 12,
+          "observed_interior": 86
+        },
+        {
+          "m": 13,
+          "observed_interior": 156
+        },
+        {
+          "m": 14,
+          "observed_interior": 67
+        },
+        {
+          "m": 15,
+          "observed_interior": 141
+        },
+        {
+          "m": 16,
+          "observed_interior": 63
+        },
+        {
+          "m": 17,
+          "observed_interior": 59
+        },
+        {
+          "m": 18,
+          "observed_interior": 99
+        },
+        {
+          "m": 19,
+          "observed_interior": 48
+        }
+      ]
+    },
+    {
+      "k": 21,
+      "n_pairs": 1489,
+      "n_with_interior": 685,
+      "n_clean": 804,
+      "p_observed": 0.5399597044996642,
+      "model_arith_independence": 0.5446261871303805,
+      "model_arith_poisson": 0.5530586671409102,
+      "model_const_independence": 0.46515537662154344,
+      "model_const_poisson": 0.4718241139999126,
+      "z_arith_independence": -0.3615794307609569,
+      "z_arith_poisson": -1.0166545090250743,
+      "z_const_independence": 5.787103294852584,
+      "z_const_poisson": 5.266741726534797,
+      "obstructed_positions": [
+        {
+          "m": 2,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 7,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 12,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 17,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 19,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 56
+        },
+        {
+          "m": 3,
+          "observed_interior": 60
+        },
+        {
+          "m": 5,
+          "observed_interior": 73
+        },
+        {
+          "m": 6,
+          "observed_interior": 90
+        },
+        {
+          "m": 8,
+          "observed_interior": 81
+        },
+        {
+          "m": 10,
+          "observed_interior": 101
+        },
+        {
+          "m": 11,
+          "observed_interior": 92
+        },
+        {
+          "m": 13,
+          "observed_interior": 79
+        },
+        {
+          "m": 15,
+          "observed_interior": 83
+        },
+        {
+          "m": 16,
+          "observed_interior": 69
+        },
+        {
+          "m": 18,
+          "observed_interior": 61
+        },
+        {
+          "m": 20,
+          "observed_interior": 57
+        }
+      ]
+    },
+    {
+      "k": 22,
+      "n_pairs": 2507,
+      "n_with_interior": 1285,
+      "n_clean": 1222,
+      "p_observed": 0.4874351814918229,
+      "model_arith_independence": 0.4936080792290279,
+      "model_arith_poisson": 0.5027233194601016,
+      "model_const_independence": 0.4482562715612039,
+      "model_const_poisson": 0.4549720813515228,
+      "z_arith_independence": -0.6182038928508025,
+      "z_arith_poisson": -1.5309753490302704,
+      "z_const_independence": 3.94455145463342,
+      "z_const_poisson": 3.2641146897272475,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 21,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 102
+        },
+        {
+          "m": 3,
+          "observed_interior": 58
+        },
+        {
+          "m": 4,
+          "observed_interior": 37
+        },
+        {
+          "m": 5,
+          "observed_interior": 142
+        },
+        {
+          "m": 7,
+          "observed_interior": 219
+        },
+        {
+          "m": 8,
+          "observed_interior": 101
+        },
+        {
+          "m": 9,
+          "observed_interior": 92
+        },
+        {
+          "m": 10,
+          "observed_interior": 112
+        },
+        {
+          "m": 12,
+          "observed_interior": 123
+        },
+        {
+          "m": 13,
+          "observed_interior": 86
+        },
+        {
+          "m": 14,
+          "observed_interior": 95
+        },
+        {
+          "m": 15,
+          "observed_interior": 212
+        },
+        {
+          "m": 17,
+          "observed_interior": 144
+        },
+        {
+          "m": 18,
+          "observed_interior": 39
+        },
+        {
+          "m": 19,
+          "observed_interior": 69
+        },
+        {
+          "m": 20,
+          "observed_interior": 127
+        }
+      ]
+    },
+    {
+      "k": 23,
+      "n_pairs": 2604,
+      "n_with_interior": 1291,
+      "n_clean": 1313,
+      "p_observed": 0.5042242703533026,
+      "model_arith_independence": 0.5167096350189403,
+      "model_arith_poisson": 0.5233399092021008,
+      "model_const_independence": 0.43199894554596124,
+      "model_const_poisson": 0.4387488233187163,
+      "z_arith_independence": -1.2749535807881502,
+      "z_arith_poisson": -1.9530482997281702,
+      "z_const_independence": 7.440362225640899,
+      "z_const_poisson": 6.733057875747017,
+      "obstructed_positions": [
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 19,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 75
+        },
+        {
+          "m": 2,
+          "observed_interior": 75
+        },
+        {
+          "m": 3,
+          "observed_interior": 84
+        },
+        {
+          "m": 5,
+          "observed_interior": 138
+        },
+        {
+          "m": 6,
+          "observed_interior": 51
+        },
+        {
+          "m": 7,
+          "observed_interior": 86
+        },
+        {
+          "m": 8,
+          "observed_interior": 93
+        },
+        {
+          "m": 10,
+          "observed_interior": 134
+        },
+        {
+          "m": 11,
+          "observed_interior": 120
+        },
+        {
+          "m": 12,
+          "observed_interior": 102
+        },
+        {
+          "m": 13,
+          "observed_interior": 119
+        },
+        {
+          "m": 15,
+          "observed_interior": 112
+        },
+        {
+          "m": 16,
+          "observed_interior": 92
+        },
+        {
+          "m": 17,
+          "observed_interior": 58
+        },
+        {
+          "m": 18,
+          "observed_interior": 150
+        },
+        {
+          "m": 20,
+          "observed_interior": 82
+        },
+        {
+          "m": 21,
+          "observed_interior": 84
+        },
+        {
+          "m": 22,
+          "observed_interior": 67
+        }
+      ]
+    },
+    {
+      "k": 24,
+      "n_pairs": 838,
+      "n_with_interior": 523,
+      "n_clean": 315,
+      "p_observed": 0.37589498806682575,
+      "model_arith_independence": 0.42264478161787916,
+      "model_arith_poisson": 0.43546676410229007,
+      "model_const_independence": 0.4163571216770587,
+      "model_const_poisson": 0.4231290645411343,
+      "z_arith_independence": -2.7396330916394147,
+      "z_arith_poisson": -3.4780858106823995,
+      "z_const_independence": -2.376097159233381,
+      "z_const_poisson": -2.7675895339834575,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 3,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 8,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 13,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 18,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 21,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 23,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 61
+        },
+        {
+          "m": 4,
+          "observed_interior": 28
+        },
+        {
+          "m": 5,
+          "observed_interior": 64
+        },
+        {
+          "m": 7,
+          "observed_interior": 79
+        },
+        {
+          "m": 9,
+          "observed_interior": 56
+        },
+        {
+          "m": 10,
+          "observed_interior": 61
+        },
+        {
+          "m": 12,
+          "observed_interior": 56
+        },
+        {
+          "m": 14,
+          "observed_interior": 63
+        },
+        {
+          "m": 15,
+          "observed_interior": 66
+        },
+        {
+          "m": 17,
+          "observed_interior": 79
+        },
+        {
+          "m": 19,
+          "observed_interior": 57
+        },
+        {
+          "m": 20,
+          "observed_interior": 24
+        },
+        {
+          "m": 22,
+          "observed_interior": 60
+        }
+      ]
+    },
+    {
+      "k": 25,
+      "n_pairs": 2813,
+      "n_with_interior": 1510,
+      "n_clean": 1303,
+      "p_observed": 0.4632065410593672,
+      "model_arith_independence": 0.47817425737103486,
+      "model_arith_poisson": 0.48459723680434275,
+      "model_const_independence": 0.4013057602030865,
+      "model_const_poisson": 0.40808869854817664,
+      "z_arith_independence": -1.589221981318601,
+      "z_arith_poisson": -2.2701049650775333,
+      "z_const_independence": 6.69793235337088,
+      "z_const_poisson": 5.948007065114064,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 26
+        },
+        {
+          "m": 2,
+          "observed_interior": 120
+        },
+        {
+          "m": 3,
+          "observed_interior": 79
+        },
+        {
+          "m": 4,
+          "observed_interior": 94
+        },
+        {
+          "m": 5,
+          "observed_interior": 97
+        },
+        {
+          "m": 6,
+          "observed_interior": 48
+        },
+        {
+          "m": 7,
+          "observed_interior": 147
+        },
+        {
+          "m": 8,
+          "observed_interior": 61
+        },
+        {
+          "m": 9,
+          "observed_interior": 70
+        },
+        {
+          "m": 10,
+          "observed_interior": 91
+        },
+        {
+          "m": 11,
+          "observed_interior": 92
+        },
+        {
+          "m": 12,
+          "observed_interior": 119
+        },
+        {
+          "m": 13,
+          "observed_interior": 111
+        },
+        {
+          "m": 14,
+          "observed_interior": 91
+        },
+        {
+          "m": 15,
+          "observed_interior": 73
+        },
+        {
+          "m": 16,
+          "observed_interior": 73
+        },
+        {
+          "m": 17,
+          "observed_interior": 54
+        },
+        {
+          "m": 18,
+          "observed_interior": 165
+        },
+        {
+          "m": 19,
+          "observed_interior": 53
+        },
+        {
+          "m": 20,
+          "observed_interior": 124
+        },
+        {
+          "m": 21,
+          "observed_interior": 91
+        },
+        {
+          "m": 22,
+          "observed_interior": 65
+        },
+        {
+          "m": 23,
+          "observed_interior": 146
+        },
+        {
+          "m": 24,
+          "observed_interior": 15
+        }
+      ]
+    },
+    {
+      "k": 26,
+      "n_pairs": 1562,
+      "n_with_interior": 832,
+      "n_clean": 730,
+      "p_observed": 0.4673495518565941,
+      "model_arith_independence": 0.4642042307058278,
+      "model_arith_poisson": 0.4735130859287249,
+      "model_const_independence": 0.3868209830045797,
+      "model_const_poisson": 0.3936047172525162,
+      "z_arith_independence": 0.2492592724200547,
+      "z_arith_poisson": -0.4878772110320418,
+      "z_const_independence": 6.534943560634319,
+      "z_const_poisson": 5.965736487694597,
+      "obstructed_positions": [
+        {
+          "m": 2,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 7,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 12,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 17,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 19,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 22,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 24,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 73
+        },
+        {
+          "m": 3,
+          "observed_interior": 79
+        },
+        {
+          "m": 5,
+          "observed_interior": 93
+        },
+        {
+          "m": 6,
+          "observed_interior": 66
+        },
+        {
+          "m": 8,
+          "observed_interior": 76
+        },
+        {
+          "m": 10,
+          "observed_interior": 92
+        },
+        {
+          "m": 11,
+          "observed_interior": 97
+        },
+        {
+          "m": 13,
+          "observed_interior": 77
+        },
+        {
+          "m": 15,
+          "observed_interior": 84
+        },
+        {
+          "m": 16,
+          "observed_interior": 74
+        },
+        {
+          "m": 18,
+          "observed_interior": 72
+        },
+        {
+          "m": 20,
+          "observed_interior": 62
+        },
+        {
+          "m": 21,
+          "observed_interior": 81
+        },
+        {
+          "m": 23,
+          "observed_interior": 103
+        },
+        {
+          "m": 25,
+          "observed_interior": 68
+        }
+      ]
+    },
+    {
+      "k": 27,
+      "n_pairs": 1784,
+      "n_with_interior": 1014,
+      "n_clean": 770,
+      "p_observed": 0.4316143497757848,
+      "model_arith_independence": 0.43886472080364874,
+      "model_arith_poisson": 0.4476577108312295,
+      "model_const_independence": 0.3728800049387933,
+      "model_const_poisson": 0.37965514687050284,
+      "z_arith_independence": -0.6171042455757565,
+      "z_arith_poisson": -1.3627481460953774,
+      "z_const_independence": 5.130145490837538,
+      "z_const_poisson": 4.522188564828319,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 21,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 26,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 66
+        },
+        {
+          "m": 3,
+          "observed_interior": 19
+        },
+        {
+          "m": 4,
+          "observed_interior": 62
+        },
+        {
+          "m": 5,
+          "observed_interior": 112
+        },
+        {
+          "m": 7,
+          "observed_interior": 147
+        },
+        {
+          "m": 8,
+          "observed_interior": 41
+        },
+        {
+          "m": 9,
+          "observed_interior": 53
+        },
+        {
+          "m": 10,
+          "observed_interior": 44
+        },
+        {
+          "m": 12,
+          "observed_interior": 86
+        },
+        {
+          "m": 13,
+          "observed_interior": 80
+        },
+        {
+          "m": 14,
+          "observed_interior": 78
+        },
+        {
+          "m": 15,
+          "observed_interior": 101
+        },
+        {
+          "m": 17,
+          "observed_interior": 45
+        },
+        {
+          "m": 18,
+          "observed_interior": 59
+        },
+        {
+          "m": 19,
+          "observed_interior": 46
+        },
+        {
+          "m": 20,
+          "observed_interior": 149
+        },
+        {
+          "m": 22,
+          "observed_interior": 141
+        },
+        {
+          "m": 23,
+          "observed_interior": 73
+        },
+        {
+          "m": 24,
+          "observed_interior": 16
+        },
+        {
+          "m": 25,
+          "observed_interior": 74
+        }
+      ]
+    },
+    {
+      "k": 28,
+      "n_pairs": 3126,
+      "n_with_interior": 1896,
+      "n_clean": 1230,
+      "p_observed": 0.3934740882917466,
+      "model_arith_independence": 0.4119645674969609,
+      "model_arith_poisson": 0.4198595710421559,
+      "model_const_independence": 0.3594610710972063,
+      "model_const_poisson": 0.3662189893652143,
+      "z_arith_independence": -2.100443352346223,
+      "z_arith_poisson": -2.9891033863903926,
+      "z_const_independence": 3.9631540033962467,
+      "z_const_poisson": 3.163021968593079,
+      "obstructed_positions": [
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 19,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 24,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 66
+        },
+        {
+          "m": 2,
+          "observed_interior": 111
+        },
+        {
+          "m": 3,
+          "observed_interior": 112
+        },
+        {
+          "m": 5,
+          "observed_interior": 146
+        },
+        {
+          "m": 6,
+          "observed_interior": 127
+        },
+        {
+          "m": 7,
+          "observed_interior": 109
+        },
+        {
+          "m": 8,
+          "observed_interior": 133
+        },
+        {
+          "m": 10,
+          "observed_interior": 153
+        },
+        {
+          "m": 11,
+          "observed_interior": 107
+        },
+        {
+          "m": 12,
+          "observed_interior": 81
+        },
+        {
+          "m": 13,
+          "observed_interior": 217
+        },
+        {
+          "m": 15,
+          "observed_interior": 206
+        },
+        {
+          "m": 16,
+          "observed_interior": 95
+        },
+        {
+          "m": 17,
+          "observed_interior": 121
+        },
+        {
+          "m": 18,
+          "observed_interior": 151
+        },
+        {
+          "m": 20,
+          "observed_interior": 131
+        },
+        {
+          "m": 21,
+          "observed_interior": 136
+        },
+        {
+          "m": 22,
+          "observed_interior": 116
+        },
+        {
+          "m": 23,
+          "observed_interior": 191
+        },
+        {
+          "m": 25,
+          "observed_interior": 138
+        },
+        {
+          "m": 26,
+          "observed_interior": 107
+        },
+        {
+          "m": 27,
+          "observed_interior": 67
+        }
+      ]
+    },
+    {
+      "k": 29,
+      "n_pairs": 1089,
+      "n_with_interior": 701,
+      "n_clean": 388,
+      "p_observed": 0.3562901744719926,
+      "model_arith_independence": 0.3920586911593254,
+      "model_arith_poisson": 0.40389737963795813,
+      "model_const_independence": 0.3465433992068038,
+      "model_const_poisson": 0.3532761686825441,
+      "z_arith_independence": -2.4177339022790663,
+      "z_arith_poisson": -3.2017734064117698,
+      "z_const_independence": 0.6759081797101533,
+      "z_const_poisson": 0.20808530857318736,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 3,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 8,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 13,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 18,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 21,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 23,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 26,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 28,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 42
+        },
+        {
+          "m": 4,
+          "observed_interior": 51
+        },
+        {
+          "m": 5,
+          "observed_interior": 43
+        },
+        {
+          "m": 7,
+          "observed_interior": 104
+        },
+        {
+          "m": 9,
+          "observed_interior": 59
+        },
+        {
+          "m": 10,
+          "observed_interior": 63
+        },
+        {
+          "m": 12,
+          "observed_interior": 65
+        },
+        {
+          "m": 14,
+          "observed_interior": 100
+        },
+        {
+          "m": 15,
+          "observed_interior": 112
+        },
+        {
+          "m": 17,
+          "observed_interior": 74
+        },
+        {
+          "m": 19,
+          "observed_interior": 57
+        },
+        {
+          "m": 20,
+          "observed_interior": 62
+        },
+        {
+          "m": 22,
+          "observed_interior": 115
+        },
+        {
+          "m": 24,
+          "observed_interior": 53
+        },
+        {
+          "m": 25,
+          "observed_interior": 36
+        },
+        {
+          "m": 27,
+          "observed_interior": 52
+        }
+      ]
+    },
+    {
+      "k": 30,
+      "n_pairs": 3930,
+      "n_with_interior": 2443,
+      "n_clean": 1487,
+      "p_observed": 0.37837150127226465,
+      "model_arith_independence": 0.3890763220696173,
+      "model_arith_poisson": 0.3958837265280398,
+      "model_const_independence": 0.33410712654354163,
+      "model_const_poisson": 0.34080748118401916,
+      "z_arith_independence": -1.3764638083149352,
+      "z_arith_poisson": -2.244882000524225,
+      "z_const_independence": 5.883090861021947,
+      "z_const_poisson": 4.968298086062278,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 54
+        },
+        {
+          "m": 2,
+          "observed_interior": 194
+        },
+        {
+          "m": 3,
+          "observed_interior": 86
+        },
+        {
+          "m": 4,
+          "observed_interior": 103
+        },
+        {
+          "m": 5,
+          "observed_interior": 165
+        },
+        {
+          "m": 6,
+          "observed_interior": 54
+        },
+        {
+          "m": 7,
+          "observed_interior": 234
+        },
+        {
+          "m": 8,
+          "observed_interior": 169
+        },
+        {
+          "m": 9,
+          "observed_interior": 100
+        },
+        {
+          "m": 10,
+          "observed_interior": 143
+        },
+        {
+          "m": 11,
+          "observed_interior": 116
+        },
+        {
+          "m": 12,
+          "observed_interior": 139
+        },
+        {
+          "m": 13,
+          "observed_interior": 127
+        },
+        {
+          "m": 14,
+          "observed_interior": 84
+        },
+        {
+          "m": 15,
+          "observed_interior": 205
+        },
+        {
+          "m": 16,
+          "observed_interior": 94
+        },
+        {
+          "m": 17,
+          "observed_interior": 125
+        },
+        {
+          "m": 18,
+          "observed_interior": 149
+        },
+        {
+          "m": 19,
+          "observed_interior": 107
+        },
+        {
+          "m": 20,
+          "observed_interior": 126
+        },
+        {
+          "m": 21,
+          "observed_interior": 110
+        },
+        {
+          "m": 22,
+          "observed_interior": 116
+        },
+        {
+          "m": 23,
+          "observed_interior": 232
+        },
+        {
+          "m": 24,
+          "observed_interior": 58
+        },
+        {
+          "m": 25,
+          "observed_interior": 227
+        },
+        {
+          "m": 26,
+          "observed_interior": 99
+        },
+        {
+          "m": 27,
+          "observed_interior": 74
+        },
+        {
+          "m": 28,
+          "observed_interior": 182
+        },
+        {
+          "m": 29,
+          "observed_interior": 61
+        }
+      ]
+    },
+    {
+      "k": 31,
+      "n_pairs": 964,
+      "n_with_interior": 626,
+      "n_clean": 338,
+      "p_observed": 0.3506224066390041,
+      "model_arith_independence": 0.38736062182174813,
+      "model_arith_poisson": 0.3982216579881598,
+      "model_const_independence": 0.32213326083349997,
+      "model_const_poisson": 0.3287945497832687,
+      "z_arith_independence": -2.341511967414501,
+      "z_arith_poisson": -3.018963930302476,
+      "z_const_independence": 1.8929014242059252,
+      "z_const_poisson": 1.442645322296942,
+      "obstructed_positions": [
+        {
+          "m": 2,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 7,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 12,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 17,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 19,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 22,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 24,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 27,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 29,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 52
+        },
+        {
+          "m": 3,
+          "observed_interior": 65
+        },
+        {
+          "m": 5,
+          "observed_interior": 100
+        },
+        {
+          "m": 6,
+          "observed_interior": 22
+        },
+        {
+          "m": 8,
+          "observed_interior": 42
+        },
+        {
+          "m": 10,
+          "observed_interior": 87
+        },
+        {
+          "m": 11,
+          "observed_interior": 36
+        },
+        {
+          "m": 13,
+          "observed_interior": 34
+        },
+        {
+          "m": 15,
+          "observed_interior": 49
+        },
+        {
+          "m": 16,
+          "observed_interior": 64
+        },
+        {
+          "m": 18,
+          "observed_interior": 39
+        },
+        {
+          "m": 20,
+          "observed_interior": 27
+        },
+        {
+          "m": 21,
+          "observed_interior": 55
+        },
+        {
+          "m": 23,
+          "observed_interior": 57
+        },
+        {
+          "m": 25,
+          "observed_interior": 29
+        },
+        {
+          "m": 26,
+          "observed_interior": 86
+        },
+        {
+          "m": 28,
+          "observed_interior": 66
+        },
+        {
+          "m": 30,
+          "observed_interior": 60
+        }
+      ]
+    },
+    {
+      "k": 32,
+      "n_pairs": 1885,
+      "n_with_interior": 1191,
+      "n_clean": 694,
+      "p_observed": 0.36816976127320955,
+      "model_arith_independence": 0.3749555432083752,
+      "model_arith_poisson": 0.38385639116147197,
+      "model_const_independence": 0.31060363470177027,
+      "model_const_poisson": 0.3172197813740581,
+      "z_arith_independence": -0.6085695707625225,
+      "z_arith_poisson": -1.4004253551225818,
+      "z_const_independence": 5.401133651382244,
+      "z_const_poisson": 4.753123496652502,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 21,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 26,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 31,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 115
+        },
+        {
+          "m": 3,
+          "observed_interior": 20
+        },
+        {
+          "m": 4,
+          "observed_interior": 82
+        },
+        {
+          "m": 5,
+          "observed_interior": 84
+        },
+        {
+          "m": 7,
+          "observed_interior": 145
+        },
+        {
+          "m": 8,
+          "observed_interior": 17
+        },
+        {
+          "m": 9,
+          "observed_interior": 81
+        },
+        {
+          "m": 10,
+          "observed_interior": 59
+        },
+        {
+          "m": 12,
+          "observed_interior": 80
+        },
+        {
+          "m": 13,
+          "observed_interior": 72
+        },
+        {
+          "m": 14,
+          "observed_interior": 86
+        },
+        {
+          "m": 15,
+          "observed_interior": 54
+        },
+        {
+          "m": 17,
+          "observed_interior": 64
+        },
+        {
+          "m": 18,
+          "observed_interior": 69
+        },
+        {
+          "m": 19,
+          "observed_interior": 59
+        },
+        {
+          "m": 20,
+          "observed_interior": 87
+        },
+        {
+          "m": 22,
+          "observed_interior": 81
+        },
+        {
+          "m": 23,
+          "observed_interior": 79
+        },
+        {
+          "m": 24,
+          "observed_interior": 21
+        },
+        {
+          "m": 25,
+          "observed_interior": 147
+        },
+        {
+          "m": 27,
+          "observed_interior": 77
+        },
+        {
+          "m": 28,
+          "observed_interior": 78
+        },
+        {
+          "m": 29,
+          "observed_interior": 21
+        },
+        {
+          "m": 30,
+          "observed_interior": 140
+        }
+      ]
+    },
+    {
+      "k": 33,
+      "n_pairs": 2944,
+      "n_with_interior": 1952,
+      "n_clean": 992,
+      "p_observed": 0.33695652173913043,
+      "model_arith_independence": 0.3464782705324549,
+      "model_arith_poisson": 0.3548741691907203,
+      "model_const_independence": 0.2995008632966232,
+      "model_const_poisson": 0.30606632720211224,
+      "z_arith_independence": -1.0857194168234579,
+      "z_arith_poisson": -2.031844557045792,
+      "z_const_independence": 4.436939402716331,
+      "z_const_poisson": 3.636828227638049,
+      "obstructed_positions": [
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 19,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 24,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 29,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 59
+        },
+        {
+          "m": 2,
+          "observed_interior": 83
+        },
+        {
+          "m": 3,
+          "observed_interior": 153
+        },
+        {
+          "m": 5,
+          "observed_interior": 229
+        },
+        {
+          "m": 6,
+          "observed_interior": 63
+        },
+        {
+          "m": 7,
+          "observed_interior": 122
+        },
+        {
+          "m": 8,
+          "observed_interior": 109
+        },
+        {
+          "m": 10,
+          "observed_interior": 183
+        },
+        {
+          "m": 11,
+          "observed_interior": 87
+        },
+        {
+          "m": 12,
+          "observed_interior": 107
+        },
+        {
+          "m": 13,
+          "observed_interior": 133
+        },
+        {
+          "m": 15,
+          "observed_interior": 125
+        },
+        {
+          "m": 16,
+          "observed_interior": 86
+        },
+        {
+          "m": 17,
+          "observed_interior": 105
+        },
+        {
+          "m": 18,
+          "observed_interior": 133
+        },
+        {
+          "m": 20,
+          "observed_interior": 131
+        },
+        {
+          "m": 21,
+          "observed_interior": 113
+        },
+        {
+          "m": 22,
+          "observed_interior": 74
+        },
+        {
+          "m": 23,
+          "observed_interior": 177
+        },
+        {
+          "m": 25,
+          "observed_interior": 101
+        },
+        {
+          "m": 26,
+          "observed_interior": 139
+        },
+        {
+          "m": 27,
+          "observed_interior": 56
+        },
+        {
+          "m": 28,
+          "observed_interior": 206
+        },
+        {
+          "m": 30,
+          "observed_interior": 166
+        },
+        {
+          "m": 31,
+          "observed_interior": 69
+        },
+        {
+          "m": 32,
+          "observed_interior": 47
+        }
+      ]
+    },
+    {
+      "k": 34,
+      "n_pairs": 1065,
+      "n_with_interior": 700,
+      "n_clean": 365,
+      "p_observed": 0.3427230046948357,
+      "model_arith_independence": 0.34506167312310887,
+      "model_arith_poisson": 0.3558273971299577,
+      "model_const_independence": 0.2888083047709627,
+      "model_const_poisson": 0.2953180458845971,
+      "z_arith_independence": -0.16054430032343153,
+      "z_arith_poisson": -0.8932455830083766,
+      "z_const_independence": 3.8822528663624762,
+      "z_const_poisson": 3.3912281566625957,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 3,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 8,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 13,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 18,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 21,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 23,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 26,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 28,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 31,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 33,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 42
+        },
+        {
+          "m": 4,
+          "observed_interior": 92
+        },
+        {
+          "m": 5,
+          "observed_interior": 55
+        },
+        {
+          "m": 7,
+          "observed_interior": 86
+        },
+        {
+          "m": 9,
+          "observed_interior": 55
+        },
+        {
+          "m": 10,
+          "observed_interior": 21
+        },
+        {
+          "m": 12,
+          "observed_interior": 66
+        },
+        {
+          "m": 14,
+          "observed_interior": 79
+        },
+        {
+          "m": 15,
+          "observed_interior": 64
+        },
+        {
+          "m": 17,
+          "observed_interior": 31
+        },
+        {
+          "m": 19,
+          "observed_interior": 72
+        },
+        {
+          "m": 20,
+          "observed_interior": 70
+        },
+        {
+          "m": 22,
+          "observed_interior": 70
+        },
+        {
+          "m": 24,
+          "observed_interior": 26
+        },
+        {
+          "m": 25,
+          "observed_interior": 41
+        },
+        {
+          "m": 27,
+          "observed_interior": 85
+        },
+        {
+          "m": 29,
+          "observed_interior": 63
+        },
+        {
+          "m": 30,
+          "observed_interior": 62
+        },
+        {
+          "m": 32,
+          "observed_interior": 43
+        }
+      ]
+    },
+    {
+      "k": 35,
+      "n_pairs": 4843,
+      "n_with_interior": 3335,
+      "n_clean": 1508,
+      "p_observed": 0.31137724550898205,
+      "model_arith_independence": 0.3191928516170262,
+      "model_arith_poisson": 0.3260963904678887,
+      "model_const_independence": 0.2785100233474475,
+      "model_const_poisson": 0.2849594688230259,
+      "z_arith_independence": -1.1667592865748238,
+      "z_arith_poisson": -2.18508295772986,
+      "z_const_independence": 5.102519452269002,
+      "z_const_poisson": 4.07283318810396,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 84
+        },
+        {
+          "m": 2,
+          "observed_interior": 234
+        },
+        {
+          "m": 3,
+          "observed_interior": 137
+        },
+        {
+          "m": 4,
+          "observed_interior": 96
+        },
+        {
+          "m": 5,
+          "observed_interior": 272
+        },
+        {
+          "m": 6,
+          "observed_interior": 91
+        },
+        {
+          "m": 7,
+          "observed_interior": 251
+        },
+        {
+          "m": 8,
+          "observed_interior": 144
+        },
+        {
+          "m": 9,
+          "observed_interior": 121
+        },
+        {
+          "m": 10,
+          "observed_interior": 208
+        },
+        {
+          "m": 11,
+          "observed_interior": 90
+        },
+        {
+          "m": 12,
+          "observed_interior": 195
+        },
+        {
+          "m": 13,
+          "observed_interior": 239
+        },
+        {
+          "m": 14,
+          "observed_interior": 112
+        },
+        {
+          "m": 15,
+          "observed_interior": 226
+        },
+        {
+          "m": 16,
+          "observed_interior": 95
+        },
+        {
+          "m": 17,
+          "observed_interior": 191
+        },
+        {
+          "m": 18,
+          "observed_interior": 191
+        },
+        {
+          "m": 19,
+          "observed_interior": 90
+        },
+        {
+          "m": 20,
+          "observed_interior": 246
+        },
+        {
+          "m": 21,
+          "observed_interior": 108
+        },
+        {
+          "m": 22,
+          "observed_interior": 228
+        },
+        {
+          "m": 23,
+          "observed_interior": 196
+        },
+        {
+          "m": 24,
+          "observed_interior": 97
+        },
+        {
+          "m": 25,
+          "observed_interior": 222
+        },
+        {
+          "m": 26,
+          "observed_interior": 115
+        },
+        {
+          "m": 27,
+          "observed_interior": 139
+        },
+        {
+          "m": 28,
+          "observed_interior": 275
+        },
+        {
+          "m": 29,
+          "observed_interior": 107
+        },
+        {
+          "m": 30,
+          "observed_interior": 254
+        },
+        {
+          "m": 31,
+          "observed_interior": 97
+        },
+        {
+          "m": 32,
+          "observed_interior": 130
+        },
+        {
+          "m": 33,
+          "observed_interior": 210
+        },
+        {
+          "m": 34,
+          "observed_interior": 74
+        }
+      ]
+    },
+    {
+      "k": 36,
+      "n_pairs": 868,
+      "n_with_interior": 624,
+      "n_clean": 244,
+      "p_observed": 0.28110599078341014,
+      "model_arith_independence": 0.29818636557188066,
+      "model_arith_poisson": 0.3089017508650503,
+      "model_const_independence": 0.2685907547301474,
+      "model_const_poisson": 0.2749757677896803,
+      "z_arith_independence": -1.1000247766318014,
+      "z_arith_poisson": -1.7723861012357511,
+      "z_const_independence": 0.8319038905071185,
+      "z_const_poisson": 0.4044945389628177,
+      "obstructed_positions": [
+        {
+          "m": 2,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 7,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 12,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 17,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 19,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 22,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 24,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 27,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 29,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 32,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 34,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 62
+        },
+        {
+          "m": 3,
+          "observed_interior": 40
+        },
+        {
+          "m": 5,
+          "observed_interior": 33
+        },
+        {
+          "m": 6,
+          "observed_interior": 57
+        },
+        {
+          "m": 8,
+          "observed_interior": 58
+        },
+        {
+          "m": 10,
+          "observed_interior": 68
+        },
+        {
+          "m": 11,
+          "observed_interior": 24
+        },
+        {
+          "m": 13,
+          "observed_interior": 60
+        },
+        {
+          "m": 15,
+          "observed_interior": 63
+        },
+        {
+          "m": 16,
+          "observed_interior": 40
+        },
+        {
+          "m": 18,
+          "observed_interior": 24
+        },
+        {
+          "m": 20,
+          "observed_interior": 32
+        },
+        {
+          "m": 21,
+          "observed_interior": 78
+        },
+        {
+          "m": 23,
+          "observed_interior": 53
+        },
+        {
+          "m": 25,
+          "observed_interior": 31
+        },
+        {
+          "m": 26,
+          "observed_interior": 54
+        },
+        {
+          "m": 28,
+          "observed_interior": 71
+        },
+        {
+          "m": 30,
+          "observed_interior": 43
+        },
+        {
+          "m": 31,
+          "observed_interior": 45
+        },
+        {
+          "m": 33,
+          "observed_interior": 51
+        },
+        {
+          "m": 35,
+          "observed_interior": 69
+        }
+      ]
+    },
+    {
+      "k": 37,
+      "n_pairs": 2743,
+      "n_with_interior": 1969,
+      "n_clean": 774,
+      "p_observed": 0.2821728034998177,
+      "model_arith_independence": 0.2967462308234196,
+      "model_arith_poisson": 0.3056554653894395,
+      "model_const_independence": 0.2590358736558623,
+      "model_const_poisson": 0.2653527244959989,
+      "z_arith_independence": -1.670805758369352,
+      "z_arith_poisson": -2.6696641852446983,
+      "z_const_independence": 2.765923000370539,
+      "z_const_poisson": 1.995215102346428,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 21,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 26,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 31,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 36,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 207
+        },
+        {
+          "m": 3,
+          "observed_interior": 58
+        },
+        {
+          "m": 4,
+          "observed_interior": 101
+        },
+        {
+          "m": 5,
+          "observed_interior": 165
+        },
+        {
+          "m": 7,
+          "observed_interior": 239
+        },
+        {
+          "m": 8,
+          "observed_interior": 68
+        },
+        {
+          "m": 9,
+          "observed_interior": 100
+        },
+        {
+          "m": 10,
+          "observed_interior": 106
+        },
+        {
+          "m": 12,
+          "observed_interior": 142
+        },
+        {
+          "m": 13,
+          "observed_interior": 58
+        },
+        {
+          "m": 14,
+          "observed_interior": 122
+        },
+        {
+          "m": 15,
+          "observed_interior": 133
+        },
+        {
+          "m": 17,
+          "observed_interior": 123
+        },
+        {
+          "m": 18,
+          "observed_interior": 99
+        },
+        {
+          "m": 19,
+          "observed_interior": 98
+        },
+        {
+          "m": 20,
+          "observed_interior": 137
+        },
+        {
+          "m": 22,
+          "observed_interior": 154
+        },
+        {
+          "m": 23,
+          "observed_interior": 130
+        },
+        {
+          "m": 24,
+          "observed_interior": 55
+        },
+        {
+          "m": 25,
+          "observed_interior": 140
+        },
+        {
+          "m": 27,
+          "observed_interior": 100
+        },
+        {
+          "m": 28,
+          "observed_interior": 97
+        },
+        {
+          "m": 29,
+          "observed_interior": 59
+        },
+        {
+          "m": 30,
+          "observed_interior": 233
+        },
+        {
+          "m": 32,
+          "observed_interior": 156
+        },
+        {
+          "m": 33,
+          "observed_interior": 103
+        },
+        {
+          "m": 34,
+          "observed_interior": 59
+        },
+        {
+          "m": 35,
+          "observed_interior": 202
+        }
+      ]
+    },
+    {
+      "k": 38,
+      "n_pairs": 2023,
+      "n_with_interior": 1489,
+      "n_clean": 534,
+      "p_observed": 0.26396440929312903,
+      "model_arith_independence": 0.2784553166242937,
+      "model_arith_poisson": 0.2876864531274454,
+      "model_const_independence": 0.2498313634035257,
+      "model_const_poisson": 0.2560767019750304,
+      "z_arith_independence": -1.4540660946525068,
+      "z_arith_poisson": -2.3569737056829525,
+      "z_const_independence": 1.468354031499092,
+      "z_const_poisson": 0.8128297950066128,
+      "obstructed_positions": [
+        {
+          "m": 4,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 9,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 14,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 19,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 24,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 29,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 34,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 52
+        },
+        {
+          "m": 2,
+          "observed_interior": 43
+        },
+        {
+          "m": 3,
+          "observed_interior": 142
+        },
+        {
+          "m": 5,
+          "observed_interior": 191
+        },
+        {
+          "m": 6,
+          "observed_interior": 28
+        },
+        {
+          "m": 7,
+          "observed_interior": 85
+        },
+        {
+          "m": 8,
+          "observed_interior": 123
+        },
+        {
+          "m": 10,
+          "observed_interior": 146
+        },
+        {
+          "m": 11,
+          "observed_interior": 41
+        },
+        {
+          "m": 12,
+          "observed_interior": 98
+        },
+        {
+          "m": 13,
+          "observed_interior": 56
+        },
+        {
+          "m": 15,
+          "observed_interior": 121
+        },
+        {
+          "m": 16,
+          "observed_interior": 72
+        },
+        {
+          "m": 17,
+          "observed_interior": 73
+        },
+        {
+          "m": 18,
+          "observed_interior": 42
+        },
+        {
+          "m": 20,
+          "observed_interior": 59
+        },
+        {
+          "m": 21,
+          "observed_interior": 97
+        },
+        {
+          "m": 22,
+          "observed_interior": 66
+        },
+        {
+          "m": 23,
+          "observed_interior": 120
+        },
+        {
+          "m": 25,
+          "observed_interior": 58
+        },
+        {
+          "m": 26,
+          "observed_interior": 109
+        },
+        {
+          "m": 27,
+          "observed_interior": 38
+        },
+        {
+          "m": 28,
+          "observed_interior": 152
+        },
+        {
+          "m": 30,
+          "observed_interior": 111
+        },
+        {
+          "m": 31,
+          "observed_interior": 85
+        },
+        {
+          "m": 32,
+          "observed_interior": 26
+        },
+        {
+          "m": 33,
+          "observed_interior": 165
+        },
+        {
+          "m": 35,
+          "observed_interior": 136
+        },
+        {
+          "m": 36,
+          "observed_interior": 49
+        },
+        {
+          "m": 37,
+          "observed_interior": 56
+        }
+      ]
+    },
+    {
+      "k": 39,
+      "n_pairs": 1136,
+      "n_with_interior": 840,
+      "n_clean": 296,
+      "p_observed": 0.2605633802816901,
+      "model_arith_independence": 0.27671250005486336,
+      "model_arith_poisson": 0.2880206692563913,
+      "model_const_independence": 0.24096378710141414,
+      "model_const_poisson": 0.24713461762990174,
+      "z_arith_independence": -1.216656981064273,
+      "z_arith_poisson": -2.043625436475383,
+      "z_const_independence": 1.5446464282874668,
+      "z_const_poisson": 1.0493000837561937,
+      "obstructed_positions": [
+        {
+          "m": 1,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 3,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 6,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 8,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 11,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 13,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 16,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 18,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 21,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 23,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 26,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 28,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 31,
+          "obstruction_prime": 5,
+          "observed_interior": 1,
+          "observed_starts": [
+            5
+          ],
+          "exceptional_starts": [
+            5
+          ],
+          "unexplained_starts": []
+        },
+        {
+          "m": 33,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 36,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        },
+        {
+          "m": 38,
+          "obstruction_prime": 5,
+          "observed_interior": 0,
+          "observed_starts": [],
+          "exceptional_starts": [],
+          "unexplained_starts": []
+        }
+      ],
+      "admissible_positions": [
+        {
+          "m": 2,
+          "observed_interior": 96
+        },
+        {
+          "m": 4,
+          "observed_interior": 118
+        },
+        {
+          "m": 5,
+          "observed_interior": 58
+        },
+        {
+          "m": 7,
+          "observed_interior": 98
+        },
+        {
+          "m": 9,
+          "observed_interior": 102
+        },
+        {
+          "m": 10,
+          "observed_interior": 34
+        },
+        {
+          "m": 12,
+          "observed_interior": 54
+        },
+        {
+          "m": 14,
+          "observed_interior": 85
+        },
+        {
+          "m": 15,
+          "observed_interior": 21
+        },
+        {
+          "m": 17,
+          "observed_interior": 41
+        },
+        {
+          "m": 19,
+          "observed_interior": 50
+        },
+        {
+          "m": 20,
+          "observed_interior": 58
+        },
+        {
+          "m": 22,
+          "observed_interior": 45
+        },
+        {
+          "m": 24,
+          "observed_interior": 30
+        },
+        {
+          "m": 25,
+          "observed_interior": 86
+        },
+        {
+          "m": 27,
+          "observed_interior": 55
+        },
+        {
+          "m": 29,
+          "observed_interior": 24
+        },
+        {
+          "m": 30,
+          "observed_interior": 85
+        },
+        {
+          "m": 32,
+          "observed_interior": 84
+        },
+        {
+          "m": 34,
+          "observed_interior": 50
+        },
+        {
+          "m": 35,
+          "observed_interior": 96
+        },
+        {
+          "m": 37,
+          "observed_interior": 91
+        }
+      ]
+    },
+    {
+      "k": 40,
+      "n_pairs": 4213,
+      "n_with_interior": 3130,
+      "n_clean": 1083,
+      "p_observed": 0.2570614763826252,
+      "model_arith_independence": 0.26325436292201626,
+      "model_arith_poisson": 0.27042702240802696,
+      "model_const_independence": 0.23242026068995442,
+      "model_const_poisson": 0.2385139178170522,
+      "z_arith_independence": -0.9127299000746917,
+      "z_arith_poisson": -1.953093444060546,
+      "z_const_independence": 3.7866844519632874,
+      "z_const_poisson": 2.8248450622612267,
+      "obstructed_positions": [],
+      "admissible_positions": [
+        {
+          "m": 1,
+          "observed_interior": 79
+        },
+        {
+          "m": 2,
+          "observed_interior": 163
+        },
+        {
+          "m": 3,
+          "observed_interior": 168
+        },
+        {
+          "m": 4,
+          "observed_interior": 69
+        },
+        {
+          "m": 5,
+          "observed_interior": 314
+        },
+        {
+          "m": 6,
+          "observed_interior": 62
+        },
+        {
+          "m": 7,
+          "observed_interior": 236
+        },
+        {
+          "m": 8,
+          "observed_interior": 85
+        },
+        {
+          "m": 9,
+          "observed_interior": 85
+        },
+        {
+          "m": 10,
+          "observed_interior": 250
+        },
+        {
+          "m": 11,
+          "observed_interior": 78
+        },
+        {
+          "m": 12,
+          "observed_interior": 210
+        },
+        {
+          "m": 13,
+          "observed_interior": 128
+        },
+        {
+          "m": 14,
+          "observed_interior": 134
+        },
+        {
+          "m": 15,
+          "observed_interior": 204
+        },
+        {
+          "m": 16,
+          "observed_interior": 59
+        },
+        {
+          "m": 17,
+          "observed_interior": 203
+        },
+        {
+          "m": 18,
+          "observed_interior": 166
+        },
+        {
+          "m": 19,
+          "observed_interior": 95
+        },
+        {
+          "m": 20,
+          "observed_interior": 149
+        },
+        {
+          "m": 21,
+          "observed_interior": 100
+        },
+        {
+          "m": 22,
+          "observed_interior": 145
+        },
+        {
+          "m": 23,
+          "observed_interior": 206
+        },
+        {
+          "m": 24,
+          "observed_interior": 57
+        },
+        {
+          "m": 25,
+          "observed_interior": 190
+        },
+        {
+          "m": 26,
+          "observed_interior": 140
+        },
+        {
+          "m": 27,
+          "observed_interior": 134
+        },
+        {
+          "m": 28,
+          "observed_interior": 193
+        },
+        {
+          "m": 29,
+          "observed_interior": 69
+        },
+        {
+          "m": 30,
+          "observed_interior": 242
+        },
+        {
+          "m": 31,
+          "observed_interior": 101
+        },
+        {
+          "m": 32,
+          "observed_interior": 109
+        },
+        {
+          "m": 33,
+          "observed_interior": 267
+        },
+        {
+          "m": 34,
+          "observed_interior": 51
+        },
+        {
+          "m": 35,
+          "observed_interior": 327
+        },
+        {
+          "m": 36,
+          "observed_interior": 45
+        },
+        {
+          "m": 37,
+          "observed_interior": 152
+        },
+        {
+          "m": 38,
+          "observed_interior": 162
+        },
+        {
+          "m": 39,
+          "observed_interior": 59
+        }
+      ]
+    }
+  ],
+  "admissibility_prediction": {
+    "obstructed_positions": 192,
+    "violations": [],
+    "note": "an obstructed 6-tuple shape H(k,m) cannot occur except for exceptional instances where one member equals the obstruction prime itself"
+  },
+  "count_cross_check": {
+    "mismatches": [],
+    "note": "recomputed interior counts (run_interior) vs twinsieve.sextuplet.twin_gap_structure"
+  },
+  "arithmetic_spread": [
+    {
+      "k": 3,
+      "n_admissible": 2,
+      "min": 4.167154571560585,
+      "max": 4.167154571560585,
+      "mean": 4.167154571560585,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.0
+    },
+    {
+      "k": 4,
+      "n_admissible": 1,
+      "min": 13.501580811856263,
+      "max": 13.501580811856263,
+      "mean": 13.501580811856263,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.0
+    },
+    {
+      "k": 5,
+      "n_admissible": 4,
+      "min": 2.8574774204986837,
+      "max": 6.25073185734087,
+      "mean": 4.554104638919777,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.7450980392156862
+    },
+    {
+      "k": 6,
+      "n_admissible": 3,
+      "min": 4.261862630005144,
+      "max": 8.52372526001029,
+      "mean": 7.103104383341908,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.6000000000000002
+    },
+    {
+      "k": 7,
+      "n_admissible": 4,
+      "min": 5.250614760166328,
+      "max": 10.501229520332656,
+      "mean": 7.875922140249491,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.6666666666666667
+    },
+    {
+      "k": 8,
+      "n_admissible": 6,
+      "min": 4.924476204516347,
+      "max": 8.383334491021886,
+      "mean": 6.950937245819304,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.4976103457970213
+    },
+    {
+      "k": 9,
+      "n_admissible": 4,
+      "min": 13.019381497147101,
+      "max": 15.430378070692868,
+      "mean": 14.224879783919985,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.16949152542372925
+    },
+    {
+      "k": 10,
+      "n_admissible": 9,
+      "min": 2.2519250452820305,
+      "max": 12.579112557630056,
+      "mean": 6.159788667331947,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.6765489970650482
+    },
+    {
+      "k": 11,
+      "n_admissible": 6,
+      "min": 4.8668799915980285,
+      "max": 10.725161462966,
+      "mean": 6.860080257829618,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.8539668999763868
+    },
+    {
+      "k": 12,
+      "n_admissible": 8,
+      "min": 4.5469581545517626,
+      "max": 15.030222788657195,
+      "mean": 8.784882407959309,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.1933301036115576
+    },
+    {
+      "k": 13,
+      "n_admissible": 10,
+      "min": 4.568547533901301,
+      "max": 9.37224089675338,
+      "mean": 6.9628956487170655,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.6898988014759599
+    },
+    {
+      "k": 14,
+      "n_admissible": 7,
+      "min": 10.353285931303622,
+      "max": 17.55205505541313,
+      "mean": 11.939233986959607,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.602950669362224
+    },
+    {
+      "k": 15,
+      "n_admissible": 14,
+      "min": 2.4387882155700016,
+      "max": 10.840117237696317,
+      "mean": 6.514783828424771,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.2895790932417934
+    },
+    {
+      "k": 16,
+      "n_admissible": 9,
+      "min": 6.993857211190658,
+      "max": 14.33573411135914,
+      "mean": 9.428039207753143,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.7787278710223111
+    },
+    {
+      "k": 17,
+      "n_admissible": 12,
+      "min": 3.5458697081642825,
+      "max": 17.151261658213283,
+      "mean": 9.605707821186149,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.4163861948872973
+    },
+    {
+      "k": 18,
+      "n_admissible": 14,
+      "min": 2.9574062246816997,
+      "max": 12.12711546570656,
+      "mean": 6.7315300579889845,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.3622028219486657
+    },
+    {
+      "k": 19,
+      "n_admissible": 10,
+      "min": 10.817197179018894,
+      "max": 15.8186969499631,
+      "mean": 12.984070951869928,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.38520274492368695
+    },
+    {
+      "k": 20,
+      "n_admissible": 19,
+      "min": 3.3492257047491174,
+      "max": 13.865794417661288,
+      "mean": 6.406855435267182,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.6414555969255462
+    },
+    {
+      "k": 21,
+      "n_admissible": 12,
+      "min": 7.803589486043033,
+      "max": 12.449204631580312,
+      "mean": 10.333812381446863,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.4495548181112646
+    },
+    {
+      "k": 22,
+      "n_admissible": 16,
+      "min": 3.0657583217713453,
+      "max": 16.95184013214736,
+      "mean": 9.040963377917606,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.5359073176087104
+    },
+    {
+      "k": 23,
+      "n_admissible": 18,
+      "min": 4.596922231729164,
+      "max": 11.770356498506485,
+      "mean": 7.552511926705332,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.9498077376630668
+    },
+    {
+      "k": 24,
+      "n_admissible": 13,
+      "min": 5.933864983469945,
+      "max": 20.27992546433914,
+      "mean": 13.532506628091069,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.0601184891414968
+    },
+    {
+      "k": 25,
+      "n_admissible": 24,
+      "min": 1.447979159700927,
+      "max": 12.053697490085144,
+      "mean": 6.359558137081031,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.6676816379026183
+    },
+    {
+      "k": 26,
+      "n_admissible": 15,
+      "min": 7.677926677378436,
+      "max": 14.365949236709143,
+      "mean": 10.510750985686972,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.6363030166386903
+    },
+    {
+      "k": 27,
+      "n_admissible": 20,
+      "min": 2.150437808349433,
+      "max": 15.586116652285636,
+      "mean": 8.494762763128442,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.5816426212929489
+    },
+    {
+      "k": 28,
+      "n_admissible": 22,
+      "min": 3.908961879314351,
+      "max": 13.371833397111534,
+      "mean": 8.359158255250517,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.1320364119022877
+    },
+    {
+      "k": 29,
+      "n_admissible": 16,
+      "min": 6.536052303843095,
+      "max": 20.48885114551141,
+      "mean": 12.024282485556066,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.1603851505009835
+    },
+    {
+      "k": 30,
+      "n_admissible": 29,
+      "min": 2.595396245465702,
+      "max": 12.54585363907679,
+      "mean": 6.785590272623636,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.466409994390033
+    },
+    {
+      "k": 31,
+      "n_admissible": 18,
+      "min": 5.482546017858795,
+      "max": 19.797637288544305,
+      "mean": 10.860600695067486,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.3180754612575836
+    },
+    {
+      "k": 32,
+      "n_admissible": 24,
+      "min": 2.295912733291918,
+      "max": 16.75525756763512,
+      "mean": 8.481381484943535,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.7048336830517494
+    },
+    {
+      "k": 33,
+      "n_admissible": 26,
+      "min": 3.7052332955808884,
+      "max": 15.043083610393843,
+      "mean": 8.493081373560724,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.3349513346366964
+    },
+    {
+      "k": 34,
+      "n_admissible": 19,
+      "min": 4.775365600176245,
+      "max": 15.811102346458126,
+      "mean": 11.591012664768357,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.952094270401906
+    },
+    {
+      "k": 35,
+      "n_admissible": 34,
+      "min": 3.1056135165490697,
+      "max": 11.722182522445443,
+      "mean": 7.043494131803092,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.2233372875247337
+    },
+    {
+      "k": 36,
+      "n_admissible": 21,
+      "min": 6.0845448896283925,
+      "max": 16.525753312027273,
+      "mean": 11.974297465083747,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 0.8719683516168483
+    },
+    {
+      "k": 37,
+      "n_admissible": 28,
+      "min": 3.9741197591028716,
+      "max": 17.778218340679736,
+      "mean": 9.06427271275288,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.5229129814414497
+    },
+    {
+      "k": 38,
+      "n_admissible": 30,
+      "min": 2.5106406592324437,
+      "max": 17.9266906581946,
+      "mean": 8.907733224388272,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.7306366962983266
+    },
+    {
+      "k": 39,
+      "n_admissible": 22,
+      "min": 5.762965788907242,
+      "max": 17.97959453448735,
+      "mean": 12.135196793235655,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.0067103940489739
+    },
+    {
+      "k": 40,
+      "n_admissible": 39,
+      "min": 2.842734060454073,
+      "max": 15.519916047892202,
+      "mean": 7.204521593153177,
+      "const_reference": 7.921941790162434,
+      "rel_spread": 1.7596146841291862
+    }
+  ],
+  "verdict": {
+    "model_arith_independence": {
+      "max_abs_z": 2.7396330916394147,
+      "worst_k": 24,
+      "n_rows": 38
+    },
+    "model_arith_poisson": {
+      "max_abs_z": 3.4780858106823995,
+      "worst_k": 24,
+      "n_rows": 38
+    },
+    "model_const_independence": {
+      "max_abs_z": 10.823834661724696,
+      "worst_k": 11,
+      "n_rows": 39
+    },
+    "model_const_poisson": {
+      "max_abs_z": 10.48148537706673,
+      "worst_k": 11,
+      "n_rows": 39
+    },
+    "admissibility_prediction": {
+      "status": "confirmed",
+      "n_obstructed_positions": 192,
+      "n_violations": 0,
+      "violations": []
+    },
+    "arithmetic_spread": {
+      "max_rel_spread": 1.7596146841291862,
+      "median_rel_spread": 1.0960774505218922,
+      "note": "relative spread of S_ext(k,m)/S_k over the admissible interior positions m; 0 would mean the arithmetic structure of the interior positions is invisible"
+    }
+  }
+}
