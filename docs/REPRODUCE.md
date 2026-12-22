@@ -10,10 +10,10 @@
 
 | 项 | 状态 |
 |---|---|
-| DOI | **未发布（本地资产，无 DOI）** |
-| 公开状态 | **未公开、未经外部评审**——全部资产位于本地目录 `E:\claude\twinsieve\`，不在 git 仓库内，无 commit / release / 归档号 |
+| DOI | **无 DOI**——GitHub 公开仓库不签发 DOI；须做 Zenodo 等归档才有 |
+| 公开状态 | **已公开、未经外部评审**——GitHub 公开仓库 `https://github.com/MaoChen1980/twinsieve`（分支 `main`，首个 commit `9f982c5`，2026-12-23）；本地工作副本 `E:\claude\twinsieve\`；**无 release / tag / 归档号 / DOI** |
 | 外部检验 | **无**——没有同行评审，没有第三方复跑记录 |
-| 引用建议 | 引用时请指向本文件与 `docs/REPORT.md` 本地路径，并注明"未公开、未经外部评审"；**不要**为它编造 DOI、期刊号或仓库地址 |
+| 引用建议 | 引用时请指向仓库 `https://github.com/MaoChen1980/twinsieve` 与具体 commit `9f982c5`，并注明"未经外部评审、无 DOI"；**不要**为它编造 DOI、期刊号或版本号 |
 
 ---
 
@@ -173,11 +173,11 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 
 | 项目 | 状态 |
 |---|---|
-| **DOI** | **未发布（本地资产，无 DOI）** —— 本清单对应的是一个本地工作目录，不是已归档的发布件 |
-| 公开位置 | **未发布**：仓库位于 `E:\claude\twinsieve`，**非 git 仓库、无 commit、无 tag** |
+| **DOI** | **无 DOI** —— 本清单对应的是一个 GitHub 公开仓库，尚未做 Zenodo 等归档，故没有可引用的 DOI |
+| 公开位置 | **已公开**：`https://github.com/MaoChen1980/twinsieve`（分支 `main`，首个 commit `9f982c5`；**无 tag、无 release**） |
 | 外部评审 | **未经外部评审**：全部结论目前只经项目内部测试与变异验证，未同行评审、未外部复跑 |
 | 归档 | 无（将来发布建议 Zenodo 等带 DOI 的归档服务） |
-| 可引用性 | 目前只能按「本地资产 + 版本号 + 环境指纹」方式引用（见下 §7.4） |
+| 可引用性 | 按「仓库 URL + commit hash + 环境指纹」方式引用（见下 §7.4） |
 
 ### 7.2 将来发布时必须补齐的项（发布清单）
 
@@ -191,9 +191,9 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 ### 7.3 引用本项目产物的边界
 
 - 本项目覆盖的是**孪生素数研究中「计算 / 实验 / 筛法障碍量化」这一分支**，**不是**解析数论全部进展的综述，也**不构成**孪生素数猜想的证明或证伪。
-- 引用本项目时**必须同时注明「未发布、无 DOI、未经外部评审」**；否则会误导读者以为结论已被外部确认。
+- 引用本项目时**必须同时注明「未经外部评审、无 DOI」**；否则会误导读者以为结论已被外部确认。
 - 本项目引用的他人成果（已发表 / 预印本 / 声称三档）逐条列在 `docs/REPORT.md` §4.2 与 §13；转引本项目时应回引一手出处，而不是转引本项目。
 
-### 7.4 当前的引用格式模板（未发布版）
+### 7.4 当前的引用格式模板（GitHub 公开版）
 
-> Twinsieve project（本地资产，**未发布、无 DOI、未经外部评审**），`docs/REPORT.md` §10–§13（推进账单 / 思路与推导工具 / 未来方向 / 引用索引）与 `docs/REPRODUCE.md`（28 个 `results/*.json` 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。
+> Twinsieve project，GitHub 公开仓库 `https://github.com/MaoChen1980/twinsieve`，commit `9f982c5`（**无 DOI、未经外部评审**），`docs/REPORT.md` §10–§13（推进账单 / 思路与推导工具 / 未来方向 / 引用索引）与 `docs/REPRODUCE.md`（28 个 `results/*.json` 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。
