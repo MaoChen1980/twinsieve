@@ -2364,6 +2364,9 @@ run_uniform.py / run_parity.py / run_functionfield.py / run_hlmodel.py /
 run_sievestate.py / run_dispersion.py / run_obstruction.py /
 run_bottleneck.py / run_floorattain.py / run_resolvability.py / run_cofactor.py
 results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
+           docs/Verification Discipline.md（作者自撰的验证纪律论文，英文；
+           登记时点对应 #35 轮快照：425 项测试 / 146 条台账，文中所写
+           404 / 136 为上传时的历史快照）
 ```
 
 `functionfield.json`（**K 线**：2C₂ 尾部截断三档（差值 / 尾部主项 / 比值 / 外推值）、函数域不可约计数闭式 vs 枚举（12 行）、Euler 常数 `c_q(h)`（9 行）、孪生计数与模型比（15 行）、z-rough Ω 奇偶泄漏（12 行）、132 例可容许性对拍）、`sievestate.json`（**M0**：七层坐标状态矩阵 + 密度收敛 + 视界 + cross_layer）、`dispersion.json`（**M1**：余数普查 + 四零族对照 + 硬核零均值标定版 + 分位/尾部剖面 + 逐 decade）、`obstruction.json`（**M2**：k = 2..6 裕度频谱 + 固定跨度 sweep + 7 图案定位 + 双实现交叉校验）、`bottleneck.json`（**M2**：裕度坐标 ρ_q 与 floor 下界表 + k = 2..13 的最小直径 + 跨度 sweep + 与 A008407 的逐档交叉校验）、`floorattain.json`（**M2b**：贴下界簇的直径表 + 直径间隙 + 同直径密度极值 + 复合判据核对）、`resolvability.json`（**R 线**：零定理检查（模数数 / 幸存者数 / 全零标志 / 违例数）+ 六点 (x, z, gap) 网格的灰区扫描（active / trivial / separating / flat / 随机零模型 / 支路补偿）+ Ω 与 pair 两种标签剖面 + 跨线坐标表 + parity-breaking 验收判定）、`cofactor.json`（**S 线**：逐模数 A / B / C 三支的余因子尺度计数与 even 差 Δ_A、Δ_B、Δ_C（列式存储，16 字段）+ flat 抵消成立计数（170/170）+ C1 / C2 单边证书的排除结果（1301/2203 = 59%）+ 剩余 flat 率 0.18847 与随机零模型基线 0.07717 + flat 率随 |Δ_A| 的三档单调剖面 + 递降律坐标）。本目录当前共 **29 个 JSON**。

@@ -217,6 +217,8 @@ results/     JSON 结果（counts、统计量、gapmodel、lattice、sifting 复
 logs/        长时间跑批的日志
 docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
              REPRODUCE.md（复现清单：环境 / 逐条命令 / 期望值来源 / results SHA-256）
+             Verification Discipline.md（验证纪律论文，英文；文中项数为上传时快照）
+             REPRODUCE.md（复现清单：环境 / 逐条命令 / 期望值来源 / results SHA-256）
 ```
 
 ## 七、须知（口径与纪律）
