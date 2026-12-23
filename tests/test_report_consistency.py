@@ -27,7 +27,9 @@ last-change: 2026-12-23 #33 轮：新增第 20 项 `test_bill_of_progress_chapte
              第 13/14 项 G2/H/I/J 组与 REPRODUCE 资产登记保持有效。
              2026-12-23 #41 轮：新增第 22–24 项（§7 / §6 项数分解自洽 + §0 产线表每行
              算式求和成立 + §12.1 开放子项计数 == §9.2 实际 ⏳ 数）；守卫项数从 21 更新到 24。
-             当前共 24 项，
+             2026-12-24 #42 轮：新增第 25–27 项（多箱侧资产与论文在 §7 / §8 登记且在盘上存在
+             + X12·X13 台账行在 §9.1 且状态为「已证」 + §2.22 多箱章节在位）；守卫项数从 24 更新到 27。
+             当前共 27 项，
              覆盖面见 REPORT §7 末尾「文档一致性测试的覆盖面」表。
 """
 import io
@@ -473,3 +475,79 @@ def test_open_item_count_matches_section9_2():
     claimed = int(m.group(1))
     assert claimed == actual, (
         "§12.1 声明 %d 个开放子项，§9.2 区间实际 %d 个 ⏳ 标记" % (claimed, actual))
+
+
+# --------------------------------------------------------------- H. #42 轮多箱侧登记
+def test_multibox_assets_and_paper_are_registered():
+    """§7 / §8 必须登记本轮多箱侧资产与论文成稿，且每个都在磁盘上真实存在。
+
+    clause 来源：#42 轮交付了多箱侧代码 + CLI + 测试 + 结果 + 英文工具论文；
+                 报告 §7（复现命令）与 §8（产物清单）是读者的入口，两处都必须能指到它们。
+    期望值来源：**文档字面 + 磁盘实际存在性**（不依赖外部数据）。
+    scope：pass = 5 个资产在 §7 / §8 都被点名、且磁盘上全部存在；
+           fail = 任一资产漏登记或磁盘上不存在（读者照文档跑会失败）。
+    失败分诊：漏登记 → 补 §7 / §8；磁盘缺失 → 重跑 CLI 重新生成产物。
+    last-change: 2026-12-24 #42 轮新增（第 25 项）。
+    """
+    sec7 = _section(REPORT_TXT, "## 7.", "## 8.")
+    sec8 = _section(REPORT_TXT, "## 8.", "## 9.")
+    # §7 用完整相对路径登记（复现命令块）；§8 用「目录树 + 裸文件名」登记（产物清单），
+    # 故两处各用各自的文件名口径匹配；磁盘存在性一律用完整相对路径判定。
+    required = [
+        # (磁盘相对路径, §7 匹配式, §8 匹配式)
+        ("twinsieve/multibox.py", r"twinsieve/multibox\.py", r"(?<![\w/])multibox\.py"),
+        ("run_multibox.py", r"run_multibox\.py", r"(?<![\w/])run_multibox\.py"),
+        ("tests/test_multibox.py", r"tests/test_multibox\.py", r"(?<![\w/])test_multibox\.py"),
+        ("results/multibox.json", r"results/multibox\.json", r"results/multibox\.json"),
+        ("docs/papers/multibox-buchstab-optimizer.md",
+         r"docs/papers/multibox-buchstab-optimizer\.md",
+         r"docs/papers/multibox-buchstab-optimizer\.md"),
+    ]
+    for rel, pat7, pat8 in required:
+        assert re.search(pat7, sec7), "§7 未登记多箱侧资产：%s" % rel
+        assert re.search(pat8, sec8), "§8 未登记多箱侧资产：%s" % rel
+        assert os.path.exists(os.path.join(ROOT, rel.replace("/", os.sep))), \
+            "文档登记但磁盘上不存在：%s" % rel
+
+
+def test_multibox_ledger_rows_present():
+    """台账组 X 必须含 X12 / X12.0 / X12.1 / X12.2 / X13 五行且状态为「已证」。
+
+    clause 来源：§9 是「报告里所有可判真伪原子命题」的权威清单；#42 轮的 5 条新命题
+                 必须逐条在位，缺任一行即视为台账与正文脱节。
+    期望值来源：**文档字面**（§9.1 表格行的编号与状态列），不依赖外部数据。
+    scope：pass = 五行都在位且状态列均为「已证」；
+           fail = 缺行 / 状态不是「已证」（状态词只有已证 / 已证伪 / 开放 / 被阻塞四个）。
+    失败分诊：以 §9.1 表格为准补行；状态不符说明结论被推翻，应改为「已证伪」或「开放」。
+    last-change: 2026-12-24 #42 轮新增（第 26 项）。
+    """
+    sec91 = _section(REPORT_TXT, "### 9.1", "### 9.2")
+    assert sec91, "报告缺少 §9.1 台账表"
+    rows = {}
+    for ln in sec91.splitlines():
+        m = re.match(r"^\|\s*\*{0,2}([A-Z][0-9]+(?:\.[0-9]+)?)\*{0,2}\s*\|", ln)
+        if m:
+            rows[m.group(1)] = ln
+    for key in ["X12", "X12.0", "X12.1", "X12.2", "X13"]:
+        assert key in rows, "§9.1 缺少台账行：%s" % key
+        assert "已证" in rows[key], "§9.1 台账行 %s 的状态不是「已证」：%s" % (key, rows[key][:120])
+        assert "已证伪" not in rows[key].split("|")[2], \
+            "§9.1 台账行 %s 的状态被标成「已证伪」：%s" % (key, rows[key][:120])
+
+
+def test_section2_22_multibox_section_present():
+    """报告必须含 §2.22 章节与 `X12.0` / `X13` 两个编号。
+
+    clause 来源：#42 轮新增「产线 X 多箱侧」章节（§2.22），它是台账 5 条新命题的正文依据；
+                 章节被后续编辑误删时台账会变成「无出处」，故固化为永久守卫。
+    期望值来源：**文档字面**（章节标题与命题编号），不依赖外部数据。
+    scope：pass = §2.22 标题在位且文中出现 X12.0 与 X13；
+           fail = 章节被删 / 编号被删（台账失去正文依据）。
+    失败分诊：从版本快照或 git 恢复 §2.22 章节。
+    last-change: 2026-12-24 #42 轮新增（第 27 项）。
+    """
+    assert "### 2.22" in REPORT_TXT, "报告缺少 §2.22（产线 X 多箱侧）章节"
+    sec = _section(REPORT_TXT, "### 2.22", "## 3.")
+    assert sec, "§2.22 章节内容为空"
+    for key in ["X12.0", "X13"]:
+        assert key in sec, "§2.22 章节缺少编号 %s" % key

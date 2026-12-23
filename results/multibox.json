@@ -1,0 +1,2185 @@
+{
+ "meta": {
+  "production_line": "X (multi-box side of the disjoint bilinear box)",
+  "generated_at": "2026-12-23T15:46:04.381486+00:00",
+  "python": "3.13.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mode": "single process, sequential",
+  "elapsed_s": null
+ },
+ "grid": [
+  {
+   "config": {
+    "x": 20000,
+    "z": 3,
+    "gap": 2,
+    "p1": 5
+   },
+   "nonemptiness": {
+    "x": 20000,
+    "z": 3,
+    "gap": 2,
+    "p1": 5,
+    "p1_cubed": 125,
+    "layer_nonempty": true,
+    "vacuous": false,
+    "n_twin_sifted": 3333,
+    "n_omega3": 584,
+    "min_layer3": 125,
+    "min_layer3_ge_p1_cubed": true
+   },
+   "n_candidates": 20,
+   "candidates": [
+    [
+     2,
+     4,
+     5,
+     19
+    ],
+    [
+     2,
+     4,
+     20,
+     79
+    ],
+    [
+     2,
+     4,
+     80,
+     319
+    ],
+    [
+     2,
+     4,
+     320,
+     1279
+    ],
+    [
+     2,
+     4,
+     1280,
+     5119
+    ],
+    [
+     2,
+     4,
+     5120,
+     20000
+    ],
+    [
+     5,
+     9,
+     20,
+     79
+    ],
+    [
+     5,
+     9,
+     80,
+     319
+    ],
+    [
+     5,
+     9,
+     320,
+     1279
+    ],
+    [
+     5,
+     9,
+     1280,
+     5119
+    ],
+    [
+     5,
+     9,
+     5120,
+     20000
+    ],
+    [
+     10,
+     19,
+     20,
+     79
+    ],
+    [
+     10,
+     19,
+     80,
+     319
+    ],
+    [
+     10,
+     19,
+     320,
+     1279
+    ],
+    [
+     10,
+     19,
+     1280,
+     5119
+    ],
+    [
+     10,
+     19,
+     5120,
+     20000
+    ],
+    [
+     20,
+     24,
+     80,
+     319
+    ],
+    [
+     20,
+     24,
+     320,
+     1279
+    ],
+    [
+     20,
+     24,
+     1280,
+     5119
+    ],
+    [
+     20,
+     24,
+     5120,
+     20000
+    ]
+   ],
+   "greedy_family": [
+    [
+     5,
+     9,
+     1280,
+     5119
+    ],
+    [
+     10,
+     19,
+     320,
+     1279
+    ],
+    [
+     20,
+     24,
+     80,
+     319
+    ]
+   ],
+   "coverage": {
+    "n_layer3": 584,
+    "n_boxes": 3,
+    "boxes": [
+     [
+      5,
+      9,
+      1280,
+      5119
+     ],
+     [
+      10,
+      19,
+      320,
+      1279
+     ],
+     [
+      20,
+      24,
+      80,
+      319
+     ]
+    ],
+    "first_factor_ranges_disjoint": true,
+    "per_box_covered": [
+     292,
+     222,
+     19
+    ],
+    "pairwise_overlap": {
+     "0-1": 87,
+     "0-2": 1,
+     "1-2": 5
+    },
+    "triple_overlap": {
+     "0-1-2": 0
+    },
+    "sum_c": 533,
+    "sum_d": 93,
+    "sum_t": 0,
+    "pair_count_upper_bound": 533,
+    "union_size": 440,
+    "identity_residual": 0,
+    "max_multiplicity": 2,
+    "coverage_fraction": 0.7534246575342466,
+    "overlap_fraction_of_pair_count": 0.17448405253283303
+   },
+   "best_single_box": [
+    5,
+    9,
+    1280,
+    5119
+   ],
+   "best_single_coverage": 292,
+   "gain_over_best_single": 148,
+   "exhaustive": {
+    "exhaustive": false,
+    "reason": "pool size 20 > 12",
+    "union_size": null,
+    "family": null
+   },
+   "gap_to_exhaustive_optimum": null,
+   "restricted_optimum": {
+    "exhaustive": true,
+    "union_size": 440,
+    "family": [
+     [
+      5,
+      9,
+      1280,
+      5119
+     ],
+     [
+      10,
+      19,
+      320,
+      1279
+     ],
+     [
+      20,
+      24,
+      80,
+      319
+     ]
+    ],
+    "family_indices": [
+     0,
+     1,
+     7
+    ],
+    "pool_size_full": 20,
+    "pool_size_restricted": 12,
+    "restricted_boxes": [
+     [
+      5,
+      9,
+      1280,
+      5119
+     ],
+     [
+      10,
+      19,
+      320,
+      1279
+     ],
+     [
+      5,
+      9,
+      320,
+      1279
+     ],
+     [
+      10,
+      19,
+      80,
+      319
+     ],
+     [
+      10,
+      19,
+      1280,
+      5119
+     ],
+     [
+      20,
+      24,
+      320,
+      1279
+     ],
+     [
+      5,
+      9,
+      80,
+      319
+     ],
+     [
+      20,
+      24,
+      80,
+      319
+     ],
+     [
+      10,
+      19,
+      20,
+      79
+     ],
+     [
+      5,
+      9,
+      20,
+      79
+     ],
+     [
+      2,
+      4,
+      5,
+      19
+     ],
+     [
+      2,
+      4,
+      20,
+      79
+     ]
+    ]
+   },
+   "gap_to_restricted_optimum": 0,
+   "buchstab": {
+    "x": 20000,
+    "z": 3,
+    "gap": 2,
+    "n_twin_sifted": 3333,
+    "n_omega3": 584,
+    "n_omega3_both_sides": 81,
+    "n_covered": 1101,
+    "n_covered_omega3": 440,
+    "n_covered_omega3_both_sides": 70,
+    "alpha_omega3_coverage": 0.7534246575342466,
+    "odd_contamination_before": 873,
+    "odd_contamination_after": 647,
+    "odd_contamination_removed": 226,
+    "parity_sum_before": -129,
+    "constant_impact_factor": 0.2465753424657534,
+    "constant_impact_is_conditional": true,
+    "conditionality_note": "The factor (1 - alpha) multiplies the error constant ONLY under the assumption that the sieve error term is proportional to the Omega = 3 contamination of the twin-sifted set. That proportionality is assumed, not proved here.",
+    "sample_covered_omega3": [
+     1955,
+     2093,
+     2645,
+     2783,
+     3059,
+     3335,
+     3887,
+     3905,
+     3971,
+     4199
+    ]
+   },
+   "claims": {
+    "X12.0_nonemptiness": "u in L3 => u >= p1(z)^3",
+    "X12.1_no_omega2_double_coverage": true,
+    "X12.2_three_term_inclusion_exclusion": true,
+    "X13_greedy_dominates_best_single": true,
+    "constant_impact_is_conditional": true
+   },
+   "scope": "finite-range measurement on the stated (x, z, g) grid; the factor 1 - alpha is conditional bookkeeping, not an improved upper-bound constant",
+   "overlap_characterisation_checks": [
+    {
+     "pair": [
+      0,
+      1
+     ],
+     "boxes": [
+      [
+       5,
+       9,
+       1280,
+       5119
+      ],
+      [
+       10,
+       19,
+       320,
+       1279
+      ]
+     ],
+     "n_brute": 87,
+     "n_prime_triple": 87,
+     "identical": true
+    },
+    {
+     "pair": [
+      0,
+      2
+     ],
+     "boxes": [
+      [
+       5,
+       9,
+       1280,
+       5119
+      ],
+      [
+       20,
+       24,
+       80,
+       319
+      ]
+     ],
+     "n_brute": 1,
+     "n_prime_triple": 1,
+     "identical": true
+    },
+    {
+     "pair": [
+      1,
+      2
+     ],
+     "boxes": [
+      [
+       10,
+       19,
+       320,
+       1279
+      ],
+      [
+       20,
+       24,
+       80,
+       319
+      ]
+     ],
+     "n_brute": 5,
+     "n_prime_triple": 5,
+     "identical": true
+    }
+   ],
+   "overlap_characterisation_all_identical": true
+  },
+  {
+   "config": {
+    "x": 50000,
+    "z": 7,
+    "gap": 2,
+    "p1": 11
+   },
+   "nonemptiness": {
+    "x": 50000,
+    "z": 7,
+    "gap": 2,
+    "p1": 11,
+    "p1_cubed": 1331,
+    "layer_nonempty": true,
+    "vacuous": false,
+    "n_twin_sifted": 3572,
+    "n_omega3": 325,
+    "min_layer3": 1331,
+    "min_layer3_ge_p1_cubed": true
+   },
+   "n_candidates": 29,
+   "candidates": [
+    [
+     2,
+     10,
+     11,
+     43
+    ],
+    [
+     2,
+     10,
+     44,
+     175
+    ],
+    [
+     2,
+     10,
+     176,
+     703
+    ],
+    [
+     2,
+     10,
+     704,
+     2815
+    ],
+    [
+     2,
+     10,
+     2816,
+     11263
+    ],
+    [
+     2,
+     10,
+     11264,
+     45055
+    ],
+    [
+     2,
+     10,
+     45056,
+     50000
+    ],
+    [
+     11,
+     21,
+     44,
+     175
+    ],
+    [
+     11,
+     21,
+     176,
+     703
+    ],
+    [
+     11,
+     21,
+     704,
+     2815
+    ],
+    [
+     11,
+     21,
+     2816,
+     11263
+    ],
+    [
+     11,
+     21,
+     11264,
+     45055
+    ],
+    [
+     11,
+     21,
+     45056,
+     50000
+    ],
+    [
+     22,
+     43,
+     44,
+     175
+    ],
+    [
+     22,
+     43,
+     176,
+     703
+    ],
+    [
+     22,
+     43,
+     704,
+     2815
+    ],
+    [
+     22,
+     43,
+     2816,
+     11263
+    ],
+    [
+     22,
+     43,
+     11264,
+     45055
+    ],
+    [
+     22,
+     43,
+     45056,
+     50000
+    ],
+    [
+     44,
+     87,
+     176,
+     703
+    ],
+    [
+     44,
+     87,
+     704,
+     2815
+    ],
+    [
+     44,
+     87,
+     2816,
+     11263
+    ],
+    [
+     44,
+     87,
+     11264,
+     45055
+    ],
+    [
+     44,
+     87,
+     45056,
+     50000
+    ],
+    [
+     88,
+     120,
+     176,
+     703
+    ],
+    [
+     88,
+     120,
+     704,
+     2815
+    ],
+    [
+     88,
+     120,
+     2816,
+     11263
+    ],
+    [
+     88,
+     120,
+     11264,
+     45055
+    ],
+    [
+     88,
+     120,
+     45056,
+     50000
+    ]
+   ],
+   "greedy_family": [
+    [
+     11,
+     21,
+     704,
+     2815
+    ],
+    [
+     22,
+     43,
+     704,
+     2815
+    ],
+    [
+     44,
+     87,
+     176,
+     703
+    ]
+   ],
+   "coverage": {
+    "n_layer3": 325,
+    "n_boxes": 3,
+    "boxes": [
+     [
+      11,
+      21,
+      704,
+      2815
+     ],
+     [
+      22,
+      43,
+      704,
+      2815
+     ],
+     [
+      44,
+      87,
+      176,
+      703
+     ]
+    ],
+    "first_factor_ranges_disjoint": true,
+    "per_box_covered": [
+     200,
+     121,
+     97
+    ],
+    "pairwise_overlap": {
+     "0-1": 62,
+     "0-2": 73,
+     "1-2": 55
+    },
+    "triple_overlap": {
+     "0-1-2": 41
+    },
+    "sum_c": 418,
+    "sum_d": 190,
+    "sum_t": 41,
+    "pair_count_upper_bound": 418,
+    "union_size": 269,
+    "identity_residual": 0,
+    "max_multiplicity": 3,
+    "coverage_fraction": 0.8276923076923077,
+    "overlap_fraction_of_pair_count": 0.35645933014354064
+   },
+   "best_single_box": [
+    11,
+    21,
+    704,
+    2815
+   ],
+   "best_single_coverage": 200,
+   "gain_over_best_single": 69,
+   "exhaustive": {
+    "exhaustive": false,
+    "reason": "pool size 29 > 12",
+    "union_size": null,
+    "family": null
+   },
+   "gap_to_exhaustive_optimum": null,
+   "restricted_optimum": {
+    "exhaustive": true,
+    "union_size": 269,
+    "family": [
+     [
+      11,
+      21,
+      704,
+      2815
+     ],
+     [
+      22,
+      43,
+      704,
+      2815
+     ],
+     [
+      44,
+      87,
+      176,
+      703
+     ]
+    ],
+    "family_indices": [
+     0,
+     1,
+     2
+    ],
+    "pool_size_full": 29,
+    "pool_size_restricted": 12,
+    "restricted_boxes": [
+     [
+      11,
+      21,
+      704,
+      2815
+     ],
+     [
+      22,
+      43,
+      704,
+      2815
+     ],
+     [
+      44,
+      87,
+      176,
+      703
+     ],
+     [
+      11,
+      21,
+      2816,
+      11263
+     ],
+     [
+      22,
+      43,
+      176,
+      703
+     ],
+     [
+      88,
+      120,
+      176,
+      703
+     ],
+     [
+      11,
+      21,
+      176,
+      703
+     ],
+     [
+      44,
+      87,
+      704,
+      2815
+     ],
+     [
+      22,
+      43,
+      44,
+      175
+     ],
+     [
+      11,
+      21,
+      44,
+      175
+     ],
+     [
+      2,
+      10,
+      11,
+      43
+     ],
+     [
+      2,
+      10,
+      44,
+      175
+     ]
+    ]
+   },
+   "gap_to_restricted_optimum": 0,
+   "buchstab": {
+    "x": 50000,
+    "z": 7,
+    "gap": 2,
+    "n_twin_sifted": 3572,
+    "n_omega3": 325,
+    "n_omega3_both_sides": 18,
+    "n_covered": 1055,
+    "n_covered_omega3": 269,
+    "n_covered_omega3_both_sides": 16,
+    "alpha_omega3_coverage": 0.8276923076923077,
+    "odd_contamination_before": 1009,
+    "odd_contamination_after": 873,
+    "odd_contamination_removed": 136,
+    "parity_sum_before": -324,
+    "constant_impact_factor": 0.17230769230769227,
+    "constant_impact_is_conditional": true,
+    "conditionality_note": "The factor (1 - alpha) multiplies the error constant ONLY under the assumption that the sieve error term is proportional to the Omega = 3 contamination of the twin-sifted set. That proportionality is assumed, not proved here.",
+    "sample_covered_omega3": [
+     8591,
+     8789,
+     8987,
+     9251,
+     9269,
+     9911,
+     9971,
+     10439,
+     10571,
+     10769
+    ]
+   },
+   "claims": {
+    "X12.0_nonemptiness": "u in L3 => u >= p1(z)^3",
+    "X12.1_no_omega2_double_coverage": true,
+    "X12.2_three_term_inclusion_exclusion": true,
+    "X13_greedy_dominates_best_single": true,
+    "constant_impact_is_conditional": true
+   },
+   "scope": "finite-range measurement on the stated (x, z, g) grid; the factor 1 - alpha is conditional bookkeeping, not an improved upper-bound constant",
+   "overlap_characterisation_checks": [
+    {
+     "pair": [
+      0,
+      1
+     ],
+     "boxes": [
+      [
+       11,
+       21,
+       704,
+       2815
+      ],
+      [
+       22,
+       43,
+       704,
+       2815
+      ]
+     ],
+     "n_brute": 62,
+     "n_prime_triple": 62,
+     "identical": true
+    },
+    {
+     "pair": [
+      0,
+      2
+     ],
+     "boxes": [
+      [
+       11,
+       21,
+       704,
+       2815
+      ],
+      [
+       44,
+       87,
+       176,
+       703
+      ]
+     ],
+     "n_brute": 73,
+     "n_prime_triple": 73,
+     "identical": true
+    },
+    {
+     "pair": [
+      1,
+      2
+     ],
+     "boxes": [
+      [
+       22,
+       43,
+       704,
+       2815
+      ],
+      [
+       44,
+       87,
+       176,
+       703
+      ]
+     ],
+     "n_brute": 55,
+     "n_prime_triple": 55,
+     "identical": true
+    }
+   ],
+   "overlap_characterisation_all_identical": true
+  },
+  {
+   "config": {
+    "x": 50000,
+    "z": 11,
+    "gap": 2,
+    "p1": 13
+   },
+   "nonemptiness": {
+    "x": 50000,
+    "z": 11,
+    "gap": 2,
+    "p1": 13,
+    "p1_cubed": 2197,
+    "layer_nonempty": true,
+    "vacuous": false,
+    "n_twin_sifted": 2922,
+    "n_omega3": 170,
+    "min_layer3": 3887,
+    "min_layer3_ge_p1_cubed": true
+   },
+   "n_candidates": 24,
+   "candidates": [
+    [
+     2,
+     12,
+     13,
+     51
+    ],
+    [
+     2,
+     12,
+     52,
+     207
+    ],
+    [
+     2,
+     12,
+     208,
+     831
+    ],
+    [
+     2,
+     12,
+     832,
+     3327
+    ],
+    [
+     2,
+     12,
+     3328,
+     13311
+    ],
+    [
+     2,
+     12,
+     13312,
+     50000
+    ],
+    [
+     13,
+     25,
+     52,
+     207
+    ],
+    [
+     13,
+     25,
+     208,
+     831
+    ],
+    [
+     13,
+     25,
+     832,
+     3327
+    ],
+    [
+     13,
+     25,
+     3328,
+     13311
+    ],
+    [
+     13,
+     25,
+     13312,
+     50000
+    ],
+    [
+     26,
+     51,
+     52,
+     207
+    ],
+    [
+     26,
+     51,
+     208,
+     831
+    ],
+    [
+     26,
+     51,
+     832,
+     3327
+    ],
+    [
+     26,
+     51,
+     3328,
+     13311
+    ],
+    [
+     26,
+     51,
+     13312,
+     50000
+    ],
+    [
+     52,
+     103,
+     208,
+     831
+    ],
+    [
+     52,
+     103,
+     832,
+     3327
+    ],
+    [
+     52,
+     103,
+     3328,
+     13311
+    ],
+    [
+     52,
+     103,
+     13312,
+     50000
+    ],
+    [
+     104,
+     168,
+     208,
+     831
+    ],
+    [
+     104,
+     168,
+     832,
+     3327
+    ],
+    [
+     104,
+     168,
+     3328,
+     13311
+    ],
+    [
+     104,
+     168,
+     13312,
+     50000
+    ]
+   ],
+   "greedy_family": [
+    [
+     13,
+     25,
+     832,
+     3327
+    ],
+    [
+     26,
+     51,
+     832,
+     3327
+    ],
+    [
+     52,
+     103,
+     208,
+     831
+    ]
+   ],
+   "coverage": {
+    "n_layer3": 170,
+    "n_boxes": 3,
+    "boxes": [
+     [
+      13,
+      25,
+      832,
+      3327
+     ],
+     [
+      26,
+      51,
+      832,
+      3327
+     ],
+     [
+      52,
+      103,
+      208,
+      831
+     ]
+    ],
+    "first_factor_ranges_disjoint": true,
+    "per_box_covered": [
+     134,
+     56,
+     75
+    ],
+    "pairwise_overlap": {
+     "0-1": 42,
+     "0-2": 71,
+     "1-2": 37
+    },
+    "triple_overlap": {
+     "0-1-2": 34
+    },
+    "sum_c": 265,
+    "sum_d": 150,
+    "sum_t": 34,
+    "pair_count_upper_bound": 265,
+    "union_size": 149,
+    "identity_residual": 0,
+    "max_multiplicity": 3,
+    "coverage_fraction": 0.8764705882352941,
+    "overlap_fraction_of_pair_count": 0.4377358490566038
+   },
+   "best_single_box": [
+    13,
+    25,
+    832,
+    3327
+   ],
+   "best_single_coverage": 134,
+   "gain_over_best_single": 15,
+   "exhaustive": {
+    "exhaustive": false,
+    "reason": "pool size 24 > 12",
+    "union_size": null,
+    "family": null
+   },
+   "gap_to_exhaustive_optimum": null,
+   "restricted_optimum": {
+    "exhaustive": true,
+    "union_size": 149,
+    "family": [
+     [
+      13,
+      25,
+      832,
+      3327
+     ],
+     [
+      52,
+      103,
+      208,
+      831
+     ],
+     [
+      26,
+      51,
+      832,
+      3327
+     ]
+    ],
+    "family_indices": [
+     0,
+     1,
+     2
+    ],
+    "pool_size_full": 24,
+    "pool_size_restricted": 12,
+    "restricted_boxes": [
+     [
+      13,
+      25,
+      832,
+      3327
+     ],
+     [
+      52,
+      103,
+      208,
+      831
+     ],
+     [
+      26,
+      51,
+      832,
+      3327
+     ],
+     [
+      26,
+      51,
+      208,
+      831
+     ],
+     [
+      13,
+      25,
+      208,
+      831
+     ],
+     [
+      104,
+      168,
+      208,
+      831
+     ],
+     [
+      13,
+      25,
+      3328,
+      13311
+     ],
+     [
+      26,
+      51,
+      52,
+      207
+     ],
+     [
+      13,
+      25,
+      52,
+      207
+     ],
+     [
+      52,
+      103,
+      832,
+      3327
+     ],
+     [
+      2,
+      12,
+      13,
+      51
+     ],
+     [
+      2,
+      12,
+      52,
+      207
+     ]
+    ]
+   },
+   "gap_to_restricted_optimum": 0,
+   "buchstab": {
+    "x": 50000,
+    "z": 11,
+    "gap": 2,
+    "n_twin_sifted": 2922,
+    "n_omega3": 170,
+    "n_omega3_both_sides": 4,
+    "n_covered": 782,
+    "n_covered_omega3": 149,
+    "n_covered_omega3_both_sides": 3,
+    "alpha_omega3_coverage": 0.8764705882352941,
+    "odd_contamination_before": 873,
+    "odd_contamination_after": 797,
+    "odd_contamination_removed": 76,
+    "parity_sum_before": -334,
+    "constant_impact_factor": 0.12352941176470589,
+    "constant_impact_is_conditional": true,
+    "conditionality_note": "The factor (1 - alpha) multiplies the error constant ONLY under the assumption that the sieve error term is proportional to the Omega = 3 contamination of the twin-sifted set. That proportionality is assumed, not proved here.",
+    "sample_covered_omega3": [
+     11609,
+     11687,
+     13091,
+     13481,
+     14027,
+     14297,
+     14807,
+     15317,
+     16031,
+     16169
+    ]
+   },
+   "claims": {
+    "X12.0_nonemptiness": "u in L3 => u >= p1(z)^3",
+    "X12.1_no_omega2_double_coverage": true,
+    "X12.2_three_term_inclusion_exclusion": true,
+    "X13_greedy_dominates_best_single": true,
+    "constant_impact_is_conditional": true
+   },
+   "scope": "finite-range measurement on the stated (x, z, g) grid; the factor 1 - alpha is conditional bookkeeping, not an improved upper-bound constant",
+   "overlap_characterisation_checks": [
+    {
+     "pair": [
+      0,
+      1
+     ],
+     "boxes": [
+      [
+       13,
+       25,
+       832,
+       3327
+      ],
+      [
+       26,
+       51,
+       832,
+       3327
+      ]
+     ],
+     "n_brute": 42,
+     "n_prime_triple": 42,
+     "identical": true
+    },
+    {
+     "pair": [
+      0,
+      2
+     ],
+     "boxes": [
+      [
+       13,
+       25,
+       832,
+       3327
+      ],
+      [
+       52,
+       103,
+       208,
+       831
+      ]
+     ],
+     "n_brute": 71,
+     "n_prime_triple": 71,
+     "identical": true
+    },
+    {
+     "pair": [
+      1,
+      2
+     ],
+     "boxes": [
+      [
+       26,
+       51,
+       832,
+       3327
+      ],
+      [
+       52,
+       103,
+       208,
+       831
+      ]
+     ],
+     "n_brute": 37,
+     "n_prime_triple": 37,
+     "identical": true
+    }
+   ],
+   "overlap_characterisation_all_identical": true
+  },
+  {
+   "config": {
+    "x": 100000,
+    "z": 30,
+    "gap": 2,
+    "p1": 31
+   },
+   "nonemptiness": {
+    "x": 100000,
+    "z": 30,
+    "gap": 2,
+    "p1": 31,
+    "p1_cubed": 29791,
+    "layer_nonempty": true,
+    "vacuous": false,
+    "n_twin_sifted": 3326,
+    "n_omega3": 17,
+    "min_layer3": 47027,
+    "min_layer3_ge_p1_cubed": true
+   },
+   "n_candidates": 27,
+   "candidates": [
+    [
+     2,
+     30,
+     31,
+     123
+    ],
+    [
+     2,
+     30,
+     124,
+     495
+    ],
+    [
+     2,
+     30,
+     496,
+     1983
+    ],
+    [
+     2,
+     30,
+     1984,
+     7935
+    ],
+    [
+     2,
+     30,
+     7936,
+     31743
+    ],
+    [
+     2,
+     30,
+     31744,
+     100000
+    ],
+    [
+     31,
+     61,
+     124,
+     495
+    ],
+    [
+     31,
+     61,
+     496,
+     1983
+    ],
+    [
+     31,
+     61,
+     1984,
+     7935
+    ],
+    [
+     31,
+     61,
+     7936,
+     31743
+    ],
+    [
+     31,
+     61,
+     31744,
+     100000
+    ],
+    [
+     62,
+     123,
+     124,
+     495
+    ],
+    [
+     62,
+     123,
+     496,
+     1983
+    ],
+    [
+     62,
+     123,
+     1984,
+     7935
+    ],
+    [
+     62,
+     123,
+     7936,
+     31743
+    ],
+    [
+     62,
+     123,
+     31744,
+     100000
+    ],
+    [
+     124,
+     247,
+     496,
+     1983
+    ],
+    [
+     124,
+     247,
+     1984,
+     7935
+    ],
+    [
+     124,
+     247,
+     7936,
+     31743
+    ],
+    [
+     124,
+     247,
+     31744,
+     100000
+    ],
+    [
+     248,
+     495,
+     496,
+     1983
+    ],
+    [
+     248,
+     495,
+     1984,
+     7935
+    ],
+    [
+     248,
+     495,
+     7936,
+     31743
+    ],
+    [
+     248,
+     495,
+     31744,
+     100000
+    ],
+    [
+     496,
+     960,
+     1984,
+     7935
+    ],
+    [
+     496,
+     960,
+     7936,
+     31743
+    ],
+    [
+     496,
+     960,
+     31744,
+     100000
+    ]
+   ],
+   "greedy_family": [
+    [
+     31,
+     61,
+     496,
+     1983
+    ],
+    [
+     62,
+     123,
+     496,
+     1983
+    ]
+   ],
+   "coverage": {
+    "n_layer3": 17,
+    "n_boxes": 2,
+    "boxes": [
+     [
+      31,
+      61,
+      496,
+      1983
+     ],
+     [
+      62,
+      123,
+      496,
+      1983
+     ]
+    ],
+    "first_factor_ranges_disjoint": true,
+    "per_box_covered": [
+     12,
+     5
+    ],
+    "pairwise_overlap": {
+     "0-1": 0
+    },
+    "triple_overlap": {},
+    "sum_c": 17,
+    "sum_d": 0,
+    "sum_t": 0,
+    "pair_count_upper_bound": 17,
+    "union_size": 17,
+    "identity_residual": 0,
+    "max_multiplicity": 1,
+    "coverage_fraction": 1.0,
+    "overlap_fraction_of_pair_count": 0.0
+   },
+   "best_single_box": [
+    31,
+    61,
+    496,
+    1983
+   ],
+   "best_single_coverage": 12,
+   "gain_over_best_single": 5,
+   "exhaustive": {
+    "exhaustive": false,
+    "reason": "pool size 27 > 12",
+    "union_size": null,
+    "family": null
+   },
+   "gap_to_exhaustive_optimum": null,
+   "restricted_optimum": {
+    "exhaustive": true,
+    "union_size": 17,
+    "family": [
+     [
+      31,
+      61,
+      496,
+      1983
+     ],
+     [
+      62,
+      123,
+      496,
+      1983
+     ]
+    ],
+    "family_indices": [
+     0,
+     2
+    ],
+    "pool_size_full": 27,
+    "pool_size_restricted": 12,
+    "restricted_boxes": [
+     [
+      31,
+      61,
+      496,
+      1983
+     ],
+     [
+      31,
+      61,
+      1984,
+      7935
+     ],
+     [
+      62,
+      123,
+      496,
+      1983
+     ],
+     [
+      2,
+      30,
+      31,
+      123
+     ],
+     [
+      2,
+      30,
+      124,
+      495
+     ],
+     [
+      2,
+      30,
+      496,
+      1983
+     ],
+     [
+      2,
+      30,
+      1984,
+      7935
+     ],
+     [
+      2,
+      30,
+      7936,
+      31743
+     ],
+     [
+      2,
+      30,
+      31744,
+      100000
+     ],
+     [
+      31,
+      61,
+      124,
+      495
+     ],
+     [
+      31,
+      61,
+      7936,
+      31743
+     ],
+     [
+      31,
+      61,
+      31744,
+      100000
+     ]
+    ]
+   },
+   "gap_to_restricted_optimum": 0,
+   "buchstab": {
+    "x": 100000,
+    "z": 30,
+    "gap": 2,
+    "n_twin_sifted": 3326,
+    "n_omega3": 17,
+    "n_omega3_both_sides": 0,
+    "n_covered": 569,
+    "n_covered_omega3": 17,
+    "n_covered_omega3_both_sides": 0,
+    "alpha_omega3_coverage": 1.0,
+    "odd_contamination_before": 1240,
+    "odd_contamination_after": 1227,
+    "odd_contamination_removed": 13,
+    "parity_sum_before": -784,
+    "constant_impact_factor": 0.0,
+    "constant_impact_is_conditional": true,
+    "conditionality_note": "The factor (1 - alpha) multiplies the error constant ONLY under the assumption that the sieve error term is proportional to the Omega = 3 contamination of the twin-sifted set. That proportionality is assumed, not proved here.",
+    "sample_covered_omega3": [
+     47027,
+     56129,
+     56699,
+     60791,
+     62651,
+     68921,
+     72557,
+     74777,
+     75809,
+     78647
+    ]
+   },
+   "claims": {
+    "X12.0_nonemptiness": "u in L3 => u >= p1(z)^3",
+    "X12.1_no_omega2_double_coverage": true,
+    "X12.2_three_term_inclusion_exclusion": true,
+    "X13_greedy_dominates_best_single": true,
+    "constant_impact_is_conditional": true
+   },
+   "scope": "finite-range measurement on the stated (x, z, g) grid; the factor 1 - alpha is conditional bookkeeping, not an improved upper-bound constant",
+   "overlap_characterisation_checks": [
+    {
+     "pair": [
+      0,
+      1
+     ],
+     "boxes": [
+      [
+       31,
+       61,
+       496,
+       1983
+      ],
+      [
+       62,
+       123,
+       496,
+       1983
+      ]
+     ],
+     "n_brute": 0,
+     "n_prime_triple": 0,
+     "identical": true
+    }
+   ],
+   "overlap_characterisation_all_identical": true
+  },
+  {
+   "config": {
+    "x": 100000,
+    "z": 50,
+    "gap": 2,
+    "p1": 53
+   },
+   "nonemptiness": {
+    "x": 100000,
+    "z": 50,
+    "gap": 2,
+    "p1": 53,
+    "p1_cubed": 148877,
+    "layer_nonempty": false,
+    "vacuous": true,
+    "n_twin_sifted": 2567,
+    "n_omega3": 0,
+    "min_layer3": null,
+    "min_layer3_ge_p1_cubed": null
+   },
+   "n_candidates": 30,
+   "candidates": [
+    [
+     2,
+     52,
+     53,
+     211
+    ],
+    [
+     2,
+     52,
+     212,
+     847
+    ],
+    [
+     2,
+     52,
+     848,
+     3391
+    ],
+    [
+     2,
+     52,
+     3392,
+     13567
+    ],
+    [
+     2,
+     52,
+     13568,
+     54271
+    ],
+    [
+     2,
+     52,
+     54272,
+     100000
+    ],
+    [
+     53,
+     105,
+     212,
+     847
+    ],
+    [
+     53,
+     105,
+     848,
+     3391
+    ],
+    [
+     53,
+     105,
+     3392,
+     13567
+    ],
+    [
+     53,
+     105,
+     13568,
+     54271
+    ],
+    [
+     53,
+     105,
+     54272,
+     100000
+    ],
+    [
+     106,
+     211,
+     212,
+     847
+    ],
+    [
+     106,
+     211,
+     848,
+     3391
+    ],
+    [
+     106,
+     211,
+     3392,
+     13567
+    ],
+    [
+     106,
+     211,
+     13568,
+     54271
+    ],
+    [
+     106,
+     211,
+     54272,
+     100000
+    ],
+    [
+     212,
+     423,
+     848,
+     3391
+    ],
+    [
+     212,
+     423,
+     3392,
+     13567
+    ],
+    [
+     212,
+     423,
+     13568,
+     54271
+    ],
+    [
+     212,
+     423,
+     54272,
+     100000
+    ],
+    [
+     424,
+     847,
+     848,
+     3391
+    ],
+    [
+     424,
+     847,
+     3392,
+     13567
+    ],
+    [
+     424,
+     847,
+     13568,
+     54271
+    ],
+    [
+     424,
+     847,
+     54272,
+     100000
+    ],
+    [
+     848,
+     1695,
+     3392,
+     13567
+    ],
+    [
+     848,
+     1695,
+     13568,
+     54271
+    ],
+    [
+     848,
+     1695,
+     54272,
+     100000
+    ],
+    [
+     1696,
+     2808,
+     3392,
+     13567
+    ],
+    [
+     1696,
+     2808,
+     13568,
+     54271
+    ],
+    [
+     1696,
+     2808,
+     54272,
+     100000
+    ]
+   ],
+   "greedy_family": [],
+   "coverage": {
+    "n_layer3": 0,
+    "n_boxes": 0,
+    "boxes": [],
+    "first_factor_ranges_disjoint": true,
+    "per_box_covered": [],
+    "pairwise_overlap": {},
+    "triple_overlap": {},
+    "sum_c": 0,
+    "sum_d": 0,
+    "sum_t": 0,
+    "pair_count_upper_bound": 0,
+    "union_size": 0,
+    "identity_residual": 0,
+    "max_multiplicity": 0,
+    "coverage_fraction": null,
+    "overlap_fraction_of_pair_count": null
+   },
+   "best_single_box": [
+    2,
+    52,
+    53,
+    211
+   ],
+   "best_single_coverage": 0,
+   "gain_over_best_single": 0,
+   "exhaustive": {
+    "exhaustive": false,
+    "reason": "pool size 30 > 12",
+    "union_size": null,
+    "family": null
+   },
+   "gap_to_exhaustive_optimum": null,
+   "restricted_optimum": {
+    "exhaustive": true,
+    "union_size": 0,
+    "family": [],
+    "family_indices": [],
+    "pool_size_full": 30,
+    "pool_size_restricted": 12,
+    "restricted_boxes": [
+     [
+      2,
+      52,
+      53,
+      211
+     ],
+     [
+      2,
+      52,
+      212,
+      847
+     ],
+     [
+      2,
+      52,
+      848,
+      3391
+     ],
+     [
+      2,
+      52,
+      3392,
+      13567
+     ],
+     [
+      2,
+      52,
+      13568,
+      54271
+     ],
+     [
+      2,
+      52,
+      54272,
+      100000
+     ],
+     [
+      53,
+      105,
+      212,
+      847
+     ],
+     [
+      53,
+      105,
+      848,
+      3391
+     ],
+     [
+      53,
+      105,
+      3392,
+      13567
+     ],
+     [
+      53,
+      105,
+      13568,
+      54271
+     ],
+     [
+      53,
+      105,
+      54272,
+      100000
+     ],
+     [
+      106,
+      211,
+      212,
+      847
+     ]
+    ]
+   },
+   "gap_to_restricted_optimum": 0,
+   "buchstab": null,
+   "claims": {
+    "X12.0_nonemptiness": "u in L3 => u >= p1(z)^3",
+    "X12.1_no_omega2_double_coverage": true,
+    "X12.2_three_term_inclusion_exclusion": true,
+    "X13_greedy_dominates_best_single": true,
+    "constant_impact_is_conditional": true
+   },
+   "scope": "finite-range measurement on the stated (x, z, g) grid; the factor 1 - alpha is conditional bookkeeping, not an improved upper-bound constant",
+   "overlap_characterisation_checks": [],
+   "overlap_characterisation_all_identical": true
+  }
+ ],
+ "totals": {
+  "n_grid_points": 5,
+  "n_vacuous_points": 1,
+  "all_identity_residuals_zero": true,
+  "all_overlap_characterisations_identical": true,
+  "all_greedy_dominate_best_single": true
+ },
+ "claims": {
+  "X12.0": "every z-rough u with Omega(u)=3 satisfies u >= p1(z)^3; the Omega=3 layer of the twin-sifted set is empty when x < p1(z)^3, so the Buchstab-side interface is vacuous for z > x^(1/3)",
+  "X12.1": "a value covered by two boxes (M2 < N1 in both) has at least three prime factors; the Omega=2 case is impossible",
+  "X12.2": "with pairwise disjoint first-factor ranges every value is covered by at most three boxes, so the inclusion-exclusion truncates exactly at order three: |union| = sum c_i - sum d_ij + sum t_ijk; the pairwise overlap is characterised by prime triples u = m_i*m_j*p",
+  "X13": "the greedy family maximises the captured Omega=3 layer among the candidates it may take (marginal gain), dominates the best single box on every grid point, and is compared with the exhaustive optimum where the pool allows it"
+ },
+ "scope": {
+  "x": "x <= 10^5",
+  "gap": "even",
+  "candidates": "built from the default factor-range grids of twinsieve.multibox.default_grids(z, x); a box is admissible iff C1, C2, C3 hold (C4 is entailed by the tier)",
+  "general": "no new sieve principle; the factor 1 - alpha is conditional bookkeeping; nothing here improves a classical twin-prime upper-bound constant, and nothing here bears on the twin prime conjecture"
+ }
+}
