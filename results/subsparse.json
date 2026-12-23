@@ -1,0 +1,5756 @@
+{
+  "claims": {
+    "V1": "inside the sub-sparse band the z-rough cofactors of [1, floor((x+g)/p)] are exactly 1 and the primes in (z, floor((x+g)/p)] -- the band is the largest region where the cofactor spectrum stays two-layered",
+    "V2": "the sieve data of a band modulus is closed: Delta_A = n_A - 2*I_A (I_A = 1 iff the class-A cofactor a = 1 is admissible) and Delta_B = sum over the class-B cofactors of (-1)^Omega(p*a-g)",
+    "V3": "when 3 does not divide the gap, the class-A and class-B cofactor sets of a band modulus are disjoint (per-q XOR)",
+    "V4": "when 3 divides p+g, the class-A cofactor a = 1 is excluded, hence Delta_A = n_A and a flat band modulus must satisfy n_A <= n_B; when 3 divides p-g it is the class-B cofactor a = 1 that is excluded, and Delta_A = n_A - 2*I_A in general",
+    "V5a": "REFUTED: '3 not dividing g implies Delta_A = n_A' does not hold -- p = 101 at x = 20000, z = 30, gap = 2 has 3 | (p-g) = 99, so the class-A cofactor a = 1 survives",
+    "V5b": "REFUTED: '3 not dividing g implies the band carries no flat modulus' does not hold -- 298 measured counterexamples",
+    "V6": "the closed form covers the band exactly and the sparse tail through U2; the dense region (cofactor bound >= p1^2) is not covered by any closed form and does carry flat moduli at small z (OPEN)"
+  },
+  "closed_form": [
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 107,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            37,
+            61,
+            97,
+            127,
+            157,
+            181
+          ],
+          "B_cofactors": [
+            41,
+            53,
+            71,
+            113,
+            131,
+            149,
+            173,
+            179,
+            191
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 9,
+          "p": 101
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            43,
+            67
+          ],
+          "B_cofactors": [
+            47,
+            59,
+            83,
+            89
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 197
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            37,
+            73
+          ],
+          "B_cofactors": [
+            47,
+            83
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 2,
+          "p": 227
+        },
+        {
+          "A_cofactors": [
+            37,
+            61
+          ],
+          "B_cofactors": [
+            53,
+            59
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 257
+        },
+        {
+          "A_cofactors": [
+            41,
+            53
+          ],
+          "B_cofactors": [
+            37,
+            43
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 277
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            61
+          ],
+          "B_cofactors": [
+            53
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 311
+        },
+        {
+          "A_cofactors": [
+            47,
+            53
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            37,
+            43
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 313
+        },
+        {
+          "A_cofactors": [
+            53
+          ],
+          "B_cofactors": [
+            43
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 337
+        },
+        {
+          "A_cofactors": [
+            31,
+            43
+          ],
+          "B_cofactors": [
+            41,
+            47
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 359
+        },
+        {
+          "A_cofactors": [
+            47
+          ],
+          "B_cofactors": [
+            37
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 373
+        },
+        {
+          "A_cofactors": [
+            41
+          ],
+          "B_cofactors": [
+            37
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 409
+        },
+        {
+          "A_cofactors": [],
+          "B_cofactors": [
+            1,
+            31
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 0,
+          "n_B": 2,
+          "p": 463
+        }
+      ],
+      "gap": 2,
+      "kinds": {
+        "flat": 12,
+        "inactive": 8,
+        "separating": 66,
+        "trivial": 21
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 20000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 107,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            31,
+            37,
+            61,
+            97,
+            127,
+            139,
+            157,
+            199
+          ],
+          "B_cofactors": [
+            71,
+            89,
+            113,
+            131,
+            149,
+            179,
+            191
+          ],
+          "delta_A": 7,
+          "delta_B": -7,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 9,
+          "n_B": 7,
+          "p": 97
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            73,
+            103,
+            139,
+            151,
+            193
+          ],
+          "B_cofactors": [
+            41,
+            59,
+            71,
+            101,
+            137,
+            149,
+            179
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 7,
+          "p": 103
+        },
+        {
+          "A_cofactors": [
+            1,
+            37,
+            67,
+            79,
+            97,
+            109,
+            139,
+            151
+          ],
+          "B_cofactors": [
+            59,
+            71,
+            83,
+            89,
+            101,
+            113,
+            131,
+            149
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 8,
+          "n_B": 8,
+          "p": 127
+        },
+        {
+          "A_cofactors": [
+            47,
+            53,
+            83,
+            89
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            67,
+            97,
+            127,
+            151
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 6,
+          "p": 131
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            61,
+            79,
+            103
+          ],
+          "B_cofactors": [
+            47,
+            59,
+            101
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 5,
+          "n_B": 3,
+          "p": 193
+        },
+        {
+          "A_cofactors": [
+            41,
+            47
+          ],
+          "B_cofactors": [
+            1,
+            43,
+            61,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 197
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            43,
+            79
+          ],
+          "B_cofactors": [
+            47,
+            89
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 2,
+          "p": 223
+        },
+        {
+          "A_cofactors": [
+            41,
+            59
+          ],
+          "B_cofactors": [
+            1,
+            61,
+            73,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 227
+        },
+        {
+          "A_cofactors": [
+            41,
+            47,
+            71
+          ],
+          "B_cofactors": [
+            31,
+            43,
+            73
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 257
+        },
+        {
+          "A_cofactors": [
+            31,
+            61
+          ],
+          "B_cofactors": [
+            47,
+            59
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 283
+        },
+        {
+          "A_cofactors": [
+            1,
+            43
+          ],
+          "B_cofactors": [
+            41,
+            59
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 313
+        },
+        {
+          "A_cofactors": [
+            37
+          ],
+          "B_cofactors": [
+            41,
+            47,
+            53
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 3,
+          "p": 331
+        }
+      ],
+      "gap": 4,
+      "kinds": {
+        "flat": 23,
+        "inactive": 12,
+        "separating": 60,
+        "trivial": 12
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 20000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 107,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            41,
+            71,
+            101
+          ],
+          "B_cofactors": [
+            43,
+            67,
+            73,
+            97,
+            103
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 193
+        },
+        {
+          "A_cofactors": [
+            53,
+            59
+          ],
+          "B_cofactors": [
+            1,
+            37,
+            67,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 241
+        },
+        {
+          "A_cofactors": [
+            37,
+            43,
+            73
+          ],
+          "B_cofactors": [
+            41,
+            47,
+            53
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 257
+        },
+        {
+          "A_cofactors": [
+            1,
+            61
+          ],
+          "B_cofactors": [
+            41,
+            53
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 269
+        },
+        {
+          "A_cofactors": [
+            47,
+            53
+          ],
+          "B_cofactors": [
+            37,
+            43
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 283
+        },
+        {
+          "A_cofactors": [],
+          "B_cofactors": [
+            41,
+            47
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 0,
+          "n_B": 2,
+          "p": 317
+        },
+        {
+          "A_cofactors": [
+            41,
+            53
+          ],
+          "B_cofactors": [
+            31,
+            37
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 331
+        },
+        {
+          "A_cofactors": [
+            1,
+            37
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 389
+        },
+        {
+          "A_cofactors": [
+            1,
+            43
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 431
+        },
+        {
+          "A_cofactors": [
+            37
+          ],
+          "B_cofactors": [
+            41
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 467
+        },
+        {
+          "A_cofactors": [],
+          "B_cofactors": [
+            1,
+            31
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 0,
+          "n_B": 2,
+          "p": 487
+        },
+        {
+          "A_cofactors": [
+            1,
+            31
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 491
+        }
+      ],
+      "gap": 8,
+      "kinds": {
+        "flat": 13,
+        "inactive": 9,
+        "separating": 72,
+        "trivial": 13
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 20000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 107,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            31,
+            37,
+            61,
+            67,
+            79
+          ],
+          "B_cofactors": [
+            41,
+            47,
+            53,
+            83
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 4,
+          "p": 241
+        },
+        {
+          "A_cofactors": [
+            41,
+            47,
+            53
+          ],
+          "B_cofactors": [
+            1,
+            37,
+            43,
+            73,
+            79
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 251
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            37,
+            67
+          ],
+          "B_cofactors": [
+            41,
+            47
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 2,
+          "p": 283
+        },
+        {
+          "A_cofactors": [
+            1,
+            37,
+            61
+          ],
+          "B_cofactors": [
+            41,
+            47,
+            59
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 307
+        },
+        {
+          "A_cofactors": [
+            47,
+            53
+          ],
+          "B_cofactors": [
+            1,
+            37
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 347
+        },
+        {
+          "A_cofactors": [
+            41
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            43
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 3,
+          "p": 389
+        },
+        {
+          "A_cofactors": [
+            41,
+            47
+          ],
+          "B_cofactors": [
+            31,
+            37
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 401
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            43
+          ],
+          "B_cofactors": [
+            47
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 421
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            37
+          ],
+          "B_cofactors": [
+            41
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 439
+        },
+        {
+          "A_cofactors": [
+            41
+          ],
+          "B_cofactors": [
+            1
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 467
+        },
+        {
+          "A_cofactors": [
+            1,
+            31
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 607
+        },
+        {
+          "A_cofactors": [
+            1,
+            31
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 631
+        }
+      ],
+      "gap": 10,
+      "kinds": {
+        "flat": 12,
+        "inactive": 3,
+        "separating": 73,
+        "trivial": 19
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 20000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 107,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            53,
+            59,
+            67,
+            73,
+            97,
+            103,
+            109,
+            113,
+            137,
+            167
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            37,
+            41,
+            43,
+            67,
+            73,
+            83,
+            97,
+            101,
+            107,
+            127,
+            151,
+            157,
+            163,
+            167
+          ],
+          "delta_A": 10,
+          "delta_B": -10,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 10,
+          "n_B": 16,
+          "p": 109
+        },
+        {
+          "A_cofactors": [
+            1,
+            73,
+            79,
+            83,
+            113
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            41,
+            47,
+            59,
+            67,
+            89,
+            109,
+            127
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 5,
+          "n_B": 9,
+          "p": 157
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            37,
+            41
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            43,
+            53
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 353
+        },
+        {
+          "A_cofactors": [
+            37,
+            47
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            37,
+            47
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 379
+        },
+        {
+          "A_cofactors": [
+            1,
+            37
+          ],
+          "B_cofactors": [
+            31,
+            43
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 383
+        },
+        {
+          "A_cofactors": [
+            47
+          ],
+          "B_cofactors": [
+            1,
+            37,
+            41
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 3,
+          "p": 389
+        },
+        {
+          "A_cofactors": [
+            43
+          ],
+          "B_cofactors": [
+            31,
+            37,
+            41
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 3,
+          "p": 397
+        },
+        {
+          "A_cofactors": [
+            37,
+            43
+          ],
+          "B_cofactors": [
+            41,
+            43
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 409
+        },
+        {
+          "A_cofactors": [
+            31,
+            37
+          ],
+          "B_cofactors": [
+            1,
+            31
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 463
+        },
+        {
+          "A_cofactors": [
+            37
+          ],
+          "B_cofactors": [
+            31
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 479
+        },
+        {
+          "A_cofactors": [
+            1,
+            37
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 503
+        },
+        {
+          "A_cofactors": [
+            37
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            37
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 3,
+          "p": 509
+        }
+      ],
+      "gap": 6,
+      "kinds": {
+        "flat": 17,
+        "inactive": 2,
+        "separating": 80,
+        "trivial": 8
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 20000,
+      "xor_examples": [
+        {
+          "p": 31,
+          "shared": [
+            73,
+            127,
+            137,
+            167,
+            193,
+            197,
+            227,
+            263,
+            307,
+            337,
+            353,
+            367,
+            463,
+            587,
+            643
+          ]
+        },
+        {
+          "p": 37,
+          "shared": [
+            1,
+            41,
+            61,
+            71,
+            149,
+            181,
+            229,
+            239,
+            251,
+            281,
+            331,
+            349,
+            379,
+            401,
+            449,
+            509
+          ]
+        },
+        {
+          "p": 41,
+          "shared": [
+            37,
+            67,
+            103,
+            137,
+            193,
+            227,
+            313,
+            347,
+            373,
+            443,
+            457,
+            467,
+            487
+          ]
+        },
+        {
+          "p": 43,
+          "shared": [
+            59,
+            79,
+            89,
+            101,
+            179,
+            241,
+            409,
+            431
+          ]
+        },
+        {
+          "p": 47,
+          "shared": [
+            1,
+            71,
+            89,
+            131,
+            149,
+            181,
+            239,
+            281,
+            331,
+            359,
+            379,
+            419,
+            421
+          ]
+        },
+        {
+          "p": 53,
+          "shared": [
+            1,
+            199,
+            211,
+            251,
+            281
+          ]
+        }
+      ],
+      "xor_violations": 78,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 107,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            47,
+            59,
+            67,
+            71
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            43,
+            59,
+            71
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 5,
+          "n_B": 5,
+          "p": 281
+        },
+        {
+          "A_cofactors": [
+            47,
+            67
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            37,
+            41,
+            43,
+            47
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 6,
+          "p": 283
+        },
+        {
+          "A_cofactors": [
+            31,
+            37,
+            41
+          ],
+          "B_cofactors": [
+            37,
+            43,
+            47,
+            53,
+            59
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 317
+        },
+        {
+          "A_cofactors": [
+            41,
+            53
+          ],
+          "B_cofactors": [
+            1,
+            31
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 359
+        },
+        {
+          "A_cofactors": [
+            43,
+            47
+          ],
+          "B_cofactors": [
+            37,
+            47
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 383
+        },
+        {
+          "A_cofactors": [
+            1,
+            31
+          ],
+          "B_cofactors": [
+            37,
+            41
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 389
+        },
+        {
+          "A_cofactors": [
+            1,
+            41
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 487
+        },
+        {
+          "A_cofactors": [
+            1,
+            31
+          ],
+          "B_cofactors": [
+            1,
+            31
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 491
+        },
+        {
+          "A_cofactors": [
+            1,
+            31
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 557
+        },
+        {
+          "A_cofactors": [
+            1,
+            31
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 587
+        },
+        {
+          "A_cofactors": [
+            1,
+            31
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 641
+        }
+      ],
+      "gap": 12,
+      "kinds": {
+        "flat": 11,
+        "inactive": 1,
+        "separating": 84,
+        "trivial": 11
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 20000,
+      "xor_examples": [
+        {
+          "p": 31,
+          "shared": [
+            41,
+            131,
+            211,
+            271,
+            331,
+            349,
+            439,
+            449,
+            461,
+            491,
+            509,
+            601
+          ]
+        },
+        {
+          "p": 37,
+          "shared": [
+            53,
+            67,
+            73,
+            233,
+            257,
+            263,
+            317,
+            347,
+            367,
+            457,
+            467
+          ]
+        },
+        {
+          "p": 41,
+          "shared": [
+            31,
+            41,
+            101,
+            109,
+            151,
+            181,
+            199,
+            211,
+            239,
+            311,
+            379,
+            419,
+            431
+          ]
+        },
+        {
+          "p": 43,
+          "shared": [
+            83,
+            97,
+            113,
+            137,
+            167,
+            193,
+            223,
+            277,
+            293,
+            337
+          ]
+        },
+        {
+          "p": 47,
+          "shared": [
+            53,
+            137,
+            163,
+            193,
+            263,
+            277,
+            283,
+            313,
+            353,
+            373,
+            383
+          ]
+        },
+        {
+          "p": 53,
+          "shared": [
+            37,
+            47,
+            107,
+            163,
+            167,
+            173,
+            197,
+            223,
+            257,
+            293
+          ]
+        }
+      ],
+      "xor_violations": 78,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 107,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            37,
+            43,
+            53,
+            67,
+            73,
+            79,
+            97,
+            107,
+            109,
+            113,
+            139,
+            157,
+            167
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            43,
+            47,
+            53,
+            67,
+            73,
+            83,
+            101,
+            103,
+            113,
+            127,
+            131,
+            151,
+            157,
+            167,
+            173
+          ],
+          "delta_A": 13,
+          "delta_B": -13,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 13,
+          "n_B": 17,
+          "p": 107
+        },
+        {
+          "A_cofactors": [
+            1,
+            41,
+            43
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            41,
+            47,
+            59
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 331
+        },
+        {
+          "A_cofactors": [
+            37,
+            47
+          ],
+          "B_cofactors": [
+            31,
+            37,
+            41,
+            43
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 337
+        },
+        {
+          "A_cofactors": [
+            43,
+            53
+          ],
+          "B_cofactors": [
+            31,
+            37
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 347
+        },
+        {
+          "A_cofactors": [
+            1,
+            41
+          ],
+          "B_cofactors": [
+            31,
+            43
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 379
+        },
+        {
+          "A_cofactors": [
+            1,
+            41,
+            43,
+            47
+          ],
+          "B_cofactors": [
+            37,
+            43
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 4,
+          "n_B": 2,
+          "p": 383
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            41,
+            43
+          ],
+          "B_cofactors": [
+            1,
+            31
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 4,
+          "n_B": 2,
+          "p": 401
+        },
+        {
+          "A_cofactors": [
+            1
+          ],
+          "B_cofactors": [
+            41
+          ],
+          "delta_A": -1,
+          "delta_B": 1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 431
+        },
+        {
+          "A_cofactors": [],
+          "B_cofactors": [
+            1,
+            37
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 0,
+          "n_B": 2,
+          "p": 467
+        },
+        {
+          "A_cofactors": [
+            31,
+            37
+          ],
+          "B_cofactors": [
+            1,
+            31
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 479
+        },
+        {
+          "A_cofactors": [],
+          "B_cofactors": [
+            37,
+            41
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 0,
+          "n_B": 2,
+          "p": 487
+        },
+        {
+          "A_cofactors": [
+            37
+          ],
+          "B_cofactors": [
+            31
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 499
+        }
+      ],
+      "gap": 18,
+      "kinds": {
+        "flat": 17,
+        "inactive": 2,
+        "separating": 80,
+        "trivial": 8
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 20000,
+      "xor_examples": [
+        {
+          "p": 31,
+          "shared": [
+            59,
+            89,
+            109,
+            149,
+            151,
+            191,
+            269,
+            271,
+            359,
+            401,
+            439,
+            479,
+            509,
+            569,
+            641
+          ]
+        },
+        {
+          "p": 37,
+          "shared": [
+            73,
+            83,
+            97,
+            127,
+            137,
+            157,
+            167,
+            223,
+            293,
+            337,
+            367
+          ]
+        },
+        {
+          "p": 41,
+          "shared": [
+            41,
+            79,
+            211,
+            239,
+            271,
+            331,
+            349,
+            359,
+            421,
+            439,
+            449
+          ]
+        },
+        {
+          "p": 43,
+          "shared": [
+            43,
+            47,
+            97,
+            107,
+            113,
+            127,
+            163,
+            173,
+            233,
+            307,
+            313,
+            317,
+            373,
+            383,
+            463
+          ]
+        },
+        {
+          "p": 47,
+          "shared": [
+            43,
+            67,
+            73,
+            113,
+            167,
+            197,
+            223,
+            227,
+            263,
+            277,
+            307,
+            367
+          ]
+        },
+        {
+          "p": 53,
+          "shared": [
+            67,
+            103,
+            107,
+            173,
+            193,
+            227,
+            283,
+            313,
+            353,
+            367,
+            373
+          ]
+        }
+      ],
+      "xor_violations": 73,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167
+      ],
+      "band_size": 150,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            71,
+            89,
+            137,
+            179,
+            239,
+            251
+          ],
+          "B_cofactors": [
+            1,
+            109,
+            151,
+            163,
+            199,
+            211,
+            223,
+            241
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 8,
+          "p": 181
+        },
+        {
+          "A_cofactors": [
+            53,
+            59,
+            83,
+            137,
+            167,
+            197
+          ],
+          "B_cofactors": [
+            67,
+            127,
+            181,
+            193,
+            211,
+            223
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 6,
+          "p": 223
+        },
+        {
+          "A_cofactors": [
+            83,
+            107,
+            149
+          ],
+          "B_cofactors": [
+            1,
+            103,
+            127,
+            151,
+            157
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 313
+        },
+        {
+          "A_cofactors": [
+            53,
+            59
+          ],
+          "B_cofactors": [
+            61,
+            67,
+            79,
+            109
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 439
+        },
+        {
+          "A_cofactors": [
+            53,
+            107
+          ],
+          "B_cofactors": [
+            73,
+            109
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 457
+        },
+        {
+          "A_cofactors": [
+            73,
+            97
+          ],
+          "B_cofactors": [
+            53,
+            59
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 467
+        },
+        {
+          "A_cofactors": [
+            1,
+            79
+          ],
+          "B_cofactors": [
+            53,
+            89
+          ],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 521
+        },
+        {
+          "A_cofactors": [
+            67
+          ],
+          "B_cofactors": [
+            83
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 557
+        },
+        {
+          "A_cofactors": [
+            1,
+            61
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 641
+        },
+        {
+          "A_cofactors": [
+            53
+          ],
+          "B_cofactors": [
+            1
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 643
+        },
+        {
+          "A_cofactors": [
+            67
+          ],
+          "B_cofactors": [
+            53
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 653
+        },
+        {
+          "A_cofactors": [
+            1,
+            73
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 659
+        }
+      ],
+      "gap": 2,
+      "kinds": {
+        "flat": 19,
+        "inactive": 12,
+        "separating": 97,
+        "trivial": 22
+      },
+      "p1": 53,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 50000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 50
+    },
+    {
+      "band_primes": [
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167
+      ],
+      "band_size": 150,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            53,
+            83,
+            101
+          ],
+          "B_cofactors": [
+            53,
+            73,
+            79
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 491
+        },
+        {
+          "A_cofactors": [
+            1,
+            59,
+            61,
+            89
+          ],
+          "B_cofactors": [
+            59,
+            61,
+            73,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 503
+        },
+        {
+          "A_cofactors": [
+            53,
+            73,
+            89
+          ],
+          "B_cofactors": [
+            1,
+            61,
+            67,
+            79,
+            89
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 547
+        },
+        {
+          "A_cofactors": [
+            59,
+            73,
+            83
+          ],
+          "B_cofactors": [
+            1,
+            61,
+            83
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 569
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            71
+          ],
+          "B_cofactors": [
+            61,
+            67,
+            79
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 587
+        },
+        {
+          "A_cofactors": [
+            1,
+            59,
+            61,
+            67
+          ],
+          "B_cofactors": [
+            1,
+            59,
+            71,
+            73
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 613
+        },
+        {
+          "A_cofactors": [
+            61,
+            67
+          ],
+          "B_cofactors": [
+            59,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 631
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            67,
+            73
+          ],
+          "B_cofactors": [
+            53,
+            59
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 4,
+          "n_B": 2,
+          "p": 641
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            67
+          ],
+          "B_cofactors": [
+            1
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 733
+        },
+        {
+          "A_cofactors": [
+            1,
+            61
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 751
+        },
+        {
+          "A_cofactors": [
+            59
+          ],
+          "B_cofactors": [
+            61
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 773
+        },
+        {
+          "A_cofactors": [
+            1
+          ],
+          "B_cofactors": [
+            53
+          ],
+          "delta_A": -1,
+          "delta_B": 1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 821
+        }
+      ],
+      "gap": 6,
+      "kinds": {
+        "flat": 17,
+        "inactive": 4,
+        "separating": 117,
+        "trivial": 12
+      },
+      "p1": 53,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 50000,
+      "xor_examples": [
+        {
+          "p": 53,
+          "shared": [
+            199,
+            211,
+            251,
+            419,
+            491,
+            571,
+            599,
+            601,
+            769,
+            829
+          ]
+        },
+        {
+          "p": 59,
+          "shared": [
+            83,
+            113,
+            127,
+            223,
+            283,
+            347,
+            503,
+            563,
+            577,
+            613,
+            647,
+            797,
+            827
+          ]
+        },
+        {
+          "p": 61,
+          "shared": [
+            113,
+            127,
+            167,
+            173,
+            233,
+            257,
+            313,
+            337,
+            383,
+            443,
+            503,
+            587,
+            643,
+            653,
+            677,
+            743,
+            757,
+            797
+          ]
+        },
+        {
+          "p": 67,
+          "shared": [
+            1,
+            109,
+            151,
+            199,
+            239,
+            251,
+            389,
+            409,
+            421,
+            461,
+            619,
+            659,
+            661,
+            701
+          ]
+        },
+        {
+          "p": 71,
+          "shared": [
+            107,
+            137,
+            173,
+            193,
+            277,
+            283,
+            367,
+            487,
+            523,
+            577,
+            653
+          ]
+        },
+        {
+          "p": 73,
+          "shared": [
+            1,
+            109,
+            311,
+            379,
+            409,
+            419,
+            421,
+            431,
+            449,
+            461,
+            599,
+            661
+          ]
+        }
+      ],
+      "xor_violations": 110,
+      "z": 50
+    },
+    {
+      "band_primes": [
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167
+      ],
+      "band_size": 150,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            53,
+            83,
+            89,
+            101,
+            113,
+            149,
+            173,
+            191,
+            233,
+            239
+          ],
+          "B_cofactors": [
+            1,
+            67,
+            79,
+            109,
+            139,
+            151,
+            181,
+            199,
+            211,
+            241
+          ],
+          "delta_A": 10,
+          "delta_B": -10,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 10,
+          "n_B": 10,
+          "p": 193
+        },
+        {
+          "A_cofactors": [
+            71,
+            137,
+            167,
+            179
+          ],
+          "B_cofactors": [
+            1,
+            61,
+            103,
+            109,
+            151,
+            163
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 6,
+          "p": 277
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            67,
+            103
+          ],
+          "B_cofactors": [
+            83,
+            107
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 2,
+          "p": 449
+        },
+        {
+          "A_cofactors": [
+            59,
+            101
+          ],
+          "B_cofactors": [
+            1,
+            73,
+            79,
+            103
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 457
+        },
+        {
+          "A_cofactors": [
+            67,
+            79
+          ],
+          "B_cofactors": [
+            71,
+            83
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 491
+        },
+        {
+          "A_cofactors": [
+            1,
+            73,
+            79
+          ],
+          "B_cofactors": [
+            59
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 563
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            79
+          ],
+          "B_cofactors": [
+            71
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 593
+        },
+        {
+          "A_cofactors": [
+            61
+          ],
+          "B_cofactors": [
+            71
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 653
+        },
+        {
+          "A_cofactors": [
+            61,
+            73
+          ],
+          "B_cofactors": [
+            59,
+            71
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 683
+        },
+        {
+          "A_cofactors": [
+            53
+          ],
+          "B_cofactors": [
+            1
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 691
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            67
+          ],
+          "B_cofactors": [
+            59
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 719
+        },
+        {
+          "A_cofactors": [
+            53
+          ],
+          "B_cofactors": [
+            67
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 739
+        }
+      ],
+      "gap": 14,
+      "kinds": {
+        "flat": 14,
+        "inactive": 9,
+        "separating": 105,
+        "trivial": 22
+      },
+      "p1": 53,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 50000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 50
+    },
+    {
+      "band_primes": [
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197,
+        199,
+        211,
+        223,
+        227,
+        229,
+        233
+      ],
+      "band_size": 429,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            37,
+            103,
+            127,
+            139,
+            157,
+            163
+          ],
+          "B_cofactors": [
+            41,
+            47,
+            53,
+            71,
+            83,
+            107,
+            113,
+            131,
+            167,
+            173
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 10,
+          "p": 563
+        },
+        {
+          "A_cofactors": [
+            1,
+            43,
+            61,
+            73,
+            79,
+            163
+          ],
+          "B_cofactors": [
+            41,
+            59,
+            89,
+            101,
+            137,
+            167
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 6,
+          "p": 569
+        },
+        {
+          "A_cofactors": [
+            1,
+            43,
+            61,
+            79,
+            109,
+            139,
+            163
+          ],
+          "B_cofactors": [
+            47,
+            59,
+            89,
+            101,
+            107,
+            131,
+            149
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 7,
+          "p": 599
+        },
+        {
+          "A_cofactors": [
+            53,
+            71,
+            89,
+            131
+          ],
+          "B_cofactors": [
+            31,
+            61,
+            67,
+            79,
+            97,
+            109
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 6,
+          "p": 709
+        },
+        {
+          "A_cofactors": [
+            47,
+            53,
+            59,
+            89,
+            107
+          ],
+          "B_cofactors": [
+            31,
+            37,
+            43,
+            61,
+            67,
+            73,
+            127
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 5,
+          "n_B": 7,
+          "p": 733
+        },
+        {
+          "A_cofactors": [
+            47,
+            59,
+            71
+          ],
+          "B_cofactors": [
+            1,
+            43,
+            73,
+            79,
+            109
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 811
+        },
+        {
+          "A_cofactors": [
+            43,
+            103,
+            109
+          ],
+          "B_cofactors": [
+            59,
+            71,
+            101
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 839
+        },
+        {
+          "A_cofactors": [
+            41,
+            47,
+            53,
+            71,
+            83
+          ],
+          "B_cofactors": [
+            37,
+            43,
+            73,
+            79,
+            97
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 5,
+          "n_B": 5,
+          "p": 937
+        },
+        {
+          "A_cofactors": [
+            53,
+            59,
+            71,
+            83
+          ],
+          "B_cofactors": [
+            31,
+            61,
+            67,
+            97
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 1009
+        },
+        {
+          "A_cofactors": [
+            1
+          ],
+          "B_cofactors": [
+            41,
+            47,
+            59
+          ],
+          "delta_A": -1,
+          "delta_B": 1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 3,
+          "p": 1019
+        },
+        {
+          "A_cofactors": [
+            41,
+            47,
+            59,
+            71
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            73,
+            79
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 1021
+        },
+        {
+          "A_cofactors": [
+            59,
+            83
+          ],
+          "B_cofactors": [
+            1,
+            43
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 1093
+        }
+      ],
+      "gap": 2,
+      "kinds": {
+        "flat": 59,
+        "inactive": 39,
+        "separating": 280,
+        "trivial": 51
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 100000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197,
+        199,
+        211,
+        223,
+        227,
+        229,
+        233
+      ],
+      "band_size": 429,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            31,
+            37,
+            61,
+            97,
+            127,
+            163
+          ],
+          "B_cofactors": [
+            83,
+            89,
+            107,
+            137,
+            167
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 5,
+          "p": 593
+        },
+        {
+          "A_cofactors": [
+            41,
+            53,
+            71,
+            83,
+            107,
+            137
+          ],
+          "B_cofactors": [
+            73,
+            97,
+            103,
+            109,
+            139,
+            157
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 6,
+          "p": 613
+        },
+        {
+          "A_cofactors": [
+            31,
+            37,
+            79
+          ],
+          "B_cofactors": [
+            41,
+            53,
+            83,
+            89,
+            101
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 809
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            79
+          ],
+          "B_cofactors": [
+            47,
+            59,
+            71
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 1031
+        },
+        {
+          "A_cofactors": [
+            71
+          ],
+          "B_cofactors": [
+            43,
+            67,
+            73
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 3,
+          "p": 1033
+        },
+        {
+          "A_cofactors": [
+            1,
+            31,
+            43,
+            73
+          ],
+          "B_cofactors": [
+            47,
+            59,
+            71,
+            89
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 1061
+        },
+        {
+          "A_cofactors": [
+            41,
+            47,
+            83
+          ],
+          "B_cofactors": [
+            37,
+            73,
+            79
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 1063
+        },
+        {
+          "A_cofactors": [
+            41,
+            83
+          ],
+          "B_cofactors": [
+            37,
+            43,
+            73,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 1123
+        },
+        {
+          "A_cofactors": [
+            47,
+            83
+          ],
+          "B_cofactors": [
+            67,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 1153
+        },
+        {
+          "A_cofactors": [
+            41,
+            53
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            37,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 1171
+        },
+        {
+          "A_cofactors": [
+            41
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            37
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 3,
+          "p": 1291
+        },
+        {
+          "A_cofactors": [
+            61
+          ],
+          "B_cofactors": [
+            71
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 1301
+        }
+      ],
+      "gap": 8,
+      "kinds": {
+        "flat": 75,
+        "inactive": 34,
+        "separating": 265,
+        "trivial": 55
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 100000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197,
+        199,
+        211,
+        223,
+        227,
+        229,
+        233
+      ],
+      "band_size": 429,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            41,
+            59,
+            71,
+            83,
+            89,
+            101
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            37,
+            43,
+            73,
+            79,
+            97,
+            109,
+            127,
+            139
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 10,
+          "p": 653
+        },
+        {
+          "A_cofactors": [
+            67,
+            73,
+            79,
+            97,
+            103
+          ],
+          "B_cofactors": [
+            53,
+            59,
+            89,
+            101,
+            107,
+            113,
+            131
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 5,
+          "n_B": 7,
+          "p": 739
+        },
+        {
+          "A_cofactors": [
+            37,
+            43,
+            61,
+            127
+          ],
+          "B_cofactors": [
+            47,
+            53,
+            89,
+            107,
+            113,
+            131
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 6,
+          "p": 757
+        },
+        {
+          "A_cofactors": [
+            41,
+            71,
+            83,
+            101,
+            107
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            43,
+            61,
+            67,
+            73,
+            103
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 5,
+          "n_B": 7,
+          "p": 929
+        },
+        {
+          "A_cofactors": [
+            47,
+            59,
+            83
+          ],
+          "B_cofactors": [
+            1,
+            37,
+            43,
+            73,
+            79
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 1019
+        },
+        {
+          "A_cofactors": [
+            1,
+            37,
+            43,
+            61,
+            67,
+            73,
+            79
+          ],
+          "B_cofactors": [
+            41,
+            47,
+            53,
+            59,
+            89
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 5,
+          "p": 1039
+        },
+        {
+          "A_cofactors": [
+            1,
+            37,
+            61,
+            73
+          ],
+          "B_cofactors": [
+            41,
+            71,
+            83,
+            89
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 1051
+        },
+        {
+          "A_cofactors": [
+            41,
+            53,
+            71,
+            83
+          ],
+          "B_cofactors": [
+            1,
+            31,
+            43,
+            73
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 1097
+        },
+        {
+          "A_cofactors": [
+            41,
+            71
+          ],
+          "B_cofactors": [
+            1,
+            43,
+            61,
+            79
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 1163
+        },
+        {
+          "A_cofactors": [
+            53,
+            59
+          ],
+          "B_cofactors": [
+            1,
+            43,
+            61,
+            67
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 1181
+        },
+        {
+          "A_cofactors": [
+            1,
+            61,
+            67
+          ],
+          "B_cofactors": [
+            53,
+            59,
+            71
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 1213
+        },
+        {
+          "A_cofactors": [
+            37,
+            43,
+            67
+          ],
+          "B_cofactors": [
+            41,
+            47,
+            53,
+            59,
+            71
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 1237
+        }
+      ],
+      "gap": 10,
+      "kinds": {
+        "flat": 73,
+        "inactive": 17,
+        "separating": 286,
+        "trivial": 53
+      },
+      "p1": 31,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 100000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197,
+        199,
+        211,
+        223,
+        227
+      ],
+      "band_size": 274,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            109,
+            151,
+            163,
+            193,
+            229,
+            331,
+            349,
+            421,
+            433,
+            439,
+            463,
+            499
+          ],
+          "B_cofactors": [
+            107,
+            131,
+            191,
+            197,
+            227,
+            251,
+            257,
+            269,
+            311,
+            317,
+            419,
+            449,
+            461,
+            491
+          ],
+          "delta_A": 12,
+          "delta_B": -12,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 12,
+          "n_B": 14,
+          "p": 389
+        },
+        {
+          "A_cofactors": [
+            163,
+            181,
+            193,
+            277,
+            283,
+            307,
+            313,
+            331,
+            397
+          ],
+          "B_cofactors": [
+            113,
+            137,
+            173,
+            179,
+            197,
+            239,
+            257,
+            263,
+            269,
+            347,
+            383
+          ],
+          "delta_A": 9,
+          "delta_B": -9,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 9,
+          "n_B": 11,
+          "p": 467
+        },
+        {
+          "A_cofactors": [
+            1,
+            163,
+            193,
+            199,
+            229,
+            241,
+            313,
+            331
+          ],
+          "B_cofactors": [
+            101,
+            137,
+            167,
+            191,
+            257,
+            269,
+            317,
+            347
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 8,
+          "n_B": 8,
+          "p": 569
+        },
+        {
+          "A_cofactors": [
+            1,
+            151,
+            193,
+            211,
+            223,
+            283,
+            307
+          ],
+          "B_cofactors": [
+            137,
+            173,
+            179,
+            197,
+            227,
+            239,
+            257,
+            263,
+            293
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 9,
+          "p": 617
+        },
+        {
+          "A_cofactors": [
+            1,
+            151,
+            181,
+            193,
+            199,
+            223
+          ],
+          "B_cofactors": [
+            131,
+            137,
+            167,
+            179,
+            197,
+            257,
+            269,
+            281
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 8,
+          "p": 659
+        },
+        {
+          "A_cofactors": [
+            131,
+            179,
+            263,
+            281
+          ],
+          "B_cofactors": [
+            109,
+            151,
+            181,
+            229
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 709
+        },
+        {
+          "A_cofactors": [
+            103,
+            163,
+            223
+          ],
+          "B_cofactors": [
+            107,
+            149,
+            173,
+            179,
+            197
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 887
+        },
+        {
+          "A_cofactors": [
+            109,
+            139,
+            151,
+            163,
+            181
+          ],
+          "B_cofactors": [
+            101,
+            107,
+            131,
+            137,
+            179
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 5,
+          "n_B": 5,
+          "p": 929
+        },
+        {
+          "A_cofactors": [
+            157,
+            199,
+            211
+          ],
+          "B_cofactors": [
+            113,
+            131,
+            149,
+            173,
+            179
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 941
+        },
+        {
+          "A_cofactors": [
+            107
+          ],
+          "B_cofactors": [
+            103,
+            109,
+            127,
+            139,
+            157,
+            193,
+            199
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 7,
+          "p": 967
+        },
+        {
+          "A_cofactors": [
+            131,
+            149,
+            167,
+            197
+          ],
+          "B_cofactors": [
+            103,
+            163,
+            181,
+            199
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 991
+        },
+        {
+          "A_cofactors": [
+            1,
+            103,
+            109
+          ],
+          "B_cofactors": [
+            107,
+            137,
+            179
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 1049
+        }
+      ],
+      "gap": 2,
+      "kinds": {
+        "flat": 37,
+        "inactive": 6,
+        "separating": 209,
+        "trivial": 22
+      },
+      "p1": 101,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 200000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 100
+    },
+    {
+      "band_primes": [
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197,
+        199,
+        211,
+        223,
+        227
+      ],
+      "band_size": 274,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            101,
+            137,
+            167,
+            251
+          ],
+          "B_cofactors": [
+            109,
+            127,
+            163,
+            193
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 719
+        },
+        {
+          "A_cofactors": [
+            139,
+            181,
+            241
+          ],
+          "B_cofactors": [
+            131,
+            149,
+            179
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 787
+        },
+        {
+          "A_cofactors": [
+            151,
+            163,
+            181,
+            193,
+            223
+          ],
+          "B_cofactors": [
+            113,
+            137,
+            149,
+            173,
+            179,
+            197,
+            227,
+            233,
+            239
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 5,
+          "n_B": 9,
+          "p": 829
+        },
+        {
+          "A_cofactors": [
+            1,
+            127,
+            157,
+            193,
+            211,
+            223
+          ],
+          "B_cofactors": [
+            107,
+            137,
+            149,
+            179,
+            197,
+            227
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 6,
+          "p": 859
+        },
+        {
+          "A_cofactors": [
+            149,
+            173,
+            197
+          ],
+          "B_cofactors": [
+            1,
+            151,
+            181,
+            193,
+            223
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 881
+        },
+        {
+          "A_cofactors": [
+            113,
+            137,
+            173
+          ],
+          "B_cofactors": [
+            1,
+            127,
+            151,
+            157,
+            163
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 971
+        },
+        {
+          "A_cofactors": [
+            1,
+            127,
+            181
+          ],
+          "B_cofactors": [
+            101,
+            113,
+            179
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 1087
+        },
+        {
+          "A_cofactors": [
+            109,
+            127
+          ],
+          "B_cofactors": [
+            131,
+            149
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 1117
+        },
+        {
+          "A_cofactors": [
+            113,
+            167
+          ],
+          "B_cofactors": [
+            151,
+            163
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 1181
+        },
+        {
+          "A_cofactors": [
+            101,
+            107,
+            131
+          ],
+          "B_cofactors": [
+            103,
+            139,
+            157
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 1229
+        },
+        {
+          "A_cofactors": [
+            1,
+            103,
+            109
+          ],
+          "B_cofactors": [
+            131
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 1303
+        },
+        {
+          "A_cofactors": [
+            127
+          ],
+          "B_cofactors": [
+            107
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 1399
+        }
+      ],
+      "gap": 4,
+      "kinds": {
+        "flat": 26,
+        "inactive": 12,
+        "separating": 214,
+        "trivial": 22
+      },
+      "p1": 101,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 200000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 100
+    },
+    {
+      "band_primes": [
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197,
+        199,
+        211,
+        223,
+        227
+      ],
+      "band_size": 274,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            109,
+            113,
+            149,
+            173,
+            223,
+            229
+          ],
+          "B_cofactors": [
+            1,
+            101,
+            103,
+            157,
+            173,
+            181,
+            191,
+            197,
+            211,
+            223
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 6,
+          "n_B": 10,
+          "p": 859
+        },
+        {
+          "A_cofactors": [
+            109,
+            149
+          ],
+          "B_cofactors": [
+            1,
+            101,
+            127,
+            131,
+            139,
+            149
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 6,
+          "p": 1307
+        },
+        {
+          "A_cofactors": [
+            1,
+            103,
+            107
+          ],
+          "B_cofactors": [
+            103
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 1,
+          "p": 1321
+        },
+        {
+          "A_cofactors": [
+            101,
+            131
+          ],
+          "B_cofactors": [
+            1,
+            127,
+            137,
+            139
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 1327
+        },
+        {
+          "A_cofactors": [
+            107,
+            109,
+            127,
+            137
+          ],
+          "B_cofactors": [
+            1,
+            101,
+            131,
+            137
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 1459
+        },
+        {
+          "A_cofactors": [
+            1,
+            101,
+            113
+          ],
+          "B_cofactors": [
+            1,
+            101,
+            127
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 3,
+          "n_B": 3,
+          "p": 1487
+        },
+        {
+          "A_cofactors": [
+            103,
+            107
+          ],
+          "B_cofactors": [
+            1,
+            103,
+            113,
+            127
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 1549
+        },
+        {
+          "A_cofactors": [
+            1,
+            109
+          ],
+          "B_cofactors": [],
+          "delta_A": 0,
+          "delta_B": 0,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 0,
+          "p": 1553
+        },
+        {
+          "A_cofactors": [
+            103,
+            109
+          ],
+          "B_cofactors": [
+            1,
+            103,
+            107,
+            113
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 4,
+          "p": 1559
+        },
+        {
+          "A_cofactors": [
+            113
+          ],
+          "B_cofactors": [
+            101
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 1579
+        },
+        {
+          "A_cofactors": [
+            101
+          ],
+          "B_cofactors": [
+            109
+          ],
+          "delta_A": 1,
+          "delta_B": -1,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 1,
+          "n_B": 1,
+          "p": 1697
+        },
+        {
+          "A_cofactors": [
+            103,
+            113
+          ],
+          "B_cofactors": [
+            1,
+            113
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 2,
+          "n_B": 2,
+          "p": 1759
+        }
+      ],
+      "gap": 6,
+      "kinds": {
+        "flat": 17,
+        "inactive": 3,
+        "separating": 249,
+        "trivial": 5
+      },
+      "p1": 101,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 200000,
+      "xor_examples": [
+        {
+          "p": 101,
+          "shared": [
+            137,
+            263,
+            293,
+            367,
+            463,
+            577,
+            617,
+            643,
+            673,
+            727,
+            787,
+            953,
+            983,
+            1033,
+            1187,
+            1277,
+            1487,
+            1567,
+            1613,
+            1637,
+            1693,
+            1733,
+            1777,
+            1877,
+            1907,
+            1973
+          ]
+        },
+        {
+          "p": 103,
+          "shared": [
+            131,
+            211,
+            229,
+            239,
+            349,
+            569,
+            751,
+            769,
+            811,
+            911,
+            919,
+            1091,
+            1171,
+            1279,
+            1321,
+            1409,
+            1471,
+            1531,
+            1549,
+            1559,
+            1699,
+            1721,
+            1741,
+            1861,
+            1871
+          ]
+        },
+        {
+          "p": 107,
+          "shared": [
+            1,
+            139,
+            191,
+            359,
+            491,
+            631,
+            701,
+            811,
+            839,
+            881,
+            929,
+            1031,
+            1049,
+            1171,
+            1231,
+            1279,
+            1381,
+            1429,
+            1451,
+            1489,
+            1609,
+            1699,
+            1741,
+            1801
+          ]
+        },
+        {
+          "p": 109,
+          "shared": [
+            283,
+            307,
+            487,
+            547,
+            617,
+            647,
+            673,
+            683,
+            757,
+            773,
+            857,
+            883,
+            977,
+            1063,
+            1093,
+            1123,
+            1163,
+            1277,
+            1583,
+            1597,
+            1613,
+            1637
+          ]
+        },
+        {
+          "p": 113,
+          "shared": [
+            149,
+            191,
+            269,
+            331,
+            389,
+            401,
+            439,
+            479,
+            569,
+            571,
+            661,
+            719,
+            751,
+            809,
+            821,
+            929,
+            971,
+            1151,
+            1171,
+            1319,
+            1489,
+            1601,
+            1741,
+            1759
+          ]
+        },
+        {
+          "p": 127,
+          "shared": [
+            179,
+            359,
+            409,
+            521,
+            751,
+            829,
+            919,
+            929,
+            971,
+            1019,
+            1039,
+            1061,
+            1171,
+            1361,
+            1381,
+            1439,
+            1531
+          ]
+        }
+      ],
+      "xor_violations": 223,
+      "z": 100
+    },
+    {
+      "band_primes": [
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197,
+        199,
+        211,
+        223,
+        227
+      ],
+      "band_size": 274,
+      "closed_mismatches": 0,
+      "coverage": null,
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            103,
+            127,
+            163,
+            181,
+            241,
+            331,
+            433,
+            457,
+            463
+          ],
+          "B_cofactors": [
+            107,
+            113,
+            137,
+            149,
+            167,
+            227,
+            239,
+            263,
+            293,
+            347,
+            353,
+            443,
+            479
+          ],
+          "delta_A": 9,
+          "delta_B": -9,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 9,
+          "n_B": 13,
+          "p": 389
+        },
+        {
+          "A_cofactors": [
+            109,
+            139,
+            151,
+            163,
+            193,
+            211,
+            229,
+            271,
+            349,
+            373
+          ],
+          "B_cofactors": [
+            101,
+            137,
+            149,
+            167,
+            179,
+            191,
+            227,
+            269,
+            311,
+            317,
+            347,
+            359
+          ],
+          "delta_A": 10,
+          "delta_B": -10,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 10,
+          "n_B": 12,
+          "p": 503
+        },
+        {
+          "A_cofactors": [
+            1,
+            157,
+            163,
+            223,
+            271,
+            283,
+            307
+          ],
+          "B_cofactors": [
+            107,
+            149,
+            167,
+            173,
+            197,
+            257,
+            263,
+            293,
+            317
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 9,
+          "p": 599
+        },
+        {
+          "A_cofactors": [
+            107,
+            131,
+            167,
+            227,
+            311,
+            317
+          ],
+          "B_cofactors": [
+            1,
+            103,
+            151,
+            163,
+            199,
+            223,
+            241,
+            313
+          ],
+          "delta_A": 6,
+          "delta_B": -6,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 8,
+          "p": 607
+        },
+        {
+          "A_cofactors": [
+            1,
+            103,
+            151,
+            181,
+            193,
+            271,
+            277
+          ],
+          "B_cofactors": [
+            113,
+            167,
+            197,
+            227,
+            233,
+            269,
+            293
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 7,
+          "p": 659
+        },
+        {
+          "A_cofactors": [
+            1,
+            127,
+            139,
+            151,
+            157,
+            229,
+            241
+          ],
+          "B_cofactors": [
+            101,
+            113,
+            173,
+            179,
+            191,
+            251,
+            263,
+            269,
+            293
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 7,
+          "n_B": 9,
+          "p": 677
+        },
+        {
+          "A_cofactors": [
+            1,
+            139,
+            181,
+            199,
+            229,
+            241
+          ],
+          "B_cofactors": [
+            131,
+            149,
+            173,
+            191
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 4,
+          "p": 797
+        },
+        {
+          "A_cofactors": [
+            1,
+            181,
+            193,
+            199
+          ],
+          "B_cofactors": [
+            107,
+            137,
+            191,
+            197
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 953
+        },
+        {
+          "A_cofactors": [
+            1,
+            151,
+            157,
+            199
+          ],
+          "B_cofactors": [
+            101,
+            113,
+            131,
+            173
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 4,
+          "p": 977
+        },
+        {
+          "A_cofactors": [
+            113,
+            137,
+            149,
+            167,
+            197
+          ],
+          "B_cofactors": [
+            1,
+            103,
+            151,
+            181,
+            193
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 5,
+          "n_B": 5,
+          "p": 991
+        },
+        {
+          "A_cofactors": [
+            107,
+            131,
+            137,
+            191
+          ],
+          "B_cofactors": [
+            1,
+            103,
+            109,
+            139,
+            151,
+            193
+          ],
+          "delta_A": 4,
+          "delta_B": -4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_B": 6,
+          "p": 997
+        },
+        {
+          "A_cofactors": [
+            103,
+            109,
+            163
+          ],
+          "B_cofactors": [
+            101,
+            107,
+            131,
+            137,
+            191
+          ],
+          "delta_A": 3,
+          "delta_B": -3,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 3,
+          "n_B": 5,
+          "p": 1013
+        }
+      ],
+      "gap": 14,
+      "kinds": {
+        "flat": 40,
+        "inactive": 7,
+        "separating": 213,
+        "trivial": 14
+      },
+      "p1": 101,
+      "v1_mismatches": 0,
+      "v4_violations": 0,
+      "x": 200000,
+      "xor_examples": [],
+      "xor_violations": 0,
+      "z": 100
+    }
+  ],
+  "coverage_scan": [
+    {
+      "band_size": 107,
+      "coverage": {
+        "band_flat": 12,
+        "closed_form_coverage": 1.0,
+        "dense_flat": 0,
+        "dense_flat_primes": [],
+        "tail_flat": 0,
+        "tail_flat_primes": [],
+        "total_flat_measured": 12
+      },
+      "gap": 2,
+      "kinds": {
+        "flat": 12,
+        "inactive": 8,
+        "separating": 66,
+        "trivial": 21
+      },
+      "x": 20000,
+      "z": 30
+    },
+    {
+      "band_size": 107,
+      "coverage": {
+        "band_flat": 23,
+        "closed_form_coverage": 1.0,
+        "dense_flat": 0,
+        "dense_flat_primes": [],
+        "tail_flat": 0,
+        "tail_flat_primes": [],
+        "total_flat_measured": 23
+      },
+      "gap": 4,
+      "kinds": {
+        "flat": 23,
+        "inactive": 12,
+        "separating": 60,
+        "trivial": 12
+      },
+      "x": 20000,
+      "z": 30
+    },
+    {
+      "band_size": 107,
+      "coverage": {
+        "band_flat": 17,
+        "closed_form_coverage": 0.1588785046728972,
+        "dense_flat": 0,
+        "dense_flat_primes": [],
+        "tail_flat": 90,
+        "tail_flat_primes": [
+          1277,
+          2083,
+          2207,
+          2543,
+          2707,
+          2753,
+          2917,
+          3323,
+          3727,
+          4093,
+          4177,
+          4253
+        ],
+        "total_flat_measured": 107
+      },
+      "gap": 6,
+      "kinds": {
+        "flat": 17,
+        "inactive": 2,
+        "separating": 80,
+        "trivial": 8
+      },
+      "x": 20000,
+      "z": 30
+    },
+    {
+      "band_size": 1349,
+      "coverage": {
+        "band_flat": 209,
+        "closed_form_coverage": 1.0,
+        "dense_flat": 0,
+        "dense_flat_primes": [],
+        "tail_flat": 0,
+        "tail_flat_primes": [],
+        "total_flat_measured": 209
+      },
+      "gap": 2,
+      "kinds": {
+        "flat": 209,
+        "inactive": 152,
+        "separating": 616,
+        "trivial": 372
+      },
+      "x": 100000,
+      "z": 7
+    },
+    {
+      "band_size": 4126,
+      "coverage": {
+        "band_flat": 714,
+        "closed_form_coverage": 0.9635627530364372,
+        "dense_flat": 27,
+        "dense_flat_primes": [
+          743,
+          983,
+          1511,
+          1597,
+          1949,
+          1979,
+          2087,
+          3299,
+          3671,
+          4211,
+          4231,
+          4721
+        ],
+        "tail_flat": 0,
+        "tail_flat_primes": [],
+        "total_flat_measured": 741
+      },
+      "gap": 2,
+      "kinds": {
+        "flat": 714,
+        "inactive": 0,
+        "separating": 2482,
+        "trivial": 930
+      },
+      "x": 200000,
+      "z": 3
+    }
+  ],
+  "hand_computed_cases": [
+    {
+      "case": {
+        "gap": 2,
+        "p": 101,
+        "x": 20000,
+        "z": 30
+      },
+      "expected": {
+        "A_cofactors": [
+          1,
+          37,
+          61,
+          97,
+          127,
+          157,
+          181
+        ],
+        "B_cofactors": [
+          41,
+          53,
+          71,
+          113,
+          131,
+          149,
+          173,
+          179,
+          191
+        ],
+        "I_A": 1,
+        "delta_A": 5,
+        "delta_B": -5,
+        "kind": "flat",
+        "m": 198,
+        "mod3_case": "p-g=0 (mod 3)",
+        "n_A": 7,
+        "n_B": 9,
+        "p1": 31
+      },
+      "matches": true,
+      "note": "3 divides p-g = 99 but not p+g = 103, so the class-A cofactor a = 1 survives and Delta_A = n_A - 2 = 5; this refutes the unconditional claim V5a",
+      "observed": {
+        "A_cofactors": [
+          1,
+          37,
+          61,
+          97,
+          127,
+          157,
+          181
+        ],
+        "B_cofactors": [
+          41,
+          53,
+          71,
+          113,
+          131,
+          149,
+          173,
+          179,
+          191
+        ],
+        "I_A": 1,
+        "delta_A": 5,
+        "delta_B": -5,
+        "kind": "flat",
+        "m": 198,
+        "mod3_case": "p-g=0 (mod 3)",
+        "n_A": 7,
+        "n_B": 9,
+        "p1": 31
+      }
+    },
+    {
+      "case": {
+        "gap": 4,
+        "p": 97,
+        "x": 20000,
+        "z": 30
+      },
+      "expected": {
+        "A_cofactors": [
+          1,
+          31,
+          37,
+          61,
+          97,
+          127,
+          139,
+          157,
+          199
+        ],
+        "B_cofactors": [
+          71,
+          89,
+          113,
+          131,
+          149,
+          179,
+          191
+        ],
+        "I_A": 1,
+        "delta_A": 7,
+        "delta_B": -7,
+        "kind": "flat",
+        "m": 206,
+        "mod3_case": "p-g=0 (mod 3)",
+        "n_A": 9,
+        "n_B": 7,
+        "p1": 31
+      },
+      "matches": true,
+      "note": "second hand-checked band modulus, gap = 4",
+      "observed": {
+        "A_cofactors": [
+          1,
+          31,
+          37,
+          61,
+          97,
+          127,
+          139,
+          157,
+          199
+        ],
+        "B_cofactors": [
+          71,
+          89,
+          113,
+          131,
+          149,
+          179,
+          191
+        ],
+        "I_A": 1,
+        "delta_A": 7,
+        "delta_B": -7,
+        "kind": "flat",
+        "m": 206,
+        "mod3_case": "p-g=0 (mod 3)",
+        "n_A": 9,
+        "n_B": 7,
+        "p1": 31
+      }
+    },
+    {
+      "case": {
+        "gap": 2,
+        "p": 31,
+        "x": 20000,
+        "z": 30
+      },
+      "expected": {
+        "A_cofactors": [
+          47,
+          59,
+          71,
+          107,
+          149,
+          167,
+          191,
+          197,
+          227,
+          239,
+          251,
+          281,
+          311,
+          317,
+          359,
+          401,
+          449,
+          461,
+          467,
+          479,
+          509,
+          587
+        ],
+        "B_cofactors": [
+          61,
+          79,
+          103,
+          139,
+          151,
+          163,
+          181,
+          193,
+          223,
+          229,
+          271,
+          313,
+          331,
+          421,
+          433,
+          463,
+          499,
+          541,
+          613,
+          631
+        ],
+        "I_A": 0,
+        "delta_A": 22,
+        "delta_B": -6,
+        "kind": "separating",
+        "m": 645,
+        "mod3_case": "p+g=0 (mod 3)",
+        "n_A": 22,
+        "n_B": 20,
+        "p1": 31
+      },
+      "matches": true,
+      "note": "3 divides p+g = 33, so the class-A cofactor a = 1 is excluded and Delta_A = n_A = 22 (the V4 case)",
+      "observed": {
+        "A_cofactors": [
+          47,
+          59,
+          71,
+          107,
+          149,
+          167,
+          191,
+          197,
+          227,
+          239,
+          251,
+          281,
+          311,
+          317,
+          359,
+          401,
+          449,
+          461,
+          467,
+          479,
+          509,
+          587
+        ],
+        "B_cofactors": [
+          61,
+          79,
+          103,
+          139,
+          151,
+          163,
+          181,
+          193,
+          223,
+          229,
+          271,
+          313,
+          331,
+          421,
+          433,
+          463,
+          499,
+          541,
+          613,
+          631
+        ],
+        "I_A": 0,
+        "delta_A": 22,
+        "delta_B": -6,
+        "kind": "separating",
+        "m": 645,
+        "mod3_case": "p+g=0 (mod 3)",
+        "n_A": 22,
+        "n_B": 20,
+        "p1": 31
+      }
+    },
+    {
+      "case": {
+        "gap": 2,
+        "p": 197,
+        "x": 20000,
+        "z": 30
+      },
+      "expected": {
+        "A_cofactors": [
+          1,
+          31,
+          43,
+          67
+        ],
+        "B_cofactors": [
+          47,
+          59,
+          83,
+          89
+        ],
+        "I_A": 1,
+        "delta_A": 2,
+        "delta_B": -2,
+        "kind": "flat",
+        "m": 101,
+        "mod3_case": "p-g=0 (mod 3)",
+        "n_A": 4,
+        "n_B": 4,
+        "p1": 31
+      },
+      "matches": true,
+      "note": "smallest-cofactor band modulus (m = 101 < p1^2 = 961)",
+      "observed": {
+        "A_cofactors": [
+          1,
+          31,
+          43,
+          67
+        ],
+        "B_cofactors": [
+          47,
+          59,
+          83,
+          89
+        ],
+        "I_A": 1,
+        "delta_A": 2,
+        "delta_B": -2,
+        "kind": "flat",
+        "m": 101,
+        "mod3_case": "p-g=0 (mod 3)",
+        "n_A": 4,
+        "n_B": 4,
+        "p1": 31
+      }
+    }
+  ],
+  "meta": {
+    "elapsed_s": 2.367,
+    "generated_at": "2026-12-23T01:25:11.041783+00:00",
+    "mode": "single process, sequential",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "production_line": "V (sub-sparse band closed-form structure)",
+    "python": "3.13.13",
+    "sources": {
+      "V1": "own proof (the smallest composite z-rough number is p1^2, so inside the band every z-rough cofactor is 1 or a prime)",
+      "V2": "own proof (the cofactor spectrum locks Omega(a) to {0,1}; class A contributes an odd cofactor 1 at most once, class B contributes (-1)^Omega(p*a-g))",
+      "V3": "own proof (for 3 not dividing g the residues of p*q+g and p*q-g modulo 3 exclude opposite cofactors, so the two branches cannot share a q)",
+      "V4": "own proof (exactly one of p-g, p+g is divisible by 3 when 3 not | g; which one decides which branch loses the cofactor a = 1)",
+      "V5a": "FALSIFIED by measurement (x=20000, z=30, gap=2, p=101: Delta_A = 5 but n_A = 7)",
+      "V5b": "FALSIFIED by measurement (298 band moduli with 3 not dividing g are flat)",
+      "V6": "own measurement of the closed-form coverage; the dense region is OPEN (flat moduli exist there for z = 3), no proof is claimed",
+      "expectations": "the hand-computed cases are literal constants in the source, obtained by hand (trial division); the brute-force side recomputes the survivors and the Omega parity through a different code path (global labelling + branch split) and is compared element-wise with the closed form"
+    }
+  },
+  "scope": "the V line is a closed-form structure for one region of the modulus range; it is not a new sifting principle, not progress on the twin prime conjecture, and it does not remove the parity barrier",
+  "v1_literal_anchor": {
+    "expected": {
+      "M": 100,
+      "note": "961 = 31^2 is the smallest composite number without a prime factor <= 30; this is exactly the reason the band stops at p1^2",
+      "p1": 31,
+      "smallest_composite_z_rough": 961,
+      "z": 30,
+      "z_rough_up_to_100": [
+        1,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97
+      ]
+    },
+    "matches": true,
+    "observed_spectrum": [
+      1,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97
+    ]
+  }
+}

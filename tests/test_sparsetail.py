@@ -355,3 +355,66 @@ def test_guard_on_p_dividing_gap_does_not_fire_for_a_coprime_prime():
     assert v["kind"] == "separating"
     assert v["n_total"] == 2
     assert v["omega_p_minus_g"] == 1
+
+
+# ---------------------------------------------------------------------------
+# the three gaps of the U line that were left open in round 37
+# ---------------------------------------------------------------------------
+
+def test_gap_overlapping_modulus_inside_the_tail_is_refused():
+    """A modulus that both lies in the tail and divides the gap.
+
+    ``p = 5``, ``gap = 10``, ``z = 3``: ``floor((x+gap)/p) = 3 <= z``, so
+    the modulus really is a tail modulus; but ``p | gap`` makes the two
+    branches overlap, and the S-line convention is to issue no verdict at
+    all in that case.  The plain oracle excludes such moduli from the
+    tail by definition.
+    """
+    x, z, gap, p = 5, 3, 10, 5
+    assert p > z
+    assert (x + gap) // p <= z              # p is a tail modulus
+    assert gap % p == 0                     # ... and it divides the gap
+    assert p not in _tail_plain(x, z, gap)  # excluded by the definition
+    with pytest.raises(ValueError) as exc:
+        sparsetail.sparse_tail_verdict(p, x, z, gap)
+    assert "divides gap" in str(exc.value)
+
+
+def test_gap18_four_way_classification_matches_the_plain_oracle():
+    """The four-way split at gap = 18 (3 | gap), against the plain oracle.
+
+    gap = 18 was the gap listed as "not yet measured" for U2; here every
+    tail modulus is judged by the plain-Python measurement and compared
+    with the closed form, and the four kinds are required to partition the
+    tail.
+    """
+    x, z, gap = 2000, 30, 18
+    cf = sparsetail.sparse_tail_classify(x, z, gap)
+    table = _survivor_table_plain(x, z, gap)
+    plain = {"inactive": 0, "trivial": 0, "flat": 0, "separating": 0}
+    for p in _tail_plain(x, z, gap):
+        plain[_kind_plain(x, z, gap, p, table=table)] += 1
+    assert cf["kinds"] == plain, (x, z, gap)
+    assert sum(cf["kinds"].values()) == cf["tail_size"]
+    assert cf["kinds"]["flat"] > 0, "3 | gap must switch the obstruction off"
+
+
+def test_u3_observed_density_at_z_7_11_50():
+    """U3 at the three sieve levels that were listed as not yet measured.
+
+    The expectation is the closed local-factor product, recomputed
+    independently below; the observation is the measured density, so the
+    comparison is an asymptotic one (tolerance), not an exact identity.
+    """
+    for (x, z, gap) in [(10000, 7, 18), (10000, 11, 18), (10000, 50, 18)]:
+        res = sparsetail.sparse_tail_classify(x, z, gap)
+        pred = res["predicted_both_density"]
+        obs = res["observed_both_density"]
+        assert pred == pytest.approx(_u3_product_plain(z, gap), rel=1e-12)
+        assert abs(obs - pred) < 0.05, (x, z, gap, obs, pred)
+    # the complementary case: 3 does not divide the gap, so the tail
+    # carries no parity information and the observed density is exactly 0
+    for (x, z, gap) in [(10000, 7, 2), (10000, 11, 2), (10000, 50, 2)]:
+        res = sparsetail.sparse_tail_classify(x, z, gap)
+        assert res["observed_both_density"] == 0.0
+        assert res["kinds"]["flat"] == 0
