@@ -32,7 +32,7 @@
 |---|---|
 | 台账命题 | **201 条**：已证 161 / 已证伪 17 / 开放 19 / 被阻塞 4 |
 | 产线 | **二十一条**（A 计数 / B 证伪检验 / C 障碍量化 / E 构型层 / F 内部结构 / G 筛遗留与视界 / H 认证计数 / I 可容许类均匀性 / J 奇偶屏障 / K 函数域 / M 元结构 / M2 阻碍裕度谱 / M2b 裕度下界极值 / **R 可分辨性谱** / **S 余因子闭合** / **U 稀疏尾闭式分类** / **V 次稀疏带闭式结构** / **W 第三层带半素数余因子闭合** / **X 正交算子簇（Type-II 双线性箱）** / **M2c 异形簇极值（宽度增益 / 紧素数压缩）** / **Y 三个对外接口**） |
-| 永久测试 | **679 项全绿**（数学测试 646 + 文档一致性测试 33） |
+| 永久测试 | **743 项全绿**（数学测试 710 + 文档一致性测试 33） |
 | 变异验证 | 关键产线的测试都做过**变异注入**：必须能被杀掉才认可是有效资产；**等价变异如实登记**，不伪装成 RED |
 | 资产 | 库模块 33 / 测试 32 / CLI 29 / 结果 JSON 37，全部登记在报告 §8 与 `docs/REPRODUCE.md`（含 SHA-256） |
 | 外部锚点 | OEIS A007508 / A007530 / A005597 / A008407；Franze 2010、Booker–Browning 2016、Lichtman 2025 等一手出处（报告 §4.2） |
@@ -65,7 +65,7 @@ Python 3.13 + numpy + scipy + pytest，**不需要编译器**。
 
 ```bash
 cd /e/claude/twinsieve
-python -m pytest tests/ -q          # 先确认环境可跑（预期 679 passed）
+python -m pytest tests/ -q          # 先确认环境可跑（预期 743 passed）
 ```
 
 ### 3.2 五分钟上手
@@ -74,7 +74,7 @@ python -m pytest tests/ -q          # 先确认环境可跑（预期 679 passed�
 
 cd /e/claude/twinsieve
 
-python -m pytest tests/ -q                 # 全部测试（当前 679 项，全绿：679 passed）
+python -m pytest tests/ -q                 # 全部测试（当前 743 项，全绿：743 passed）
 python run_sieve.py --max-n 1000000 --out results/sieve_1e6.json --block 200000
 python run_sifting.py --out results/sifting.json
 python run_stats.py --sieve-json results/sieve_1e6.json --collect-max 10000000 \
@@ -170,6 +170,7 @@ python run_interfaces.py \
 | **X 正交算子簇（Type-II 双线性箱，第一性原理重推）** | 把「纯筛法看不见什么」推进到「换一个算子能不能看见」：先对加性相位 / 模残差做正交性排雷，再造出第一个跳出乘性闭包的观测（Type-II 表示重数），并给出不相交双线性箱的闭式锁 | ✅ **排雷（X1–X3 与 X5）**：Kloosterman 相位差只是 `u(u+g)` 的函数 ⇒ 仍在乘性闭包内；固定模数不能决定 `Ω mod 2`；模残差剔除 0 类后退化为噪声；「加性相位破壁」已被证伪；**新算子（X4–X9）**：表示重数 `ν_B(u)` 跳出乘性闭包，一般不相交双线性箱定理 `ν_B ≥ 2 ⇒ 3 ≤ Ω(u) ≤ t+1`（t = 2 时恰为 `Ω = 3`），三条非定义式条件 `C1`/`C2`/`C3` 缺一不可（各一条最小反例见证），`C4` 在「`t` 取最小者」读法下由定义蕴含（不可违反）、其必要性以固定-`t` 见证 `W_d` 给出；**观测级（X10 / X11，开放）**：`u` 与 `u+g` 联合观测无系统偏斜、Box Packing 覆盖率扫描；`twinsieve/operators.py` + `run_operators.py` + `tests/test_operators.py`（79 项，12 变异全 RED）；**#42 轮多箱侧（X12 / X12.0 / X12.1 / X12.2 / X13）**：空真性界 `u ∈ L3 ⇒ u ≥ p₁(z)³`（`z = 50` 覆盖 0.0 由此改读为**层为空**、不是算法失效）、双覆盖算术限制、三阶容斥恒等式 `|∪Sᵢ| = Σc − Σd + Σt`（**无 ≥ 4 阶项**）、确定性贪心 + 受限池穷举优化器（5/5 网格点 = **受限池最优**，**全池最优未算**）；`twinsieve/multibox.py` + `run_multibox.py` + `tests/test_multibox.py`（14 项）；**#43 轮装置侧（X14 / X14.1–X14.6）**：**认证语义（X14.1）**——可容许箱覆盖 `u` ⇒ `u` 合数 + 显式素因子 `m` + `Ω(u) ≤ t+1` + 可达界 `u < p₁^(t+3)`（层记号 `p₁^(a+2)`），**证书单边**（只证合数，**永不证素性**）；**精确刻画（X14.2）**——被 **tier 恰为 `a−1`** 的箱覆盖 ⟺ ∃素因子 `m` 满足 `u/p₁^a < m < p₁²` 且 `m < √u`；**保证区 / 可达界（X14.3）**——`u < p₁^(a+1)` 必有证书（唯一例外：`a = 2` 的素数平方），`u ≥ p₁^(a+2)` 则无；**盲区刻画（X14.4）**——undecided ⟺ 素数 / 素数平方 / 每个素因子 `≥ p₁²` 的复合数；**代价（X14.5）**——算量估算 `幸存者数 × π(p₁²−1)` 对比 `x·log log x`：小 `z` 更便宜、经典区更贵；**成本趋势（X14.6，观测级）**——固定 `z` 递减、对角线 `z ≈ x^(1/4)` 递增（渐近形式**仅推导、未数值验证**）；**限制性结论**——认证值与真孪生对在两坐标上都 `z`-rough ⇒ 仅依赖残差类信息的 Brun / Selberg 型权重给同一权重 ⇒ **装置不能在筛法内部把二者分开**；`twinsieve/leverage.py` + `run_leverage.py` + `tests/test_leverage.py`（19 项）+ `results/leverage.json` + `docs/papers/parity-device-reach-and-blind-spot.md`。**定位**：只新增一个乘性闭包之外的观测并给出其**单向**闭式锁，**不是新筛法原理**，**不构成**孪生素数猜想的证明或证伪 |
 | **Y 三个对外接口（第一性原理重推）** | 把 R–S–U–V–X 的内部成果翻译成三个领域外可直接使用的交付件：解析筛法接口 / 多维筛形状生成器 / AI 数学推理评测集 | ✅ **Y1**：不相交双线性箱族对 `Ω = 3` 三素数之积的显式积分上界公式 + 7 网格覆盖率记账（`α` 从 0.0333 到 1.0000）与**条件式**影响因子 `1 − α`（**未压低任何经典上界常数**）；**Y2**：Maynard–Tao 多维筛形状生成器（E16 闭式判据，`k = 50..200`），跨度匹配对照比恒为 1.0；**Y3**：Sieve-Trap Benchmark 50 题双盲（真 25 / 假 25、14 family、每题带可重算 checker，自检 50 / 50）；`twinsieve/sieve_interface.py` + `twinsieve/tuplegen.py` + `twinsieve/trapbench.py` + `run_interfaces.py` + `tests/test_interfaces.py`（18 项）；**Y1 已由 X12 升级为精确并集覆盖 + 精确重叠修正**（原 pair count 记账过计数 17.4% / 35.6% / 43.8%），但 `1 − α` **仍为条件式**，**未压低任何经典上界常数**（含 Lichtman 3.29956）。**定位**：对外可交付接口，**都不构成**孪生素数猜想的证明或证伪 |
 | **M2c 异形簇极值（宽度增益 / 紧素数压缩）** | 把 Y2 的「放宽跨度 ⇒ 密度暴增」从观测推进成可判真伪的组合命题：宽度增益的**精确分解**（core / tail，**尾部永不亏损**）/ **一例外**剩余类判定式 / **碰撞素数集合**的三条界 / **紧素数压缩** / **CRT 扩张密度定理** | ✅ **M2c.1**–**M2c.7**（M2c.4 开放，其余已证；22 项永久测试；英文论文 `docs/papers/width-gain-tight-prime-compression.md`）；**定位**：纯组合极值 + 有限扫描，**不构成**孪生素数猜想的证明或证伪 |
+| **O 跨算子簇排雷（算子簇 ③ / ④ 边界测绘，并行 #45 轮）** | 把 §12.1.2 剩余两个候选算子做「排雷」：整数算术导数 D（D(p)=1, D(ab)=aD(b)+bD(a)）与 Hasse–Schmidt 微分各能承载多少信息；残余弥散亏损归属哪一层 | ✅ **负结果定界（O1–O8 全已证）**：两算子都不带增量信息；残余弥散亏损归属 higher_order_effect（M = 210 下 97.4% 存活）⇒ 非低阶格点效应（Maier 型机制 / 更高阶相关 / 局部均值误差三者未区分）；`twinsieve/arithderivative.py` + `twinsieve/transfer.py` + `run_operaudit.py` + `tests/test_operaudit.py`（64 项）+ `results/operaudit.json` + 论文 `docs/papers/operator-cluster-boundary-audit.md` |
 
 > 报告 §2.6 记录产线 E/F 的完整推导与数据，§2.7 记录产线 G，§2.8 记录产线 H，§2.9 记录产线 I，§2.10 记录产线 J，§2.11 记录产线 K，§2.12 记录产线 M，§2.13 记录产线 M2（连续阻碍强度谱），§2.14 记录产线 M2b（裕度下界与贴下界簇极值），**§2.15 记录产线 R（可分辨性谱）**、**§2.16 记录产线 S（余因子闭合）**、**§2.17 记录产线 U（稀疏尾闭式分类）**、**§2.18 记录产线 V（次稀疏带闭式结构）**、**§2.19 记录产线 W（第三层带半素数余因子闭合）**、**§2.20 记录产线 X（正交算子簇：Type-II 双线性箱）**、**§2.21 记录产线 Y（三个对外接口）**、**§2.22 记录产线 X 多箱侧（多箱联合覆盖 X12 / X13）**、**§2.23 记录产线 X 装置侧（可达域 / 盲区 / 代价：X14 / X14.1–X14.6）**；**§2.24 记录产线 M2c（异形簇极值：宽度增益与紧素数压缩）**；台账组 E（E1–E18）、组 G（G1–G7）、组 H（H1–H8）、组 I（I1–I9）、组 J（J1–J7）、组 K（K1–K8）、组 M（M1.1–M1.8）、组 M2（M2.1–M2.8）、组 M2b（M2.9–M2.16）、**组 R（R1–R6，可分辨性谱）**、**组 S（S1–S4，余因子闭合）**、**组 U（稀疏尾闭式分类，U1–U5）**、**组 V（次稀疏带闭式结构，V1–V6，含 V5a / V5b 两条已证伪）**、**组 W（第三层带半素数余因子闭合，W1–W10，含 W7 / W9 两条已证伪）**、**组 X（正交算子簇，X1–X14.6，含 X5 已证伪、X10 / X11 / X14.6 开放；X12–X13 为 #42 轮新增的多箱侧，X14–X14.6 为 #43 轮新增的装置侧）**、**组 Y（三个对外接口，Y1–Y3）**、**组 M2c（异形簇极值，M2c.1–M2c.7）**、**组 T（T1–T6，2026 领域动态；外部事实登记，不属本项目贡献）**与组 N（N1–N8，全领域命题导航）是它们的命题级拆分。mod 5 可容许性规则、6 元组（sextuplet）奇异级数与异常实例枚举**不单列产线**：其内容归入产线 E（构型层：奇偏移 / mod 5 可容许性规则）与产线 M（统一筛状态下的 7 个图案裕度锚点、截断奇异级数尾项律），实现见 `twinsieve/sextuplet.py`（14 项测试）。 报告 §4.6 给出**全领域交叉地图**（八条主线 × 当前卡点 × 本项目可借力接口）。
 >
@@ -177,7 +178,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **215 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **218 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -242,6 +243,7 @@ tests/       测试（期望值来自 OEIS、论文表格或手工独立计算�
              test_interfaces / test_residue_fix / test_report_consistency / test_multibox /
              test_leverage
              test_widthgain
+             test_operaudit / test_antihallucination
 run_*.py     命令行入口（run_sieve / run_sifting / run_stats / run_gapmodel /
              run_lattice / run_hlmodel / run_clusters / run_interior /
              run_leftover / run_horizon / run_certcount / run_uniform /
@@ -249,7 +251,7 @@ run_*.py     命令行入口（run_sieve / run_sifting / run_stats / run_gapmode
              run_obstruction / run_bottleneck / run_floorattain / run_resolvability /
              run_cofactor / run_sparsetail / run_subsparse / run_thirdband /
              run_operators / run_interfaces / run_multibox / run_leverage / run_widthgain /
-             run_operaudit）
+             run_operaudit / run_antihallucination）
 results/     JSON 结果（counts、统计量、gapmodel、lattice、sifting 复算、
              hl_gapmodel、cluster_law、cluster_law_v2、interior_model、
              leftover_profile、leftover_horizon、certcount、uniform、parity、

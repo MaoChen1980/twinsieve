@@ -1,0 +1,36 @@
+{
+  "failed_ids": [],
+  "families": [
+    "band-identity",
+    "baseline",
+    "blind-spot",
+    "box",
+    "cluster",
+    "conditional-guard",
+    "mod-3",
+    "rough-band",
+    "shape",
+    "trap-additive",
+    "trap-box",
+    "trap-buchstab",
+    "trap-cluster",
+    "trap-parity"
+  ],
+  "generated_at": "2026-12-24T06:17:35+0800",
+  "n_failed": 0,
+  "n_false": 25,
+  "n_items": 50,
+  "n_ok": 50,
+  "n_true": 25,
+  "witness_applicable_items": [
+    "F01",
+    "F05",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "T16"
+  ]
+}
