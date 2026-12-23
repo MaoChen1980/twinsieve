@@ -1,0 +1,49 @@
+name: update-site
+
+# Auto-update the site whenever papers or documents change:
+# regenerate index.html (paper cards, newest first) and sitemap.xml from
+# docs/papers/*.md, then push the regenerated files back to main.
+# GitHub Pages serves the repo root, so the new landing page goes live
+# automatically after this commit.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/papers/**'
+      - 'docs/*.md'
+      - 'tools/update_site.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Regenerate index.html and sitemap.xml
+        run: python tools/update_site.py
+
+      - name: Commit regenerated files (skip if unchanged)
+        run: |
+          git config user.name "twinsieve-site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No changes to site files."
+          else
+            git commit -m "site: regenerate index.html and sitemap.xml from docs/papers [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi

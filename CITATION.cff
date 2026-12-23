@@ -1,13 +1,21 @@
 cff-version: 1.2.0
-message: "If you use this software, benchmark, or preprint, please cite it as below."
+message: "If you use this software, benchmark, or any of the preprints, please cite it as below (or cite a specific preprint from docs/papers/)."
 title: "Twinsieve: Computational Number Theory, Sieve-Barrier Quantification, and Disjoint Bilinear Box Accounting"
+abstract: "An open-source computational number theory lab: exact twin-prime counting up to 10^12 (OEIS-verified), quantified sieve-parity barriers, certificate devices with exact blind-spot semantics, and adversarial audits of cross-domain proof strategies. Every artifact has an independent expected-value source. Unreviewed; no DOI; no claim toward proving or disproving the twin prime conjecture."
 authors:
   - family-names: "Chen"
     given-names: "Mao"
+version: 1.0.0
 date-released: 2026-12-24
-repository-code: "https://github.com"
-url: "https://github.io"
+repository-code: "https://github.com/MaoChen1980/twinsieve"
+url: "https://maochen1980.github.io/twinsieve/"
 license: "MIT"
+keywords:
+  - twin primes
+  - sieve theory
+  - parity barrier
+  - computational number theory
+  - reproducibility
 preferred-citation:
   type: article
   title: "Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box"
@@ -15,4 +23,5 @@ preferred-citation:
     - family-names: "Chen"
       given-names: "Mao"
   year: 2026
-  url: "https://github.io"
+  url: "https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.md"
+  notes: "Preprint (unreviewed); the preferred-citation entry follows the newest preprint in docs/papers/."

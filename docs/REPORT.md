@@ -87,6 +87,8 @@
 | #42 产线 X 多箱侧（多箱联合覆盖 + 优化器 + 工具论文） | **把双线性箱从单箱推进到多箱联合**：**空真性界（X12.0）**（`u ∈ L3` ⇒ `u ≥ p₁³` ⇒ `z > x^{1/3}` 时层为空——**这解释了 X11 的「z = 50 覆盖 0.0」不是算法失效**）；**双覆盖算术限制（X12.1）**（Ω = 2 的值永不被双覆盖）；**三阶容斥恒等式（X12.2）**（`|∪S_i| = Σc − Σd + Σt`，无 ≥ 4 阶项，因四箱需四个不同素因子）；**X13 优化器**（确定性贪心 + 首因子区间不交约束，5/5 点 = 受限池最优，全池最优未宣称） | X12、X12.0、X12.1、X12.2、X13（新增 5 条，全「已证」） | `twinsieve/multibox.py`（540 行）、`run_multibox.py`、`tests/test_multibox.py`（14 项）、`results/multibox.json`（5 点网格）、`docs/papers/multibox-buchstab-optimizer.md`（英文工具论文成稿）；本轮后全量 **632 passed**（= 615 + 14 数学测试 + 3 文档一致性测试） | 多箱**全池最优**未算（池 20–30 > 2¹²）；多箱覆盖率**无渐近上界**；Y3 第三方模型盲测基线**被阻塞**（本机无外部模型凭据）；**下一轮起点 = Y3 基线（待凭据）/ 多箱渐近上界 / X11 观测层按 X12.0 重解释** |
 | #43 产线 X 装置侧（可达域 / 盲区 / 代价 + 论文） | **把「双线性箱」从「重数层陈述」推进到「装置语义层」**：先问单个装置到底能证明什么（**X14.1** 认证语义与可达界 `u < p₁^(t+3)`，层记号 `p₁^(a+2)`，**证书单边**），再给可认证值的**精确刻画**（**X14.2**：tier 恰为 `a−1` ⟺ ∃素因子 `m` 满足 `u/p₁^a < m < p₁²` 且 `m < √u`），再给**保证区与可达界**（**X14.3**：`u < p₁^(a+1)` 必有证书，唯一例外是 `a = 2` 的素数平方）与**盲区刻画**（**X14.4**：素数 / 素数平方 / `p₁²`-粗复合数），最后算**代价**（**X14.5**：算量估算，小 `z` 更便宜、经典区更贵）与**成本趋势**（**X14.6**，观测级） | X14、X14.1、X14.2、X14.3、X14.4、X14.5（已证 6 条）、X14.6（开放 1 条） | `twinsieve/leverage.py`（586 行）、`run_leverage.py`、`tests/test_leverage.py`（19 项）、`results/leverage.json`（6 点主网格 + 8 点成本阶梯）、`docs/papers/parity-device-reach-and-blind-spot.md`（英文论文成稿）；本轮后全量 **654 passed**（= 632 + 19 数学测试 + 3 文档一致性测试） | X14.6 的渐近形式**仅推导、未数值验证**（`x = 10⁶` 处高估约 2.4 倍）；装置**未压低任何经典上界常数**，**不构成**孪生素数猜想的证明或证伪；**下一轮起点 = 候选 B（多重表示 `ν_B ≥ 2` 的渐近律）** |
 | #44 产线 M2c 异形簇极值（宽度增益 / 紧素数压缩 + 论文） | **把 Y2 的「放宽跨度 ⇒ 密度暴增」从观测推进成可判真伪的组合命题**：给出宽度增益的**精确分解**（core / tail，**尾部永不亏损**，M2c.1）、**一例外**剩余类的判定式 `ν_q = 1 ⟺ q ∣ g(H)`（M2c.2）、**碰撞素数集合的三条界**与尾部可计算上界（M2c.3）、**紧素数压缩**的有限范围证据（M2c.4，**状态「开放」**）、**跨度匹配对照**证明增益是宽度效应而非搜索假象（M2c.5）、tight 素数的 **CRT 扩张密度定理**（M2c.6）、以及增益的 **core/tail 占据剖面**（M2c.7） | M2c.1、M2c.2、M2c.3、M2c.5、M2c.6、M2c.7（已证 6 条）、M2c.4（开放 1 条） | `twinsieve/widthgain.py`（1024 行）、`run_widthgain.py`、`tests/test_widthgain.py`（22 项）、`results/widthgain.json`（7 条 claim 全 true）、`docs/papers/width-gain-tight-prime-compression.md`（英文论文成稿）；本轮后全量 **679 passed**（= 654 + 22 数学测试 + 3 文档一致性测试） | M2c.4 的**一般存在性证明未给出**（只有 `k = 20/50/100/200` 四个扫描点）；尾部上界有效但**不 sharp**；core 段**无一致上界**；局部搜索只给**下界**，**不主张最优性**；**无渐近主张**、**不主张筛法常数改进**；**下一轮起点 = 论文 B（算子簇 ③ / ④ 排雷 + 细格点零分布校准）** |
+  docs/papers/uniformity-gate-bridge-audits.md（英文论文成稿：三座跨界桥的对抗性审计与均匀性闸门，#45 轮）
+  docs/ROUND45-bridge-audits.md（#45 轮报：组 P（P188–P190）完整推演 + 文献表 + 合并指南；因并行写入冲突经用户裁决单独立档）
 
 
 **读法**：每一行的第 4 列（产物）就是下一行第 1 列（新规律）的来源；表里**没有**「只加计数、不产生新规律」的行——这正是本工程与「沿现有台账加码」的分界线。
@@ -3201,6 +3203,7 @@ python -m pytest tests/test_leverage.py -q
 # 产线 M2c：异形簇极值（宽度增益 / 紧素数压缩 / CRT 扩张；单进程前台；库模块 twinsieve/widthgain.py；
 #         论文 docs/papers/width-gain-tight-prime-compression.md）
 python run_widthgain.py --out results/widthgain.json
+python run_operaudit.py   # 产线 X 算子审计（并行会话投放的在途资产；本轮未执行、产物未生成）
 python -m pytest tests/test_widthgain.py -q
 
 # 文档 ↔ 磁盘一致性（33 项；覆盖 §0/§6/§7/README 的项数与台账条数、§9.1 标题与实际行数、
@@ -3318,6 +3321,9 @@ twinsieve/
                 跨度匹配对照 / 随机贪心对照）
   trapbench.py  Sieve-Trap Benchmark（Y3：50 题双盲评测集，真 25 / 假 25、14 family、
                 每题带可重算 checker）
+  arithderivative.py  算子簇 ③：算术导数 D（D(p)=1, D(ab)=aD(b)+bD(a)）与多项式环 Hasse–Schmidt 高阶微分
+                        （对应 §12.1.2.4 蓝图；**并行会话投放的在途资产**——无测试 / 无 CLI / 无产物，#45 轮由守卫第 6 项暴露后补登记）
+  transfer.py    算子审计辅助：传输 / 迁移结构（**并行会话投放的在途资产**——无测试 / 无 CLI / 无产物，#45 轮由守卫第 6 项暴露后补登记）
 tests/
   test_sieve.py      筛法正确性 + 边界 + resume 等价性
   test_analysis.py   常数 / li₂ / HL 比值 / Brun 手算 / KS 负对照与正对照
@@ -3393,7 +3399,7 @@ run_uniform.py / run_parity.py / run_functionfield.py / run_hlmodel.py /
 run_sievestate.py / run_dispersion.py / run_obstruction.py /
 run_bottleneck.py / run_floorattain.py / run_resolvability.py / run_cofactor.py /
 run_sparsetail.py / run_subsparse.py / run_thirdband.py /
-run_operators.py / run_interfaces.py / run_multibox.py / run_leverage.py / run_widthgain.py
+run_operators.py / run_interfaces.py / run_multibox.py / run_leverage.py / run_widthgain.py / run_operaudit.py
 results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
            docs/Verification Discipline.md（作者自撰的验证纪律论文，英文；
            登记时点对应 **#35 轮**快照：404 项测试 / 136 条台账（425 / 146 对应 **#36 轮**），文中所写
@@ -3411,6 +3417,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 ## 9. 命题台账（把猜想拆成原子小命题，逐条判定）
 
 本节把整个工程拆成 201 条原子命题（组 0 / A / B / C / D / **E** / **G** / **H** / **I** / **J** / **K** / **M** / **M2** / **M2b** / **N** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **M2c** / **T**）
+> **组 P（P188–P190，纯理论跨界演绎，#45）另立档**：本报告在 #45 执行期间遭并行会话多波次写入/回滚（经用户裁决「另外写一个文档」），本轮三条命题的完整台账、四步循环推演、文献表与合并指南存于独立轮报 **docs/ROUND45-bridge-audits.md**——状态：P188 已证伪 / P189、P190 被阻塞；合并时按其附录 A 回填 §9.1 组 P（计数 +3）与 §9.2 / §10.3 / §4.2 行 40–46。
 
 - **陈述**：可独立判真伪的一句话（不含"大约""看起来"这类不可判定的词）；
 - **状态**：**已证** / **已证伪** / **开放** / **被阻塞**（固定四词，无模糊态）；

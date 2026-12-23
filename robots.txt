@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://github.io
+Sitemap: https://maochen1980.github.io/twinsieve/sitemap.xml

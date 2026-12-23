@@ -75,6 +75,21 @@ ELIGIBLE_SLOT_OFFSETS = (1, 2, 4)
 GAP_RESIDUES_MOD30 = (0, 6, 12, 18, 24)
 
 
+def _default_singular_values(k_max: int, spacing: int) -> np.ndarray:
+    """Singular series ``S_k`` of the hard-core null for a given spacing.
+
+    For ``spacing = 6`` this is the historical quadruplet series
+    ``S({0, 2, 6k, 6k+2})``; for any other spacing (30, 210, ...) it is
+    the general twin-gap series ``S({0, 2, spacing*k, spacing*k+2})``.
+    The two coincide exactly at ``spacing = 6``.
+    """
+    from .singular import (quadruplet_singular_series_many,
+                           twin_gap_singular_series_many)
+    if int(spacing) == SPACING:
+        return quadruplet_singular_series_many(int(k_max))
+    return twin_gap_singular_series_many(int(spacing), int(k_max))
+
+
 def local_means(twin_starts) -> np.ndarray:
     """Local predicted mean gap ``log(x)^2 / (2 C_2)`` at each gap midpoint."""
     t = np.asarray(twin_starts, dtype=np.float64)
@@ -183,13 +198,14 @@ def eligible_lattice_null(mu, rng: np.random.Generator) -> np.ndarray:
 
 
 def _hl_row_moments(logr: np.ndarray, s: np.ndarray,
-                    k: np.ndarray) -> tuple:
+                    k: np.ndarray, spacing: int = SPACING) -> tuple:
     """Mean and variance of the gap under the hard-core null.
 
     ``logr`` has shape ``(m,)``; ``s`` and ``k`` have shape ``(K,)``.  The
-    weights are ``w_k = S_k * exp(-6 k e^{logr})``.  With ``r = e^{logr}``
+    weights are ``w_k = S_k * exp(-spacing k e^{logr})``.  With
+    ``r = e^{logr}``
 
-        E[gap] = 6 E[k],        Var[gap] = 36 Var[k],
+        E[gap] = spacing E[k],   Var[gap] = spacing^2 Var[k],
 
     and the family is a one-parameter exponential family in ``logr``:
 
@@ -202,26 +218,32 @@ def _hl_row_moments(logr: np.ndarray, s: np.ndarray,
 
     The weights are evaluated in log space (log-sum-exp) so that a
     mis-calibrated rate cannot produce ``0/0`` NaNs.
+
+    ``spacing`` is the lattice spacing of the gap law: ``6`` for the
+    six-grid (the historical default) and ``30`` / ``210`` for the
+    residue-class-conditional laws.  With ``spacing = 6`` the arithmetic
+    is bit-for-bit the historical one.
     """
     r = np.exp(np.clip(logr, -60.0, 60.0))[:, None]
     with np.errstate(divide="ignore"):
         log_s = np.log(s)
-    logw = log_s[None, :] - 6.0 * k[None, :] * r
+    logw = log_s[None, :] - spacing * k[None, :] * r
     m = np.max(logw, axis=1, keepdims=True)
     w = np.exp(logw - m)
     tot = w.sum(axis=1, keepdims=True)
     p = w / tot
     ek = (p * k[None, :]).sum(axis=1)
     ek2 = (p * (k[None, :] ** 2)).sum(axis=1)
-    mean_gap = 6.0 * ek
-    var_gap = 36.0 * np.maximum(ek2 - ek ** 2, 0.0)
+    mean_gap = spacing * ek
+    var_gap = float(spacing) ** 2 * np.maximum(ek2 - ek ** 2, 0.0)
     return mean_gap, var_gap
 
 
 def hl_calibrated_rates(mu, k_max: int = 1000,
                         s_values: np.ndarray | None = None,
                         chunk: int = 2048, n_iter: int = 60,
-                        tol: float = 1e-12) -> dict:
+                        tol: float = 1e-12,
+                        spacing: int = SPACING) -> dict:
     """Calibrate the hard-core null so that its mean gap equals ``mu``.
 
     The uncalibrated hard-core null uses the rate ``rho = 1/mu`` of the
@@ -249,11 +271,11 @@ def hl_calibrated_rates(mu, k_max: int = 1000,
     n = int(mu.size)
     if n == 0:
         return {"logr": np.zeros(0), "mean_ratio_max_dev": 0.0,
-                "iterations": 0, "clipped_below_6": 0}
+                "iterations": 0, "clipped_below_6": 0,
+                "clipped_below_spacing": 0, "spacing": int(spacing)}
 
     if s_values is None:
-        from .singular import quadruplet_singular_series_many
-        s_values = quadruplet_singular_series_many(int(k_max))
+        s_values = _default_singular_values(int(k_max), int(spacing))
     s = np.asarray(s_values, dtype=np.float64)[1:int(k_max) + 1]
     k = np.arange(1, int(k_max) + 1, dtype=np.float64)
 
@@ -265,13 +287,13 @@ def hl_calibrated_rates(mu, k_max: int = 1000,
     while done < n:
         m = min(int(chunk), n - done)
         mu_raw = mu[done:done + m]
-        clipped += int(np.sum(mu_raw < 6.0))
-        mu_c = np.maximum(mu_raw, 6.0)
+        clipped += int(np.sum(mu_raw < float(spacing)))
+        mu_c = np.maximum(mu_raw, float(spacing))
         r = 1.0 / mu_c
         lr = np.log(r)
         err = np.zeros(m)
         for it in range(int(n_iter)):
-            mean_gap, var_gap = _hl_row_moments(lr, s, k)
+            mean_gap, var_gap = _hl_row_moments(lr, s, k, spacing)
             err = mean_gap - mu_c
             if float(np.max(np.abs(err) / mu_c)) < tol:
                 break
@@ -280,7 +302,7 @@ def hl_calibrated_rates(mu, k_max: int = 1000,
             cur = np.abs(err)
             r_new = np.clip(r + step, 1e-12, 1e6)
             lr_new = np.log(r_new)
-            mg2, _vg2 = _hl_row_moments(lr_new, s, k)
+            mg2, _vg2 = _hl_row_moments(lr_new, s, k, spacing)
             new = np.abs(mg2 - mu_c)
             for _ls in range(40):
                 bad = new > cur
@@ -289,7 +311,7 @@ def hl_calibrated_rates(mu, k_max: int = 1000,
                 step = np.where(bad, step * 0.5, step)
                 r_new = np.clip(r + step, 1e-12, 1e6)
                 lr_new = np.log(r_new)
-                mg2, _vg2 = _hl_row_moments(lr_new, s, k)
+                mg2, _vg2 = _hl_row_moments(lr_new, s, k, spacing)
                 new = np.abs(mg2 - mu_c)
             r, lr = r_new, lr_new
             err = mg2 - mu_c
@@ -299,13 +321,15 @@ def hl_calibrated_rates(mu, k_max: int = 1000,
         done += m
 
     return {"logr": logr, "mean_ratio_max_dev": dev, "iterations": used,
-            "clipped_below_6": clipped}
+            "clipped_below_6": clipped, "clipped_below_spacing": clipped,
+            "spacing": int(spacing)}
 
 
 def hl_second_order_null(mu, rng: np.random.Generator, k_max: int = 1000,
                          s_values: np.ndarray | None = None,
                          chunk: int = 1024,
-                         logr: np.ndarray | None = None) -> np.ndarray:
+                         logr: np.ndarray | None = None,
+                         spacing: int = SPACING) -> np.ndarray:
     """Hard-core (HL second order) null for the six-grid gaps.
 
     This is the strongest null available in the project: it is the
@@ -333,15 +357,13 @@ def hl_second_order_null(mu, rng: np.random.Generator, k_max: int = 1000,
     * ``s_values`` may be supplied to avoid recomputing the singular
       series; the default computes ``S_k`` for ``k = 1 .. k_max`` once.
     """
-    from .singular import quadruplet_singular_series_many
-
     mu = np.asarray(mu, dtype=np.float64)
     n = int(mu.size)
     if n == 0:
         return np.zeros(0, dtype=np.float64)
 
     if s_values is None:
-        s_values = quadruplet_singular_series_many(int(k_max))
+        s_values = _default_singular_values(int(k_max), int(spacing))
     s = np.asarray(s_values, dtype=np.float64)[1:int(k_max) + 1]
     k = np.arange(1, int(k_max) + 1, dtype=np.float64)
 
@@ -353,13 +375,13 @@ def hl_second_order_null(mu, rng: np.random.Generator, k_max: int = 1000,
     while done < n:
         m = min(int(chunk), n - done)
         r = np.exp(logr[done:done + m])[:, None]
-        w = s[None, :] * np.exp(-6.0 * k[None, :] * r)
+        w = s[None, :] * np.exp(-float(spacing) * k[None, :] * r)
         cdf = np.cumsum(w, axis=1)
         cdf /= cdf[:, -1:]
         u = rng.random(m)
         idx = (cdf < u[:, None]).sum(axis=1)
         idx = np.clip(idx, 0, int(k_max) - 1)
-        out[done:done + m] = 6.0 * (idx + 1)
+        out[done:done + m] = float(spacing) * (idx + 1)
         done += m
     return out
 
@@ -367,7 +389,8 @@ def hl_second_order_null(mu, rng: np.random.Generator, k_max: int = 1000,
 def hl_second_order_moments(mu, k_max: int = 1000,
                             s_values: np.ndarray | None = None,
                             chunk: int = 2048,
-                            logr: np.ndarray | None = None) -> dict:
+                            logr: np.ndarray | None = None,
+                            spacing: int = SPACING) -> dict:
     """Exact pooled moments of the HL second-order (hard-core) null.
 
     Because the hard-core null is a *mixture* over the local means
@@ -386,17 +409,15 @@ def hl_second_order_moments(mu, k_max: int = 1000,
     means); the discarded tail mass is ``exp(-6 k_max / mu)`` and is
     reported so that the truncation can be checked.
     """
-    from .singular import quadruplet_singular_series_many
-
     mu = np.asarray(mu, dtype=np.float64)
     n = int(mu.size)
     if n == 0:
         return {"mean_z": np.zeros(0), "var_z": np.zeros(0),
                 "pooled_var": 0.0, "pooled_std_z": 0.0,
-                "max_tail_mass": 0.0}
+                "max_tail_mass": 0.0, "spacing": int(spacing)}
 
     if s_values is None:
-        s_values = quadruplet_singular_series_many(int(k_max))
+        s_values = _default_singular_values(int(k_max), int(spacing))
     s = np.asarray(s_values, dtype=np.float64)[1:int(k_max) + 1]
     k = np.arange(1, int(k_max) + 1, dtype=np.float64)
 
@@ -411,10 +432,10 @@ def hl_second_order_moments(mu, k_max: int = 1000,
         m = min(int(chunk), n - done)
         mu_c = mu[done:done + m]
         lr = logr[done:done + m]
-        mg, vg = _hl_row_moments(lr, s, k)
+        mg, vg = _hl_row_moments(lr, s, k, spacing)
         mean_gap[done:done + m] = mg
         var_gap[done:done + m] = vg
-        tail = max(tail, float(np.max(np.exp(-6.0 * int(k_max)
+        tail = max(tail, float(np.max(np.exp(-float(spacing) * int(k_max)
                                            * np.exp(lr)))))
         done += m
 
@@ -429,6 +450,7 @@ def hl_second_order_moments(mu, k_max: int = 1000,
         "mean_of_conditional_mean_z": float(np.mean(mean_z)),
         "max_tail_mass": tail,
         "k_max": int(k_max),
+        "spacing": int(spacing),
     }
 
 

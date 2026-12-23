@@ -72,6 +72,7 @@ __all__ = [
     "singular_series",
     "quadruplet_singular_series",
     "quadruplet_singular_series_many",
+    "twin_gap_singular_series_many",
     "li_order",
     "li4",
     "gap_model_weights",
@@ -205,6 +206,90 @@ def quadruplet_singular_series_many(k_max: int,
             start = r if r != 0 else p
             for k in range(start, k_max + 1, p):
                 ratios[k] *= (p - 3) / (p - 4)
+    out = np.zeros(k_max + 1, dtype=np.float64)
+    out[1:] = base * ratios[1:]
+    return out
+
+
+def twin_gap_singular_series_many(spacing: int, k_max: int,
+                                  primes: np.ndarray | None = None,
+                                  cutoff: int = DEFAULT_CUTOFF) -> np.ndarray:
+    """Singular series of ``{0, 2, M k, M k + 2}`` for ``k = 1 .. k_max``.
+
+    This is the shape series of "two twin pairs at distance ``M k``" for a
+    *general* lattice spacing ``M`` (a multiple of 6).  The twin-pair gap
+    law of this project lives on the six-grid (``M = 6``); the
+    residue-class-conditional version lives on the ``M = 30`` or
+    ``M = 210`` grid.  The returned array is indexed by ``k`` (entry ``0``
+    is unused / zero).
+
+    The rule for the number of distinct residues ``nu_p`` of the
+    constellation ``{0, 2, M k, M k + 2}`` is
+
+    * ``nu_2 = 1`` (``M`` is even, so all four offsets are even);
+    * ``nu_3 = 2`` (``3 | M``, so the offsets collapse to ``{0, 2}``);
+    * for ``p >= 5``: ``nu_p = 2`` if ``p | M`` (all offsets collapse to
+      ``{0, 2}``), ``nu_p = 2`` if ``k == 0 (mod p)`` (``M k == 0``),
+      ``nu_p = 3`` if ``M k == +-2 (mod p)``, and ``nu_p = 4`` otherwise.
+
+    The same rule holds for the *class-conditional* constellation
+    ``{r, r + 2, r + M k, r + M k + 2}`` with ``gcd(r, M) = 1``: the
+    offsets ``r`` and ``r + 2`` are always present, so ``nu_p`` is the
+    same function of ``p`` and ``k``.  That is what makes this series
+    usable for the within-class null.
+
+    For ``M = 6`` the function reproduces
+    :func:`quadruplet_singular_series_many` exactly (that identity is
+    checked by the test suite as a cross-validation against an
+    independent implementation).
+    """
+    M = int(spacing)
+    if M < 6 or M % 6 != 0:
+        raise ValueError("spacing must be a positive multiple of 6")
+    if k_max < 1:
+        return np.zeros(1, dtype=np.float64)
+    lim = M * k_max + 2
+    if primes is None:
+        primes = primes_upto(max(cutoff, lim))
+    primes = np.asarray(primes, dtype=np.int64)
+    if primes.size == 0 or int(primes[-1]) < lim:
+        raise ValueError("prime list must cover all primes up to %d" % lim)
+
+    # generic base: nu_2 = 1, nu_3 = 2, nu_p = 4 for p >= 5
+    log_s = 0.0
+    sum_inv2 = 0.0
+    eff = min(int(cutoff), int(primes[-1]))
+    for p in primes:
+        p = int(p)
+        if p > eff:
+            break
+        nu = 1 if p == 2 else (2 if p == 3 else 4)
+        log_s += math.log1p(-nu / p) - 4 * math.log1p(-1.0 / p)
+        sum_inv2 += 1.0 / (p * p)
+    log_s += -6.0 * (PRIME_ZETA_2 - sum_inv2)  # k(k-1)/2 = 6 for a 4-tuple
+    base = math.exp(log_s)
+
+    ratios = np.ones(k_max + 1, dtype=np.float64)
+    for p in primes:
+        p = int(p)
+        if p < 5:
+            continue
+        if p > lim:
+            break
+        if M % p == 0:
+            # every k collapses to nu_p = 2 -> one global correction
+            ratios[1:] *= (p - 2) / (p - 4)
+            continue
+        # M k == 0 (mod p)  ->  nu_p = 2
+        for k in range(p, k_max + 1, p):
+            ratios[k] *= (p - 2) / (p - 4)
+        # M k == +-2 (mod p)  ->  nu_p = 3
+        inv_m = pow(M, p - 2, p)
+        for r in ((2 * inv_m) % p, (-2 * inv_m) % p):
+            start = r if r != 0 else p
+            for k in range(start, k_max + 1, p):
+                ratios[k] *= (p - 3) / (p - 4)
+
     out = np.zeros(k_max + 1, dtype=np.float64)
     out[1:] = base * ratios[1:]
     return out

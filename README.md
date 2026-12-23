@@ -248,7 +248,8 @@ run_*.py     命令行入口（run_sieve / run_sifting / run_stats / run_gapmode
              run_parity / run_functionfield / run_sievestate / run_dispersion /
              run_obstruction / run_bottleneck / run_floorattain / run_resolvability /
              run_cofactor / run_sparsetail / run_subsparse / run_thirdband /
-             run_operators / run_interfaces / run_multibox / run_leverage / run_widthgain）
+             run_operators / run_interfaces / run_multibox / run_leverage / run_widthgain /
+             run_operaudit）
 results/     JSON 结果（counts、统计量、gapmodel、lattice、sifting 复算、
              hl_gapmodel、cluster_law、cluster_law_v2、interior_model、
              leftover_profile、leftover_horizon、certcount、uniform、parity、

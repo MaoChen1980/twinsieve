@@ -3,73 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Twinsieve: Exact Multi-Box Coverage &amp; Sieve-Barrier Quantification</title>
-  <meta name="description" content="Computational number theory repository for twin-prime sieve barriers, exact order-3 inclusion-exclusion box coverage, and deterministic greedy optimization.">
+  <title>Twinsieve — Computational Twin-Prime Sieve Lab (exact counting to 10^12, quantified barriers, preprints)</title>
+  <meta name="description" content="Open-source computational number theory lab: exact twin-prime counting up to 10^12 (OEIS-verified), quantified sieve-parity barriers, and unreviewed preprints on bilinear-box coverage, device reachability, width gain of admissible tuples, and adversarial audits of cross-domain proof strategies. Fully reproducible: 679 permanent tests. Makes no claim toward proving or disproving the twin prime conjecture.">
   <meta name="author" content="Mao Chen">
+  <meta name="keywords" content="twin primes, sieve theory, parity barrier, Selberg sieve, Buchstab, bilinear box, inclusion-exclusion, computational number theory, reproducibility">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://github.io">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
 
-  <!-- Google Scholar Metadata -->
+  <!-- Google Scholar: flagship (latest) preprint; the full list is in JSON-LD below -->
   <meta name="citation_title" content="Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box">
   <meta name="citation_author" content="Chen, Mao">
-  <meta name="citation_publication_date" content="2026/12/24">
-  <meta name="citation_abstract_html_url" content="https://github.io">
-  <meta name="citation_pdf_url" content="https://github.io">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_abstract_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.md">
   <meta name="citation_language" content="en">
 
-  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box",
-    "author": { "@type": "Person", "name": "Mao Chen" },
-    "datePublished": "2026-12-24",
-    "url": "https://github.io",
-    "codeRepository": "https://github.com"
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "twinsieve",
+        "description": "Computational twin-prime sieve lab: exact counting, barrier quantification, certificate devices, and reproducible benchmarks.",
+        "codeRepository": "https://github.com/MaoChen1980/twinsieve",
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@type": "Person", "name": "Mao Chen" },
+        "dateModified": "2026-12-24",
+        "creativeWorkStatus": "Public repository (unreviewed; no DOI)"
+      },
+            {
+        "@type": "ScholarlyArticle",
+        "headline": "Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box",
+        "author": { "@type": "Person", "name": "Mao Chen" },
+        "datePublished": "2026-12-24",
+        "url": "https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.md",
+        "description": "---",
+        "creativeWorkStatus": "Preprint (unreviewed)",
+        "isPartOf": { "@type": "SoftwareSourceCode", "name": "twinsieve", "codeRepository": "https://github.com/MaoChen1980/twinsieve" }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "The reach, the blind spot and the cost of parity-sensitive bilinear-box devices",
+        "author": { "@type": "Person", "name": "Mao Chen" },
+        "datePublished": "2026-12-24",
+        "url": "https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.md",
+        "description": "---",
+        "creativeWorkStatus": "Preprint (unreviewed)",
+        "isPartOf": { "@type": "SoftwareSourceCode", "name": "twinsieve", "codeRepository": "https://github.com/MaoChen1980/twinsieve" }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "The uniformity gate: adversarial audits of three cross-domain bridges to the twin-prime sieve",
+        "author": { "@type": "Person", "name": "Mao Chen" },
+        "datePublished": "2026-12-24",
+        "url": "https://maochen1980.github.io/twinsieve/docs/papers/uniformity-gate-bridge-audits.md",
+        "description": "---",
+        "creativeWorkStatus": "Preprint (unreviewed)",
+        "isPartOf": { "@type": "SoftwareSourceCode", "name": "twinsieve", "codeRepository": "https://github.com/MaoChen1980/twinsieve" }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "Width, tight primes and the arithmetic budget of admissible k-tuples",
+        "author": { "@type": "Person", "name": "Mao Chen" },
+        "datePublished": "2026-12-24",
+        "url": "https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.md",
+        "description": "---",
+        "creativeWorkStatus": "Preprint (unreviewed)",
+        "isPartOf": { "@type": "SoftwareSourceCode", "name": "twinsieve", "codeRepository": "https://github.com/MaoChen1980/twinsieve" }
+      }
+    ]
   }
   </script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 860px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
     header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
     .links a { display: inline-block; margin: 0.3rem 0.6rem 0.3rem 0; padding: 0.45rem 0.9rem; border: 1px solid #ccc; border-radius: 5px; text-decoration: none; color: #0969da; font-weight: 600; }
     .links a.primary { background: #0969da; color: #fff; border-color: #0969da; }
-    .note { background: #f6f8fa; border-left: 4px solid #0969da; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
     pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    .paper { border: 1px solid #e1e4e8; border-radius: 8px; padding: 0.9rem 1.1rem; margin: 0.9rem 0; }
+    .paper h3 { margin: 0 0 0.3rem 0; font-size: 1.05rem; }
+    .paper h3 a { color: #0969da; text-decoration: none; }
+    .meta { color: #57606a; font-size: 0.88rem; margin-bottom: 0.4rem; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> December 24, 2026 &bull; <strong>Archive:</strong> <a href="https://github.com">MaoChen1980/twinsieve</a></p>
-    <div class="note">
-      <strong>Scope Notice:</strong> Unreviewed computational number theory preprint and open-source benchmark. No DOI or peer review is claimed; this work makes no claim toward proving or disproving the twin prime conjecture.
+    <h1>Twinsieve — a computational twin-prime sieve lab</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>License:</strong> MIT &bull; <strong>Status:</strong> public, unreviewed, no DOI &bull; <strong>Code:</strong> <a href="https://github.com/MaoChen1980/twinsieve">MaoChen1980/twinsieve</a></p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> All preprints below are <em>unreviewed</em> and claim no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
     </div>
     <div class="links">
-      <a class="primary" href="https://github.com">GitHub Repository</a>
-      <a href="docs/twinsieve_multibox_preprint.pdf">Preprint PDF</a>
-      <a href="docs/REPORT.md">Engineering Report (中文总报告)</a>
-      <a href="docs/REPRODUCE.md">Reproducibility Manifest</a>
-      <a href="results/multibox.json">Multi-Box JSON Data</a>
+      <a class="primary" href="https://github.com/MaoChen1980/twinsieve">GitHub Repository</a>
+      <a href="https://maochen1980.github.io/twinsieve/docs/REPORT.md">Engineering Report (中文总报告)</a>
+      <a href="https://maochen1980.github.io/twinsieve/docs/REPRODUCE.md">Reproducibility Manifest (SHA-256 per artifact)</a>
+      <a href="https://maochen1980.github.io/twinsieve/docs/ROUND45-bridge-audits.md">Round #45 Report (bridge audits, 中文)</a>
+      <a href="https://maochen1980.github.io/twinsieve/CITATION.cff">Citation metadata (CFF)</a>
     </div>
   </header>
 
   <main>
-    <h2>Abstract &amp; Key Propositions</h2>
-    <p>Summing individual box counts in Buchstab-type bookkeeping over-counts multi-represented elements by 17%&ndash;44% on test grids. This study replaces pair counts with an exact three-term inclusion&ndash;exclusion union formula and a deterministic greedy optimiser under pairwise disjoint first-factor intervals.</p>
-    <ul>
-      <li><strong>Non-emptiness Bound:</strong> Any rough integer with three prime factors satisfies <code>u &ge; p<sub>1</sub>(z)<sup>3</sup></code>, making the target layer empty when <code>x &lt; p<sub>1</sub>(z)<sup>3</sup></code>.</li>
-      <li><strong>No Semiprime Double Coverage:</strong> Disjoint first-factor intervals prevent any two-prime product from being covered twice.</li>
-      <li><strong>Exact Order-3 Truncation:</strong> Any three-prime product is covered by at most three admissible boxes, truncating inclusion&ndash;exclusion at order three with zero remainder.</li>
-      <li><strong>Greedy Optimiser:</strong> Matches exhaustive restricted-pool optima across five benchmark grid points while gaining up to +148 elements over single-box baselines.</li>
-    </ul>
+    <h2>What this repo does</h2>
+    <table>
+      <tr><th>Capability</th><th>Headline result</th></tr>
+            <tr><td>Exact counting</td><td>1,870,585,220 twin-prime pairs below 10<sup>12</sup> — all 12 decimal decades match OEIS A007508 digit-for-digit</td></tr>
+      <tr><td>Barrier quantification</td><td>Sieve limits re-computed from primary sources (beta2 = 4.26645028…, 4.516…); reachable depth x^0.2344 &lt; x^0.5, so distribution level alone cannot close the parity gap</td></tr>
+      <tr><td>Certificates &amp; devices</td><td>Bilinear-box device: full semantics — what it can certify, its exact blind spot, and its cost (one-sided; never certifies primality)</td></tr>
+      <tr><td>Adversarial audits</td><td>Cross-domain proof strategies audited with exponent ledgers: one falsified (prismatic channel), two blocked with named missing theorems</td></tr>
+      <tr><td>Reproducibility</td><td><strong>679 permanent tests, all green</strong>; every artifact carries an expected-value source independent of the code under test</td></tr>
+    </table>
 
-    <h2>Datasets &amp; Reproduction</h2>
-    <p>All numerical artifacts are stored in <code>results/</code> and verified via independent trial-division tests:</p>
-    <pre><code>git clone https://github.com
+    <h2>Preprints (unreviewed — newest first, auto-generated from docs/papers/)</h2>
+    <div id="paper-list">
+    <div class="paper">
+      <h3><a href="https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.md">Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box</a></h3>
+      <div class="meta">Mao Chen &bull; 2026-12-24 &bull; preprint (unreviewed) &bull; <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/multibox-buchstab-optimizer.md">on GitHub</a></div>
+      <p>---</p>
+    </div>
+
+    <div class="paper">
+      <h3><a href="https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.md">The reach, the blind spot and the cost of parity-sensitive bilinear-box devices</a></h3>
+      <div class="meta">Mao Chen &bull; 2026-12-24 &bull; preprint (unreviewed) &bull; <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/parity-device-reach-and-blind-spot.md">on GitHub</a></div>
+      <p>---</p>
+    </div>
+
+    <div class="paper">
+      <h3><a href="https://maochen1980.github.io/twinsieve/docs/papers/uniformity-gate-bridge-audits.md">The uniformity gate: adversarial audits of three cross-domain bridges to the twin-prime sieve</a></h3>
+      <div class="meta">Mao Chen &bull; 2026-12-24 &bull; preprint (unreviewed) &bull; <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/uniformity-gate-bridge-audits.md">on GitHub</a></div>
+      <p>---</p>
+    </div>
+
+    <div class="paper">
+      <h3><a href="https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.md">Width, tight primes and the arithmetic budget of admissible k-tuples</a></h3>
+      <div class="meta">Mao Chen &bull; 2026-12-24 &bull; preprint (unreviewed) &bull; <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/width-gain-tight-prime-compression.md">on GitHub</a></div>
+      <p>---</p>
+    </div>
+    </div>
+    <p style="color:#57606a;font-size:0.88rem;">This list is regenerated on every push; the page also live-checks the repository at view time, so brand-new papers appear here even before the next regeneration.</p>
+
+    <h2>Reproduce</h2>
+    <pre><code>git clone https://github.com/MaoChen1980/twinsieve
 cd twinsieve
+python -m pytest tests/ -q          # 679 passed (snapshot 2026-12-24)
 python run_multibox.py --out results/multibox.json
-python -m pytest tests/test_multibox.py -q</code></pre>
+python run_leverage.py --out results/leverage.json
+python run_widthgain.py --out results/widthgain.json</code></pre>
+    <p>Per-artifact SHA-256 fingerprints and expected-value sources: <a href="https://maochen1980.github.io/twinsieve/docs/REPRODUCE.md">docs/REPRODUCE.md</a>.</p>
   </main>
+  <script>
+  (function () {
+    fetch("https://api.github.com/repos/MaoChen1980/twinsieve/contents/docs/papers")
+      .then(function (r) { return r.json(); })
+      .then(function (files) {
+        if (!Array.isArray(files)) return;
+        var have = {};
+        Array.prototype.forEach.call(document.querySelectorAll("#paper-list .paper h3 a"), function (a) { have[a.getAttribute("href")] = 1; });
+        var box = document.getElementById("paper-list");
+        files.filter(function (f) { return /[.]md$/.test(f.name); }).forEach(function (f) {
+          var page = "https://maochen1980.github.io/twinsieve/" + f.path;
+          if (have[page]) return;
+          var div = document.createElement("div");
+          div.className = "paper";
+          div.innerHTML = '<h3><a href="' + page + '">' + f.name.replace(/\.md$/, "") + "</a></h3>"
+            + '<div class="meta">auto-discovered from the repository (live view-time sync)</div>';
+          box.appendChild(div);
+        });
+      })
+      .catch(function () {});
+  })();
+  </script>
 </body>
 </html>
