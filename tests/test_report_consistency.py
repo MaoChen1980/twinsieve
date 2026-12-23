@@ -32,7 +32,10 @@ last-change: 2026-12-23 #33 轮：新增第 20 项 `test_bill_of_progress_chapte
              2026-12-24 #43 轮：新增第 28–30 项（装置侧 5 个资产与论文成稿在 §7 / §8 登记且在盘上存在
              + X14 与 X14.1–X14.6 七行在 §9.1 且状态合法（X14–X14.5「已证」/ X14.6「开放」）
              + §2.23 装置侧章节与 X14.1–X14.6 编号在位）；守卫项数从 27 更新到 30。
-             当前共 30 项，
+             2026-12-24 #44 轮：新增第 31–33 项（宽度侧 5 个资产与论文在 §7 / §8 登记且在盘上存在
+             + M2c 台账七行在 §9.1 在位且状态合法（M2c.1–M2c.3 / M2c.5–M2c.7「已证」、M2c.4「开放」）
+             + §2.24 章节与 M2c.1–M2c.7 编号在位）；守卫项数从 30 更新到 33。
+             当前共 33 项，
              覆盖面见 REPORT §7 末尾「文档一致性测试的覆盖面」表。
 """
 import io
@@ -638,3 +641,90 @@ def test_section2_23_device_section_present():
     assert sec, "§2.23 章节内容为空"
     for key in ["X14.1", "X14.2", "X14.3", "X14.4", "X14.5", "X14.6"]:
         assert key in sec, "§2.23 章节缺少编号 %s" % key
+
+
+# --------------------------------------------------------------- J. #44 轮宽度侧登记
+def test_widthgain_assets_and_paper_are_registered():
+    """§7 / §8 必须登记本轮宽度侧资产与论文成稿，且每个都在磁盘上真实存在。
+
+    clause 来源：#44 轮交付了宽度侧代码 + CLI + 测试 + 结果 + 英文论文；
+                 报告 §7（复现命令）与 §8（产物清单）是读者的入口，两处都必须能指到它们。
+    期望值来源：**文档字面 + 磁盘实际存在性**（不依赖外部数据）。
+    scope：pass = 5 个资产在 §7 / §8 都被点名、且磁盘上全部存在；
+           fail = 任一资产漏登记或磁盘上不存在（读者照文档跑会失败）。
+    失败分诊：漏登记 → 补 §7 / §8；磁盘缺失 → 重跑 CLI 重新生成产物。
+    last-change: 2026-12-24 #44 轮新增（第 31 项）。
+    """
+    sec7 = _section(REPORT_TXT, "## 7.", "## 8.")
+    sec8 = _section(REPORT_TXT, "## 8.", "## 9.")
+    # §7 用完整相对路径登记（复现命令块）；§8 用「目录树 + 裸文件名 / 完整结果路径」登记，
+    # 故两处各用各自的文件名口径匹配；磁盘存在性一律用完整相对路径判定。
+    required = [
+        # (磁盘相对路径, §7 匹配式, §8 匹配式)
+        ("twinsieve/widthgain.py", r"twinsieve/widthgain\.py", r"(?<![\w/])widthgain\.py"),
+        ("run_widthgain.py", r"run_widthgain\.py", r"(?<![\w/])run_widthgain\.py"),
+        ("tests/test_widthgain.py", r"tests/test_widthgain\.py", r"(?<![\w/])test_widthgain\.py"),
+        ("results/widthgain.json", r"results/widthgain\.json", r"results/widthgain\.json"),
+        ("docs/papers/width-gain-tight-prime-compression.md",
+         r"docs/papers/width-gain-tight-prime-compression\.md",
+         r"docs/papers/width-gain-tight-prime-compression\.md"),
+    ]
+    for rel, pat7, pat8 in required:
+        assert re.search(pat7, sec7), "§7 未登记宽度侧资产：%s" % rel
+        assert re.search(pat8, sec8), "§8 未登记宽度侧资产：%s" % rel
+        assert os.path.exists(os.path.join(ROOT, rel.replace("/", os.sep))), \
+            "文档登记但磁盘上不存在：%s" % rel
+
+
+def test_m2c_ledger_rows_present():
+    """台账组 M2c 必须含 M2c.1–M2c.7 七行；M2c.1–M2c.3 / M2c.5–M2c.7 为「已证」、M2c.4 为「开放」。
+
+    clause 来源：§9 是「报告里所有可判真伪原子命题」的权威清单；#44 轮的 7 条新命题
+                 必须逐条在位，且状态必须与正文一致——M2c.4 是「紧素数压缩的一般存在性」，
+                 其一般证明未给出（仅四个 k 的实测），故必须登记为「开放」而非「已证」。
+    期望值来源：**文档字面**（§9.1 表格行的编号与状态列），不依赖外部数据。
+    scope：pass = 七行都在位，且六个定理行状态为「已证」、M2c.4 状态为「开放」；
+           fail = 缺行 / 状态越界（状态词只有已证 / 已证伪 / 开放 / 被阻塞四个）。
+    失败分诊：以 §9.1 表格为准补行；M2c.4 若已被一般性证明闭合，可改为「已证」
+               （同时必须把 §2.24.4 的口径一并更新）。
+    状态重读注意：部分行内含**未转义**的 `|`（如 M2c.3 的 `|𝒬(H)|`），机械 `split("|")` 会错位，
+               故改用首个状态词匹配取值（要求状态词两侧均为 `|`，因而「已证」不会误吞「已证伪」）。
+    last-change: 2026-12-24 #44 轮新增（第 32 项）。
+    """
+    sec91 = _section(REPORT_TXT, "### 9.1", "### 9.2")
+    assert sec91, "报告缺少 §9.1 台账表"
+    rows = {}
+    for ln in sec91.splitlines():
+        m = re.match(r"^\|\s*\*{0,2}(M2c(?:\.[0-9]+)?)\*{0,2}\s*\|", ln)
+        if m:
+            rows[m.group(1)] = ln
+    stat = re.compile(r"\|\s*(已证|已证伪|开放|被阻塞)\s*\|")
+    proved = ["M2c.1", "M2c.2", "M2c.3", "M2c.5", "M2c.6", "M2c.7"]
+    for key in proved:
+        assert key in rows, "§9.1 缺少台账行：%s" % key
+        st = stat.search(rows[key])
+        assert st, "§9.1 台账行 %s 找不到状态词：%s" % (key, rows[key][:120])
+        assert st.group(1) == "已证", \
+            "§9.1 台账行 %s 的状态应为「已证」，实为「%s」：%s" % (key, st.group(1), rows[key][:120])
+    assert "M2c.4" in rows, "§9.1 缺少台账行：M2c.4"
+    st4 = stat.search(rows["M2c.4"])
+    assert st4 and st4.group(1) == "开放", \
+        "§9.1 台账行 M2c.4 的状态应为「开放」（一般存在性证明未给出）：%s" % rows["M2c.4"][:160]
+
+
+def test_section2_24_widthgain_section_present():
+    """报告必须含 §2.24 章节与 `M2c.1`–`M2c.7` 七个编号。
+
+    clause 来源：#44 轮新增「产线 M2c 异形簇极值」章节（§2.24），它是台账 7 条新命题的正文依据；
+                 章节被后续编辑误删时台账会变成「无出处」，故固化为永久守卫。
+    期望值来源：**文档字面**（章节标题与命题编号），不依赖外部数据。
+    scope：pass = §2.24 标题在位且文中出现 M2c.1–M2c.7 七个编号；
+           fail = 章节被删 / 编号被删（台账失去正文依据）。
+    失败分诊：从版本快照或 git 恢复 §2.24 章节。
+    last-change: 2026-12-24 #44 轮新增（第 33 项）。
+    """
+    assert "### 2.24" in REPORT_TXT, "报告缺少 §2.24（产线 M2c 异形簇极值）章节"
+    sec = _section(REPORT_TXT, "### 2.24", "## 3.")
+    assert sec, "§2.24 章节内容为空"
+    for key in ["M2c.1", "M2c.2", "M2c.3", "M2c.4", "M2c.5", "M2c.6", "M2c.7"]:
+        assert key in sec, "§2.24 章节缺少编号 %s" % key
