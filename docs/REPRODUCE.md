@@ -62,6 +62,7 @@ python run_resolvability.py --out results/resolvability.json
 python run_cofactor.py --out results/cofactor.json
 python run_sparsetail.py --out results/sparsetail.json
 python run_subsparse.py --out results/subsparse.json
+python run_thirdband.py --out results/thirdband.json
 ```
 
 单独跑某一产线的测试：
@@ -77,6 +78,7 @@ python -m pytest tests/test_resolvability.py -q  # R 线（可分辨性谱：坐
 python -m pytest tests/test_cofactor.py -q   # S 线（余因子闭合）
 python -m pytest tests/test_sparsetail.py -q  # U 线（稀疏尾闭式分类）
 python -m pytest tests/test_subsparse.py -q  # V 线（次稀疏带闭式结构）
+python -m pytest tests/test_thirdband.py -q  # W 线（第三层带半素数余因子闭合）
 python -m pytest tests/test_residue_fix.py -q  # mod-6 双剩余类回归（C-20）
 python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致性
 ```
@@ -140,6 +142,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 | `results/stats_1e6.json` | `1fa4bccc1bba9c807c1d1ad43c3c0608dbb236ddd126b4f177d877ef7a1a2c6d` |
 | `results/uniform.json` | `6e6e99f73198fdcd2272671762a311cf1de40a99b7fef926f4a93af219852f7e` |
 | `results/subsparse.json` | `0024dea977ddbcf23e2cd244fae5bb5d3803a8749244aa603c427b6140c90618` |
+| `results/thirdband.json` | `849a0bb53d01a8dba6d71ab05c7513a414dcee93da7e4b841924e1b1e1ee1d49` |
 
 > **注意**：带运行耗时的产物（`parity.json`、`functionfield.json` 等）在 `meta.elapsed_s` 字段上不同 ⇒ 哈希会随重跑变化。重跑后请重新计算并更新本表；**数值字段**（模型值、计数、判据结论）不变才算复现成功。
 
@@ -167,6 +170,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 
 ---
 | V（次稀疏带闭式结构） | `run_subsparse.py` | `tests/test_subsparse.py`（21，7 变异：6 RED + 1 等价变异如实登记） | `results/subsparse.json` | 余因子谱闭式 V1（最小合数 z-rough = `p₁²` = 961，z = 30）；闭式筛数据 V2（17 网格闭式 vs 暴力 0 mismatch）；per-q XOR V3（`3 ∤ g` 时 `xor_violations = 0`）；mod-3 分情况 V4（`v4_violations = 0`）；两条证伪 V5a（`p = 101`：`n_A = 7`、`Δ_A = 5`）/ V5b（带内 flat = 12、298 个反例）；覆盖率 V6（z = 3 时 `dense_flat = 27` 反例） | 试除法独立预言机 + 手算锚点 + 暴力枚举对拍 |
+| W（第三层带半素数余因子闭合） | `run_thirdband.py` | `tests/test_thirdband.py`（42，7 变异：6 RED + 1 等价变异如实登记） | `results/thirdband.json` | 余因子谱闭式 W1（第三层带内 `Ω(a) ∈ {0,1,2}`）；闭式筛数据 W2 / W3（`Δ_A = n_A − 2(I_A + n_semi)`）；`Δ_B` 无层闭式 W4（结构性负面结论）；共享余因子二择一 W5；跨带统一性 W6；两条已证伪 W7 / W9；锁死存活条件 W8（old → new）；加性镜像不可能命题 W10 |
 
 ## 6. 复现判定
 
@@ -195,9 +199,9 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 ### 7.2 将来发布时必须补齐的项（发布清单）
 
 1. **版本号**：语义化版本（`vX.Y.Z`），与 `docs/REPORT.md` §0.2 的轮次号对应。
-2. **归档**：把代码、25 个库模块、26 个测试文件、23 个 CLI、31 个 `results/*.json` 与本报告一并归档到带 DOI 的服务。
+2. **归档**：把代码、26 个库模块、27 个测试文件、24 个 CLI、32 个 `results/*.json` 与本报告一并归档到带 DOI 的服务。
 3. **DOI 获取路径**：归档后由归档服务签发；**不得手工编造或沿用他处 DOI**。
-4. **逐项 SHA-256 核对**：本清单 §4 的 31 条指纹是「登记时那次运行」的指纹；发布版必须重算并重新登记（带运行耗时的产物重跑后哈希会变，属预期）。
+4. **逐项 SHA-256 核对**：本清单 §4 的 32 条指纹是「登记时那次运行」的指纹；发布版必须重算并重新登记（带运行耗时的产物重跑后哈希会变，属预期）。
 5. **复现环境声明**：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，8 逻辑核 / 15 GB 内存，**全部脚本单进程前台**（`--workers 1`）。
 6. **引用格式模板**：见 §7.4。
 
@@ -209,4 +213,4 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 
 ### 7.4 当前的引用格式模板（GitHub 公开版）
 
-> Twinsieve project，GitHub 公开仓库 `https://github.com/MaoChen1980/twinsieve`，commit `9f982c5`（**无 DOI、未经外部评审**），`docs/REPORT.md` §10–§13（推进账单 / 思路与推导工具 / 未来方向 / 引用索引）与 `docs/REPRODUCE.md`（31 个 `results/*.json` 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。
+> Twinsieve project，GitHub 公开仓库 `https://github.com/MaoChen1980/twinsieve`，commit `9f982c5`（**无 DOI、未经外部评审**），`docs/REPORT.md` §10–§13（推进账单 / 思路与推导工具 / 未来方向 / 引用索引）与 `docs/REPRODUCE.md`（32 个 `results/*.json` 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。

@@ -1,0 +1,3482 @@
+{
+  "claims": {
+    "W1": "inside the third band the z-rough cofactors of [1, floor((x+g)/p)] are exactly 1, the primes in (z, floor((x+g)/p)] and the semiprimes q1*q2 <= floor((x+g)/p) with q1, q2 > z; the Omega spectrum is {0, 1, 2}",
+    "W2": "the class-A imbalance of a third-band modulus is closed: Delta_A = n_A - 2*(I_{A,1} + n_{A,semi}); no Omega labelling of the survivors is required",
+    "W3": "the layer formula Delta_A = sum_l (-1)^l n_{A,l} holds in the sparse tail, the sub-sparse band and the third band alike",
+    "W4": "the class-B imbalance has no layer closed form -- it must be read off survivor by survivor",
+    "W5": "when 3 does not divide the gap the two branch cofactor sets are exactly disjoint; when 3 divides the gap the shared density is prod_{5 <= q <= z, q not | g} (q-3)/(q-1)",
+    "W6": "that constant does not depend on the band: the sparse tail produces the same number",
+    "W7": "REFUTED: '3 not dividing g implies Delta_A < n_A in the third band' does not hold -- x=600, z=3, gap=2, p=19 gives Delta_A = n_A = 5",
+    "W8": "the correct replacement: the lock Delta_A = n_A survives in the third band iff neither the cofactor a = 1 nor a semiprime cofactor is hit on the class-A side (I_A = 0 and n_semi = 0)",
+    "W9": "REFUTED: 'when 3 divides g the shared rate tends to 1' does not hold -- the measured rate is the U3 constant"
+  },
+  "closed_form": [
+    {
+      "band_primes": [
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "band_size": 7,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 134,
+        "band_size": 7,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 134,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 600,
+        "z": 3
+      },
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            7,
+            13,
+            19,
+            25,
+            31
+          ],
+          "B_cofactors": [
+            5,
+            11,
+            17,
+            23,
+            29,
+            35
+          ],
+          "delta_A": 2,
+          "delta_B": -2,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 6,
+          "n_B": 6,
+          "p": 17
+        }
+      ],
+      "gap": 2,
+      "kinds": {
+        "flat": 1,
+        "inactive": 0,
+        "separating": 6,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 4,
+        "2": 48,
+        "3": 14
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 1,
+        "delta_A_lt_n_A": 6
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 5,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 5,
+          "n_semi": 0,
+          "p": 19
+        }
+      ],
+      "p1": 5,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 74,
+        "x": 600,
+        "z": 3
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 600,
+      "z": 3
+    },
+    {
+      "band_primes": [
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "band_size": 7,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 134,
+        "band_size": 7,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 4,
+        "gap_div3": false,
+        "pairs": 134,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 600,
+        "z": 3
+      },
+      "flat_examples": [],
+      "gap": 4,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 7,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 3,
+        "2": 52,
+        "3": 13
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 1,
+        "delta_A_lt_n_A": 6
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_semi": 0,
+          "p": 23
+        }
+      ],
+      "p1": 5,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 4,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 73,
+        "x": 600,
+        "z": 3
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 600,
+      "z": 3
+    },
+    {
+      "band_primes": [
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "band_size": 7,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 134,
+        "band_size": 7,
+        "candidate_pair_density": 0.9926470588235294,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 136,
+        "pred_density": 1.0,
+        "shared_a_pairs": 133,
+        "shared_cofactor_density": 0.9925373134328358,
+        "shared_pairs": 135,
+        "x": 600,
+        "z": 3
+      },
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25
+          ],
+          "B_cofactors": [
+            1,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 9,
+          "n_B": 9,
+          "p": 23
+        }
+      ],
+      "gap": 6,
+      "kinds": {
+        "flat": 1,
+        "inactive": 0,
+        "separating": 6,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 7,
+        "2": 100,
+        "3": 27
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 0,
+        "delta_A_lt_n_A": 7
+      },
+      "lock_examples": [],
+      "p1": 5,
+      "shared_violations": 7,
+      "tail_density": {
+        "emp_density": 1.0,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 1.0,
+        "shared": 73,
+        "tail_primes": 73,
+        "x": 600,
+        "z": 3
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 600,
+      "z": 3
+    },
+    {
+      "band_primes": [
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "band_size": 7,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 134,
+        "band_size": 7,
+        "candidate_pair_density": 0.9781021897810219,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 12,
+        "gap_div3": true,
+        "pairs": 137,
+        "pred_density": 1.0,
+        "shared_a_pairs": 131,
+        "shared_cofactor_density": 0.9776119402985075,
+        "shared_pairs": 134,
+        "x": 600,
+        "z": 3
+      },
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25,
+            29,
+            31,
+            35,
+            37,
+            41,
+            43,
+            47,
+            49,
+            53,
+            55,
+            59,
+            61,
+            65,
+            67,
+            71,
+            73,
+            77,
+            79,
+            83,
+            85,
+            89,
+            91,
+            95,
+            97,
+            101,
+            103,
+            107,
+            109,
+            113,
+            115,
+            119
+          ],
+          "B_cofactors": [
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25,
+            29,
+            31,
+            35,
+            37,
+            41,
+            43,
+            47,
+            49,
+            53,
+            55,
+            59,
+            61,
+            65,
+            67,
+            71,
+            73,
+            77,
+            79,
+            83,
+            85,
+            89,
+            91,
+            95,
+            97,
+            101,
+            103,
+            107,
+            109,
+            113,
+            115,
+            119,
+            121
+          ],
+          "delta_A": 16,
+          "delta_B": -16,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 40,
+          "n_B": 40,
+          "p": 5
+        },
+        {
+          "A_cofactors": [
+            1,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25,
+            29,
+            31
+          ],
+          "B_cofactors": [
+            1,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25,
+            29,
+            31
+          ],
+          "delta_A": 7,
+          "delta_B": -7,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 11,
+          "n_B": 11,
+          "p": 19
+        },
+        {
+          "A_cofactors": [
+            1,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25
+          ],
+          "B_cofactors": [
+            1,
+            5,
+            7,
+            11,
+            13,
+            17,
+            19,
+            23,
+            25
+          ],
+          "delta_A": 5,
+          "delta_B": -5,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 9,
+          "n_B": 9,
+          "p": 23
+        }
+      ],
+      "gap": 12,
+      "kinds": {
+        "flat": 3,
+        "inactive": 0,
+        "separating": 4,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 7,
+        "2": 100,
+        "3": 27
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 0,
+        "delta_A_lt_n_A": 7
+      },
+      "lock_examples": [],
+      "p1": 5,
+      "shared_violations": 7,
+      "tail_density": {
+        "emp_density": 1.0,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 12,
+        "pred_density": 1.0,
+        "shared": 73,
+        "tail_primes": 73,
+        "x": 600,
+        "z": 3
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 600,
+      "z": 3
+    },
+    {
+      "band_primes": [
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79
+      ],
+      "band_size": 16,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 282,
+        "band_size": 16,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 282,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 2000,
+        "z": 3
+      },
+      "flat_examples": [],
+      "gap": 2,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 16,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 8,
+        "2": 108,
+        "3": 25
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 12
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 5,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 5,
+          "n_semi": 0,
+          "p": 61
+        },
+        {
+          "I_A": 0,
+          "delta_A": 5,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 5,
+          "n_semi": 0,
+          "p": 67
+        },
+        {
+          "I_A": 0,
+          "delta_A": 4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_semi": 0,
+          "p": 73
+        },
+        {
+          "I_A": 0,
+          "delta_A": 4,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 4,
+          "n_semi": 0,
+          "p": 79
+        }
+      ],
+      "p1": 5,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 208,
+        "x": 2000,
+        "z": 3
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 2000,
+      "z": 3
+    },
+    {
+      "band_primes": [
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113
+      ],
+      "band_size": 32,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 2567,
+        "band_size": 32,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 2567,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 20000,
+        "z": 7
+      },
+      "flat_examples": [
+        {
+          "A_cofactors": [
+            1,
+            13,
+            31,
+            43,
+            73,
+            79,
+            109,
+            121,
+            139,
+            151,
+            163,
+            169,
+            181,
+            193,
+            199,
+            211,
+            223,
+            241,
+            253,
+            283,
+            289,
+            319,
+            331,
+            349,
+            361,
+            373,
+            379,
+            391,
+            403,
+            409,
+            421,
+            433,
+            451,
+            463,
+            493,
+            499,
+            529,
+            541,
+            559,
+            571,
+            583,
+            589,
+            601,
+            613,
+            619,
+            631,
+            643,
+            661,
+            673
+          ],
+          "B_cofactors": [
+            11,
+            17,
+            29,
+            41,
+            47,
+            59,
+            71,
+            89,
+            101,
+            131,
+            137,
+            167,
+            179,
+            197,
+            209,
+            221,
+            227,
+            239,
+            251,
+            257,
+            269,
+            281,
+            299,
+            311,
+            341,
+            347,
+            377,
+            389,
+            407,
+            419,
+            431,
+            437,
+            449,
+            461,
+            467,
+            479,
+            491,
+            509,
+            521,
+            551,
+            557,
+            587,
+            599,
+            617,
+            629,
+            641,
+            647,
+            659,
+            671,
+            677,
+            689
+          ],
+          "delta_A": 19,
+          "delta_B": -19,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 49,
+          "n_B": 51,
+          "p": 29
+        }
+      ],
+      "gap": 2,
+      "kinds": {
+        "flat": 1,
+        "inactive": 0,
+        "separating": 31,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 9,
+        "2": 642,
+        "3": 151
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 28
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 13,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 13,
+          "n_semi": 0,
+          "p": 109
+        },
+        {
+          "I_A": 0,
+          "delta_A": 8,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 8,
+          "n_semi": 0,
+          "p": 151
+        },
+        {
+          "I_A": 0,
+          "delta_A": 9,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 9,
+          "n_semi": 0,
+          "p": 157
+        },
+        {
+          "I_A": 0,
+          "delta_A": 9,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 9,
+          "n_semi": 0,
+          "p": 163
+        }
+      ],
+      "p1": 11,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 1895,
+        "x": 20000,
+        "z": 7
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 20000,
+      "z": 7
+    },
+    {
+      "band_primes": [
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113
+      ],
+      "band_size": 32,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 2567,
+        "band_size": 32,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 4,
+        "gap_div3": false,
+        "pairs": 2568,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 20000,
+        "z": 7
+      },
+      "flat_examples": [],
+      "gap": 4,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 32,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 11,
+        "2": 645,
+        "3": 145
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 5,
+        "delta_A_lt_n_A": 27
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 12,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 12,
+          "n_semi": 0,
+          "p": 107
+        },
+        {
+          "I_A": 0,
+          "delta_A": 12,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 12,
+          "n_semi": 0,
+          "p": 113
+        },
+        {
+          "I_A": 0,
+          "delta_A": 11,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 11,
+          "n_semi": 0,
+          "p": 137
+        },
+        {
+          "I_A": 0,
+          "delta_A": 10,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 10,
+          "n_semi": 0,
+          "p": 149
+        },
+        {
+          "I_A": 0,
+          "delta_A": 9,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 9,
+          "n_semi": 0,
+          "p": 151
+        }
+      ],
+      "p1": 11,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 4,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 1895,
+        "x": 20000,
+        "z": 7
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 20000,
+      "z": 7
+    },
+    {
+      "band_primes": [
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113
+      ],
+      "band_size": 32,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 2567,
+        "band_size": 32,
+        "candidate_pair_density": 0.3341121495327103,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 2568,
+        "pred_density": 0.3333333333333333,
+        "shared_a_pairs": 857,
+        "shared_cofactor_density": 0.33385274639657186,
+        "shared_pairs": 858,
+        "x": 20000,
+        "z": 7
+      },
+      "flat_examples": [],
+      "gap": 6,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 32,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 20,
+        "2": 1291,
+        "3": 294
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 1,
+        "delta_A_lt_n_A": 31
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 18,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 18,
+          "n_semi": 0,
+          "p": 149
+        }
+      ],
+      "p1": 11,
+      "shared_violations": 32,
+      "tail_density": {
+        "emp_density": 0.33350923482849604,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.3333333333333333,
+        "shared": 632,
+        "tail_primes": 1895,
+        "x": 20000,
+        "z": 7
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 20000,
+      "z": 7
+    },
+    {
+      "band_primes": [
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109
+      ],
+      "band_size": 25,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 2422,
+        "band_size": 25,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 2422,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 20000,
+        "z": 11
+      },
+      "flat_examples": [],
+      "gap": 2,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 25,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 7,
+        "2": 581,
+        "3": 103
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 5,
+        "delta_A_lt_n_A": 20
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 15,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 15,
+          "n_semi": 0,
+          "p": 73
+        },
+        {
+          "I_A": 0,
+          "delta_A": 13,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 13,
+          "n_semi": 0,
+          "p": 89
+        },
+        {
+          "I_A": 0,
+          "delta_A": 13,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 13,
+          "n_semi": 0,
+          "p": 97
+        },
+        {
+          "I_A": 0,
+          "delta_A": 12,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 12,
+          "n_semi": 0,
+          "p": 103
+        },
+        {
+          "I_A": 0,
+          "delta_A": 12,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 12,
+          "n_semi": 0,
+          "p": 109
+        }
+      ],
+      "p1": 13,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 2001,
+        "x": 20000,
+        "z": 11
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 20000,
+      "z": 11
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "band_size": 8,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 1704,
+        "band_size": 8,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 1704,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 60000,
+        "z": 30
+      },
+      "flat_examples": [],
+      "gap": 2,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 8,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 2,
+        "2": 344,
+        "3": 7
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 4
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 41,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 41,
+          "n_semi": 0,
+          "p": 43
+        },
+        {
+          "I_A": 0,
+          "delta_A": 42,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 42,
+          "n_semi": 0,
+          "p": 47
+        },
+        {
+          "I_A": 0,
+          "delta_A": 39,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 39,
+          "n_semi": 0,
+          "p": 53
+        },
+        {
+          "I_A": 0,
+          "delta_A": 33,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 33,
+          "n_semi": 0,
+          "p": 61
+        }
+      ],
+      "p1": 31,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 5762,
+        "x": 60000,
+        "z": 30
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 60000,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "band_size": 8,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 1704,
+        "band_size": 8,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 4,
+        "gap_div3": false,
+        "pairs": 1704,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 60000,
+        "z": 30
+      },
+      "flat_examples": [],
+      "gap": 4,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 8,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 2,
+        "2": 356,
+        "3": 5
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 5,
+        "delta_A_lt_n_A": 3
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 49,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 49,
+          "n_semi": 0,
+          "p": 41
+        },
+        {
+          "I_A": 0,
+          "delta_A": 43,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 43,
+          "n_semi": 0,
+          "p": 47
+        },
+        {
+          "I_A": 0,
+          "delta_A": 39,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 39,
+          "n_semi": 0,
+          "p": 53
+        },
+        {
+          "I_A": 0,
+          "delta_A": 35,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 35,
+          "n_semi": 0,
+          "p": 59
+        },
+        {
+          "I_A": 0,
+          "delta_A": 34,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 34,
+          "n_semi": 0,
+          "p": 61
+        }
+      ],
+      "p1": 31,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 4,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 5762,
+        "x": 60000,
+        "z": 30
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 60000,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "band_size": 8,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 1704,
+        "band_size": 8,
+        "candidate_pair_density": 0.1467136150234742,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 1704,
+        "pred_density": 0.14590347923681254,
+        "shared_a_pairs": 250,
+        "shared_cofactor_density": 0.1467136150234742,
+        "shared_pairs": 250,
+        "x": 60000,
+        "z": 30
+      },
+      "flat_examples": [],
+      "gap": 6,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 8,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 6,
+        "2": 699,
+        "3": 15
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 1,
+        "delta_A_lt_n_A": 7
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 65,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 65,
+          "n_semi": 0,
+          "p": 59
+        }
+      ],
+      "p1": 31,
+      "shared_violations": 8,
+      "tail_density": {
+        "emp_density": 0.14422075668170775,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.14590347923681254,
+        "shared": 831,
+        "tail_primes": 5762,
+        "x": 60000,
+        "z": 30
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 60000,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "band_size": 8,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 1704,
+        "band_size": 8,
+        "candidate_pair_density": 0.14084507042253522,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 12,
+        "gap_div3": true,
+        "pairs": 1704,
+        "pred_density": 0.14590347923681254,
+        "shared_a_pairs": 240,
+        "shared_cofactor_density": 0.14084507042253522,
+        "shared_pairs": 240,
+        "x": 60000,
+        "z": 30
+      },
+      "flat_examples": [],
+      "gap": 12,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 8,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 5,
+        "2": 685,
+        "3": 23
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 1,
+        "delta_A_lt_n_A": 7
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 73,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 73,
+          "n_semi": 0,
+          "p": 53
+        }
+      ],
+      "p1": 31,
+      "shared_violations": 8,
+      "tail_density": {
+        "emp_density": 0.14682401943769524,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 12,
+        "pred_density": 0.14590347923681254,
+        "shared": 846,
+        "tail_primes": 5762,
+        "x": 60000,
+        "z": 30
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 60000,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 36,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 12992,
+        "band_size": 36,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 12992,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 200000,
+        "z": 30
+      },
+      "flat_examples": [],
+      "gap": 2,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 36,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 10,
+        "2": 2472,
+        "3": 244
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 6,
+        "delta_A_lt_n_A": 30
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 46,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 46,
+          "n_semi": 0,
+          "p": 139
+        },
+        {
+          "I_A": 0,
+          "delta_A": 45,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 45,
+          "n_semi": 0,
+          "p": 157
+        },
+        {
+          "I_A": 0,
+          "delta_A": 43,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 43,
+          "n_semi": 0,
+          "p": 163
+        },
+        {
+          "I_A": 0,
+          "delta_A": 36,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 36,
+          "n_semi": 0,
+          "p": 181
+        },
+        {
+          "I_A": 0,
+          "delta_A": 33,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 33,
+          "n_semi": 0,
+          "p": 193
+        },
+        {
+          "I_A": 0,
+          "delta_A": 32,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 32,
+          "n_semi": 0,
+          "p": 199
+        }
+      ],
+      "p1": 31,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 17146,
+        "x": 200000,
+        "z": 30
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 200000,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139
+      ],
+      "band_size": 36,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 12992,
+        "band_size": 36,
+        "candidate_pair_density": 0.145935960591133,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 18,
+        "gap_div3": true,
+        "pairs": 12992,
+        "pred_density": 0.14590347923681254,
+        "shared_a_pairs": 1896,
+        "shared_cofactor_density": 0.145935960591133,
+        "shared_pairs": 1896,
+        "x": 200000,
+        "z": 30
+      },
+      "flat_examples": [],
+      "gap": 18,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 36,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 18,
+        "2": 4952,
+        "3": 504
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 32
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 86,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 86,
+          "n_semi": 0,
+          "p": 151
+        },
+        {
+          "I_A": 0,
+          "delta_A": 76,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 76,
+          "n_semi": 0,
+          "p": 167
+        },
+        {
+          "I_A": 0,
+          "delta_A": 73,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 73,
+          "n_semi": 0,
+          "p": 197
+        },
+        {
+          "I_A": 0,
+          "delta_A": 62,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 62,
+          "n_semi": 0,
+          "p": 199
+        }
+      ],
+      "p1": 31,
+      "shared_violations": 36,
+      "tail_density": {
+        "emp_density": 0.14755628134841944,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 18,
+        "pred_density": 0.14590347923681254,
+        "shared": 2530,
+        "tail_primes": 17146,
+        "x": 200000,
+        "z": 30
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 200000,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        53,
+        59,
+        61,
+        67,
+        71
+      ],
+      "band_size": 5,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 2248,
+        "band_size": 5,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 2248,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 200000,
+        "z": 50
+      },
+      "flat_examples": [],
+      "gap": 2,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 5,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 2,
+        "2": 420
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 3,
+        "delta_A_lt_n_A": 2
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 93,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 93,
+          "n_semi": 0,
+          "p": 53
+        },
+        {
+          "I_A": 0,
+          "delta_A": 87,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 87,
+          "n_semi": 0,
+          "p": 61
+        },
+        {
+          "I_A": 0,
+          "delta_A": 79,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 79,
+          "n_semi": 0,
+          "p": 67
+        }
+      ],
+      "p1": 53,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 17441,
+        "x": 200000,
+        "z": 50
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 200000,
+      "z": 50
+    },
+    {
+      "band_primes": [
+        53,
+        59,
+        61,
+        67,
+        71
+      ],
+      "band_size": 5,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 2248,
+        "band_size": 5,
+        "candidate_pair_density": 0.10364768683274021,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 2248,
+        "pred_density": 0.1113032875423285,
+        "shared_a_pairs": 233,
+        "shared_cofactor_density": 0.10364768683274021,
+        "shared_pairs": 233,
+        "x": 200000,
+        "z": 50
+      },
+      "flat_examples": [],
+      "gap": 6,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 5,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 3,
+        "2": 815,
+        "3": 3
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 1,
+        "delta_A_lt_n_A": 4
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 143,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 143,
+          "n_semi": 0,
+          "p": 71
+        }
+      ],
+      "p1": 53,
+      "shared_violations": 5,
+      "tail_density": {
+        "emp_density": 0.11186285190069377,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.1113032875423285,
+        "shared": 1951,
+        "tail_primes": 17441,
+        "x": 200000,
+        "z": 50
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 200000,
+      "z": 50
+    },
+    {
+      "band_primes": [
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149
+      ],
+      "band_size": 164,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 100379,
+        "band_size": 164,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 100380,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 1000000,
+        "z": 30
+      },
+      "flat_examples": [],
+      "gap": 2,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 164,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 32,
+        "2": 17455,
+        "3": 3620
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 33,
+        "delta_A_lt_n_A": 131
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 53,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 53,
+          "n_semi": 0,
+          "p": 619
+        },
+        {
+          "I_A": 0,
+          "delta_A": 45,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 45,
+          "n_semi": 0,
+          "p": 653
+        },
+        {
+          "I_A": 0,
+          "delta_A": 52,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 52,
+          "n_semi": 0,
+          "p": 661
+        },
+        {
+          "I_A": 0,
+          "delta_A": 45,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 45,
+          "n_semi": 0,
+          "p": 733
+        },
+        {
+          "I_A": 0,
+          "delta_A": 44,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 44,
+          "n_semi": 0,
+          "p": 751
+        },
+        {
+          "I_A": 0,
+          "delta_A": 41,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 41,
+          "n_semi": 0,
+          "p": 757
+        },
+        {
+          "I_A": 0,
+          "delta_A": 47,
+          "mod3_case": "p-g=0 (mod 3)",
+          "n_A": 47,
+          "n_semi": 0,
+          "p": 773
+        },
+        {
+          "I_A": 0,
+          "delta_A": 40,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 40,
+          "n_semi": 0,
+          "p": 787
+        }
+      ],
+      "p1": 31,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 75038,
+        "x": 1000000,
+        "z": 30
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149
+      ],
+      "band_size": 164,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 100379,
+        "band_size": 164,
+        "candidate_pair_density": 0.14569635385534968,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 100380,
+        "pred_density": 0.14590347923681254,
+        "shared_a_pairs": 14625,
+        "shared_cofactor_density": 0.14569780531784537,
+        "shared_pairs": 14625,
+        "x": 1000000,
+        "z": 30
+      },
+      "flat_examples": [],
+      "gap": 6,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 164,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 69,
+        "2": 34794,
+        "3": 7272
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 13,
+        "delta_A_lt_n_A": 151
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 88,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 88,
+          "n_semi": 0,
+          "p": 739
+        },
+        {
+          "I_A": 0,
+          "delta_A": 84,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 84,
+          "n_semi": 0,
+          "p": 769
+        },
+        {
+          "I_A": 0,
+          "delta_A": 81,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 81,
+          "n_semi": 0,
+          "p": 787
+        },
+        {
+          "I_A": 0,
+          "delta_A": 81,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 81,
+          "n_semi": 0,
+          "p": 797
+        },
+        {
+          "I_A": 0,
+          "delta_A": 77,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 77,
+          "n_semi": 0,
+          "p": 839
+        },
+        {
+          "I_A": 0,
+          "delta_A": 77,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 77,
+          "n_semi": 0,
+          "p": 883
+        },
+        {
+          "I_A": 0,
+          "delta_A": 73,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 73,
+          "n_semi": 0,
+          "p": 907
+        },
+        {
+          "I_A": 0,
+          "delta_A": 67,
+          "mod3_case": "gap_multiple_of_3",
+          "n_A": 67,
+          "n_semi": 0,
+          "p": 919
+        }
+      ],
+      "p1": 31,
+      "shared_violations": 164,
+      "tail_density": {
+        "emp_density": 0.14581945147791786,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.14590347923681254,
+        "shared": 10942,
+        "tail_primes": 75038,
+        "x": 1000000,
+        "z": 30
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "band_primes": [
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167
+      ],
+      "band_size": 56,
+      "closed_mismatches": 0,
+      "density": {
+        "a_side_pairs": 51591,
+        "band_size": 56,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 51592,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 1000000,
+        "z": 50
+      },
+      "flat_examples": [],
+      "gap": 2,
+      "kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 56,
+        "trivial": 0
+      },
+      "layer_census": {
+        "1": 15,
+        "2": 8675,
+        "3": 820
+      },
+      "lock_counts": {
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 52
+      },
+      "lock_examples": [
+        {
+          "I_A": 0,
+          "delta_A": 74,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 74,
+          "n_semi": 0,
+          "p": 313
+        },
+        {
+          "I_A": 0,
+          "delta_A": 79,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 79,
+          "n_semi": 0,
+          "p": 331
+        },
+        {
+          "I_A": 0,
+          "delta_A": 76,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 76,
+          "n_semi": 0,
+          "p": 337
+        },
+        {
+          "I_A": 0,
+          "delta_A": 72,
+          "mod3_case": "p+g=0 (mod 3)",
+          "n_A": 72,
+          "n_semi": 0,
+          "p": 349
+        }
+      ],
+      "p1": 53,
+      "shared_violations": 0,
+      "tail_density": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 76274,
+        "x": 1000000,
+        "z": 50
+      },
+      "w1_mismatches": 0,
+      "w2_mismatches": 0,
+      "w3_mismatches": 0,
+      "x": 1000000,
+      "z": 50
+    }
+  ],
+  "density_scan": [
+    {
+      "band": {
+        "a_side_pairs": 2567,
+        "band_size": 32,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 2567,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 20000,
+        "z": 7
+      },
+      "tail": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 1895,
+        "x": 20000,
+        "z": 7
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 2567,
+        "band_size": 32,
+        "candidate_pair_density": 0.3341121495327103,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 2568,
+        "pred_density": 0.3333333333333333,
+        "shared_a_pairs": 857,
+        "shared_cofactor_density": 0.33385274639657186,
+        "shared_pairs": 858,
+        "x": 20000,
+        "z": 7
+      },
+      "tail": {
+        "emp_density": 0.33350923482849604,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.3333333333333333,
+        "shared": 632,
+        "tail_primes": 1895,
+        "x": 20000,
+        "z": 7
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 1704,
+        "band_size": 8,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 1704,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 60000,
+        "z": 30
+      },
+      "tail": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 5762,
+        "x": 60000,
+        "z": 30
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 1704,
+        "band_size": 8,
+        "candidate_pair_density": 0.1467136150234742,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 1704,
+        "pred_density": 0.14590347923681254,
+        "shared_a_pairs": 250,
+        "shared_cofactor_density": 0.1467136150234742,
+        "shared_pairs": 250,
+        "x": 60000,
+        "z": 30
+      },
+      "tail": {
+        "emp_density": 0.14422075668170775,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.14590347923681254,
+        "shared": 831,
+        "tail_primes": 5762,
+        "x": 60000,
+        "z": 30
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 1704,
+        "band_size": 8,
+        "candidate_pair_density": 0.14084507042253522,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 12,
+        "gap_div3": true,
+        "pairs": 1704,
+        "pred_density": 0.14590347923681254,
+        "shared_a_pairs": 240,
+        "shared_cofactor_density": 0.14084507042253522,
+        "shared_pairs": 240,
+        "x": 60000,
+        "z": 30
+      },
+      "tail": {
+        "emp_density": 0.14682401943769524,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 12,
+        "pred_density": 0.14590347923681254,
+        "shared": 846,
+        "tail_primes": 5762,
+        "x": 60000,
+        "z": 30
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 12992,
+        "band_size": 36,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 4,
+        "gap_div3": false,
+        "pairs": 12992,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 200000,
+        "z": 30
+      },
+      "tail": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 4,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 17146,
+        "x": 200000,
+        "z": 30
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 12992,
+        "band_size": 36,
+        "candidate_pair_density": 0.145935960591133,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 18,
+        "gap_div3": true,
+        "pairs": 12992,
+        "pred_density": 0.14590347923681254,
+        "shared_a_pairs": 1896,
+        "shared_cofactor_density": 0.145935960591133,
+        "shared_pairs": 1896,
+        "x": 200000,
+        "z": 30
+      },
+      "tail": {
+        "emp_density": 0.14755628134841944,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 18,
+        "pred_density": 0.14590347923681254,
+        "shared": 2530,
+        "tail_primes": 17146,
+        "x": 200000,
+        "z": 30
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 2248,
+        "band_size": 5,
+        "candidate_pair_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "gap_div3": false,
+        "pairs": 2248,
+        "pred_density": 0.0,
+        "shared_a_pairs": 0,
+        "shared_cofactor_density": 0.0,
+        "shared_pairs": 0,
+        "x": 200000,
+        "z": 50
+      },
+      "tail": {
+        "emp_density": 0.0,
+        "exact_zero_expected": true,
+        "exact_zero_observed": true,
+        "gap": 2,
+        "pred_density": 0.0,
+        "shared": 0,
+        "tail_primes": 17441,
+        "x": 200000,
+        "z": 50
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 2248,
+        "band_size": 5,
+        "candidate_pair_density": 0.10364768683274021,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 2248,
+        "pred_density": 0.1113032875423285,
+        "shared_a_pairs": 233,
+        "shared_cofactor_density": 0.10364768683274021,
+        "shared_pairs": 233,
+        "x": 200000,
+        "z": 50
+      },
+      "tail": {
+        "emp_density": 0.11186285190069377,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.1113032875423285,
+        "shared": 1951,
+        "tail_primes": 17441,
+        "x": 200000,
+        "z": 50
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 100379,
+        "band_size": 164,
+        "candidate_pair_density": 0.14569635385534968,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 100380,
+        "pred_density": 0.14590347923681254,
+        "shared_a_pairs": 14625,
+        "shared_cofactor_density": 0.14569780531784537,
+        "shared_pairs": 14625,
+        "x": 1000000,
+        "z": 30
+      },
+      "tail": {
+        "emp_density": 0.14581945147791786,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.14590347923681254,
+        "shared": 10942,
+        "tail_primes": 75038,
+        "x": 1000000,
+        "z": 30
+      }
+    },
+    {
+      "band": {
+        "a_side_pairs": 51591,
+        "band_size": 56,
+        "candidate_pair_density": 0.1117227477128237,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "gap_div3": true,
+        "pairs": 51592,
+        "pred_density": 0.1113032875423285,
+        "shared_a_pairs": 5764,
+        "shared_cofactor_density": 0.11172491326006474,
+        "shared_pairs": 5764,
+        "x": 1000000,
+        "z": 50
+      },
+      "tail": {
+        "emp_density": 0.11092901906285235,
+        "exact_zero_expected": false,
+        "exact_zero_observed": false,
+        "gap": 6,
+        "pred_density": 0.1113032875423285,
+        "shared": 8461,
+        "tail_primes": 76274,
+        "x": 1000000,
+        "z": 50
+      }
+    }
+  ],
+  "hand_computed_cases": [
+    {
+      "case": {
+        "gap": 2,
+        "p": 13,
+        "x": 600,
+        "z": 3
+      },
+      "expected": {
+        "A_cofactors": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41
+        ],
+        "B_cofactors": [
+          1,
+          7,
+          13,
+          19,
+          25,
+          31,
+          37,
+          43
+        ],
+        "I_A": 0,
+        "delta_A": 5,
+        "delta_B": -6,
+        "kind": "separating",
+        "m": 46,
+        "n_A": 7,
+        "n_B": 8,
+        "n_semi": 1,
+        "p1": 5
+      },
+      "matches": true,
+      "note": "the semiprime cofactor a = 35 contributes the odd layer, so the closed form needs the n_{A,semi} term",
+      "observed": {
+        "A_cofactors": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41
+        ],
+        "B_cofactors": [
+          1,
+          7,
+          13,
+          19,
+          25,
+          31,
+          37,
+          43
+        ],
+        "I_A": 0,
+        "delta_A": 5,
+        "delta_B": -6,
+        "kind": "separating",
+        "m": 46,
+        "n_A": 7,
+        "n_B": 8,
+        "n_semi": 1,
+        "p1": 5
+      }
+    },
+    {
+      "case": {
+        "gap": 2,
+        "p": 11,
+        "x": 600,
+        "z": 3
+      },
+      "expected": {
+        "A_cofactors": [
+          1,
+          7,
+          13,
+          19,
+          25,
+          31,
+          37,
+          43,
+          49
+        ],
+        "B_cofactors": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47,
+          53
+        ],
+        "I_A": 1,
+        "delta_A": 3,
+        "delta_B": -1,
+        "kind": "separating",
+        "m": 54,
+        "n_A": 9,
+        "n_B": 9,
+        "n_semi": 2,
+        "p1": 5
+      },
+      "matches": true,
+      "note": "both the a = 1 layer and two semiprime layers are hit; Delta_A = 8 - 2*(1 + 2) = 2",
+      "observed": {
+        "A_cofactors": [
+          1,
+          7,
+          13,
+          19,
+          25,
+          31,
+          37,
+          43,
+          49
+        ],
+        "B_cofactors": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47,
+          53
+        ],
+        "I_A": 1,
+        "delta_A": 3,
+        "delta_B": -1,
+        "kind": "separating",
+        "m": 54,
+        "n_A": 9,
+        "n_B": 9,
+        "n_semi": 2,
+        "p1": 5
+      }
+    },
+    {
+      "case": {
+        "gap": 2,
+        "p": 19,
+        "x": 600,
+        "z": 3
+      },
+      "expected": {
+        "A_cofactors": [
+          5,
+          11,
+          17,
+          23,
+          29
+        ],
+        "B_cofactors": [
+          1,
+          7,
+          13,
+          19,
+          25,
+          31
+        ],
+        "I_A": 0,
+        "delta_A": 5,
+        "delta_B": -4,
+        "kind": "separating",
+        "m": 31,
+        "n_A": 5,
+        "n_B": 6,
+        "n_semi": 0,
+        "p1": 5
+      },
+      "matches": true,
+      "note": "W7 counterexample: 3 does not divide the gap, yet Delta_A = n_A = 5 because no semiprime cofactor is hit",
+      "observed": {
+        "A_cofactors": [
+          5,
+          11,
+          17,
+          23,
+          29
+        ],
+        "B_cofactors": [
+          1,
+          7,
+          13,
+          19,
+          25,
+          31
+        ],
+        "I_A": 0,
+        "delta_A": 5,
+        "delta_B": -4,
+        "kind": "separating",
+        "m": 31,
+        "n_A": 5,
+        "n_B": 6,
+        "n_semi": 0,
+        "p1": 5
+      }
+    }
+  ],
+  "meta": {
+    "elapsed_s": 4.194,
+    "generated_at": "2026-12-23T09:21:19.140145+00:00",
+    "mode": "single process, sequential",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "production_line": "W (third band, semiprime cofactor closure)",
+    "python": "3.13.13",
+    "sources": {
+      "W1": "own proof (a z-rough number n >= 2 satisfies n >= p1^Omega(n), so M < p1^3 forces Omega(n) <= 2)",
+      "W2": "own proof (the mirror identity Omega(p*a) = 1 + Omega(a) makes the class-A sign depend only on the cofactor layer: 1 -> -1, prime -> +1, semiprime -> -1)",
+      "W3": "own proof (the mirror identity holds in every band, so Delta_A = sum_l (-1)^l n_{A,l} is band independent)",
+      "W4": "own proof (the class-B survivor u = p*a - g has no multiplicative relation to a, so Omega(u) is not determined by the layer of a -- a structural obstruction)",
+      "W5": "own proof (if 3 does not divide g then p*a-g, p*a, p*a+g run through all three residue classes modulo 3, so a shared cofactor is impossible; if 3 divides g the density is the U3 product)",
+      "W6": "own measurement that the sparse tail yields the same constant as the third band",
+      "W7": "FALSIFIED by measurement (x=600, z=3, gap=2, p=19: Delta_A = 5 = n_A with 3 not dividing the gap; 111 of 591 measured third-band moduli keep the lock)",
+      "W8": "own proof (a direct corollary of the W2 identity: Delta_A = n_A iff I_{A,1} = 0 and n_{A,semi} = 0)",
+      "W9": "FALSIFIED by measurement (the shared rate for 3 | g is the U3 constant, about 0.146 at z = 30 and 0.111 at z = 50, not 1)",
+      "expectations": "the hand-computed cases are literal constants in the source, obtained by hand (trial division of the listed products); the brute-force side recomputes the survivors and the Omega parity through a different code path (global labelling + branch split) and is compared element-wise with the closed form"
+    }
+  },
+  "scope": "the W line is a closed-form structure for one region of the modulus range; it is not a new sifting principle, not progress on the twin prime conjecture, and it does not remove the parity barrier",
+  "w1_literal_anchor": {
+    "expected": {
+      "M": 46,
+      "note": "the z-rough numbers up to 46 (no prime factor 2 or 3) are 1, the primes above 3 and the semiprimes 25, 35; the smallest z-rough number with three prime factors is p1^3 = 125, which is exactly where the third band ends",
+      "omega_spectrum": [
+        0,
+        1,
+        2
+      ],
+      "p1": 5,
+      "z": 3,
+      "z_rough_up_to_46": [
+        1,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        25,
+        29,
+        31,
+        35,
+        37,
+        41,
+        43
+      ]
+    },
+    "matches": true,
+    "observed_candidate_count": 15,
+    "observed_candidates": [
+      1,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      25,
+      29,
+      31,
+      35,
+      37,
+      41,
+      43
+    ],
+    "observed_omega_spectrum": [
+      0,
+      1,
+      2
+    ]
+  },
+  "w7_falsification": {
+    "claim": "3 not dividing g implies Delta_A < n_A in the third band",
+    "per_grid": [
+      {
+        "band_size": 7,
+        "delta_A_eq_n_A": 1,
+        "delta_A_lt_n_A": 6,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 5,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 5,
+            "n_semi": 0,
+            "p": 19
+          }
+        ],
+        "gap": 2,
+        "x": 600,
+        "z": 3
+      },
+      {
+        "band_size": 7,
+        "delta_A_eq_n_A": 1,
+        "delta_A_lt_n_A": 6,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 4,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 4,
+            "n_semi": 0,
+            "p": 23
+          }
+        ],
+        "gap": 4,
+        "x": 600,
+        "z": 3
+      },
+      {
+        "band_size": 16,
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 12,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 5,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 5,
+            "n_semi": 0,
+            "p": 61
+          },
+          {
+            "I_A": 0,
+            "delta_A": 5,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 5,
+            "n_semi": 0,
+            "p": 67
+          },
+          {
+            "I_A": 0,
+            "delta_A": 4,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 4,
+            "n_semi": 0,
+            "p": 73
+          },
+          {
+            "I_A": 0,
+            "delta_A": 4,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 4,
+            "n_semi": 0,
+            "p": 79
+          }
+        ],
+        "gap": 2,
+        "x": 2000,
+        "z": 3
+      },
+      {
+        "band_size": 32,
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 28,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 13,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 13,
+            "n_semi": 0,
+            "p": 109
+          },
+          {
+            "I_A": 0,
+            "delta_A": 8,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 8,
+            "n_semi": 0,
+            "p": 151
+          },
+          {
+            "I_A": 0,
+            "delta_A": 9,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 9,
+            "n_semi": 0,
+            "p": 157
+          },
+          {
+            "I_A": 0,
+            "delta_A": 9,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 9,
+            "n_semi": 0,
+            "p": 163
+          }
+        ],
+        "gap": 2,
+        "x": 20000,
+        "z": 7
+      },
+      {
+        "band_size": 32,
+        "delta_A_eq_n_A": 5,
+        "delta_A_lt_n_A": 27,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 12,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 12,
+            "n_semi": 0,
+            "p": 107
+          },
+          {
+            "I_A": 0,
+            "delta_A": 12,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 12,
+            "n_semi": 0,
+            "p": 113
+          },
+          {
+            "I_A": 0,
+            "delta_A": 11,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 11,
+            "n_semi": 0,
+            "p": 137
+          },
+          {
+            "I_A": 0,
+            "delta_A": 10,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 10,
+            "n_semi": 0,
+            "p": 149
+          },
+          {
+            "I_A": 0,
+            "delta_A": 9,
+            "mod3_case": "p-g=0 (mod 3)",
+            "n_A": 9,
+            "n_semi": 0,
+            "p": 151
+          }
+        ],
+        "gap": 4,
+        "x": 20000,
+        "z": 7
+      },
+      {
+        "band_size": 25,
+        "delta_A_eq_n_A": 5,
+        "delta_A_lt_n_A": 20,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 15,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 15,
+            "n_semi": 0,
+            "p": 73
+          },
+          {
+            "I_A": 0,
+            "delta_A": 13,
+            "mod3_case": "p-g=0 (mod 3)",
+            "n_A": 13,
+            "n_semi": 0,
+            "p": 89
+          },
+          {
+            "I_A": 0,
+            "delta_A": 13,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 13,
+            "n_semi": 0,
+            "p": 97
+          },
+          {
+            "I_A": 0,
+            "delta_A": 12,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 12,
+            "n_semi": 0,
+            "p": 103
+          },
+          {
+            "I_A": 0,
+            "delta_A": 12,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 12,
+            "n_semi": 0,
+            "p": 109
+          }
+        ],
+        "gap": 2,
+        "x": 20000,
+        "z": 11
+      },
+      {
+        "band_size": 8,
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 4,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 41,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 41,
+            "n_semi": 0,
+            "p": 43
+          },
+          {
+            "I_A": 0,
+            "delta_A": 42,
+            "mod3_case": "p-g=0 (mod 3)",
+            "n_A": 42,
+            "n_semi": 0,
+            "p": 47
+          },
+          {
+            "I_A": 0,
+            "delta_A": 39,
+            "mod3_case": "p-g=0 (mod 3)",
+            "n_A": 39,
+            "n_semi": 0,
+            "p": 53
+          },
+          {
+            "I_A": 0,
+            "delta_A": 33,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 33,
+            "n_semi": 0,
+            "p": 61
+          }
+        ],
+        "gap": 2,
+        "x": 60000,
+        "z": 30
+      },
+      {
+        "band_size": 8,
+        "delta_A_eq_n_A": 5,
+        "delta_A_lt_n_A": 3,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 49,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 49,
+            "n_semi": 0,
+            "p": 41
+          },
+          {
+            "I_A": 0,
+            "delta_A": 43,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 43,
+            "n_semi": 0,
+            "p": 47
+          },
+          {
+            "I_A": 0,
+            "delta_A": 39,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 39,
+            "n_semi": 0,
+            "p": 53
+          },
+          {
+            "I_A": 0,
+            "delta_A": 35,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 35,
+            "n_semi": 0,
+            "p": 59
+          },
+          {
+            "I_A": 0,
+            "delta_A": 34,
+            "mod3_case": "p-g=0 (mod 3)",
+            "n_A": 34,
+            "n_semi": 0,
+            "p": 61
+          }
+        ],
+        "gap": 4,
+        "x": 60000,
+        "z": 30
+      },
+      {
+        "band_size": 36,
+        "delta_A_eq_n_A": 6,
+        "delta_A_lt_n_A": 30,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 46,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 46,
+            "n_semi": 0,
+            "p": 139
+          },
+          {
+            "I_A": 0,
+            "delta_A": 45,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 45,
+            "n_semi": 0,
+            "p": 157
+          },
+          {
+            "I_A": 0,
+            "delta_A": 43,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 43,
+            "n_semi": 0,
+            "p": 163
+          },
+          {
+            "I_A": 0,
+            "delta_A": 36,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 36,
+            "n_semi": 0,
+            "p": 181
+          },
+          {
+            "I_A": 0,
+            "delta_A": 33,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 33,
+            "n_semi": 0,
+            "p": 193
+          },
+          {
+            "I_A": 0,
+            "delta_A": 32,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 32,
+            "n_semi": 0,
+            "p": 199
+          }
+        ],
+        "gap": 2,
+        "x": 200000,
+        "z": 30
+      },
+      {
+        "band_size": 5,
+        "delta_A_eq_n_A": 3,
+        "delta_A_lt_n_A": 2,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 93,
+            "mod3_case": "p-g=0 (mod 3)",
+            "n_A": 93,
+            "n_semi": 0,
+            "p": 53
+          },
+          {
+            "I_A": 0,
+            "delta_A": 87,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 87,
+            "n_semi": 0,
+            "p": 61
+          },
+          {
+            "I_A": 0,
+            "delta_A": 79,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 79,
+            "n_semi": 0,
+            "p": 67
+          }
+        ],
+        "gap": 2,
+        "x": 200000,
+        "z": 50
+      },
+      {
+        "band_size": 164,
+        "delta_A_eq_n_A": 33,
+        "delta_A_lt_n_A": 131,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 53,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 53,
+            "n_semi": 0,
+            "p": 619
+          },
+          {
+            "I_A": 0,
+            "delta_A": 45,
+            "mod3_case": "p-g=0 (mod 3)",
+            "n_A": 45,
+            "n_semi": 0,
+            "p": 653
+          },
+          {
+            "I_A": 0,
+            "delta_A": 52,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 52,
+            "n_semi": 0,
+            "p": 661
+          },
+          {
+            "I_A": 0,
+            "delta_A": 45,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 45,
+            "n_semi": 0,
+            "p": 733
+          },
+          {
+            "I_A": 0,
+            "delta_A": 44,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 44,
+            "n_semi": 0,
+            "p": 751
+          },
+          {
+            "I_A": 0,
+            "delta_A": 41,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 41,
+            "n_semi": 0,
+            "p": 757
+          },
+          {
+            "I_A": 0,
+            "delta_A": 47,
+            "mod3_case": "p-g=0 (mod 3)",
+            "n_A": 47,
+            "n_semi": 0,
+            "p": 773
+          },
+          {
+            "I_A": 0,
+            "delta_A": 40,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 40,
+            "n_semi": 0,
+            "p": 787
+          }
+        ],
+        "gap": 2,
+        "x": 1000000,
+        "z": 30
+      },
+      {
+        "band_size": 56,
+        "delta_A_eq_n_A": 4,
+        "delta_A_lt_n_A": 52,
+        "examples": [
+          {
+            "I_A": 0,
+            "delta_A": 74,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 74,
+            "n_semi": 0,
+            "p": 313
+          },
+          {
+            "I_A": 0,
+            "delta_A": 79,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 79,
+            "n_semi": 0,
+            "p": 331
+          },
+          {
+            "I_A": 0,
+            "delta_A": 76,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 76,
+            "n_semi": 0,
+            "p": 337
+          },
+          {
+            "I_A": 0,
+            "delta_A": 72,
+            "mod3_case": "p+g=0 (mod 3)",
+            "n_A": 72,
+            "n_semi": 0,
+            "p": 349
+          }
+        ],
+        "gap": 2,
+        "x": 1000000,
+        "z": 50
+      }
+    ],
+    "total_lock_broken": 321,
+    "total_lock_surviving": 75,
+    "verdict": "FALSIFIED"
+  }
+}
