@@ -61,9 +61,18 @@ Type-II) and records the outcome honestly:
        ``lam(u) = -1``: the ``nu >= 2`` layer is *entirely* odd-Omega.
        This is a theorem, not an observation -- the measured
        ``odd_frac = 1.0000`` in X4 is its shadow.
-  X8  **proved (sharpness)**: every hypothesis of X6 is necessary.  Three
-       explicit witnesses (:func:`boundary_counterexamples`) each drop
-       exactly one condition and violate the conclusion.
+  X8  **proved (sharpness, with a scope refinement)**: three of the four
+       hypotheses of X6 are *non-definitional* and each is shown necessary
+       by an explicit witness (:func:`boundary_counterexamples`): ``C1``
+       (``M1 >= 2``), ``C2`` (``M2 < N1``), ``C3`` (``M2 < p1^2``).  The
+       fourth hypothesis ``C4`` (``N2 < p1^(t+1)``) is **entailed** by the
+       theorem's own parameterisation -- the tier ``t`` is by definition the
+       *smallest* integer with ``N2 < p1^(t+1)`` -- so no counterexample
+       to C4 can exist inside that parameterisation
+       (:func:`tier_entailment_scan` verifies the entailment and the
+       bound numerically).  The necessity of the *inequality* is a
+       statement about a **fixed** tier and is witnessed separately by
+       ``W_d`` in :func:`boundary_counterexamples`.
   X9  **proved (multiplicity bound)**: under X6, ``nu_B(u) <= t + 1`` and
        ``nu_B(u) >= r`` forces ``Omega(u) >= r`` (r distinct prime divisors
        of ``u``).
@@ -98,6 +107,8 @@ __all__ = [
     "box_tier",
     "disjoint_box_conditions",
     "omega_lock_certificate",
+    "tier_entailment_scan",
+    "fixed_tier_sharpness",
     "boundary_counterexamples",
     "smooth_bilinear_interface",
     "joint_shift_observation",
@@ -162,6 +173,26 @@ def _omega_single(n):
     if n > 1:
         c += 1
     return c
+
+
+def _prime_factors(n):
+    """The prime factors of ``n`` as a multiset (sorted, with multiplicity)."""
+    n = int(n)
+    out = []
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            out.append(d)
+            n //= d
+        d += 1 if d == 2 else 2
+    if n > 1:
+        out.append(n)
+    return out
+
+
+def _is_z_rough(n, z):
+    """``True`` when no prime ``<= z`` divides ``n`` (the sieve survivors)."""
+    return all(p > int(z) for p in _prime_factors(n))
 
 
 def _divisors_in_range(n, lo, hi):
@@ -523,11 +554,16 @@ def typeII_parity_report(values, omega, M1, M2, N1, N2, seed=20261223,
 # ---------------------------------------------------------------------------
 
 def box_tier(z, N2):
-    """The tier ``t >= 1`` with ``N2 < p1^(t+1)`` (largest such ``t``).
+    """The tier ``t >= 1`` with ``N2 < p1^(t+1)`` (**smallest** such ``t``).
 
     Equivalently ``t`` is the number of prime factors ``Omega(n)`` that a
     z-rough ``n <= N2`` can have at most: ``p1^(t+1) > N2`` implies
     ``Omega(n) <= t``.
+
+    Minimality matters for X8: because ``t`` is the *smallest* integer
+    satisfying ``N2 < p1^(t+1)``, the condition ``C4`` of the theorem
+    X6 holds by definition inside this parameterisation and cannot be
+    violated there (see :func:`tier_entailment_scan`).
     """
     p1 = least_prime_above(z)
     N2 = int(N2)
@@ -682,11 +718,145 @@ def omega_lock_certificate(values, omega, z, M1, M2, N1, N2, tier=None):
 
 
 # ---------------------------------------------------------------------------
+# X8 -- sharpness: the hypotheses of X6
+# ---------------------------------------------------------------------------
+
+def tier_entailment_scan(z, M1, M2, N1, N2, tier=None):
+    """The tier bookkeeping of X6: is ``C4`` entailed, and does the bound hold?
+
+    In the theorem's own parameterisation the tier ``t`` is the *smallest*
+    integer with ``N2 < p1^(t+1)`` (:func:`box_tier`).  Two things are
+    checked here, both of them machine-verifiable:
+
+      1. **entailment** -- ``N2 < p1^(t+1)`` holds by construction, and
+         ``t-1`` fails it, so ``t`` really is the minimal tier.  In that
+         parameterisation ``C4`` is a *definitional* condition: it cannot
+         be violated, hence no counterexample to C4 exists there;
+      2. **the bound** -- for every z-rough survivor covered by the box,
+         ``Omega(u) <= t + 1`` and ``nu_B(u) <= t + 1`` (and ``nu >= 2``
+         implies ``Omega >= 3``).
+
+    The returned ``violations`` list is empty when both hold.  The
+    complement of (1) -- what the inequality buys when the tier is held
+    **fixed** -- is measured by :func:`fixed_tier_sharpness`.
+    """
+    z, M1, M2, N1, N2 = int(z), int(M1), int(M2), int(N1), int(N2)
+    p1 = least_prime_above(z)
+    minimal_tier = box_tier(z, N2)
+    t = minimal_tier if tier is None else int(tier)
+    c4_holds = N2 < p1 ** (t + 1)
+    t_is_minimal = (t == minimal_tier) and (t == 1 or N2 >= p1 ** t)
+
+    reps = defaultdict(list)
+    for m in range(M1, M2 + 1):
+        for n in range(N1, N2 + 1):
+            reps[m * n].append((m, n))
+
+    violations = []
+    max_omega = 0
+    max_nu = 0
+    n_zrough = 0
+    n_multi = 0
+    for u, items in sorted(reps.items()):
+        if not _is_z_rough(u, z):
+            continue
+        om = _omega_single(u)
+        nu = len(items)
+        n_zrough += 1
+        max_omega = max(max_omega, om)
+        max_nu = max(max_nu, nu)
+        if nu >= 2:
+            n_multi += 1
+        if om > t + 1:
+            violations.append({"u": int(u), "omega": int(om), "nu": int(nu),
+                               "reason": "Omega above t+1"})
+        elif nu > t + 1:
+            violations.append({"u": int(u), "omega": int(om), "nu": int(nu),
+                               "reason": "multiplicity above t+1"})
+        elif nu >= 2 and om < 3:
+            violations.append({"u": int(u), "omega": int(om), "nu": int(nu),
+                               "reason": "nu >= 2 but Omega < 3"})
+    return {
+        "z": z,
+        "p1": p1,
+        "box": [M1, M2, N1, N2],
+        "tier": t,
+        "minimal_tier": minimal_tier,
+        "tier_is_minimal": bool(t_is_minimal),
+        "c4_holds": bool(c4_holds),
+        "c4_entailed_by_minimality": bool(c4_holds and t_is_minimal),
+        "n_zrough_covered": n_zrough,
+        "n_multiplicity_ge2": n_multi,
+        "max_omega": int(max_omega),
+        "max_nu": int(max_nu),
+        "violations": violations[:50],
+        "n_violations": len(violations),
+    }
+
+
+def fixed_tier_sharpness(z, tier, m1=None, m2=None, n1=None, n2_max=None):
+    """How far the tier inequality may be relaxed before X6 (ii) breaks.
+
+    The tier is **held fixed** at ``tier`` and the upper end of the box
+    is enlarged until the bound ``Omega(u) <= tier + 1`` fails.  The
+    returned ``first_break`` is the smallest ``N2`` at which the failure
+    appears; the ``c4_threshold`` ``p1^(tier+1)`` is the largest ``N2``
+    the theorem allows.  This is the quantitative form of the
+    necessity of ``C4``: the inequality is not slack.
+
+    Implementation: one pass over the box up to ``n2_max``; for every
+    z-rough ``u`` with ``Omega(u) > tier + 1`` the second smallest
+    admissible second factor is the smallest ``N2`` at which ``u`` would
+    already carry two representations.
+    """
+    z, tier = int(z), int(tier)
+    p1 = least_prime_above(z)
+    M1 = p1 if m1 is None else int(m1)
+    M2 = p1 * p1 - 1 if m2 is None else int(m2)
+    N1 = p1 * p1 if n1 is None else int(n1)
+    threshold = p1 ** (tier + 1)
+    limit = (3 * threshold + 40) if n2_max is None else int(n2_max)
+
+    by_u = defaultdict(list)
+    for m in range(M1, M2 + 1):
+        for n in range(N1, limit + 1):
+            by_u[m * n].append((m, n))
+
+    first_break = None
+    for u, items in by_u.items():
+        if not _is_z_rough(u, z):
+            continue
+        om = _omega_single(u)
+        if om <= tier + 1:
+            continue
+        ns = sorted(n for (_m, n) in items)
+        if len(ns) < 2:
+            continue
+        cand = {"N2": int(ns[1]), "u": int(u), "omega": int(om),
+                "nu": 2, "reason": "Omega above t+1 with two representations"}
+        if first_break is None or cand["N2"] < first_break["N2"]:
+            first_break = cand
+
+    return {
+        "z": z,
+        "p1": p1,
+        "tier": tier,
+        "box_prefix": [M1, M2, N1],
+        "c4_threshold": threshold,
+        "threshold_exceeded_by": (None if first_break is None
+                                  else first_break["N2"] - threshold),
+        "first_break": first_break,
+        "bound_holds_upto_N2": (None if first_break is None
+                                else first_break["N2"] - 1),
+    }
+
+
+# ---------------------------------------------------------------------------
 # X8 -- sharpness: every hypothesis is necessary
 # ---------------------------------------------------------------------------
 
 def boundary_counterexamples(z, gap, x):
-    """Three witnesses, each dropping exactly one hypothesis of X6.
+    """Four witnesses, each dropping exactly one hypothesis of X6.
 
       W_a  drops the **disjointness** ``M2 < N1``:  box ``[p,q] x [p,q]``
            with ``p < q`` the two least primes above ``z`` gives
@@ -697,6 +867,19 @@ def boundary_counterexamples(z, gap, x):
       W_c  drops ``M2 < p1^2``:  box ``[p1^2,p1^3] x [p1^4,p1^5]``
            (tier ``t = 5``) gives ``u = p1^7`` with ``nu >= 2`` and
            ``Omega(u) = 7 > t + 1 = 6``.
+      W_d  drops the tier bound ``N2 < p1^(t+1)`` **with the tier held
+           fixed** at ``t = 2``:  box ``[p1,p1^2-1] x [p1^2,u_d]`` with
+           ``u_d = p1*p2*p3*p4`` (the four least primes above ``z``) gives
+           ``nu = 4`` and ``Omega(u_d) = 4 > t + 1 = 3``, while
+           ``N2 = u_d >= p1^3`` violates C4.
+
+    **Scope note on W_d.**  Inside the theorem's own parameterisation the
+    tier ``t`` is the *smallest* integer with ``N2 < p1^(t+1)``, so C4
+    holds by definition and cannot be violated -- no counterexample to C4
+    exists in that reading (:func:`tier_entailment_scan` verifies the
+    entailment).  W_d is therefore the necessity statement for the
+    *inequality* with the tier pinned: it says the inequality is not
+    slack, and :func:`fixed_tier_sharpness` measures where it breaks.
 
     Every witness is verified numerically (membership in the survivor
     set, the multiplicity, the Omega value).
@@ -707,12 +890,17 @@ def boundary_counterexamples(z, gap, x):
     p, q = primes[0], primes[1]
     out = {"z": z, "gap": gap, "x": x, "p1": p1, "witnesses": []}
 
+    # the four least primes above z -- the generic fixed-tier witness W_d
+    p2, p3, p4 = primes[1], primes[2], primes[3]
+    u_d = p1 * p2 * p3 * p4
     cases = [
-        ("W_a_drop_disjointness", p * q, (p, q, p, q), 2),
-        ("W_b_drop_M1_ge_2", p * q, (1, p, q, p * q), 2),
-        ("W_c_drop_M2_lt_p1_squared", p1 ** 7, (p1 ** 2, p1 ** 3, p1 ** 4, p1 ** 5), 5),
+        ("W_a_drop_disjointness", p * q, (p, q, p, q), 2, False),
+        ("W_b_drop_M1_ge_2", p * q, (1, p, q, p * q), 2, False),
+        ("W_c_drop_M2_lt_p1_squared", p1 ** 7, (p1 ** 2, p1 ** 3, p1 ** 4, p1 ** 5), 5, False),
+        ("W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier", u_d,
+         (p1, p1 ** 2 - 1, p1 ** 2, u_d), 2, True),
     ]
-    for name, u, box, tier in cases:
+    for name, u, box, tier, fixed_tier in cases:
         M1, M2, N1, N2 = box
         cond = disjoint_box_conditions(z, M1, M2, N1, N2, tier=tier)
         # representations of this single u: divisors of u inside [M1,M2]
@@ -726,6 +914,7 @@ def boundary_counterexamples(z, gap, x):
             "u": int(u),
             "box": [M1, M2, N1, N2],
             "tier": tier,
+            "tier_held_fixed": bool(fixed_tier),
             "omega_u": _omega_single(u),
             "nu": len(reps),
             "representations": [[int(m), int(n)] for m, n in reps],
@@ -935,6 +1124,14 @@ def operator_cluster_scan(x, z, gap=2, grids=None, boxes=None, coverage_boxes=No
         out["x10"] = joint_shift_observation(surv, om_surv, gap, *box)
 
     out["x8"] = boundary_counterexamples(z, gap, x)
+
+    # the tier bookkeeping of X6: C4 is entailed by the minimality of the
+    # tier, and the bound holds for every box of this configuration
+    out["x8_tier"] = [tier_entailment_scan(z, *box) for box in boxes]
+    # the sharpness of the tier inequality with the tier held fixed
+    # (small z only -- the scan enumerates the box, so keep it cheap)
+    out["x8_tier_sharpness"] = ([fixed_tier_sharpness(z, t)
+                                 for t in (2, 3)] if z <= 5 else [])
 
     if coverage_boxes:
         out["x11"] = omega3_box_coverage(surv, om_surv, coverage_boxes)

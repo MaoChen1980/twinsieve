@@ -42,7 +42,7 @@ cd /e/claude/twinsieve
 ## 2. 一键复现
 
 ```bash
-# 全量测试（报告 §6 的实测项数 N = 602 的来源）
+# 全量测试（报告 §6 的实测项数 N = 612 的来源）
 python -m pytest tests/ -q
 
 # 各产线的 CLI 入口（产物写入 results/）
@@ -134,7 +134,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 | `results/leftover_horizon.json` | `65b056f6842e46306105c97a4e902ca9e6af4b1736e103d7cb884b79188aeee2` |
 | `results/leftover_profile.json` | `3999b87eefdc498e2a9e7097b9752b36948bccdddc43158dc4810031e9e83ed4` |
 | `results/obstruction.json` | `8bd8037a688e29876627a47883ee8e45ee7dda0083380b9ba8232c3a0b111eb0` |
-| `results/operators.json` | `2c3229456d1b12918ffd9df1a9176759c65c3ef9d6576430d13b4effc822cc78` |
+| `results/operators.json` | `b23e1167fd9cea83dde017dffd5b7ffdd201131b5993af260ce15ced132e43e1` |
 | `results/parity.json` | `355c136a7c52d34c0f34acdc2fa0f979a0dbef9bc7ab152f3e91d7c48829aa21` |
 | `results/resolvability.json` | `0232e43e93b16bf3e838ac27e488b15d4aaa6b4b6bff929c985c1610f809818e` |
 | `results/sieve_1e12.json` | `3f1ea362f18792b1b4462cdc8fd35cddb6a17118c06171e43135e11fa1bc6f98` |
@@ -177,7 +177,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 ---
 | V（次稀疏带闭式结构） | `run_subsparse.py` | `tests/test_subsparse.py`（21，7 变异：6 RED + 1 等价变异如实登记） | `results/subsparse.json` | 余因子谱闭式 V1（最小合数 z-rough = `p₁²` = 961，z = 30）；闭式筛数据 V2（17 网格闭式 vs 暴力 0 mismatch）；per-q XOR V3（`3 ∤ g` 时 `xor_violations = 0`）；mod-3 分情况 V4（`v4_violations = 0`）；两条证伪 V5a（`p = 101`：`n_A = 7`、`Δ_A = 5`）/ V5b（带内 flat = 12、298 个反例）；覆盖率 V6（z = 3 时 `dense_flat = 27` 反例） | 试除法独立预言机 + 手算锚点 + 暴力枚举对拍 |
 | W（第三层带半素数余因子闭合） | `run_thirdband.py` | `tests/test_thirdband.py`（42，7 变异：6 RED + 1 等价变异如实登记） | `results/thirdband.json` | 余因子谱闭式 W1（第三层带内 `Ω(a) ∈ {0,1,2}`）；闭式筛数据 W2 / W3（`Δ_A = n_A − 2(I_A + n_semi)`）；`Δ_B` 无层闭式 W4（结构性负面结论）；共享余因子二择一 W5；跨带统一性 W6；两条已证伪 W7 / W9；锁死存活条件 W8（old → new）；加性镜像不可能命题 W10 |
-| X（正交算子簇：Type-II 双线性箱） | `run_operators.py` | `tests/test_operators.py`（69，12 变异全 RED） | `results/operators.json` | 正交性排雷 X1（相位差只是 `u(u+g)` 的函数 ⇒ 仍在乘性闭包内）/ X2（固定模数不能决定 `Ω mod 2`）/ X3（模残差奇偶信息全落在 0 类）/ X5（加性相位破壁命题**已证伪**）；新生成元 X4（`ν_B(u)` 跳出乘性闭包，恒等式 `Σ_{mn=u} λ(m)λ(n) = Σ_u λ(u)ν(u)`）；主定理 X6 / X7（不相交双线性箱：`M1 ≥ 2`、`M2 < N1`、`M2 < p₁²`、`N2 < p₁^(t+1)` ⇒ `ν_B ≥ 2 ⇒ 3 ≤ Ω(u) ≤ t+1`，t = 2 时恰为 `Ω = 3`，`x6_violations = 0`）；边界见证 X8（四条条件缺一不可）；观测级 X9–X11（X10 / X11 为**开放**） | 独立预言机对拍（`probe50.py`）+ 手算锚点 + 暴力枚举对拍 |
+| X（正交算子簇：Type-II 双线性箱） | `run_operators.py` | `tests/test_operators.py`（79，12 变异全 RED） | `results/operators.json` | 正交性排雷 X1（相位差只是 `u(u+g)` 的函数 ⇒ 仍在乘性闭包内）/ X2（固定模数不能决定 `Ω mod 2`）/ X3（模残差奇偶信息全落在 0 类）/ X5（加性相位破壁命题**已证伪**）；新生成元 X4（`ν_B(u)` 跳出乘性闭包，恒等式 `Σ_{mn=u} λ(m)λ(n) = Σ_u λ(u)ν(u)`）；主定理 X6 / X7（不相交双线性箱：`M1 ≥ 2`、`M2 < N1`、`M2 < p₁²`、`N2 < p₁^(t+1)` ⇒ `ν_B ≥ 2 ⇒ 3 ≤ Ω(u) ≤ t+1`，t = 2 时恰为 `Ω = 3`，`x6_violations = 0`）；边界见证 X8（三条非定义式条件 `C1`/`C2`/`C3` 缺一不可，各一条最小反例见证；`C4` 在「`t` 取最小者」读法下由定义蕴含、该读法内不可违反，其必要性以固定-`t` 见证 `W_d` 给出，锐性由 `fixed_tier_sharpness` 测得）；观测级 X9–X11（X10 / X11 为**开放**） | 独立预言机对拍（`probe50.py`）+ 手算锚点 + 暴力枚举对拍 |
 | Y（三个对外接口） | `run_interfaces.py` | `tests/test_interfaces.py`（18） | `results/interfaces.json` | Y1：不相交双线性箱族对 `Ω = 3` 三素数之积的**显式积分上界公式** + 7 网格覆盖率记账（`α` 从 0.0333 到 1.0000）+ **条件式**影响因子 `1 − α`（**未压低任何经典上界常数**，含 Lichtman 3.29956）；Y2：Maynard–Tao 多维筛形状生成器（E16 闭式判据 `|C| + runs_q(C) < q`），`k = 50..200` 的 7 个离散点，跨度匹配对照比**恒为 1.0**；Y3：Sieve-Trap Benchmark 50 题双盲（真 25 / 假 25、14 family、每题带可重算 checker），自检 50 / 50 | E16 闭式判据（独立于本项目实现重写）+ 手算锚点 + 题库自检 checker |
 
 ## 6. 复现判定

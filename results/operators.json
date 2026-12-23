@@ -7,7 +7,7 @@
     "X5": "REFUTED: 'an additive/Kloosterman phase breaks the parity barrier' does not hold",
     "X6": "the general disjoint bilinear box theorem: with M1 >= 2, M2 < N1, M2 < p1^2 and N2 < p1^(t+1), every z-rough u satisfies (i) all first factors are prime, (ii) Omega(u) <= t+1, (iii) nu >= 2 implies 3 <= Omega(u) <= t+1, (iv) nu <= t+1",
     "X7": "in a tier-2 box every survivor with nu >= 2 has Omega(u) = 3 exactly (lam(u) = -1)",
-    "X8": "all four hypotheses of X6 are necessary: three witnesses each drop exactly one condition and violate the conclusion",
+    "X8": "three of the four hypotheses of X6 are non-definitional and each is necessary, with one witness each (C1, C2, C3); the fourth (C4, N2 < p1^(t+1)) is entailed by the minimality of the tier and cannot be violated inside the theorem's parameterisation -- its necessity is witnessed with the tier held fixed (W_d) and its sharpness is measured",
     "X9": "under X6, nu >= r forces Omega(u) >= r and nu <= t+1"
   },
   "grid": [
@@ -514,6 +514,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 35,
             "violated_conditions": [
               "C2_disjoint_M2_lt_N1"
@@ -546,6 +547,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 35,
             "violated_conditions": [
               "C1_M1_ge_2"
@@ -578,9 +580,51 @@
               ]
             ],
             "tier": 5,
+            "tier_held_fixed": false,
             "u": 78125,
             "violated_conditions": [
               "C3_M2_lt_p1_squared"
+            ]
+          },
+          {
+            "box": [
+              5,
+              24,
+              25,
+              5005
+            ],
+            "counterexample_ok": true,
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "other_conditions_hold": [
+              "C1_M1_ge_2",
+              "C2_disjoint_M2_lt_N1",
+              "C3_M2_lt_p1_squared"
+            ],
+            "representations": [
+              [
+                5,
+                1001
+              ],
+              [
+                7,
+                715
+              ],
+              [
+                11,
+                455
+              ],
+              [
+                13,
+                385
+              ]
+            ],
+            "tier": 2,
+            "tier_held_fixed": true,
+            "u": 5005,
+            "violated_conditions": [
+              "C4_N2_lt_p1_tier_plus_1"
             ]
           }
         ],
@@ -617,9 +661,104 @@
             "violated": [
               "C3_M2_lt_p1_squared"
             ]
+          },
+          {
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "u": 5005,
+            "violated": [
+              "C4_N2_lt_p1_tier_plus_1"
+            ]
           }
         ]
-      }
+      },
+      "x8_tier": [
+        {
+          "box": [
+            6,
+            24,
+            25,
+            124
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 2,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 22,
+          "n_violations": 0,
+          "n_zrough_covered": 176,
+          "p1": 5,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 3
+        },
+        {
+          "box": [
+            2,
+            4,
+            5,
+            24
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 0,
+          "max_omega": 0,
+          "minimal_tier": 1,
+          "n_multiplicity_ge2": 0,
+          "n_violations": 0,
+          "n_zrough_covered": 0,
+          "p1": 5,
+          "tier": 1,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 3
+        }
+      ],
+      "x8_tier_sharpness": [
+        {
+          "bound_holds_upto_N2": 174,
+          "box_prefix": [
+            5,
+            24,
+            25
+          ],
+          "c4_threshold": 125,
+          "first_break": {
+            "N2": 175,
+            "nu": 2,
+            "omega": 4,
+            "reason": "Omega above t+1 with two representations",
+            "u": 875
+          },
+          "p1": 5,
+          "threshold_exceeded_by": 50,
+          "tier": 2,
+          "z": 3
+        },
+        {
+          "bound_holds_upto_N2": 874,
+          "box_prefix": [
+            5,
+            24,
+            25
+          ],
+          "c4_threshold": 625,
+          "first_break": {
+            "N2": 875,
+            "nu": 2,
+            "omega": 5,
+            "reason": "Omega above t+1 with two representations",
+            "u": 4375
+          },
+          "p1": 5,
+          "threshold_exceeded_by": 250,
+          "tier": 3,
+          "z": 3
+        }
+      ]
     },
     {
       "config": {
@@ -1187,6 +1326,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 143,
             "violated_conditions": [
               "C2_disjoint_M2_lt_N1"
@@ -1219,6 +1359,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 143,
             "violated_conditions": [
               "C1_M1_ge_2"
@@ -1251,9 +1392,51 @@
               ]
             ],
             "tier": 5,
+            "tier_held_fixed": false,
             "u": 19487171,
             "violated_conditions": [
               "C3_M2_lt_p1_squared"
+            ]
+          },
+          {
+            "box": [
+              11,
+              120,
+              121,
+              46189
+            ],
+            "counterexample_ok": true,
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "other_conditions_hold": [
+              "C1_M1_ge_2",
+              "C2_disjoint_M2_lt_N1",
+              "C3_M2_lt_p1_squared"
+            ],
+            "representations": [
+              [
+                11,
+                4199
+              ],
+              [
+                13,
+                3553
+              ],
+              [
+                17,
+                2717
+              ],
+              [
+                19,
+                2431
+              ]
+            ],
+            "tier": 2,
+            "tier_held_fixed": true,
+            "u": 46189,
+            "violated_conditions": [
+              "C4_N2_lt_p1_tier_plus_1"
             ]
           }
         ],
@@ -1290,9 +1473,63 @@
             "violated": [
               "C3_M2_lt_p1_squared"
             ]
+          },
+          {
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "u": 46189,
+            "violated": [
+              "C4_N2_lt_p1_tier_plus_1"
+            ]
           }
         ]
-      }
+      },
+      "x8_tier": [
+        {
+          "box": [
+            30,
+            99,
+            300,
+            999
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 2,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 177,
+          "n_violations": 0,
+          "n_zrough_covered": 2208,
+          "p1": 11,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 7
+        },
+        {
+          "box": [
+            2,
+            10,
+            11,
+            120
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 0,
+          "max_omega": 0,
+          "minimal_tier": 1,
+          "n_multiplicity_ge2": 0,
+          "n_violations": 0,
+          "n_zrough_covered": 0,
+          "p1": 11,
+          "tier": 1,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 7
+        }
+      ],
+      "x8_tier_sharpness": []
     },
     {
       "config": {
@@ -1770,6 +2007,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 143,
             "violated_conditions": [
               "C2_disjoint_M2_lt_N1"
@@ -1802,6 +2040,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 143,
             "violated_conditions": [
               "C1_M1_ge_2"
@@ -1834,9 +2073,51 @@
               ]
             ],
             "tier": 5,
+            "tier_held_fixed": false,
             "u": 19487171,
             "violated_conditions": [
               "C3_M2_lt_p1_squared"
+            ]
+          },
+          {
+            "box": [
+              11,
+              120,
+              121,
+              46189
+            ],
+            "counterexample_ok": true,
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "other_conditions_hold": [
+              "C1_M1_ge_2",
+              "C2_disjoint_M2_lt_N1",
+              "C3_M2_lt_p1_squared"
+            ],
+            "representations": [
+              [
+                11,
+                4199
+              ],
+              [
+                13,
+                3553
+              ],
+              [
+                17,
+                2717
+              ],
+              [
+                19,
+                2431
+              ]
+            ],
+            "tier": 2,
+            "tier_held_fixed": true,
+            "u": 46189,
+            "violated_conditions": [
+              "C4_N2_lt_p1_tier_plus_1"
             ]
           }
         ],
@@ -1873,9 +2154,42 @@
             "violated": [
               "C3_M2_lt_p1_squared"
             ]
+          },
+          {
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "u": 46189,
+            "violated": [
+              "C4_N2_lt_p1_tier_plus_1"
+            ]
           }
         ]
-      }
+      },
+      "x8_tier": [
+        {
+          "box": [
+            30,
+            99,
+            300,
+            999
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 2,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 177,
+          "n_violations": 0,
+          "n_zrough_covered": 2208,
+          "p1": 11,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 7
+        }
+      ],
+      "x8_tier_sharpness": []
     },
     {
       "config": {
@@ -2516,6 +2830,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 221,
             "violated_conditions": [
               "C2_disjoint_M2_lt_N1"
@@ -2548,6 +2863,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 221,
             "violated_conditions": [
               "C1_M1_ge_2"
@@ -2580,9 +2896,51 @@
               ]
             ],
             "tier": 5,
+            "tier_held_fixed": false,
             "u": 62748517,
             "violated_conditions": [
               "C3_M2_lt_p1_squared"
+            ]
+          },
+          {
+            "box": [
+              13,
+              168,
+              169,
+              96577
+            ],
+            "counterexample_ok": true,
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "other_conditions_hold": [
+              "C1_M1_ge_2",
+              "C2_disjoint_M2_lt_N1",
+              "C3_M2_lt_p1_squared"
+            ],
+            "representations": [
+              [
+                13,
+                7429
+              ],
+              [
+                17,
+                5681
+              ],
+              [
+                19,
+                5083
+              ],
+              [
+                23,
+                4199
+              ]
+            ],
+            "tier": 2,
+            "tier_held_fixed": true,
+            "u": 96577,
+            "violated_conditions": [
+              "C4_N2_lt_p1_tier_plus_1"
             ]
           }
         ],
@@ -2619,9 +2977,63 @@
             "violated": [
               "C3_M2_lt_p1_squared"
             ]
+          },
+          {
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "u": 96577,
+            "violated": [
+              "C4_N2_lt_p1_tier_plus_1"
+            ]
           }
         ]
-      }
+      },
+      "x8_tier": [
+        {
+          "box": [
+            30,
+            99,
+            300,
+            999
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 2,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 86,
+          "n_violations": 0,
+          "n_zrough_covered": 2074,
+          "p1": 13,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 11
+        },
+        {
+          "box": [
+            2,
+            10,
+            11,
+            120
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 0,
+          "max_omega": 0,
+          "minimal_tier": 1,
+          "n_multiplicity_ge2": 0,
+          "n_violations": 0,
+          "n_zrough_covered": 0,
+          "p1": 13,
+          "tier": 1,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 11
+        }
+      ],
+      "x8_tier_sharpness": []
     },
     {
       "config": {
@@ -3582,6 +3994,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 1147,
             "violated_conditions": [
               "C2_disjoint_M2_lt_N1"
@@ -3614,6 +4027,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 1147,
             "violated_conditions": [
               "C1_M1_ge_2"
@@ -3646,9 +4060,51 @@
               ]
             ],
             "tier": 5,
+            "tier_held_fixed": false,
             "u": 27512614111,
             "violated_conditions": [
               "C3_M2_lt_p1_squared"
+            ]
+          },
+          {
+            "box": [
+              31,
+              960,
+              961,
+              2022161
+            ],
+            "counterexample_ok": true,
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "other_conditions_hold": [
+              "C1_M1_ge_2",
+              "C2_disjoint_M2_lt_N1",
+              "C3_M2_lt_p1_squared"
+            ],
+            "representations": [
+              [
+                31,
+                65231
+              ],
+              [
+                37,
+                54653
+              ],
+              [
+                41,
+                49321
+              ],
+              [
+                43,
+                47027
+              ]
+            ],
+            "tier": 2,
+            "tier_held_fixed": true,
+            "u": 2022161,
+            "violated_conditions": [
+              "C4_N2_lt_p1_tier_plus_1"
             ]
           }
         ],
@@ -3685,9 +4141,84 @@
             "violated": [
               "C3_M2_lt_p1_squared"
             ]
+          },
+          {
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "u": 2022161,
+            "violated": [
+              "C4_N2_lt_p1_tier_plus_1"
+            ]
           }
         ]
-      }
+      },
+      "x8_tier": [
+        {
+          "box": [
+            30,
+            99,
+            300,
+            999
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 1,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 0,
+          "n_violations": 0,
+          "n_zrough_covered": 1605,
+          "p1": 31,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 30
+        },
+        {
+          "box": [
+            31,
+            120,
+            121,
+            2000
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 3,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 47,
+          "n_violations": 0,
+          "n_zrough_covered": 5745,
+          "p1": 31,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 30
+        },
+        {
+          "box": [
+            31,
+            200,
+            961,
+            5000
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 3,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 1034,
+          "n_violations": 0,
+          "n_zrough_covered": 21268,
+          "p1": 31,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 30
+        }
+      ],
+      "x8_tier_sharpness": []
     },
     {
       "config": {
@@ -4463,6 +4994,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 1147,
             "violated_conditions": [
               "C2_disjoint_M2_lt_N1"
@@ -4495,6 +5027,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 1147,
             "violated_conditions": [
               "C1_M1_ge_2"
@@ -4527,9 +5060,51 @@
               ]
             ],
             "tier": 5,
+            "tier_held_fixed": false,
             "u": 27512614111,
             "violated_conditions": [
               "C3_M2_lt_p1_squared"
+            ]
+          },
+          {
+            "box": [
+              31,
+              960,
+              961,
+              2022161
+            ],
+            "counterexample_ok": true,
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "other_conditions_hold": [
+              "C1_M1_ge_2",
+              "C2_disjoint_M2_lt_N1",
+              "C3_M2_lt_p1_squared"
+            ],
+            "representations": [
+              [
+                31,
+                65231
+              ],
+              [
+                37,
+                54653
+              ],
+              [
+                41,
+                49321
+              ],
+              [
+                43,
+                47027
+              ]
+            ],
+            "tier": 2,
+            "tier_held_fixed": true,
+            "u": 2022161,
+            "violated_conditions": [
+              "C4_N2_lt_p1_tier_plus_1"
             ]
           }
         ],
@@ -4566,9 +5141,42 @@
             "violated": [
               "C3_M2_lt_p1_squared"
             ]
+          },
+          {
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "u": 2022161,
+            "violated": [
+              "C4_N2_lt_p1_tier_plus_1"
+            ]
           }
         ]
-      }
+      },
+      "x8_tier": [
+        {
+          "box": [
+            31,
+            200,
+            961,
+            5000
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 3,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 1034,
+          "n_violations": 0,
+          "n_zrough_covered": 21268,
+          "p1": 31,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 30
+        }
+      ],
+      "x8_tier_sharpness": []
     },
     {
       "config": {
@@ -5017,6 +5625,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 3127,
             "violated_conditions": [
               "C2_disjoint_M2_lt_N1"
@@ -5049,6 +5658,7 @@
               ]
             ],
             "tier": 2,
+            "tier_held_fixed": false,
             "u": 3127,
             "violated_conditions": [
               "C1_M1_ge_2"
@@ -5081,9 +5691,51 @@
               ]
             ],
             "tier": 5,
+            "tier_held_fixed": false,
             "u": 1174711139837,
             "violated_conditions": [
               "C3_M2_lt_p1_squared"
+            ]
+          },
+          {
+            "box": [
+              53,
+              2808,
+              2809,
+              12780049
+            ],
+            "counterexample_ok": true,
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "other_conditions_hold": [
+              "C1_M1_ge_2",
+              "C2_disjoint_M2_lt_N1",
+              "C3_M2_lt_p1_squared"
+            ],
+            "representations": [
+              [
+                53,
+                241133
+              ],
+              [
+                59,
+                216611
+              ],
+              [
+                61,
+                209509
+              ],
+              [
+                67,
+                190747
+              ]
+            ],
+            "tier": 2,
+            "tier_held_fixed": true,
+            "u": 12780049,
+            "violated_conditions": [
+              "C4_N2_lt_p1_tier_plus_1"
             ]
           }
         ],
@@ -5120,14 +5772,68 @@
             "violated": [
               "C3_M2_lt_p1_squared"
             ]
+          },
+          {
+            "name": "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier",
+            "nu": 4,
+            "omega_u": 4,
+            "u": 12780049,
+            "violated": [
+              "C4_N2_lt_p1_tier_plus_1"
+            ]
           }
         ]
-      }
+      },
+      "x8_tier": [
+        {
+          "box": [
+            30,
+            99,
+            300,
+            999
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 1,
+          "max_omega": 2,
+          "minimal_tier": 1,
+          "n_multiplicity_ge2": 0,
+          "n_violations": 0,
+          "n_zrough_covered": 1060,
+          "p1": 53,
+          "tier": 1,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 50
+        },
+        {
+          "box": [
+            31,
+            200,
+            961,
+            5000
+          ],
+          "c4_entailed_by_minimality": true,
+          "c4_holds": true,
+          "max_nu": 3,
+          "max_omega": 3,
+          "minimal_tier": 2,
+          "n_multiplicity_ge2": 76,
+          "n_violations": 0,
+          "n_zrough_covered": 16365,
+          "p1": 53,
+          "tier": 2,
+          "tier_is_minimal": true,
+          "violations": [],
+          "z": 50
+        }
+      ],
+      "x8_tier_sharpness": []
     }
   ],
   "meta": {
-    "elapsed_s": 4.199,
-    "generated_at": "2026-12-23T10:32:43.580866+00:00",
+    "elapsed_s": 14.423,
+    "generated_at": "2026-12-23T14:31:08.118441+00:00",
     "mode": "single process, sequential",
     "platform": "Windows-11-10.0.26300-SP0",
     "production_line": "X (orthogonal operator cluster: additive phase / bilinear Type-II)",
@@ -5140,7 +5846,7 @@
       "X5": "FALSIFIED by X1 + X3",
       "X6": "own proof (the only z-rough integers below p1^2 are 1 and the primes; see the docstring of twinsieve.operators.omega_lock_certificate)",
       "X7": "corollary of X6 (tier 2 gives Omega(u) = 3 exactly)",
-      "X8": "own proof with three explicit witnesses, each dropping exactly one hypothesis",
+      "X8": "own proof with four explicit witnesses, each dropping exactly one hypothesis: W_a, W_b, W_c drop the non-definitional conditions C1, C2, C3; W_d drops C4 with the tier held fixed.  C4 is entailed by the minimality of the tier inside the theorem's own parameterisation (verified numerically in x8_tier), so its necessity is witnessed with the tier pinned and its sharpness is measured in x8_tier_sharpness",
       "X9": "own proof (r representations give r distinct prime divisors of u)",
       "expectations": "the theorem statements are proved in the module docstrings; the numerical layer only checks that no computed point contradicts them and that the three witnesses do contradict them"
     }

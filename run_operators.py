@@ -45,8 +45,15 @@ built from divisibility, and it records honestly which of them fail.
   * X7  **proved (corollary)**: in a tier-2 box (``N2 < p1^3``) every
       survivor with ``nu_B(u) >= 2`` has ``Omega(u) = 3`` exactly, hence
       ``lam(u) = -1``: the ``nu >= 2`` layer is entirely odd-Omega.
-  * X8  **proved (sharpness)**: every hypothesis of X6 is necessary; three
-      explicit witnesses each drop exactly one condition.
+  * X8  **proved (sharpness, with a scope refinement)**: three of the four
+      hypotheses of X6 are *non-definitional* and each is necessary --
+      ``C1`` (``M1 >= 2``), ``C2`` (``M2 < N1``), ``C3`` (``M2 < p1^2``),
+      each with an explicit witness.  The fourth, ``C4``
+      (``N2 < p1^(t+1)``), is **entailed** by the theorem's own
+      parameterisation (the tier ``t`` is by definition the smallest
+      integer with ``N2 < p1^(t+1)``), so it cannot be violated there;
+      its necessity is a statement about a *fixed* tier and is witnessed
+      separately (``W_d``), with the sharpness measured.
   * X9  **proved (multiplicity bound)**: under X6, ``nu_B(u) <= t + 1`` and
       ``nu_B(u) >= r`` forces ``Omega(u) >= r``.
 
@@ -149,8 +156,14 @@ def main(argv=None):
                       "and the primes; see the docstring of "
                       "twinsieve.operators.omega_lock_certificate)",
                 "X7": "corollary of X6 (tier 2 gives Omega(u) = 3 exactly)",
-                "X8": "own proof with three explicit witnesses, each "
-                      "dropping exactly one hypothesis",
+                "X8": "own proof with four explicit witnesses, each "
+                      "dropping exactly one hypothesis: W_a, W_b, W_c drop "
+                      "the non-definitional conditions C1, C2, C3; W_d drops "
+                      "C4 with the tier held fixed.  C4 is entailed by the "
+                      "minimality of the tier inside the theorem's own "
+                      "parameterisation (verified numerically in x8_tier), "
+                      "so its necessity is witnessed with the tier pinned "
+                      "and its sharpness is measured in x8_tier_sharpness",
                 "X9": "own proof (r representations give r distinct prime "
                       "divisors of u)",
                 "expectations": "the theorem statements are proved in the "
@@ -181,9 +194,13 @@ def main(argv=None):
                   "t+1, (iv) nu <= t+1",
             "X7": "in a tier-2 box every survivor with nu >= 2 has "
                   "Omega(u) = 3 exactly (lam(u) = -1)",
-            "X8": "all four hypotheses of X6 are necessary: three witnesses "
-                  "each drop exactly one condition and violate the "
-                  "conclusion",
+            "X8": "three of the four hypotheses of X6 are non-definitional "
+                  "and each is necessary, with one witness each (C1, C2, "
+                  "C3); the fourth (C4, N2 < p1^(t+1)) is entailed by the "
+                  "minimality of the tier and cannot be violated inside "
+                  "the theorem's parameterisation -- its necessity is "
+                  "witnessed with the tier held fixed (W_d) and its "
+                  "sharpness is measured",
             "X9": "under X6, nu >= r forces Omega(u) >= r and nu <= t+1",
         },
         "scope": "the X line adds one observable outside the multiplicative "
@@ -208,6 +225,8 @@ def main(argv=None):
             "x4": scan["x4"],
             "x6": scan["x6"],
             "x8": scan["x8"],
+            "x8_tier": scan["x8_tier"],
+            "x8_tier_sharpness": scan["x8_tier_sharpness"],
             "x10": scan["x10"],
             "x11": scan["x11"],
         }

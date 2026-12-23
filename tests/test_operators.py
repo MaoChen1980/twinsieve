@@ -27,8 +27,12 @@ Expectation provenance
      representation of every survivor, plus one fully hand-computed
      anchor (u = 19499 = 31*37*17) whose two representations
      (31, 629) and (37, 527) are written out literally.
-* X8  the three witnesses are recomputed here from their definitions
-     (divisors of the witness integer inside the factor window).
+* X8  the four witnesses are recomputed here from their definitions
+     (divisors of the witness integer inside the factor window).  The scope
+     of X8 is refined: C1, C2, C3 are non-definitional and each gets one
+     witness; C4 is entailed by the minimality of the tier, so its
+     necessity is witnessed with the tier pinned (W_d) and its sharpness
+     is measured.
 * X10/X11  these are *observations*, not theorems; the tests only pin the
      shape of the output and the internal consistency (a locked set of
      the shift side is a subset of the shift-side weights, the coverage
@@ -58,6 +62,7 @@ from twinsieve.operators import (
     box_tier,
     disjoint_box_conditions,
     factorization_weight,
+    fixed_tier_sharpness,
     joint_shift_observation,
     kloosterman_difference_phase,
     kloosterman_product_phase,
@@ -68,6 +73,7 @@ from twinsieve.operators import (
     phase_identity_report,
     residue_parity_profile,
     residue_partition_null_test,
+    tier_entailment_scan,
     smooth_bilinear_interface,
     typeII_identity_residual,
     typeII_parity_report,
@@ -561,16 +567,27 @@ def test_x9_r_is_the_number_of_distinct_prime_divisors():
 # X8 -- every hypothesis of X6 is necessary
 # ---------------------------------------------------------------------------
 
-def test_x8_three_witnesses_each_drop_exactly_one_hypothesis():
-    """X8: the three witnesses violate exactly one condition each.
+def test_x8_four_witnesses_each_drop_exactly_one_hypothesis():
+    """X8: the four witnesses violate exactly one condition each.
 
     Failure meaning: either a hypothesis is not necessary, or the
     witness does not actually violate the conclusion.
+
+    Scope note (old -> new, 2026-12-23): the earlier wording "all four
+    hypotheses are necessary, each with a witness" was an overclaim.  The
+    probe ``probe_c4.py`` showed that C4 (``N2 < p1^(t+1)``) cannot be
+    violated inside the theorem's own parameterisation, because the tier
+    ``t`` is *by definition* the smallest integer with that inequality.
+    The corrected scope: C1, C2, C3 are non-definitional and each gets
+    one witness; C4's necessity is a statement about a *fixed* tier and
+    is witnessed by W_d (tier pinned), with the sharpness measured
+    separately by ``fixed_tier_sharpness``.
     """
     rep = boundary_counterexamples(7, 2, 100000)
     names = [w["name"] for w in rep["witnesses"]]
     assert names == ["W_a_drop_disjointness", "W_b_drop_M1_ge_2",
-                     "W_c_drop_M2_lt_p1_squared"]
+                     "W_c_drop_M2_lt_p1_squared",
+                     "W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier"]
     for w in rep["witnesses"]:
         assert len(w["violated_conditions"]) == 1
         assert w["counterexample_ok"]
@@ -579,6 +596,56 @@ def test_x8_three_witnesses_each_drop_exactly_one_hypothesis():
         # the conclusion of X6 (iii) fails for each witness
         tier = w["tier"]
         assert not (3 <= w["omega_u"] <= tier + 1)
+
+
+def test_x8_witness_d_is_the_only_fixed_tier_witness():
+    """X8: exactly one witness holds the tier fixed.
+
+    Expected source: the scope refinement recorded in
+    ``twinsieve.operators.boundary_counterexamples`` -- only W_d is a
+    fixed-tier witness; the other three drop a *geometric* condition
+    (C1/C2/C3) and are read with the natural (minimal) tier.
+
+    Failure meaning: the scope refinement (C4 is definitional) would be
+    wrong, or a geometric witness would have been mislabelled.
+    """
+    rep = boundary_counterexamples(7, 2, 100000)
+    fixed = [w["name"] for w in rep["witnesses"] if w["tier_held_fixed"]]
+    assert fixed == ["W_d_drop_N2_lt_p1_tier_plus_1_fixed_tier"]
+    for w in rep["witnesses"]:
+        if w["name"].startswith("W_d"):
+            assert w["violated_conditions"] == ["C4_N2_lt_p1_tier_plus_1"]
+        else:
+            assert w["tier_held_fixed"] is False
+            assert w["violated_conditions"][0] != "C4_N2_lt_p1_tier_plus_1"
+
+
+def test_x8_witness_d_values_are_hand_checkable():
+    """X8: the fixed-tier witness W_d is written out by hand.
+
+    z = 3 gives p1 = 5; the four least primes above 3 are 5, 7, 11, 13,
+    so ``u_d = 5*7*11*13 = 5005`` with ``Omega(u_d) = 4``.  The box is
+    ``[5, 24] x [25, 5005]``; the four representations are
+    ``(5, 1001), (7, 715), (11, 455), (13, 385)``.  The tier is pinned at
+    ``t = 2``, so the conclusion of X6 (ii) would demand
+    ``Omega(u_d) <= t + 1 = 3`` -- but ``Omega(u_d) = 4``.
+
+    Expected source: hand arithmetic, not the implementation output.
+
+    Scope: pins the numerical content of one witness; it does not prove
+    that no smaller witness exists.
+    """
+    rep = boundary_counterexamples(3, 2, 100000)
+    w = rep["witnesses"][3]
+    assert w["name"].startswith("W_d")
+    assert w["u"] == 5 * 7 * 11 * 13 == 5005
+    assert w["omega_u"] == 4
+    assert w["nu"] == 4
+    assert w["tier"] == 2
+    assert w["nu"] > w["tier"] + 1
+    assert w["box"] == [5, 24, 25, 5005]
+    assert sorted(tuple(r) for r in w["representations"]) == [
+        (5, 1001), (7, 715), (11, 455), (13, 385)]
 
 
 def test_x8_witness_representations_are_recomputed_independently():
@@ -807,3 +874,96 @@ def test_operator_cluster_scan_x8_is_independent_of_x():
     b = boundary_counterexamples(7, 2, 100000)
     assert [w["u"] for w in a["witnesses"]] == [w["u"] for w in b["witnesses"]]
     assert [w["nu"] for w in a["witnesses"]] == [w["nu"] for w in b["witnesses"]]
+
+
+# ---------------------------------------------------------------------------
+# X8 (scope refinement) -- C4 is definitional; the tier inequality is sharp
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("z,box", [
+    (3, (5, 24, 25, 124)),
+    (3, (6, 24, 25, 124)),
+    (7, (11, 120, 121, 1330)),
+    (7, (30, 99, 300, 999)),
+    (11, (30, 99, 300, 999)),
+])
+def test_x8_c4_is_entailed_by_the_minimality_of_the_tier(z, box):
+    """X8: inside the theorem's own parameterisation C4 cannot be violated.
+
+    The tier ``t`` is the *smallest* integer with ``N2 < p1^(t+1)``, so the
+    inequality holds by definition; the bound of X6 (i)-(iv) also holds on
+    every covered survivor.
+
+    Expected source: the definition of the tier
+    (``twinsieve.operators.box_tier``) and the elementary proof that a
+    z-rough ``n <= N2`` has ``Omega(n) <= t``.
+
+    Scope: this pins the *entailment* and the bound on the listed boxes; it
+    does not prove the bound in general (the proof is in the module
+    docstring) and it does not say that C4 is useless -- see the
+    fixed-tier sharpness test below.
+    """
+    scan = tier_entailment_scan(z, *box)
+    assert scan["c4_holds"] is True
+    assert scan["tier_is_minimal"] is True
+    assert scan["tier"] == scan["minimal_tier"]
+    assert scan["c4_entailed_by_minimality"] is True
+    assert scan["n_violations"] == 0
+    assert scan["violations"] == []
+    assert scan["max_omega"] <= scan["tier"] + 1
+    assert scan["max_nu"] <= scan["tier"] + 1
+    assert scan["n_zrough_covered"] > 0
+
+
+@pytest.mark.parametrize("tier,threshold,first_break", [
+    (2, 125, 175),
+    (3, 625, 875),
+])
+def test_x8_fixed_tier_sharpness_breaks_just_above_the_threshold(tier,
+                                                                 threshold,
+                                                                 first_break):
+    """X8: the tier inequality is not slack -- it breaks just above it.
+
+    With the tier **pinned** at ``t``, the box ``[p1, p1^2-1] x [p1^2, N2]``
+    keeps X6 (ii) (``Omega(u) <= t + 1``) until ``N2`` passes the threshold
+    ``p1^(t+1)``; the first ``N2`` at which it fails is measured here.
+
+    Expected source: the thresholds are ``5^(t+1)`` for ``z = 3`` (``p1 = 5``)
+    and the first breaks were obtained from the independent scan in
+    ``twinsieve.operators.fixed_tier_sharpness`` (cross-checked by the
+    hand arithmetic of the witness ``u = 875 = 5^3 * 7`` for tier 2 and
+    ``u = 4375 = 5^4 * 7`` for tier 3).
+
+    Scope: quantitative for ``z = 3`` and the two tiers listed; it does not
+    claim the first break is the same for other ``z``.
+    """
+    out = fixed_tier_sharpness(3, tier)
+    assert out["c4_threshold"] == threshold
+    fb = out["first_break"]
+    assert fb is not None
+    assert fb["N2"] == first_break
+    assert fb["N2"] > threshold
+    assert fb["omega"] > tier + 1
+    assert out["bound_holds_upto_N2"] == fb["N2"] - 1
+    assert out["threshold_exceeded_by"] == fb["N2"] - threshold
+
+
+def test_x8_fixed_tier_sharpness_is_below_the_next_tier():
+    """X8 (cross-check): the fixed-tier break happens *before* the next tier.
+
+    For ``z = 3`` the tier-2 threshold is ``p1^3 = 125`` and the first
+    break is at ``N2 = 175``; the tier-3 threshold is ``p1^4 = 625`` and
+    the first break is at ``N2 = 875``.  Both breaks are strictly above
+    their own threshold -- the inequality fails as soon as it is violated,
+    it does not stay true by accident -- and the tier-2 break happens
+    below the tier-3 threshold, so the two tiers are not conflated.
+
+    Expected source: hand arithmetic on ``5^k``; the break values come from
+    the independent scan.
+    """
+    t2 = fixed_tier_sharpness(3, 2)
+    t3 = fixed_tier_sharpness(3, 3)
+    assert t2["first_break"]["N2"] > t2["c4_threshold"] == 5 ** 3
+    assert t3["first_break"]["N2"] > t3["c4_threshold"] == 5 ** 4
+    assert t2["first_break"]["N2"] < t3["c4_threshold"]
+    assert t3["first_break"]["N2"] > t2["first_break"]["N2"]
