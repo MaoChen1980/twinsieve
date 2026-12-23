@@ -29,7 +29,10 @@ last-change: 2026-12-23 #33 轮：新增第 20 项 `test_bill_of_progress_chapte
              算式求和成立 + §12.1 开放子项计数 == §9.2 实际 ⏳ 数）；守卫项数从 21 更新到 24。
              2026-12-24 #42 轮：新增第 25–27 项（多箱侧资产与论文在 §7 / §8 登记且在盘上存在
              + X12·X13 台账行在 §9.1 且状态为「已证」 + §2.22 多箱章节在位）；守卫项数从 24 更新到 27。
-             当前共 27 项，
+             2026-12-24 #43 轮：新增第 28–30 项（装置侧 5 个资产与论文成稿在 §7 / §8 登记且在盘上存在
+             + X14 与 X14.1–X14.6 七行在 §9.1 且状态合法（X14–X14.5「已证」/ X14.6「开放」）
+             + §2.23 装置侧章节与 X14.1–X14.6 编号在位）；守卫项数从 27 更新到 30。
+             当前共 30 项，
              覆盖面见 REPORT §7 末尾「文档一致性测试的覆盖面」表。
 """
 import io
@@ -551,3 +554,87 @@ def test_section2_22_multibox_section_present():
     assert sec, "§2.22 章节内容为空"
     for key in ["X12.0", "X13"]:
         assert key in sec, "§2.22 章节缺少编号 %s" % key
+
+
+# --------------------------------------------------------------- I. #43 轮装置侧登记
+def test_leverage_assets_and_paper_are_registered():
+    """§7 / §8 必须登记本轮装置侧资产与论文成稿，且每个都在磁盘上真实存在。
+
+    clause 来源：#43 轮交付了装置侧代码 + CLI + 测试 + 结果 + 英文论文；
+                 报告 §7（复现命令）与 §8（产物清单）是读者的入口，两处都必须能指到它们。
+    期望值来源：**文档字面 + 磁盘实际存在性**（不依赖外部数据）。
+    scope：pass = 5 个资产在 §7 / §8 都被点名、且磁盘上全部存在；
+           fail = 任一资产漏登记或磁盘上不存在（读者照文档跑会失败）。
+    失败分诊：漏登记 → 补 §7 / §8；磁盘缺失 → 重跑 CLI 重新生成产物。
+    last-change: 2026-12-24 #43 轮新增（第 28 项）。
+    """
+    sec7 = _section(REPORT_TXT, "## 7.", "## 8.")
+    sec8 = _section(REPORT_TXT, "## 8.", "## 9.")
+    # §7 用完整相对路径登记（复现命令块）；§8 用「目录树 + 裸文件名」登记（产物清单），
+    # 故两处各用各自的文件名口径匹配；磁盘存在性一律用完整相对路径判定。
+    required = [
+        # (磁盘相对路径, §7 匹配式, §8 匹配式)
+        ("twinsieve/leverage.py", r"twinsieve/leverage\.py", r"(?<![\w/])leverage\.py"),
+        ("run_leverage.py", r"run_leverage\.py", r"(?<![\w/])run_leverage\.py"),
+        ("tests/test_leverage.py", r"tests/test_leverage\.py", r"(?<![\w/])test_leverage\.py"),
+        ("results/leverage.json", r"results/leverage\.json", r"results/leverage\.json"),
+        ("docs/papers/parity-device-reach-and-blind-spot.md",
+         r"docs/papers/parity-device-reach-and-blind-spot\.md",
+         r"docs/papers/parity-device-reach-and-blind-spot\.md"),
+    ]
+    for rel, pat7, pat8 in required:
+        assert re.search(pat7, sec7), "§7 未登记装置侧资产：%s" % rel
+        assert re.search(pat8, sec8), "§8 未登记装置侧资产：%s" % rel
+        assert os.path.exists(os.path.join(ROOT, rel.replace("/", os.sep))), \
+            "文档登记但磁盘上不存在：%s" % rel
+
+
+def test_leverage_ledger_rows_present():
+    """台账组 X 必须含 X14 与 X14.1–X14.6 七行；X14–X14.5 为「已证」、X14.6 为「开放」。
+
+    clause 来源：§9 是「报告里所有可判真伪原子命题」的权威清单；#43 轮的 7 条新命题
+                 必须逐条在位，且状态必须与正文一致——X14.6 是**观测级**趋势命题，
+                 其渐近形式仅推导未验证，故必须登记为「开放」而非「已证」。
+    期望值来源：**文档字面**（§9.1 表格行的编号与状态列），不依赖外部数据。
+    scope：pass = 七行都在位，且六个定理行状态为「已证」、X14.6 状态为「开放」；
+           fail = 缺行 / 状态越界（状态词只有已证 / 已证伪 / 开放 / 被阻塞四个）。
+    失败分诊：以 §9.1 表格为准补行；X14.6 若已被数值验证并写进 §2.23.8，可改为「已证」
+               （同时必须把渐近形式的校准状态一并更新）。
+    last-change: 2026-12-24 #43 轮新增（第 29 项）。
+    """
+    sec91 = _section(REPORT_TXT, "### 9.1", "### 9.2")
+    assert sec91, "报告缺少 §9.1 台账表"
+    rows = {}
+    for ln in sec91.splitlines():
+        m = re.match(r"^\|\s*\*{0,2}([A-Z][0-9]+(?:\.[0-9]+)?)\*{0,2}\s*\|", ln)
+        if m:
+            rows[m.group(1)] = ln
+    proved = ["X14", "X14.1", "X14.2", "X14.3", "X14.4", "X14.5"]
+    for key in proved:
+        assert key in rows, "§9.1 缺少台账行：%s" % key
+        assert "已证" in rows[key], "§9.1 台账行 %s 的状态不是「已证」：%s" % (key, rows[key][:120])
+        assert "已证伪" not in rows[key].split("|")[2], \
+            "§9.1 台账行 %s 的状态被标成「已证伪」：%s" % (key, rows[key][:120])
+    assert "X14.6" in rows, "§9.1 缺少台账行：X14.6"
+    status56 = rows["X14.6"].split("|")[3].strip()
+    assert status56 == "开放", \
+        "§9.1 台账行 X14.6 的状态应为「开放」（观测级 / 渐近形式未验证），实为「%s」：%s" % (
+            status56, rows["X14.6"][:120])
+
+
+def test_section2_23_device_section_present():
+    """报告必须含 §2.23 章节与 `X14.1`–`X14.6` 六个编号。
+
+    clause 来源：#43 轮新增「产线 X 装置侧」章节（§2.23），它是台账 7 条新命题的正文依据；
+                 章节被后续编辑误删时台账会变成「无出处」，故固化为永久守卫。
+    期望值来源：**文档字面**（章节标题与命题编号），不依赖外部数据。
+    scope：pass = §2.23 标题在位且文中出现 X14.1–X14.6 六个编号；
+           fail = 章节被删 / 编号被删（台账失去正文依据）。
+    失败分诊：从版本快照或 git 恢复 §2.23 章节。
+    last-change: 2026-12-24 #43 轮新增（第 30 项）。
+    """
+    assert "### 2.23" in REPORT_TXT, "报告缺少 §2.23（产线 X 装置侧）章节"
+    sec = _section(REPORT_TXT, "### 2.23", "## 3.")
+    assert sec, "§2.23 章节内容为空"
+    for key in ["X14.1", "X14.2", "X14.3", "X14.4", "X14.5", "X14.6"]:
+        assert key in sec, "§2.23 章节缺少编号 %s" % key

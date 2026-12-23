@@ -1,0 +1,1004 @@
+{
+ "meta": {
+  "production_line": "X (device reach / blind spot / cost of the parity-sensitive bilinear box)",
+  "generated_at": "2026-12-23T18:52:37.205026+00:00",
+  "python": "3.13.13",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mode": "single process, sequential",
+  "elapsed_s": 9.494
+ },
+ "grid": [
+  {
+   "x": 1000000,
+   "z": 7,
+   "gap": 2,
+   "p1": 11,
+   "p1_sq": 121,
+   "beta_logx_logp1": 5.761515406734764,
+   "beta_logx_logz": 7.09976797472963,
+   "survivors": 71427,
+   "twins": 8167,
+   "contamination": 63260,
+   "layers": {
+    "2": {
+     "a": 2,
+     "tier": 1,
+     "L": 33938,
+     "C": 103,
+     "share": 0.0030349460781424953,
+     "reach_hi": 1331,
+     "limit_hi": 14641,
+     "n_below_reach": 28,
+     "n_below_limit": 450,
+     "complete": false
+    },
+    "3": {
+     "a": 3,
+     "tier": 2,
+     "L": 11729,
+     "C": 459,
+     "share": 0.03913377099496973,
+     "reach_hi": 14641,
+     "limit_hi": 161051,
+     "n_below_reach": 56,
+     "n_below_limit": 1375,
+     "complete": false
+    },
+    "4": {
+     "a": 4,
+     "tier": 3,
+     "L": 1204,
+     "C": 740,
+     "share": 0.6146179401993356,
+     "reach_hi": 161051,
+     "limit_hi": 1771561,
+     "n_below_reach": 76,
+     "n_below_limit": 1204,
+     "complete": false
+    },
+    "5": {
+     "a": 5,
+     "tier": 4,
+     "L": 35,
+     "C": 35,
+     "share": 1.0,
+     "reach_hi": 1771561,
+     "limit_hi": 19487171,
+     "n_below_reach": 35,
+     "n_below_limit": 35,
+     "complete": true
+    },
+    "6": {
+     "a": 6,
+     "tier": 5,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 19487171,
+     "limit_hi": 214358881,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "7": {
+     "a": 7,
+     "tier": 6,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 214358881,
+     "limit_hi": 2357947691,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "8": {
+     "a": 8,
+     "tier": 7,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 2357947691,
+     "limit_hi": 25937424601,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    }
+   },
+   "cert_total": 1337,
+   "cert_over_survivors": 0.01871841180505971,
+   "cert_over_contamination": 0.021134998419222256,
+   "undecided": {
+    "x": 1000000,
+    "z": 7,
+    "gap": 2,
+    "p1": 11,
+    "p1_sq": 121,
+    "survivors": 71427,
+    "coord1": {
+     "primes": 24521,
+     "certified_composite": 35474,
+     "undecided_prime_square": 0,
+     "undecided_big_factor": 11432
+    },
+    "coord2": {
+     "primes": 24524,
+     "certified_composite": 35441,
+     "undecided_prime_square": 109,
+     "undecided_big_factor": 11353
+    },
+    "twin_pairs": 8167,
+    "pairs_resolved_as_composite": 53909,
+    "pairs_with_undecided_member": 9351
+   },
+   "cost": {
+    "p1": 11,
+    "trials_per_value": 30,
+    "total_trial_divisions": 2142810,
+    "direct_sieve_cost_estimate": 2625791.914476011,
+    "cost_ratio": 0.8160623803381647,
+    "note": "operation-count estimate, not a proved complexity bound"
+   },
+   "claims": {
+    "X14.1_reach_limit_respected": true,
+    "X14.3_guaranteed_zone_complete": true,
+    "X14.4_blind_set_exact": true,
+    "twin_count_consistent": true
+   },
+   "box_verification": {
+    "x": 1000000,
+    "z": 7,
+    "gap": 2,
+    "p1": 11,
+    "n_agreement": 1337,
+    "n_undecided": 45569,
+    "n_checked": 200,
+    "n_boxes_ok": 200,
+    "all_boxes_ok": true,
+    "routes_agree": true,
+    "n_failures": 0,
+    "failures": []
+   }
+  },
+  {
+   "x": 1000000,
+   "z": 11,
+   "gap": 2,
+   "p1": 13,
+   "p1_sq": 169,
+   "beta_logx_logp1": 5.386270305015739,
+   "beta_logx_logz": 5.761515406734764,
+   "survivors": 58439,
+   "twins": 8166,
+   "contamination": 50273,
+   "layers": {
+    "2": {
+     "a": 2,
+     "tier": 1,
+     "L": 28094,
+     "C": 162,
+     "share": 0.0057663558055100735,
+     "reach_hi": 2197,
+     "limit_hi": 28561,
+     "n_below_reach": 36,
+     "n_below_limit": 713,
+     "complete": false
+    },
+    "3": {
+     "a": 3,
+     "tier": 2,
+     "L": 7799,
+     "C": 790,
+     "share": 0.10129503782536223,
+     "reach_hi": 28561,
+     "limit_hi": 371293,
+     "n_below_reach": 72,
+     "n_below_limit": 2367,
+     "complete": false
+    },
+    "4": {
+     "a": 4,
+     "tier": 3,
+     "L": 484,
+     "C": 437,
+     "share": 0.9028925619834711,
+     "reach_hi": 371293,
+     "limit_hi": 4826809,
+     "n_below_reach": 96,
+     "n_below_limit": 484,
+     "complete": false
+    },
+    "5": {
+     "a": 5,
+     "tier": 4,
+     "L": 4,
+     "C": 4,
+     "share": 1.0,
+     "reach_hi": 4826809,
+     "limit_hi": 62748517,
+     "n_below_reach": 4,
+     "n_below_limit": 4,
+     "complete": true
+    },
+    "6": {
+     "a": 6,
+     "tier": 5,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 62748517,
+     "limit_hi": 815730721,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "7": {
+     "a": 7,
+     "tier": 6,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 815730721,
+     "limit_hi": 10604499373,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "8": {
+     "a": 8,
+     "tier": 7,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 10604499373,
+     "limit_hi": 137858491849,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    }
+   },
+   "cert_total": 1393,
+   "cert_over_survivors": 0.023836821300843615,
+   "cert_over_contamination": 0.02770871044099218,
+   "undecided": {
+    "x": 1000000,
+    "z": 11,
+    "gap": 2,
+    "p1": 13,
+    "p1_sq": 169,
+    "survivors": 58439,
+    "coord1": {
+     "primes": 22058,
+     "certified_composite": 28234,
+     "undecided_prime_square": 0,
+     "undecided_big_factor": 8147
+    },
+    "coord2": {
+     "primes": 22054,
+     "certified_composite": 28193,
+     "undecided_prime_square": 109,
+     "undecided_big_factor": 8083
+    },
+    "twin_pairs": 8166,
+    "pairs_resolved_as_composite": 43162,
+    "pairs_with_undecided_member": 7111
+   },
+   "cost": {
+    "p1": 13,
+    "trials_per_value": 39,
+    "total_trial_divisions": 2279121,
+    "direct_sieve_cost_estimate": 2625791.914476011,
+    "cost_ratio": 0.8679747193352179,
+    "note": "operation-count estimate, not a proved complexity bound"
+   },
+   "claims": {
+    "X14.1_reach_limit_respected": true,
+    "X14.3_guaranteed_zone_complete": true,
+    "X14.4_blind_set_exact": true,
+    "twin_count_consistent": true
+   },
+   "box_verification": {
+    "x": 1000000,
+    "z": 11,
+    "gap": 2,
+    "p1": 13,
+    "n_agreement": 1393,
+    "n_undecided": 34988,
+    "n_checked": 200,
+    "n_boxes_ok": 200,
+    "all_boxes_ok": true,
+    "routes_agree": true,
+    "n_failures": 0,
+    "failures": []
+   }
+  },
+  {
+   "x": 1000000,
+   "z": 31,
+   "gap": 2,
+   "p1": 37,
+   "p1_sq": 1369,
+   "beta_logx_logp1": 3.826038390290454,
+   "beta_logx_logz": 4.023168909866575,
+   "survivors": 31047,
+   "twins": 8164,
+   "contamination": 22883,
+   "layers": {
+    "2": {
+     "a": 2,
+     "tier": 1,
+     "L": 14093,
+     "C": 3911,
+     "share": 0.2775136592634641,
+     "reach_hi": 50653,
+     "limit_hi": 1874161,
+     "n_below_reach": 511,
+     "n_below_limit": 14093,
+     "complete": false
+    },
+    "3": {
+     "a": 3,
+     "tier": 2,
+     "L": 1021,
+     "C": 1021,
+     "share": 1.0,
+     "reach_hi": 1874161,
+     "limit_hi": 69343957,
+     "n_below_reach": 1021,
+     "n_below_limit": 1021,
+     "complete": true
+    },
+    "4": {
+     "a": 4,
+     "tier": 3,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 69343957,
+     "limit_hi": 2565726409,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "5": {
+     "a": 5,
+     "tier": 4,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 2565726409,
+     "limit_hi": 94931877133,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "6": {
+     "a": 6,
+     "tier": 5,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 94931877133,
+     "limit_hi": 3512479453921,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "7": {
+     "a": 7,
+     "tier": 6,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 3512479453921,
+     "limit_hi": 129961739795077,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "8": {
+     "a": 8,
+     "tier": 7,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 129961739795077,
+     "limit_hi": 4808584372417849,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    }
+   },
+   "cert_total": 4932,
+   "cert_over_survivors": 0.15885592810899604,
+   "cert_over_contamination": 0.21553118035222654,
+   "undecided": {
+    "x": 1000000,
+    "z": 31,
+    "gap": 2,
+    "p1": 37,
+    "p1_sq": 1369,
+    "survivors": 31047,
+    "coord1": {
+     "primes": 15933,
+     "certified_composite": 15114,
+     "undecided_prime_square": 0,
+     "undecided_big_factor": 0
+    },
+    "coord2": {
+     "primes": 15925,
+     "certified_composite": 15043,
+     "undecided_prime_square": 79,
+     "undecided_big_factor": 0
+    },
+    "twin_pairs": 8164,
+    "pairs_resolved_as_composite": 22838,
+    "pairs_with_undecided_member": 45
+   },
+   "cost": {
+    "p1": 37,
+    "trials_per_value": 219,
+    "total_trial_divisions": 6799293,
+    "direct_sieve_cost_estimate": 2625791.914476011,
+    "cost_ratio": 2.589425674789935,
+    "note": "operation-count estimate, not a proved complexity bound"
+   },
+   "claims": {
+    "X14.1_reach_limit_respected": true,
+    "X14.3_guaranteed_zone_complete": true,
+    "X14.4_blind_set_exact": true,
+    "twin_count_consistent": true
+   },
+   "box_verification": {
+    "x": 1000000,
+    "z": 31,
+    "gap": 2,
+    "p1": 37,
+    "n_agreement": 4932,
+    "n_undecided": 10182,
+    "n_checked": 200,
+    "n_boxes_ok": 200,
+    "all_boxes_ok": true,
+    "routes_agree": true,
+    "n_failures": 0,
+    "failures": []
+   }
+  },
+  {
+   "x": 1000000,
+   "z": 61,
+   "gap": 2,
+   "p1": 67,
+   "p1_sq": 4489,
+   "beta_logx_logp1": 3.2857361544695745,
+   "beta_logx_logz": 3.360723538216015,
+   "survivors": 22975,
+   "twins": 8162,
+   "contamination": 14813,
+   "layers": {
+    "2": {
+     "a": 2,
+     "tier": 1,
+     "L": 9241,
+     "C": 7077,
+     "share": 0.7658262092847095,
+     "reach_hi": 300763,
+     "limit_hi": 20151121,
+     "n_below_reach": 2374,
+     "n_below_limit": 9241,
+     "complete": false
+    },
+    "3": {
+     "a": 3,
+     "tier": 2,
+     "L": 98,
+     "C": 98,
+     "share": 1.0,
+     "reach_hi": 20151121,
+     "limit_hi": 1350125107,
+     "n_below_reach": 98,
+     "n_below_limit": 98,
+     "complete": true
+    },
+    "4": {
+     "a": 4,
+     "tier": 3,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 1350125107,
+     "limit_hi": 90458382169,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "5": {
+     "a": 5,
+     "tier": 4,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 90458382169,
+     "limit_hi": 6060711605323,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "6": {
+     "a": 6,
+     "tier": 5,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 6060711605323,
+     "limit_hi": 406067677556641,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "7": {
+     "a": 7,
+     "tier": 6,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 406067677556641,
+     "limit_hi": 27206534396294947,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "8": {
+     "a": 8,
+     "tier": 7,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 27206534396294947,
+     "limit_hi": 1822837804551761449,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    }
+   },
+   "cert_total": 7175,
+   "cert_over_survivors": 0.31229597388465724,
+   "cert_over_contamination": 0.48437183554985486,
+   "undecided": {
+    "x": 1000000,
+    "z": 61,
+    "gap": 2,
+    "p1": 67,
+    "p1_sq": 4489,
+    "survivors": 22975,
+    "coord1": {
+     "primes": 13636,
+     "certified_composite": 9339,
+     "undecided_prime_square": 0,
+     "undecided_big_factor": 0
+    },
+    "coord2": {
+     "primes": 13666,
+     "certified_composite": 9243,
+     "undecided_prime_square": 66,
+     "undecided_big_factor": 0
+    },
+    "twin_pairs": 8162,
+    "pairs_resolved_as_composite": 14772,
+    "pairs_with_undecided_member": 41
+   },
+   "cost": {
+    "p1": 67,
+    "trials_per_value": 609,
+    "total_trial_divisions": 13991775,
+    "direct_sieve_cost_estimate": 2625791.914476011,
+    "cost_ratio": 5.32859246114029,
+    "note": "operation-count estimate, not a proved complexity bound"
+   },
+   "claims": {
+    "X14.1_reach_limit_respected": true,
+    "X14.3_guaranteed_zone_complete": true,
+    "X14.4_blind_set_exact": true,
+    "twin_count_consistent": true
+   },
+   "box_verification": {
+    "x": 1000000,
+    "z": 61,
+    "gap": 2,
+    "p1": 67,
+    "n_agreement": 7175,
+    "n_undecided": 2164,
+    "n_checked": 200,
+    "n_boxes_ok": 200,
+    "all_boxes_ok": true,
+    "routes_agree": true,
+    "n_failures": 0,
+    "failures": []
+   }
+  },
+  {
+   "x": 1000000,
+   "z": 101,
+   "gap": 2,
+   "p1": 103,
+   "p1_sq": 10609,
+   "beta_logx_logp1": 2.9808669704421042,
+   "beta_logx_logz": 2.9935319148328685,
+   "survivors": 18902,
+   "twins": 8160,
+   "contamination": 10742,
+   "layers": {
+    "2": {
+     "a": 2,
+     "tier": 1,
+     "L": 6549,
+     "C": 6549,
+     "share": 1.0,
+     "reach_hi": 1092727,
+     "limit_hi": 112550881,
+     "n_below_reach": 6549,
+     "n_below_limit": 6549,
+     "complete": true
+    },
+    "3": {
+     "a": 3,
+     "tier": 2,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 112550881,
+     "limit_hi": 11592740743,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "4": {
+     "a": 4,
+     "tier": 3,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 11592740743,
+     "limit_hi": 1194052296529,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "5": {
+     "a": 5,
+     "tier": 4,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 1194052296529,
+     "limit_hi": 122987386542487,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "6": {
+     "a": 6,
+     "tier": 5,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 122987386542487,
+     "limit_hi": 12667700813876161,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "7": {
+     "a": 7,
+     "tier": 6,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 12667700813876161,
+     "limit_hi": 1304773183829244583,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "8": {
+     "a": 8,
+     "tier": 7,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 1304773183829244583,
+     "limit_hi": 134391637934412192049,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    }
+   },
+   "cert_total": 6549,
+   "cert_over_survivors": 0.3464712728811766,
+   "cert_over_contamination": 0.6096630050269969,
+   "undecided": {
+    "x": 1000000,
+    "z": 101,
+    "gap": 2,
+    "p1": 103,
+    "p1_sq": 10609,
+    "survivors": 18902,
+    "coord1": {
+     "primes": 12353,
+     "certified_composite": 6549,
+     "undecided_prime_square": 0,
+     "undecided_big_factor": 0
+    },
+    "coord2": {
+     "primes": 12394,
+     "certified_composite": 6454,
+     "undecided_prime_square": 54,
+     "undecided_big_factor": 0
+    },
+    "twin_pairs": 8160,
+    "pairs_resolved_as_composite": 10703,
+    "pairs_with_undecided_member": 39
+   },
+   "cost": {
+    "p1": 103,
+    "trials_per_value": 1294,
+    "total_trial_divisions": 24459188,
+    "direct_sieve_cost_estimate": 2625791.914476011,
+    "cost_ratio": 9.314975746995149,
+    "note": "operation-count estimate, not a proved complexity bound"
+   },
+   "claims": {
+    "X14.1_reach_limit_respected": true,
+    "X14.3_guaranteed_zone_complete": true,
+    "X14.4_blind_set_exact": true,
+    "twin_count_consistent": true
+   },
+   "box_verification": {
+    "x": 1000000,
+    "z": 101,
+    "gap": 2,
+    "p1": 103,
+    "n_agreement": 6549,
+    "n_undecided": 0,
+    "n_checked": 200,
+    "n_boxes_ok": 200,
+    "all_boxes_ok": true,
+    "routes_agree": true,
+    "n_failures": 0,
+    "failures": []
+   }
+  },
+  {
+   "x": 1000000,
+   "z": 211,
+   "gap": 2,
+   "p1": 223,
+   "p1_sq": 49729,
+   "beta_logx_logp1": 2.555034524866522,
+   "beta_logx_logz": 2.5814418494294076,
+   "survivors": 13797,
+   "twins": 8154,
+   "contamination": 5643,
+   "layers": {
+    "2": {
+     "a": 2,
+     "tier": 1,
+     "L": 3229,
+     "C": 3229,
+     "share": 1.0,
+     "reach_hi": 11089567,
+     "limit_hi": 2472973441,
+     "n_below_reach": 3229,
+     "n_below_limit": 3229,
+     "complete": true
+    },
+    "3": {
+     "a": 3,
+     "tier": 2,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 2472973441,
+     "limit_hi": 551473077343,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "4": {
+     "a": 4,
+     "tier": 3,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 551473077343,
+     "limit_hi": 122978496247489,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "5": {
+     "a": 5,
+     "tier": 4,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 122978496247489,
+     "limit_hi": 27424204663190047,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "6": {
+     "a": 6,
+     "tier": 5,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 27424204663190047,
+     "limit_hi": 6115597639891380481,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "7": {
+     "a": 7,
+     "tier": 6,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 6115597639891380481,
+     "limit_hi": 1363778273695777847263,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    },
+    "8": {
+     "a": 8,
+     "tier": 7,
+     "L": 0,
+     "C": 0,
+     "share": null,
+     "reach_hi": 1363778273695777847263,
+     "limit_hi": 304122555034158459939649,
+     "n_below_reach": 0,
+     "n_below_limit": 0,
+     "complete": false
+    }
+   },
+   "cert_total": 3229,
+   "cert_over_survivors": 0.23403638472131622,
+   "cert_over_contamination": 0.572213361687046,
+   "undecided": {
+    "x": 1000000,
+    "z": 211,
+    "gap": 2,
+    "p1": 223,
+    "p1_sq": 49729,
+    "survivors": 13797,
+    "coord1": {
+     "primes": 10568,
+     "certified_composite": 3229,
+     "undecided_prime_square": 0,
+     "undecided_big_factor": 0
+    },
+    "coord2": {
+     "primes": 10556,
+     "certified_composite": 3203,
+     "undecided_prime_square": 38,
+     "undecided_big_factor": 0
+    },
+    "twin_pairs": 8154,
+    "pairs_resolved_as_composite": 5612,
+    "pairs_with_undecided_member": 31
+   },
+   "cost": {
+    "p1": 223,
+    "trials_per_value": 5106,
+    "total_trial_divisions": 70447482,
+    "direct_sieve_cost_estimate": 2625791.914476011,
+    "cost_ratio": 26.82904216881105,
+    "note": "operation-count estimate, not a proved complexity bound"
+   },
+   "claims": {
+    "X14.1_reach_limit_respected": true,
+    "X14.3_guaranteed_zone_complete": true,
+    "X14.4_blind_set_exact": true,
+    "twin_count_consistent": true
+   },
+   "box_verification": {
+    "x": 1000000,
+    "z": 211,
+    "gap": 2,
+    "p1": 223,
+    "n_agreement": 3229,
+    "n_undecided": 0,
+    "n_checked": 200,
+    "n_boxes_ok": 200,
+    "all_boxes_ok": true,
+    "routes_agree": true,
+    "n_failures": 0,
+    "failures": []
+   }
+  }
+ ],
+ "cost_trend": {
+  "fixed_z": [
+   {
+    "z": 7,
+    "x_small": 100000,
+    "ratio_small_x": 0.8769903810221846,
+    "x_large": 1000000,
+    "ratio_large_x": 0.8160623803381647,
+    "direction": "decreasing"
+   },
+   {
+    "z": 11,
+    "x_small": 100000,
+    "ratio_small_x": 0.9330745481859721,
+    "x_large": 1000000,
+    "ratio_large_x": 0.8679747193352179,
+    "direction": "decreasing"
+   },
+   {
+    "z": 17,
+    "x_small": 100000,
+    "ratio_small_x": 1.2862034483534097,
+    "x_large": 1000000,
+    "ratio_large_x": 1.1962653943303159,
+    "direction": "decreasing"
+   },
+   {
+    "z": 31,
+    "x_small": 100000,
+    "ratio_small_x": 2.7945581490407885,
+    "x_large": 1000000,
+    "ratio_large_x": 2.589425674789935,
+    "direction": "decreasing"
+   }
+  ],
+  "diagonal": {
+   "points": [
+    [
+     100000,
+     17,
+     1.2862034483534097
+    ],
+    [
+     1000000,
+     31,
+     2.589425674789935
+    ]
+   ],
+   "direction": "increasing"
+  },
+  "all_fixed_z_decreasing": true,
+  "diagonal_increasing": true
+ },
+ "totals": {
+  "n_grid_points": 6,
+  "all_claims_true": true,
+  "all_routes_agree": true,
+  "all_boxes_ok": true,
+  "min_cost_ratio": 0.8160623803381647,
+  "max_cost_ratio": 26.82904216881105,
+  "fixed_z_cost_ratio_decreasing": true,
+  "diagonal_cost_ratio_increasing": true
+ },
+ "claims": {
+  "X14.1": "a tier-t admissible box covering a z-rough u proves that u is composite, exhibits an explicit prime factor m, and bounds Omega(u) <= t+1; it never proves primality; the certificate is one-sided",
+  "X14.2": "u with Omega(u) = a carries a tier-(a-1) certificate iff u has a prime factor m with u/p1^a < m < p1^2 and m < sqrt(u)",
+  "X14.3": "every layer-a value below p1^(a+1) carries a tier-(a-1) certificate, except a = 2 with u a square of a prime; no tier-(a-1) certificate can exist for u >= p1^(a+2)",
+  "X14.4": "the undecided survivors are exactly the primes, the squares of primes, and the composites all of whose prime factors are >= p1^2",
+  "X14.5": "certifying one survivor needs a search for a prime factor below p1^2, i.e. pi(p1^2) trial divisions in the worst case; the resulting operation count is compared with the direct twin-sieve cost x*log(log(x)) -- measured below 1 for small z (0.816 at z = 7, 0.868 at z = 11) and above 1 once z reaches the classical sieve range (2.589 at z = 31, 26.83 at z = 211); this is an operation count, not a proved complexity bound",
+  "X14.6": "for a FIXED z the cost ratio DECREASES as x grows (measured at z = 7, 11, 17, 31 over x = 10^5 and 10^6), because the survivor density falls like 1/log^2(x); along the diagonal z ~ x^(1/4) it INCREASES (1.286 at (10^5, 17) versus 2.589 at (10^6, 31)); the asymptotic form of the diagonal behaviour is a derivation only and has NOT been numerically validated"
+ },
+ "scope": {
+  "x": "x <= 10^6",
+  "z": "z <= 211",
+  "gap": "even",
+  "general": "no new sieve principle; nothing here improves a classical twin-prime upper-bound constant (including Lichtman 3.29956); the device cannot separate a certified value from a genuine twin pair inside a Brun/Selberg-type sieve weight; nothing here bears on the twin prime conjecture -- in particular it is neither a proof nor a disproof of it",
+  "X14.5": "operation-count estimate, not a proved complexity bound",
+  "X14.6": "finite-grid trend measurement; the asymptotic form of the diagonal behaviour is a derivation only and is NOT numerically validated",
+  "finite_grid": "every number below is a measurement on the finite grid that was actually run; no asymptotic claim is made about the capture share"
+ }
+}

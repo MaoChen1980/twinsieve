@@ -42,7 +42,7 @@ cd /e/claude/twinsieve
 ## 2. 一键复现
 
 ```bash
-# 全量测试（报告 §6 的实测项数 N = 632 的来源：数学测试 605 项 + 文档一致性测试 27 项）
+# 全量测试（报告 §6 的实测项数 N = 654 的来源：数学测试 624 项 + 文档一致性测试 30 项）
 python -m pytest tests/ -q
 
 # 各产线的 CLI 入口（产物写入 results/）
@@ -66,6 +66,7 @@ python run_thirdband.py --out results/thirdband.json
 python run_operators.py --out results/operators.json
 python run_interfaces.py --out results/interfaces.json
 python run_multibox.py --out results/multibox.json
+python run_leverage.py --out results/leverage.json
 ```
 
 单独跑某一产线的测试：
@@ -84,6 +85,7 @@ python -m pytest tests/test_subsparse.py -q  # V 线（次稀疏带闭式结构�
 python -m pytest tests/test_thirdband.py -q  # W 线（第三层带半素数余因子闭合）
 python -m pytest tests/test_operators.py -q  # X 线（正交算子簇：Type-II 双线性箱）
 python -m pytest tests/test_multibox.py -q  # X 线多箱侧（多箱联合覆盖 + 优化器，14 项）
+python -m pytest tests/test_leverage.py -q  # X 线装置侧（可达域 / 盲区 / 代价，19 项）
 python -m pytest tests/test_interfaces.py -q  # Y 线（三个对外接口）
 python -m pytest tests/test_residue_fix.py -q  # mod-6 双剩余类回归（C-20）
 python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致性
@@ -135,6 +137,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 | `results/lattice_smoke.json` | `57ecffaeb1f559330453a0d9af2032bdb4f6eafce125feb2677d592c62b5eaff` |
 | `results/leftover_horizon.json` | `65b056f6842e46306105c97a4e902ca9e6af4b1736e103d7cb884b79188aeee2` |
 | `results/leftover_profile.json` | `3999b87eefdc498e2a9e7097b9752b36948bccdddc43158dc4810031e9e83ed4` |
+| `results/leverage.json` | `e110e47052b32e94c624a91178f27e7945ee8bd245375f7617db2f4f857723dd` |
 | `results/multibox.json` | `ad9b27d9f272f4df3c749f9f4df494c334d61212901874bd7c60699d6e836501` |
 | `results/obstruction.json` | `8bd8037a688e29876627a47883ee8e45ee7dda0083380b9ba8232c3a0b111eb0` |
 | `results/operators.json` | `b23e1167fd9cea83dde017dffd5b7ffdd201131b5993af260ce15ced132e43e1` |
@@ -181,6 +184,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 | V（次稀疏带闭式结构） | `run_subsparse.py` | `tests/test_subsparse.py`（21，7 变异：6 RED + 1 等价变异如实登记） | `results/subsparse.json` | 余因子谱闭式 V1（最小合数 z-rough = `p₁²` = 961，z = 30）；闭式筛数据 V2（17 网格闭式 vs 暴力 0 mismatch）；per-q XOR V3（`3 ∤ g` 时 `xor_violations = 0`）；mod-3 分情况 V4（`v4_violations = 0`）；两条证伪 V5a（`p = 101`：`n_A = 7`、`Δ_A = 5`）/ V5b（带内 flat = 12、298 个反例）；覆盖率 V6（z = 3 时 `dense_flat = 27` 反例） | 试除法独立预言机 + 手算锚点 + 暴力枚举对拍 |
 | W（第三层带半素数余因子闭合） | `run_thirdband.py` | `tests/test_thirdband.py`（42，7 变异：6 RED + 1 等价变异如实登记） | `results/thirdband.json` | 余因子谱闭式 W1（第三层带内 `Ω(a) ∈ {0,1,2}`）；闭式筛数据 W2 / W3（`Δ_A = n_A − 2(I_A + n_semi)`）；`Δ_B` 无层闭式 W4（结构性负面结论）；共享余因子二择一 W5；跨带统一性 W6；两条已证伪 W7 / W9；锁死存活条件 W8（old → new）；加性镜像不可能命题 W10 |
 | X（正交算子簇：Type-II 双线性箱） | `run_operators.py` | `tests/test_operators.py`（79，12 变异全 RED） | `results/operators.json` | 正交性排雷 X1（相位差只是 `u(u+g)` 的函数 ⇒ 仍在乘性闭包内）/ X2（固定模数不能决定 `Ω mod 2`）/ X3（模残差奇偶信息全落在 0 类）/ X5（加性相位破壁命题**已证伪**）；新生成元 X4（`ν_B(u)` 跳出乘性闭包，恒等式 `Σ_{mn=u} λ(m)λ(n) = Σ_u λ(u)ν(u)`）；主定理 X6 / X7（不相交双线性箱：`M1 ≥ 2`、`M2 < N1`、`M2 < p₁²`、`N2 < p₁^(t+1)` ⇒ `ν_B ≥ 2 ⇒ 3 ≤ Ω(u) ≤ t+1`，t = 2 时恰为 `Ω = 3`，`x6_violations = 0`）；边界见证 X8（三条非定义式条件 `C1`/`C2`/`C3` 缺一不可，各一条最小反例见证；`C4` 在「`t` 取最小者」读法下由定义蕴含、该读法内不可违反，其必要性以固定-`t` 见证 `W_d` 给出，锐性由 `fixed_tier_sharpness` 测得）；观测级 X9–X11（X10 / X11 为**开放**） | 独立预言机对拍（`probe50.py`）+ 手算锚点 + 暴力枚举对拍 |
+| X 装置侧（可达域 / 盲区 / 代价） | `twinsieve/leverage.py` | `run_leverage.py` | `tests/test_leverage.py`（19） | `results/leverage.json` | 论文成稿 `docs/papers/parity-device-reach-and-blind-spot.md`（**未经外部评审、无 DOI**） | X14.1 认证语义与可达界 `u < p₁^(t+3)`（层记号 `p₁^(a+2)`，证书单边）/ X14.2 tier-`(a−1)` 锐证书的充要刻画 / X14.3 保证区 `u < p₁^(a+1)` 与可达界 `p₁^(a+2)`（`a = 2` 素数平方为唯一例外）/ X14.4 盲区 = 素数 / 素数平方 / `p₁²`-粗复合数 / X14.5 代价算量估算（小 `z` 更便宜、经典区更贵；**非复杂度定理**）/ X14.6 成本趋势（**观测级**，渐近形式仅推导、未数值验证）；限制性结论：认证值与真孪生对两坐标都 `z`-rough ⇒ Brun / Selberg 型权重相同 ⇒ 装置**不能**在筛法内部区分二者 | 范围 `x ≤ 10⁶` / `z ≤ 211` / `gap` 偶；期望值来源：**闭式定理 + 独立试除法对拍** |
 | X 多箱侧（多箱联合覆盖与优化器） | `run_multibox.py` | `tests/test_multibox.py`（14） | `results/multibox.json` | 论文成稿 `docs/papers/multibox-buchstab-optimizer.md`（**未经外部评审、无 DOI**） | 5 点网格（x = 2×10⁴ / 5×10⁴ / 10⁵，z = 3 / 7 / 11 / 30 / 50）；三阶容斥恒等式 `|∪Sᵢ| = Σc − Σd + Σt` 逐点残差 `identity_residual = 0`；贪心族 = 受限池最优（`gap_to_restricted_optimum = 0`，5/5 点）、**全池最优未算**（候选池 20–30 > 2¹²，`gap_to_exhaustive_optimum = null`）；z = 50 点 Ω=3 层为空（`p₁(z)³ = 148877 > 10⁵`，空真性界 X12.0） | 独立枚举对拍 + 闭式容斥恒等式 + 独立 Ω 实现 |
 | Y（三个对外接口） | `run_interfaces.py` | `tests/test_interfaces.py`（18） | `results/interfaces.json` | Y1：不相交双线性箱族对 `Ω = 3` 三素数之积的**显式积分上界公式** + 7 网格覆盖率记账（`α` 从 0.0333 到 1.0000）+ **条件式**影响因子 `1 − α`（**未压低任何经典上界常数**，含 Lichtman 3.29956）；Y2：Maynard–Tao 多维筛形状生成器（E16 闭式判据 `|C| + runs_q(C) < q`），`k = 50..200` 的 7 个离散点，跨度匹配对照比**恒为 1.0**；Y3：Sieve-Trap Benchmark 50 题双盲（真 25 / 假 25、14 family、每题带可重算 checker），自检 50 / 50 | E16 闭式判据（独立于本项目实现重写）+ 手算锚点 + 题库自检 checker |
 
@@ -211,9 +215,9 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 ### 7.2 将来发布时必须补齐的项（发布清单）
 
 1. **版本号**：语义化版本（`vX.Y.Z`），与 `docs/REPORT.md` §0.2 的轮次号对应。
-2. **归档**：把代码、31 个库模块、30 个测试文件、27 个 CLI、35 个 `results/*.json` 与本报告一并归档到带 DOI 的服务。
+2. **归档**：把代码、32 个库模块、31 个测试文件、28 个 CLI、36 个 `results/*.json` 与本报告一并归档到带 DOI 的服务。
 3. **DOI 获取路径**：归档后由归档服务签发；**不得手工编造或沿用他处 DOI**。
-4. **逐项 SHA-256 核对**：本清单 §4 的 35 条指纹是「登记时那次运行」的指纹；发布版必须重算并重新登记（带运行耗时的产物重跑后哈希会变，属预期）。
+4. **逐项 SHA-256 核对**：本清单 §4 的 36 条指纹是「登记时那次运行」的指纹；发布版必须重算并重新登记（带运行耗时的产物重跑后哈希会变，属预期）。
 5. **复现环境声明**：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，8 逻辑核 / 15 GB 内存，**全部脚本单进程前台**（`--workers 1`）。
 6. **引用格式模板**：见 §7.4。
 
@@ -225,4 +229,4 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 
 ### 7.4 当前的引用格式模板（GitHub 公开版）
 
-> Twinsieve project，GitHub 公开仓库 `https://github.com/MaoChen1980/twinsieve`，commit `9f982c5`（**无 DOI、未经外部评审**），`docs/REPORT.md` §10–§13（推进账单 / 思路与推导工具 / 未来方向 / 引用索引）与 `docs/REPRODUCE.md`（35 个 `results/*.json` 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。
+> Twinsieve project，GitHub 公开仓库 `https://github.com/MaoChen1980/twinsieve`，commit `9f982c5`（**无 DOI、未经外部评审**），`docs/REPORT.md` §10–§13（推进账单 / 思路与推导工具 / 未来方向 / 引用索引）与 `docs/REPRODUCE.md`（36 个 `results/*.json` 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。
