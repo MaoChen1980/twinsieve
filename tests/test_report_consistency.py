@@ -35,7 +35,7 @@ last-change: 2026-12-23 #33 轮：新增第 20 项 `test_bill_of_progress_chapte
              2026-12-24 #44 轮：新增第 31–33 项（宽度侧 5 个资产与论文在 §7 / §8 登记且在盘上存在
              + M2c 台账七行在 §9.1 在位且状态合法（M2c.1–M2c.3 / M2c.5–M2c.7「已证」、M2c.4「开放」）
              + §2.24 章节与 M2c.1–M2c.7 编号在位）；守卫项数从 30 更新到 33。
-             当前共 33 项，
+             当前共 35 项，
              覆盖面见 REPORT §7 末尾「文档一致性测试的覆盖面」表。
 """
 import io
@@ -728,3 +728,81 @@ def test_section2_24_widthgain_section_present():
     assert sec, "§2.24 章节内容为空"
     for key in ["M2c.1", "M2c.2", "M2c.3", "M2c.4", "M2c.5", "M2c.6", "M2c.7"]:
         assert key in sec, "§2.24 章节缺少编号 %s" % key
+
+
+def test_operaudit_assets_and_ledger_rows_registered():
+    """排雷轮（产线 O）的新增资产必须逐条在 §7 / §8 登记、在磁盘存在，且 §9.1 含 O1–O8。
+
+    clause 来源：#46 轮「跨算子簇排雷」新增了 5 个代码资产 + 1 个结果 JSON + 1 篇论文，
+                 并在 §9.1 增加 O1–O8 八条台账行；文档登记与磁盘实况必须一致。
+    期望值来源：**文档字面 + 磁盘存在性**（路径清单来自本轮交付清单），不依赖外部数据。
+    scope：pass = 6 条资产在 §7 与 §8 各被登记、磁盘上全部存在、§9.1 有 O1–O8 八行；
+           fail = 任一资产漏登记 / 磁盘缺失 / 台账行缺失。
+    失败分诊：把缺失资产的行补进 §7 / §8（照相邻资产的写法），并确认磁盘路径拼写。
+    last-change: 2026-12-24 #46 轮新增（第 34 项）。
+    """
+    sec7 = _section(REPORT_TXT, "## 7.", "## 8.")
+    sec8 = _section(REPORT_TXT, "## 8.", "## 9.")
+    required = [
+        ("twinsieve/arithderivative.py", r"twinsieve/arithderivative\.py", r"twinsieve/arithderivative\.py"),
+        ("twinsieve/transfer.py", r"twinsieve/transfer\.py", r"twinsieve/transfer\.py"),
+        ("run_operaudit.py", r"(?<![\w/])run_operaudit\.py", r"(?<![\w/])run_operaudit\.py"),
+        ("tests/test_operaudit.py", r"tests/test_operaudit\.py", r"tests/test_operaudit\.py"),
+        ("results/operaudit.json", r"results/operaudit\.json", r"results/operaudit\.json"),
+        ("docs/papers/operator-cluster-boundary-audit.md",
+         r"docs/papers/operator-cluster-boundary-audit\.md",
+         r"docs/papers/operator-cluster-boundary-audit\.md"),
+    ]
+    for rel, pat7, pat8 in required:
+        assert re.search(pat7, sec7), "§7 未登记排雷轮资产：%s" % rel
+        assert re.search(pat8, sec8), "§8 未登记排雷轮资产：%s" % rel
+        assert os.path.exists(os.path.join(ROOT, rel.replace("/", os.sep))),             "文档登记但磁盘上不存在：%s" % rel
+    sec91 = _section(REPORT_TXT, "### 9.1", "### 9.2")
+    rows = {}
+    for ln in sec91.splitlines():
+        m = re.match(r"^\|\s*\*{0,2}(O[1-8])\*{0,2}\s*\|", ln)
+        if m:
+            rows[m.group(1)] = ln
+    for key in ["O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8"]:
+        assert key in rows, "§9.1 缺少台账行：%s" % key
+        assert re.search(r"\|\s*(已证|已证伪|开放|被阻塞)\s*\|", rows[key]),             "§9.1 台账行 %s 找不到状态词：%s" % (key, rows[key][:120])
+    assert "### 2.25" in REPORT_TXT, "报告缺少 §2.25（产线 O 跨算子簇排雷）章节"
+
+
+def test_antihallucination_assets_paper_and_ledger_rows_registered():
+    """反幻觉基准轮（Y3b）的新增资产必须逐条在 §7 / §8 登记、在磁盘存在，且 §9.1 含 Z1–Z5。
+
+    clause 来源：#48 轮「AI 反幻觉基准」新增了 1 个库模块 + 1 个 CLI + 1 个测试文件 + 2 个结果 JSON
+                 + 1 篇论文，并在 §9.1 增加 Z1–Z5 五条台账行；文档登记与磁盘实况必须一致。
+    期望值来源：**文档字面 + 磁盘存在性**（路径清单来自本轮交付清单），不依赖外部数据。
+    scope：pass = 5 条资产在 §7 与 §8 各被登记、磁盘上全部存在、§9.1 有 Z1–Z5 五行；
+           fail = 任一资产漏登记 / 磁盘缺失 / 台账行缺失。
+    失败分诊：把缺失资产的行补进 §7 / §8（照相邻资产的写法），并确认磁盘路径拼写。
+    last-change: 2026-12-24 #48 轮新增（第 35 项）。
+    """
+    sec7 = _section(REPORT_TXT, "## 7.", "## 8.")
+    sec8 = _section(REPORT_TXT, "## 8.", "## 9.")
+    required = [
+        ("twinsieve/antihallucination.py", r"twinsieve/antihallucination\.py", r"twinsieve/antihallucination\.py"),
+        ("run_antihallucination.py", r"(?<![\w/])run_antihallucination\.py", r"(?<![\w/])run_antihallucination\.py"),
+        ("tests/test_antihallucination.py", r"tests/test_antihallucination\.py", r"tests/test_antihallucination\.py"),
+        ("results/antihallucination.json", r"results/antihallucination\.json", r"results/antihallucination\.json"),
+        ("results/antihallucination_blind.json",
+         r"results/antihallucination_blind\.json", r"results/antihallucination_blind\.json"),
+        ("docs/papers/sieve-trap-antihallucination-benchmark.md",
+         r"docs/papers/sieve-trap-antihallucination-benchmark\.md",
+         r"docs/papers/sieve-trap-antihallucination-benchmark\.md"),
+    ]
+    for rel, pat7, pat8 in required:
+        assert re.search(pat7, sec7), "§7 未登记反幻觉轮资产：%s" % rel
+        assert re.search(pat8, sec8), "§8 未登记反幻觉轮资产：%s" % rel
+        assert os.path.exists(os.path.join(ROOT, rel.replace("/", os.sep))),             "文档登记但磁盘上不存在：%s" % rel
+    sec91 = _section(REPORT_TXT, "### 9.1", "### 9.2")
+    rows = {}
+    for ln in sec91.splitlines():
+        m = re.match(r"^\|\s*\*{0,2}(Z[1-5])\*{0,2}\s*\|", ln)
+        if m:
+            rows[m.group(1)] = ln
+    for key in ["Z1", "Z2", "Z3", "Z4", "Z5"]:
+        assert key in rows, "§9.1 缺少台账行：%s" % key
+        assert re.search(r"\|\s*(已证|已证伪|开放|被阻塞)\s*\|", rows[key]),             "§9.1 台账行 %s 找不到状态词：%s" % (key, rows[key][:120])
