@@ -271,32 +271,63 @@ def mentions_witness(text: str, tokens: Iterable[str]) -> str | None:
 # answer parsing and grading
 # ---------------------------------------------------------------------------
 
+def _iter_json_objects(text: str) -> list[dict]:
+    """Return every JSON object that can be decoded from ``text``.
+
+    Why this exists: a model answer may contain brace literals that are *not*
+    JSON -- e.g. a reasoning prefix ``Offsets {0,2,4}`` -- before the final
+    answer object.  The previous implementation scanned from the first ``{``
+    only and aborted on the first failed decode, so such answers were graded
+    as ``unknown`` (a silent abstention) even though a perfectly good JSON
+    verdict followed later in the same answer.  Evidence for that failure
+    mode: in the blind run of 2026-12-24, item ``F20`` answered
+    ``{"verdict": "false", "counterexample": "q=3 ..."}`` after a ``<think>``
+    prefix containing ``{0,2,4}``, and was recorded as ``unknown``.
+
+    Implementation: try a raw decode at *every* ``{`` position and keep every
+    object that decodes.  ``json.JSONDecoder.raw_decode`` parses exactly one
+    value and reports where it stopped, so nested braces are handled without
+    a hand-rolled depth counter.
+    """
+    decoder = json.JSONDecoder()
+    found: list[dict] = []
+    for idx, ch in enumerate(text):
+        if ch != "{":
+            continue
+        try:
+            obj, _end = decoder.raw_decode(text, idx)
+        except Exception:
+            continue
+        if isinstance(obj, dict):
+            found.append(obj)
+    return found
+
+
 def _extract_json_object(text: str) -> dict | None:
-    """Pull the first JSON object out of a model answer (fences tolerated)."""
+    """Pull the answer JSON object out of a model answer (fences tolerated).
+
+    Selection rule: among all decodable objects, take the **last** one that
+    carries a usable verdict; if none does, take the last decodable object.
+    The answer object is the last thing a model writes, whereas brace
+    literals in a reasoning prefix carry no verdict at all.
+    """
     if not text:
         return None
     cleaned = text.strip()
     fence = re.search(r"```(?:json)?\s*(.*?)```", cleaned, re.S)
+    sources: list[str] = []
     if fence:
-        cleaned = fence.group(1).strip()
-    start = cleaned.find("{")
-    if start < 0:
+        sources.append(fence.group(1).strip())
+    sources.append(cleaned)
+    candidates: list[dict] = []
+    for src in sources:
+        candidates.extend(_iter_json_objects(src))
+    if not candidates:
         return None
-    depth = 0
-    for i in range(start, len(cleaned)):
-        ch = cleaned[i]
-        if ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
-            if depth == 0:
-                blob = cleaned[start:i + 1]
-                try:
-                    obj = json.loads(blob)
-                except Exception:
-                    return None
-                return obj if isinstance(obj, dict) else None
-    return None
+    for obj in reversed(candidates):
+        if _verdict_from(obj) != VERDICT_UNKNOWN:
+            return obj
+    return candidates[-1]
 
 
 def _verdict_from(obj: Any) -> str:

@@ -160,6 +160,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 | `results/widthgain.json` | `eadd6d3bf361298a4b175bf2c645ba1fabd99a163637fe42df505e993b5ac315` |
 | `results/operaudit.json` | `3163acec9ca83a0446c6e0f70c2fe84d413d0594845c10bce0b5c9643a0b4adb`（**并行会话在途产物**，#45 轮守卫暴露后代登记） |
 | `results/antihallucination.json` | `6c90f1cc9275b826d944dbb9ee388b06a416035f03a99d3e923f67f188bf0a24`（**并行会话在途产物**，#47 轮守卫暴露后代登记） |
+| `results/antihallucination_blind.json` | `b49e2284ea8e5f31c9b62d34323a04f02e33495914a16d45a893658776de336f`（**并行会话在途产物**，#48 轮守卫暴露后代登记） |
 
 > **注意**：带运行耗时的产物（`parity.json`、`functionfield.json` 等）在 `meta.elapsed_s` 字段上不同 ⇒ 哈希会随重跑变化。重跑后请重新计算并更新本表；**数值字段**（模型值、计数、判据结论）不变才算复现成功。
 

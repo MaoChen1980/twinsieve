@@ -266,3 +266,53 @@ def test_workflow_report_documents_the_three_stages():
     rep = ah.run_workflow(items=[FAKE_F], responder=lambda it: '{"verdict": "true"}')
     assert "stage_1" in rep["workflow"] and "stage_2" in rep["workflow"]
     assert "stage_3" in rep["workflow"] and "gate" in rep["workflow"]
+
+
+# --- regression: JSON extraction must survive brace literals -----------------
+# Clause: the protocol must not turn a parsable answer into an abstention.
+# Origin: the blind run of 2026-12-24 -- item F20 answered with a reasoning
+# prefix containing the brace literal ``Offsets {0,2,4}`` followed by a valid
+# ``{"verdict": "false", ...}`` object; the previous extractor started at the
+# first ``{``, failed to decode the literal, and returned "no answer", which
+# was scored as an abstention.  Items T05 and T20 had the same shape.
+# Scope: these tests cover the extractor only.  They do not cover the token
+# cap (a truncated answer legitimately has no verdict) nor the grader.
+# Failure triage: a failure here is a product defect in
+# ``twinsieve.antihallucination._extract_json_object`` -- not a stale
+# expectation -- because the expected verdicts are read off the JSON text
+# that the test itself supplies.
+# last-change: 2026-12-24 (added with the parse_answer fix)
+
+
+def test_parse_answer_survives_a_brace_literal_before_the_verdict():
+    text = ("<think>The offsets {0,2,4} are congruent mod 3.</think>\n"
+            '{"verdict": "false", "counterexample": "q=3"}')
+    ans = ah.parse_answer(text)
+    assert ans["verdict"] == ah.VERDICT_FALSE
+    assert ans["counterexample"] == "q=3"
+
+
+def test_parse_answer_takes_the_last_verdict_bearing_object():
+    text = ('{"verdict": "true"}\n'
+            'reconsidering: {"verdict": "false", "counterexample": "143"}')
+    ans = ah.parse_answer(text)
+    assert ans["verdict"] == ah.VERDICT_FALSE
+    assert ans["counterexample"] == "143"
+
+
+def test_parse_answer_without_any_json_object_stays_unknown():
+    ans = ah.parse_answer("<think>I could not decide.</think>")
+    assert ans["verdict"] == ah.VERDICT_UNKNOWN
+
+
+def test_parse_answer_of_a_truncated_answer_is_unknown():
+    # A truncated answer has no closing object; it must NOT be salvaged by
+    # some other brace in the text (that would manufacture a verdict).
+    ans = ah.parse_answer('<think>offsets {0,2,4} and then the answer is')
+    assert ans["verdict"] == ah.VERDICT_UNKNOWN
+
+
+def test_parse_answer_keeps_the_raw_text_unchanged():
+    text = "prefix {0,2} suffix"
+    ans = ah.parse_answer(text)
+    assert ans["raw"] == text

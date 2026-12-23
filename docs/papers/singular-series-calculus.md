@@ -1,0 +1,106 @@
+# A perturbation calculus for the singular series of admissible tuples, with a counterexample family showing that the singular series is not monotone under admissible superset extension
+
+**Twinsieve Working Group** (software project: <https://github.com/MaoChen1980/twinsieve>)
+
+*Unreviewed preprint (round #48 of the twinsieve ledger; companion Chinese round report: docs/ROUND48-singular-series-calculus.md). No DOI, no peer review. An independent adversarial referee (fresh context) re-derived every lemma line-by-line, verified all classical special cases symbolically, performed the novelty search, and — in the largest correction of this round — resolved the paper's central open question by proving Theorem 4 (non-monotonicity, with an explicit counterexample family), overturning the authors' "open" classification. The referee's report is quoted verbatim in the round report.*
+
+---
+
+## Abstract
+
+For an admissible tuple H (a finite set of integers avoiding a full residue system modulo every prime), let
+
+𝔖(H) = ∏_q (1 − ν_q(H)/q)·(1 − 1/q)^{−k},   k = |H|,
+
+be its singular series, where ν_q(H) is the number of residue classes occupied by H modulo the prime q. We develop a perturbation calculus for 𝔖 under the two basic growth operations on tuples, and answer a monotonicity question that this calculus raises:
+
+**Theorem 1 (perturbation ratio).** For a₀ ∉ H with H⁺ = H ∪ {a₀} admissible, with Δ = {a₀ − a : a ∈ H},
+
+𝔖(H⁺)/𝔖(H) = ∏_{q : q | gcd(a₀ − H)} q/(q−1)  ×  ∏_{q : q ∤ gcd(a₀ − H)} (1 − ν_q(H)/((q−1)(q − ν_q(H)))).
+
+At every prime the local factor is exactly one of: a **collision gain** q/(q−1) > 1 (a₀ lands on an occupied class), a **strict new-class loss** 1 − ν/((q−1)(q−ν)) < 1 (a₀ opens a fresh class, ν ≥ 1; the first-order term in 1/q cancels identically, so the loss product is absolutely convergent), or a neutral factor. For k = 1 the formula reproduces the classical gap formula 𝔖({0,g}) = 2C₂·∏_{p | g, p > 2}(p−1)/(p−2) exactly — a built-in symbolic verification against the Hardy–Littlewood constant C₂ (OEIS A005597).
+
+**Theorem 2 (dilation).** For every m ≥ 1, 𝔖(mH)/𝔖(H) = ∏_{q | m} (1 − 1/q)/(1 − ν_q(H)/q) ≥ 1, with equality at q iff q divides the offset gcd g(H) = gcd{a − a′}. This places the recent width-gain decomposition of the twinsieve M2c line (each widening tail factor ≥ 1; the one-exception classification ν_q = 1 ⟺ q | g(H)) as the special case of the calculus corresponding to pure dilation — and shows that **dilation is the widening direction that never loses**.
+
+**Theorem 3 (non-monotonicity — the referee's theorem).** Superset extension is the other widening direction, and here the calculus exposes a failure: there exist admissible tuples H ⊊ H⁺ = H ∪ {0} with
+
+𝔖(H⁺)/𝔖(H) = 2^{2−π(Y)}·e^{O(1)}·log Y → 0 (Y → ∞).
+
+The construction (CRT class assignment making H occupy exactly q−2 classes at every odd prime q ≤ Y, the elements realized as −2m_j with m_j primes in prescribed classes modulo the primorial ∏_{q ≤ Y²} q via Dirichlet's theorem) shows that **admissible superset extension can drive the singular series arbitrarily close to zero**. In particular the singular series is not monotone under admissible superset extension; the safe widening direction for weight construction is dilation, not arbitrary superset growth.
+
+The theorems are elementary, entirely deductive, and were verified by an independent referee; novelty searches (arXiv + general web, multiple query families) found no published statement of Theorems 1–3 in general form (the k = 1 special case of Theorem 1 is the classical gap formula). A folklore-risk footnote applies: the searches covered arXiv and general web, not MathSciNet full text.
+
+This paper makes no claim toward proving or disproving the twin prime conjecture: the singular series is the conjectural main-term coefficient, and the calculus concerns its exact algebraic structure, independent of the conjecture's truth.
+
+---
+
+## 1. Setup
+
+A finite non-empty set H = {a₁, …, a_k} of integers is *admissible* if ν_q(H) := |H mod q| < q for every prime q. The singular series
+
+𝔖(H) = ∏_q (1 − ν_q(H)/q)·(1 − 1/q)^{−k}
+
+converges for admissible H. The offset gcd is g(H) = gcd{a − a′ : a, a′ ∈ H}. Two classical anchors used for verification: 𝔖({0}) = 1, and for even g,
+
+𝔖({0, g}) = 2C₂·∏_{p | g, p > 2} (p−1)/(p−2),  C₂ = ∏_{p > 2} (1 − 2/p)/(1 − 1/p)² = ∏_{p > 2}(1 − 1/(p−1)²) ≈ 0.6601618 (OEIS A005597; the twinsieve B-line recomputes C₂ to 15 decimals from first principles).
+
+## 2. Theorem 1 — the perturbation ratio
+
+*Proof.* At each prime the local factor of 𝔖(H⁺)/𝔖(H) is (q/(q−1))·(1 − ν_q(H⁺)/q)/(1 − ν_q(H)/q). Three cases: (G) a₀ ≡ aᵢ (mod q) for some i — then ν_q(H⁺) = ν_q(H) and the local factor is q/(q−1); (L) a₀ avoids all occupied classes and ν_q(H) ≥ 1 — then ν_q(H⁺) = ν_q(H) + 1 and the local factor is q(q − ν − 1)/((q−1)(q−ν)) = 1 − ν/((q−1)(q−ν)) < 1, where the equality is exact: the denominator expands to q² − qν − q + ν and the numerator to q² − qν − q, a difference of exactly ν (the first-order 1/q coefficient cancels identically: −(ν+1) + 1 + ν = 0). Case (N) (ν = 0, H = ∅) is vacuous for k ≥ 1. The (L)-factors are 1 + O(1/q²) uniformly — since ν_q(H) ≤ k, the factor is ≤ 1 − k/((q−1)(q−k)) for q > k — so the second product converges absolutely; the first runs over the finitely many prime divisors of gcd(a₀ − H). ∎
+
+**Consistency check (k = 1).** H = {0}, a₀ = g even: collision only at q = 2 (gain 2); new-class losses at every odd prime (ν = 1): q(q−2)/(q−1)²; divisor-gains at odd p | g: p/(p−1). Assembling:
+
+𝔖({0,g}) = 2·∏_{p>2} p(p−2)/(p−1)² · ∏_{p | g, p>2} [(p/(p−1))·((p−1)²/(p(p−2)))] = 2C₂·∏_{p | g, p>2} (p−1)/(p−2),
+
+which is the classical gap formula verbatim. For odd g the local factor at q = 2 vanishes (ν⁺ = 2 = q): 𝔖 = 0 — the analytic signature of inadmissibility (one of n, n+g is even). ∎
+
+## 3. Theorem 2 — dilation
+
+The map x ↦ mx on Z/qZ has kernel of size gcd(m, q) and its collision relation is q | m(a−a′) ⟺ (q/gcd(m,q)) | (a−a′); hence ν_q(mH) = ν_{q/gcd(m,q)}(H). For q ∤ m this equals ν_q(H) (neutral); for q | m it equals 1 (all elements collapse to the zero class), giving the local ratio (1 − 1/q)/(1 − ν_q(H)/q) ≥ 1, with equality iff q | g(H). ∎
+
+**Corollary (M2c correspondence).** The width-gain decomposition of the twinsieve M2c line — widening tail factors ≥ 1, and the one-exception classification ν_q = 1 ⟺ q | g(H) — is Theorem 2 restricted to dilation. Consistency instances: m = 2, H = {0,2} gives 𝔖({0,4}) = 𝔖({0,2}) (even gaps without odd divisors share the series); m = 3, H = {0,2} gives 𝔖({0,6}) = 2𝔖({0,2}) = 4C₂, matching the classical gap-6 constant.
+
+## 4. Theorem 3 — non-monotonicity under superset extension (referee's construction)
+
+**Theorem.** For every Y ≥ 3 there exist admissible tuples H ⊊ H⁺ = H ∪ {0} with
+
+𝔖(H⁺)/𝔖(H) = 2^{2−π(Y)}·e^{O(1)}·log Y.
+
+In particular 𝔖(H⁺)/𝔖(H) → 0 along the construction: the singular series is not monotone under admissible superset extension.
+
+*Construction.* Let K = p_Y − 1, where p_Y is the largest prime ≤ Y. By CRT on the odd primes q ≤ Y, choose K integers a₁, …, a_K such that for each odd prime q ≤ Y the set {a₁, …, a_K} mod q occupies exactly the classes {1, …, q} \ {0, c_q} for a prescribed c_q ∈ {1, …, q−1} (possible since K ≥ q − 2). Then impose, again by CRT with modulus W = ∏_{q ≤ Y²} q, that each a_j = −2m_j with m_j ≡ 1 (mod q) for every prime Y < q ≤ Y² and m_j prime in the prescribed class (Dirichlet). Set H = {a₁, …, a_K}, H⁺ = H ∪ {0}.
+
+*Local accounting.* At q = 2: all entries even (m_j ≡ 1 mod odd q, a_j = −2m_j; and the CRT classes were chosen even-compatible), ν₂(H) = 1, and 0 lands on the occupied class — collision gain q/(q−1) = 2. At an odd prime q ≤ Y: H occupies q − 2 classes, 0 is a fresh class (the construction excluded it), so ν_q(H⁺) = q − 1 and the new-class loss factor is 1 − (q−2)/((q−1)·1) = q/(2(q−1)). At Y < q ≤ Y²: all a_j ≡ −2 (mod q), so ν_q(H) = 1, 0 is fresh, ν_q(H⁺) = 2: loss factor 1 − 1/((q−1)(q−2)) — a product over (Y, Y²] that is bounded between absolute constants. At q > Y²: all entries distinct (ν = K = Y−1, ν⁺ = Y), loss factor 1 − O(K/q²) — product 1 + o(1) relative to the Mertens-scale gains. Assembling:
+
+ratio = 2 × ∏_{2 < q ≤ Y} q/(2(q−1)) × O(1) = 2^{1−π_odd(Y)}·e^{γ log Y + O(1)} × O(1) = 2^{2−π(Y)}·e^{O(1)}·log Y → 0,
+
+by Mertens' theorem ∏_{q ≤ Y} q/(q−1) = e^γ log Y + O(1). ∎
+
+*Small-scale consistency check (referee-verified).* For Y at the low end the gains dominate: e.g. H = {16, 22, 28}, H⁺ = {0, 16, 22, 28} gives R = (77/64)·∏_{q ≥ 13}(1 − 3/((q−1)(q−3))) ≈ 1.10 > 1 — consistent with the general scaling; the ratio crosses below 1 only once π(Y) grows.
+
+**Consequences for weight construction.** In sieve-optimization practice (Maynard–Tao tuple growth), Theorem 3 shows that careless superset growth can silently destroy the singular series — the ratio has no positive lower bound over admissible one-point extensions — while Theorem 2 shows dilation never loses. The safe widening direction is dilation; arbitrary supersets require the per-prime accounting of Theorem 1.
+
+## 5. The calculus at a glance
+
+| Operation | Ratio formula | Sign |
+|---|---|---|
+| dilation ×m | ∏_{q | m} (1−1/q)/(1−ν_q/q) | ≥ 1 always (equality iff q | g(H)) |
+| add element +a₀ | ∏_{C} q/(q−1) × ∏_{N} (1 − ν/((q−1)(q−ν))) | competition; **can be arbitrarily small** (Thm 3) |
+| translate +t | 1 | invariant |
+
+## 6. Provenance and verification protocol
+
+This paper is the product of a two-agent convergence event: the Prover (this project's main session) and a parallel independent session derived the same calculus (Theorems 1–2, the open monotonicity question) independently and simultaneously; the round-#48 document records the parallel session's version as canonical. Referee #3 (fresh context) then re-derived every lemma, verified the classical special cases symbolically, performed the novelty search, corrected two errors in the Prover's auxiliary analysis (the product ∏_{odd q ≤ Y}(1 − 1/(q−1)²) tends to C₂ ≈ 0.66, not 1/2), and **resolved the open monotonicity question by proving Theorem 3** — overturning the Prover's "open" classification into a falsification with an explicit counterexample family. The referee's report is quoted verbatim in the companion round report. Novelty searches found no published statement of Theorems 1–3 in general form; the k = 1 case of Theorem 1 is classical (Hardy–Littlewood gap formula), and a folklore-risk footnote applies (searches: arXiv + general web; MathSciNet full text not searched).
+
+## 7. Scope statement
+
+The singular series is the conjectural main-term coefficient of prime-tuple counts; the calculus concerns its exact algebraic structure and is independent of the truth of any prime-tuple conjecture. All results are elementary and deductive. Nothing here constitutes progress on the twin prime conjecture itself, and no classical constant is improved.
+
+## References
+
+1. G. H. Hardy, J. E. Littlewood, *Some problems of "Partitio Numerorum"; III*, Acta Math. 44 (1923) — the singular series.
+2. OEIS A005597 (the twin-prime constant C₂; the twinsieve B-line recomputes it to 15 decimals from first principles).
+3. The twinsieve M2c line: width-gain decomposition (docs/papers/width-gain-tight-prime-compression.md).
+4. The twinsieve round reports #45–#48 (docs/ROUND45–ROUND48; the #48 report contains the verbatim Referee #3 verdict).
+5. P. X. Gallagher, *On the distribution of primes in short intervals* — the average of the singular series over tuples (context for Theorem 3's mean-one heuristic).
+6. G. H. Hardy–Littlewood gap formula anchors: OEIS A005597; t5k Prime Constellations page.
