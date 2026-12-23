@@ -3,6 +3,7 @@
 **Twinsieve Working Group** (software project: <https://github.com/MaoChen1980/twinsieve>)
 
 *Unreviewed preprint (round #45 of the twinsieve ledger; standalone Chinese round report: docs/ROUND45-bridge-audits.md), submitted to an analytic-number-theory / experimental-mathematics venue. No DOI, no peer review, no release tag. The software archive referenced here is a Git repository; GitHub does not mint DOIs, and none is claimed.*
+> **Positioning note (added after author review, 2026-12-24):** This document is a *systematization and engineering audit* — a faithful organisation of classical analytic number-theoretic principles and of this project's own prior results, with adversarial verification of external anchors. It is intended as an AI-assisted research-workflow and pitfall-avoidance reference; the authors do **not** claim it as original pure-number-theory research. The genuinely new mathematical content of this program is concentrated in the companion paper *A perturbation calculus for the singular series of admissible tuples* (docs/papers/singular-series-calculus.md), which contains the perturbation ratio formula, the dilation law, and the non-monotonicity theorem for admissible superset extension.
 
 ---
 

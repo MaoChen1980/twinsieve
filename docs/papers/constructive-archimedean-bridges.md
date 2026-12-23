@@ -3,6 +3,7 @@
 **Twinsieve Working Group** (software project: <https://github.com/MaoChen1980/twinsieve>)
 
 *Unreviewed preprint (round #47 of the twinsieve ledger; companion Chinese round report: docs/ROUND47-constructive-bridges.md). No DOI, no peer review. An independent adversarial referee agent (fresh context) blind-verified all anchors through arXiv/msp.org/Numdam fetches, independently re-derived every scaling argument, and adjudicated all verdicts; its raw opinions are quoted verbatim in the round report.*
+> **Positioning note (added after author review, 2026-12-24):** This document is a *systematization and engineering audit* — a faithful organisation of classical analytic number-theoretic principles and of this project's own prior results, with adversarial verification of external anchors. It is intended as an AI-assisted research-workflow and pitfall-avoidance reference; the authors do **not** claim it as original pure-number-theory research. The genuinely new mathematical content of this program is concentrated in the companion paper *A perturbation calculus for the singular series of admissible tuples* (docs/papers/singular-series-calculus.md), which contains the perturbation ratio formula, the dilation law, and the non-monotonicity theorem for admissible superset extension.
 
 ---
 
