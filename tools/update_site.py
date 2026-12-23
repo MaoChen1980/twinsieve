@@ -228,8 +228,9 @@ def main():
             '      }')
         sitemap_urls.append((url, "0.9", date))
 
-    for rel, prio in [("docs/REPORT.md", "0.8"), ("docs/ROUND45-bridge-audits.md", "0.8"),
-                      ("docs/REPRODUCE.md", "0.7"), ("CITATION.cff", "0.6")]:
+    for rel, prio in ([("docs/REPORT.md", "0.8"), ("docs/REPRODUCE.md", "0.7"),
+                       ("CITATION.cff", "0.6")]
+                      + [(p.replace(os.sep, "/"), "0.8") for p in sorted(glob.glob(os.path.join(ROOT, "docs", "ROUND*.md")))]):
         sitemap_urls.append((BASE + rel, prio, _git_date(rel)))
 
     ctx = {

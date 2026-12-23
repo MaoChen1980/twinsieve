@@ -4,7 +4,7 @@
     "workers": 1,
     "k_max": 1000,
     "twin_pairs": 58980,
-    "collect_seconds": 0.06949639320373535,
+    "collect_seconds": 0.03145861625671387,
     "python": "3.13.13",
     "numpy": "2.5.2"
   },
@@ -404,6 +404,8 @@
       "kernel_size_expected": 8,
       "coset_constancy": true,
       "leibniz_rule_holds": true,
+      "leibniz_pairs_checked": 8192,
+      "binomial_form_fails": true,
       "order_p_identity_holds": true,
       "order_p_nonzero_count": 56,
       "elimination_order": 1,
@@ -413,6 +415,7 @@
         "kernel_exactly_Fp_Tp": true,
         "blind_in_frobenius_direction": true,
         "leibniz_rule_holds": true,
+        "binomial_form_fails_as_documented": true,
         "exact_failure_at_order_p": true
       }
     },
@@ -430,6 +433,8 @@
       "kernel_size_expected": 9,
       "coset_constancy": true,
       "leibniz_rule_holds": true,
+      "leibniz_pairs_checked": 12288,
+      "binomial_form_fails": true,
       "order_p_identity_holds": true,
       "order_p_nonzero_count": 72,
       "elimination_order": 2,
@@ -439,6 +444,7 @@
         "kernel_exactly_Fp_Tp": true,
         "blind_in_frobenius_direction": true,
         "leibniz_rule_holds": true,
+        "binomial_form_fails_as_documented": true,
         "exact_failure_at_order_p": true
       }
     },
@@ -458,6 +464,8 @@
       "kernel_size_expected": 5,
       "coset_constancy": true,
       "leibniz_rule_holds": true,
+      "leibniz_pairs_checked": 12288,
+      "binomial_form_fails": true,
       "order_p_identity_holds": true,
       "order_p_nonzero_count": 120,
       "elimination_order": 4,
@@ -467,6 +475,7 @@
         "kernel_exactly_Fp_Tp": true,
         "blind_in_frobenius_direction": true,
         "leibniz_rule_holds": true,
+        "binomial_form_fails_as_documented": true,
         "exact_failure_at_order_p": true
       }
     }
@@ -1065,5 +1074,5 @@
     "no sieve constant is improved",
     "no claim of literature novelty"
   ],
-  "elapsed_seconds": 157.13649559020996
+  "elapsed_seconds": 139.01512837409973
 }
