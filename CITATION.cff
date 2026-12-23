@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, benchmark, or preprint, please cite it as below."
+title: "Twinsieve: Computational Number Theory, Sieve-Barrier Quantification, and Disjoint Bilinear Box Accounting"
+authors:
+  - family-names: "Chen"
+    given-names: "Mao"
+date-released: 2026-12-24
+repository-code: "https://github.com"
+url: "https://github.io"
+license: "MIT"
+preferred-citation:
+  type: article
+  title: "Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box"
+  authors:
+    - family-names: "Chen"
+      given-names: "Mao"
+  year: 2026
+  url: "https://github.io"

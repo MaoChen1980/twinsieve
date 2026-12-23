@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twinsieve: Exact Multi-Box Coverage &amp; Sieve-Barrier Quantification</title>
+  <meta name="description" content="Computational number theory repository for twin-prime sieve barriers, exact order-3 inclusion-exclusion box coverage, and deterministic greedy optimization.">
+  <meta name="author" content="Mao Chen">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.io">
+
+  <!-- Google Scholar Metadata -->
+  <meta name="citation_title" content="Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026/12/24">
+  <meta name="citation_abstract_html_url" content="https://github.io">
+  <meta name="citation_pdf_url" content="https://github.io">
+  <meta name="citation_language" content="en">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box",
+    "author": { "@type": "Person", "name": "Mao Chen" },
+    "datePublished": "2026-12-24",
+    "url": "https://github.io",
+    "codeRepository": "https://github.com"
+  }
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 860px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .links a { display: inline-block; margin: 0.3rem 0.6rem 0.3rem 0; padding: 0.45rem 0.9rem; border: 1px solid #ccc; border-radius: 5px; text-decoration: none; color: #0969da; font-weight: 600; }
+    .links a.primary { background: #0969da; color: #fff; border-color: #0969da; }
+    .note { background: #f6f8fa; border-left: 4px solid #0969da; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> December 24, 2026 &bull; <strong>Archive:</strong> <a href="https://github.com">MaoChen1980/twinsieve</a></p>
+    <div class="note">
+      <strong>Scope Notice:</strong> Unreviewed computational number theory preprint and open-source benchmark. No DOI or peer review is claimed; this work makes no claim toward proving or disproving the twin prime conjecture.
+    </div>
+    <div class="links">
+      <a class="primary" href="https://github.com">GitHub Repository</a>
+      <a href="docs/twinsieve_multibox_preprint.pdf">Preprint PDF</a>
+      <a href="docs/REPORT.md">Engineering Report (中文总报告)</a>
+      <a href="docs/REPRODUCE.md">Reproducibility Manifest</a>
+      <a href="results/multibox.json">Multi-Box JSON Data</a>
+    </div>
+  </header>
+
+  <main>
+    <h2>Abstract &amp; Key Propositions</h2>
+    <p>Summing individual box counts in Buchstab-type bookkeeping over-counts multi-represented elements by 17%&ndash;44% on test grids. This study replaces pair counts with an exact three-term inclusion&ndash;exclusion union formula and a deterministic greedy optimiser under pairwise disjoint first-factor intervals.</p>
+    <ul>
+      <li><strong>Non-emptiness Bound:</strong> Any rough integer with three prime factors satisfies <code>u &ge; p<sub>1</sub>(z)<sup>3</sup></code>, making the target layer empty when <code>x &lt; p<sub>1</sub>(z)<sup>3</sup></code>.</li>
+      <li><strong>No Semiprime Double Coverage:</strong> Disjoint first-factor intervals prevent any two-prime product from being covered twice.</li>
+      <li><strong>Exact Order-3 Truncation:</strong> Any three-prime product is covered by at most three admissible boxes, truncating inclusion&ndash;exclusion at order three with zero remainder.</li>
+      <li><strong>Greedy Optimiser:</strong> Matches exhaustive restricted-pool optima across five benchmark grid points while gaining up to +148 elements over single-box baselines.</li>
+    </ul>
+
+    <h2>Datasets &amp; Reproduction</h2>
+    <p>All numerical artifacts are stored in <code>results/</code> and verified via independent trial-division tests:</p>
+    <pre><code>git clone https://github.com
+cd twinsieve
+python run_multibox.py --out results/multibox.json
+python -m pytest tests/test_multibox.py -q</code></pre>
+  </main>
+</body>
+</html>
