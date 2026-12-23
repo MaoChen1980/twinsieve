@@ -57,16 +57,36 @@ C2 = 0.66016181584686957392781211001455577843262336
 EULER_GAMMA = 0.57721566490153286060651209008240243104215933593992
 
 
-def _base_residue(gap: int) -> int:
-    """The unique residue r (mod 6) with 2,3 not dividing r*(r+gap).
+def _base_residues(gap: int) -> tuple:
+    """All residues r (mod 6) with 2,3 not dividing r*(r+gap).
 
-    For an even gap this always exists (the two members of a prime pair are
-    both coprime to 6).  It is an exact restriction, not a heuristic.
+    For an even gap this set always exists (the two members of a prime pair
+    are both coprime to 6).  It is an exact restriction, not a heuristic.
+
+    Cardinality: 1 when 3 does not divide gap, 2 (namely r = 1 and r = 5)
+    when 3 divides gap.  The earlier single-residue assumption silently
+    dropped half of the survivors for gap in {6, 12, 18, ...}.
     """
-    for r in range(6):
-        if r % 2 == 1 and (r % 3) != 0 and ((r + gap) % 3) != 0:
-            return r
-    raise ValueError("no admissible residue mod 6 for gap=%d" % gap)
+    res = tuple(r for r in range(6)
+                if r % 2 == 1 and (r % 3) != 0 and ((r + gap) % 3) != 0)
+    if not res:
+        raise ValueError("no admissible residue mod 6 for gap=%d" % gap)
+    return res
+
+
+def _base_residue(gap: int) -> int:
+    """Deprecated single-residue accessor (kept for backward compatibility).
+
+    Correct only when the admissible set is a singleton, i.e. when 3 does not
+    divide gap.  For 3 | gap it refuses instead of silently returning one of
+    the two admissible classes -- use :func:`_base_residues` instead.
+    """
+    res = _base_residues(gap)
+    if len(res) != 1:
+        raise ValueError(
+            "gap=%d admits %d residue classes mod 6 (%r); use _base_residues"
+            % (gap, len(res), res))
+    return res[0]
 
 
 def _ensure_primes(primes, limit: int) -> np.ndarray:
@@ -86,11 +106,28 @@ def _ensure_primes(primes, limit: int) -> np.ndarray:
     return base_primes(limit)
 
 
+def _base_universe(x: int, gap: int) -> np.ndarray:
+    """All ``n in [1, x]`` whose class mod 6 is admissible for ``gap``.
+
+    That is: 2 does not divide n(n+gap) and 3 does not divide n(n+gap).
+    This is the *universe* (pre-sieve) used by the parity and resolvability
+    lines; the survivor set is a subset of it.
+    """
+    x = int(x)
+    gap = int(gap)
+    if x < 1:
+        return np.zeros(0, dtype=np.int64)
+    parts = [np.arange(r if r > 0 else 6, x + 1, 6, dtype=np.int64)
+             for r in _base_residues(gap)]
+    return np.unique(np.concatenate(parts))
+
+
 def z_rough_survivors(x: int, z: int, primes=None, gap: int = 2) -> np.ndarray:
     """Return ``n in [1, x]`` with ``gcd(n*(n+gap), P(z)) = 1`` (sorted).
 
-    ``z`` must be >= 3.  For z >= 3 the survivors are a subset of the single
-    residue class ``r (mod 6)`` given by :func:`_base_residue`, because every
+    ``z`` must be >= 3.  For z >= 3 the survivors are a subset of the
+    admissible residue classes mod 6 given by :func:`_base_residues` (one
+    class when 3 does not divide gap, two when 3 divides gap), because every
     other class has 2 | n(n+gap) or 3 | n(n+gap).
     """
     x = int(x)
@@ -103,8 +140,7 @@ def z_rough_survivors(x: int, z: int, primes=None, gap: int = 2) -> np.ndarray:
     if gap % 2 != 0:
         raise ValueError("gap must be even (both members must be odd)")
     primes = _ensure_primes(primes, max(z, int(math.isqrt(x + 2)) + 2))
-    r0 = _base_residue(gap)
-    cand = np.arange(r0 if r0 > 0 else 6, x + 1, 6, dtype=np.int64)
+    cand = _base_universe(x, gap)
     for q in primes:
         if q > z:
             break

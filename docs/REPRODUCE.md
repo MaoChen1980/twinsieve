@@ -42,7 +42,7 @@ cd /e/claude/twinsieve
 ## 2. 一键复现
 
 ```bash
-# 全量测试（报告 §6 的实测项数 N = 425 的来源）
+# 全量测试（报告 §6 的实测项数 N = 449 的来源）
 python -m pytest tests/ -q
 
 # 各产线的 CLI 入口（产物写入 results/）
@@ -60,6 +60,7 @@ python run_floorattain.py --out results/floorattain.json
 python run_bottleneck.py  --out results/bottleneck.json
 python run_resolvability.py --out results/resolvability.json
 python run_cofactor.py --out results/cofactor.json
+python run_sparsetail.py --out results/sparsetail.json
 ```
 
 单独跑某一产线的测试：
@@ -73,6 +74,8 @@ python -m pytest tests/test_obstruction.py -q  # M2 线（连续阻碍强度谱�
 python -m pytest tests/test_floorattain.py -q   # M2b 线（裕度下界与贴下界簇极值）
 python -m pytest tests/test_resolvability.py -q  # R 线（可分辨性谱：坐标图 / 零定理 / 灰区三分类）
 python -m pytest tests/test_cofactor.py -q   # S 线（余因子闭合）
+python -m pytest tests/test_sparsetail.py -q  # U 线（稀疏尾闭式分类）
+python -m pytest tests/test_residue_fix.py -q  # mod-6 双剩余类回归（C-20）
 python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致性
 ```
 
@@ -129,6 +132,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 | `results/sieve_partial_1e11.json` | `2769baa45861292143732cb38ce3b2d33d6bf3318af522cfefb37e1e5ef44717` |
 | `results/sievestate.json` | `858f4087b908b38ad15f09514f157741ebe922ee1dd46c01338b2df91b1844b2` |
 | `results/sifting.json` | `847e830090b29f19e1f978f58d2a84b0b3108e3a292dc82ae36b7d8ec8d7a6b0` |
+| `results/sparsetail.json` | `cddd68bf00bc63181ad42c91237c214ccaa2daf670444b4553c3ae6ea58ef51f` |
 | `results/stats_1e11.json` | `b457e3623c56bf4e0b68dd218ad6bfeabba3a9dec317bd6737940f778d78976c` |
 | `results/stats_1e12.json` | `f1d137df7d2b46fbc08380abae562904bbaec5d0e6e5ce3bd32b77de53e02b12` |
 | `results/stats_1e6.json` | `1fa4bccc1bba9c807c1d1ad43c3c0608dbb236ddd126b4f177d877ef7a1a2c6d` |
@@ -156,6 +160,7 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 | M2b（裕度下界与贴下界簇极值） | `run_floorattain.py`、`run_bottleneck.py` | `tests/test_floorattain.py`（16，7 变异全 RED + 1 等价变异如实登记） | `results/floorattain.json`、`results/bottleneck.json` | `d_min` = 2/6/8/12/16/20/26/30/32/36/42（k = 2..12）；`d_floor − d_min` 在 k = 10 时 +4、k = 12 时 +6；同直径内最窄簇/最密簇比值 k = 8 为 8/3、k = 9 为 2；复合判据 22 行 0 分歧 | **OEIS A008407**（a(2)–a(14)）外部锚点 + 迭代加深枚举 + 独立实现对拍 |
 | S（余因子闭合） | `run_cofactor.py` | `tests/test_cofactor.py`（21，8 变异 RED + 1 等价变异如实登记） | `results/cofactor.json` | 镜像恒等式 S1（`label="omega"` 下成立）；flat 精确抵消 170/170；单边盲区证书排除 1301/2203（59%）；递降律在 x = 10⁶、z = 30 一组网格实测成立 | 两条独立 Ω 实现（试除法 vs spf 表）对拍 + 两条独立枚举路径 + 精确整除算术 |
 | R（可分辨性谱） | `run_resolvability.py` | `tests/test_resolvability.py`（18，4 变异全 RED + 1 等价变异 + 1 存活变异如实登记） | `results/resolvability.json` | 零定理：305 个模数 `all_zero = True`；灰区六点 flat = 409 / 419 / 125 / 45 / 3312 / 856 vs 随机奇偶零模型 499.2 / 480.2 / 155.2 / 45.4 / 4005.8 / 1248.9；J3 逆向半边反例见证 p = 8219（x = 10⁶、z = 30、gap = 2，命中 6 个幸存者，even = odd = 3） | 自有 gcd 论证（零定理，任意标签划分成立）+ 精确组合零模型（`math.comb`）+ 反例逐例手算复算 |
+| U（稀疏尾闭式分类） | `run_sparsetail.py` | `tests/test_sparsetail.py`（16，7 变异：5 RED + 2 等价变异如实登记）+ `tests/test_residue_fix.py`（8） | `results/sparsetail.json` | 闭式 flat 判据 U1（8 组零误差）；mod-3 障碍 U2（`3 ∤ g` 时尾段无任何 flat 模数）；剩余类密度乘积 U3（z = 30、gap = 6 实测 0.145819 vs 公式 0.145903，**渐近预测、非精确有限计数**）；带上界 U4（`3 ∤ g` 时 flat 素数落在 `(z, (x+g)//(z+1)]`）；完整四分 U5（inactive / trivial / flat / separating） | 试除法独立预言机 + 手算锚点 + 暴力枚举对拍 |
 
 ---
 
@@ -165,8 +170,8 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 
 1. `python -m pytest tests/ -q` 全绿，项数与 `docs/REPORT.md` §6 实测值一致；
 2. 上述 §5 表中每个产线的关键期望值**逐条**命中（不是"看起来对"，是数值相等）；
-3. `python -m pytest tests/test_report_consistency.py -q` 全绿——它会检查：测试项数跨文档一致、台账条数跨文档一致、台账行数 == 标题条数、§7/§8 点名的资产磁盘存在、磁盘上的每个库模块 / 测试 / CLI 都被登记、§4.2 每行带一手出处、预印本与"声称"被显式区分、范围声明在位且无过度表述、组 J/K/M/M2/M2b/R/S/T/N 台账行在位；
-4. 变异验证：**改动实现的任何一处，被杀死的变异必须出现**。各产线的变异清单与结果登记在 `docs/REPORT.md` §9.1 对应行（J 线 7 变异全 RED + 1 个观察等价变异如实登记；G 线 5 变异全 RED；M2b 线 7 变异全 RED + 1 个等价变异如实登记——零偏移登记只是效率优化，命中处的可容许性校验才是守卫；S 线 9 变异：8 个 RED + 1 个等价变异如实登记）。
+3. `python -m pytest tests/test_report_consistency.py -q` 全绿——它会检查：测试项数跨文档一致、台账条数跨文档一致、台账行数 == 标题条数、§7/§8 点名的资产磁盘存在、磁盘上的每个库模块 / 测试 / CLI 都被登记、§4.2 每行带一手出处、预印本与"声称"被显式区分、范围声明在位且无过度表述、组 J/K/M/M2/M2b/R/S/U/T/N 台账行在位；
+4. 变异验证：**改动实现的任何一处，被杀死的变异必须出现**。各产线的变异清单与结果登记在 `docs/REPORT.md` §9.1 对应行（J 线 7 变异全 RED + 1 个观察等价变异如实登记；G 线 5 变异全 RED；M2b 线 7 变异全 RED + 1 个等价变异如实登记——零偏移登记只是效率优化，命中处的可容许性校验才是守卫；S 线 9 变异：8 个 RED + 1 个等价变异如实登记；U 线 7 变异：5 个 RED + 2 个等价变异如实登记）。
 
 任何一条不满足 ⇒ **不得**声称复现成功。
 
@@ -186,9 +191,9 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 ### 7.2 将来发布时必须补齐的项（发布清单）
 
 1. **版本号**：语义化版本（`vX.Y.Z`），与 `docs/REPORT.md` §0.2 的轮次号对应。
-2. **归档**：把代码、23 个库模块、23 个测试文件、21 个 CLI、29 个 `results/*.json` 与本报告一并归档到带 DOI 的服务。
+2. **归档**：把代码、24 个库模块、25 个测试文件、22 个 CLI、30 个 `results/*.json` 与本报告一并归档到带 DOI 的服务。
 3. **DOI 获取路径**：归档后由归档服务签发；**不得手工编造或沿用他处 DOI**。
-4. **逐项 SHA-256 核对**：本清单 §4 的 29 条指纹是「登记时那次运行」的指纹；发布版必须重算并重新登记（带运行耗时的产物重跑后哈希会变，属预期）。
+4. **逐项 SHA-256 核对**：本清单 §4 的 30 条指纹是「登记时那次运行」的指纹；发布版必须重算并重新登记（带运行耗时的产物重跑后哈希会变，属预期）。
 5. **复现环境声明**：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，8 逻辑核 / 15 GB 内存，**全部脚本单进程前台**（`--workers 1`）。
 6. **引用格式模板**：见 §7.4。
 
@@ -200,4 +205,4 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 
 ### 7.4 当前的引用格式模板（GitHub 公开版）
 
-> Twinsieve project，GitHub 公开仓库 `https://github.com/MaoChen1980/twinsieve`，commit `9f982c5`（**无 DOI、未经外部评审**），`docs/REPORT.md` §10–§13（推进账单 / 思路与推导工具 / 未来方向 / 引用索引）与 `docs/REPRODUCE.md`（29 个 `results/*.json` 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。
+> Twinsieve project，GitHub 公开仓库 `https://github.com/MaoChen1980/twinsieve`，commit `9f982c5`（**无 DOI、未经外部评审**），`docs/REPORT.md` §10–§13（推进账单 / 思路与推导工具 / 未来方向 / 引用索引）与 `docs/REPRODUCE.md`（30 个 `results/*.json` 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。

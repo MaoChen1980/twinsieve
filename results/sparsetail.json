@@ -1,0 +1,420 @@
+{
+  "brute_force_check": [
+    {
+      "brute_force_kinds": {
+        "flat": 90,
+        "inactive": 648,
+        "separating": 224,
+        "trivial": 1183
+      },
+      "closed_form_kinds": {
+        "flat": 90,
+        "inactive": 648,
+        "separating": 224,
+        "trivial": 1183
+      },
+      "gap": 6,
+      "kinds_agree": true,
+      "observed_both_density": 0.14638694638694638,
+      "tail_size": 2145,
+      "x": 20000,
+      "z": 30
+    },
+    {
+      "brute_force_kinds": {
+        "flat": 0,
+        "inactive": 1248,
+        "separating": 0,
+        "trivial": 897
+      },
+      "closed_form_kinds": {
+        "flat": 0,
+        "inactive": 1248,
+        "separating": 0,
+        "trivial": 897
+      },
+      "gap": 2,
+      "kinds_agree": true,
+      "observed_both_density": 0.0,
+      "tail_size": 2145,
+      "x": 20000,
+      "z": 30
+    },
+    {
+      "brute_force_kinds": {
+        "flat": 236,
+        "inactive": 284,
+        "separating": 298,
+        "trivial": 1182
+      },
+      "closed_form_kinds": {
+        "flat": 236,
+        "inactive": 284,
+        "separating": 298,
+        "trivial": 1182
+      },
+      "gap": 12,
+      "kinds_agree": true,
+      "observed_both_density": 0.267,
+      "tail_size": 2000,
+      "x": 20000,
+      "z": 11
+    },
+    {
+      "brute_force_kinds": {
+        "flat": 1093,
+        "inactive": 5245,
+        "separating": 1405,
+        "trivial": 9403
+      },
+      "closed_form_kinds": {
+        "flat": 1093,
+        "inactive": 5245,
+        "separating": 1405,
+        "trivial": 9403
+      },
+      "gap": 6,
+      "kinds_agree": true,
+      "observed_both_density": 0.14568995684124578,
+      "tail_size": 17146,
+      "x": 200000,
+      "z": 30
+    }
+  ],
+  "claims": {
+    "U1": "inside the sparse tail the cofactor sets collapse to singletons, so a tail modulus is flat exactly when Omega(p-g) is even -- no global labelling is needed",
+    "U2": "if 3 does not divide the gap, the sparse tail carries no parity information at all: every tail modulus is inactive or trivial",
+    "U3": "the density of tail primes whose two branches are both non-empty is the closed product over the primes q >= 5 with q not dividing g of (q-3)/(q-1)",
+    "U4": "if 3 does not divide the gap, every flat prime lies in the band (z, (x+g)//(z+1)] -- the search space for flat moduli shrinks by a factor of about z",
+    "U5": "the tail splits exhaustively into inactive / trivial / flat / separating, each with an explicit reason"
+  },
+  "closed_form": [
+    {
+      "both_nonempty": 0,
+      "flat_band_upper": 32258,
+      "flat_examples": [],
+      "flat_outside_band": 0,
+      "gap": 2,
+      "kinds": {
+        "flat": 0,
+        "inactive": 43542,
+        "separating": 0,
+        "trivial": 31496
+      },
+      "observed_both_density": 0.0,
+      "predicted_both_density": 0.0,
+      "tail_size": 75038,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "both_nonempty": 0,
+      "flat_band_upper": 32258,
+      "flat_examples": [],
+      "flat_outside_band": 0,
+      "gap": 4,
+      "kinds": {
+        "flat": 0,
+        "inactive": 43520,
+        "separating": 0,
+        "trivial": 31518
+      },
+      "observed_both_density": 0.0,
+      "predicted_both_density": 0.0,
+      "tail_size": 75038,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "both_nonempty": 10942,
+      "flat_band_upper": null,
+      "flat_examples": [
+        32443,
+        32603,
+        32707,
+        32783,
+        33023,
+        33107,
+        34123,
+        34297,
+        34583,
+        34687,
+        34913,
+        35053
+      ],
+      "flat_outside_band": 0,
+      "gap": 6,
+      "kinds": {
+        "flat": 5157,
+        "inactive": 22937,
+        "separating": 5785,
+        "trivial": 41159
+      },
+      "observed_both_density": 0.14581945147791786,
+      "predicted_both_density": 0.14590347923681254,
+      "tail_size": 75038,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "both_nonempty": 0,
+      "flat_band_upper": 32258,
+      "flat_examples": [],
+      "flat_outside_band": 0,
+      "gap": 8,
+      "kinds": {
+        "flat": 0,
+        "inactive": 43480,
+        "separating": 0,
+        "trivial": 31558
+      },
+      "observed_both_density": 0.0,
+      "predicted_both_density": 0.0,
+      "tail_size": 75038,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "both_nonempty": 0,
+      "flat_band_upper": 32258,
+      "flat_examples": [],
+      "flat_outside_band": 0,
+      "gap": 10,
+      "kinds": {
+        "flat": 0,
+        "inactive": 32928,
+        "separating": 0,
+        "trivial": 42110
+      },
+      "observed_both_density": 0.0,
+      "predicted_both_density": 0.0,
+      "tail_size": 75038,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "both_nonempty": 10896,
+      "flat_band_upper": null,
+      "flat_examples": [
+        32299,
+        32411,
+        32609,
+        32789,
+        32831,
+        33289,
+        33811,
+        33911,
+        34019,
+        34129,
+        34439,
+        34591
+      ],
+      "flat_outside_band": 0,
+      "gap": 12,
+      "kinds": {
+        "flat": 5104,
+        "inactive": 22935,
+        "separating": 5792,
+        "trivial": 41207
+      },
+      "observed_both_density": 0.14520642874277032,
+      "predicted_both_density": 0.14590347923681254,
+      "tail_size": 75038,
+      "x": 1000000,
+      "z": 30
+    },
+    {
+      "both_nonempty": 6469,
+      "flat_band_upper": null,
+      "flat_examples": [
+        12323,
+        18517,
+        19373,
+        21317,
+        22993,
+        23593,
+        24517,
+        25793,
+        26833,
+        27647,
+        28387,
+        29327
+      ],
+      "flat_outside_band": 0,
+      "gap": 6,
+      "kinds": {
+        "flat": 2291,
+        "inactive": 34429,
+        "separating": 4178,
+        "trivial": 36379
+      },
+      "observed_both_density": 0.08371184181580547,
+      "predicted_both_density": 0.08321304379731778,
+      "tail_size": 77277,
+      "x": 1000000,
+      "z": 100
+    },
+    {
+      "both_nonempty": 1335,
+      "flat_band_upper": null,
+      "flat_examples": [
+        3391,
+        3581,
+        3989,
+        4099,
+        4259,
+        4441,
+        4481,
+        5471,
+        5711,
+        5779,
+        6089,
+        6121
+      ],
+      "flat_outside_band": 0,
+      "gap": 12,
+      "kinds": {
+        "flat": 540,
+        "inactive": 2807,
+        "separating": 795,
+        "trivial": 4994
+      },
+      "observed_both_density": 0.14612521891418565,
+      "predicted_both_density": 0.14590347923681254,
+      "tail_size": 9136,
+      "x": 100000,
+      "z": 30
+    }
+  ],
+  "hand_computed_cases": [
+    {
+      "case": {
+        "gap": 6,
+        "x": 100,
+        "z": 3
+      },
+      "expected_kinds": {
+        "flat": 6,
+        "inactive": 0,
+        "separating": 10,
+        "trivial": 0
+      },
+      "expected_tail": [
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97
+      ],
+      "matches": true,
+      "observed_kinds": {
+        "flat": 6,
+        "inactive": 0,
+        "separating": 10,
+        "trivial": 0
+      },
+      "observed_tail": [
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97
+      ]
+    },
+    {
+      "case": {
+        "gap": 2,
+        "x": 100,
+        "z": 3
+      },
+      "expected_kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 0,
+        "trivial": 16
+      },
+      "expected_tail": [
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97
+      ],
+      "matches": true,
+      "observed_kinds": {
+        "flat": 0,
+        "inactive": 0,
+        "separating": 0,
+        "trivial": 16
+      },
+      "observed_tail": [
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97
+      ]
+    }
+  ],
+  "meta": {
+    "elapsed_s": 5.479,
+    "generated_at": "2026-12-23T00:24:37.421300+00:00",
+    "mode": "single process, sequential",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "production_line": "U (sparse-tail closed-form classification)",
+    "python": "3.13.13",
+    "sources": {
+      "U1": "own proof (tail condition forces every cofactor to be 1, so the flatness of a tail modulus is decided by the parity of Omega(p-g); proof in the docstring of twinsieve/sparsetail.py)",
+      "U2": "own proof (mod-3 obstruction: for 3 not dividing g one of p-g, p+g is divisible by 3, hence not z-rough)",
+      "U3": "own derivation (local factors of the admissible residue classes modulo the primes <= z; relies on equidistribution of primes in AP, so it is an asymptotic density, not a finite identity)",
+      "U4": "own deduction from U2 (no flat tail modulus, hence every flat prime satisfies floor((x+g)/p) >= z+1)",
+      "U5": "own enumeration of the four exhaustive cases",
+      "expectations": "the hand-computed cases of x = 100, z = 3 are literal constants in the source; the brute-force side recomputes the survivors and the Omega parity by a different code path (global labelling + branch split) and is compared element-wise with the closed form"
+    }
+  },
+  "scope": "the U line is a closed-form classification of one region of the modulus range; it is not a new sifting principle, not progress on the twin prime conjecture, and it does not remove the parity barrier"
+}

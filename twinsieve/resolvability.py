@@ -74,7 +74,7 @@ import math
 
 import numpy as np
 
-from .leftover import (_base_residue, omega_values, z_rough_survivors)
+from .leftover import (_base_universe, omega_values, z_rough_survivors)
 from .parity import mask_divisible, reachable_moduli
 from .sieve import base_primes
 
@@ -223,8 +223,7 @@ def zero_theorem_check(x, z, D, gap=2):
     D = int(D)
     gap = int(gap)
     surv = z_rough_survivors(x, z, gap=gap)
-    r0 = _base_residue(gap)
-    universe = np.arange(r0 if r0 > 0 else 6, x + 1, 6, dtype=np.int64)
+    universe = _base_universe(x, gap)
     mods = reachable_moduli(z, D, gap)
     nonzero_on_survivors = []
     nonzero_on_universe = 0

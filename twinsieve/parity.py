@@ -61,7 +61,7 @@ import math
 
 import numpy as np
 
-from .leftover import (_base_residue, _ensure_primes, omega_values,
+from .leftover import (_base_universe, _ensure_primes, omega_values,
                         z_rough_survivors)
 from .sieve import base_primes
 
@@ -419,8 +419,7 @@ def sieve_blindness_audit(x: int, z: int, D: int, gap: int = 2,
     z = int(z)
     D = int(D)
     gap = int(gap)
-    r0 = _base_residue(gap)
-    universe = np.arange(r0 if r0 > 0 else 6, x + 1, 6, dtype=np.int64)
+    universe = _base_universe(x, gap)
     survivors = z_rough_survivors(x, z, gap=gap)
     if survivors.size:
         ps = base_primes(int(math.isqrt(x + gap)) + 2)
