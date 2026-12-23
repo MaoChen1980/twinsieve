@@ -42,7 +42,7 @@ cd /e/claude/twinsieve
 ## 2. 一键复现
 
 ```bash
-# 全量测试（报告 §6 的实测项数 N = 612 的来源）
+# 全量测试（报告 §6 的实测项数 N = 615 的来源）
 python -m pytest tests/ -q
 
 # 各产线的 CLI 入口（产物写入 results/）

@@ -13,6 +13,7 @@
   C. 磁盘上的每个库模块 / 测试文件 / CLI 入口都在 §8（§7 含 CLI）中被登记
   D. §4.2 文献归属表每行都带一手出处（arXiv / DOI / URL / OEIS）
   E. 定位纪律：范围声明在位、不得出现「堪称全领域现状」的旧表述
+  G. 算术与口径自洽：§7 / §6 的项数分解、§0 产线表每行的算式、§12.1 的开放子项计数
 
 clause 来源：用户对 REPORT.md 的 review 要求（文档一致性、数字统一、产物可复现、
              文献必须有出处）。
@@ -23,7 +24,10 @@ last-change: 2026-12-23 #33 轮：新增第 20 项 `test_bill_of_progress_chapte
              此前：2026-12-23 #29 轮新增第 18 项 `test_m2b_line_ledger_rows_present`
              （台账组 M2b 的 8 行 M2.9–M2.16——贴下界簇的直径 / 密度 / 判据——
              必须在 §9.1 在位）；第 16/17 项 M2 / N 组、第 15 项 M 组、第 12 项 K 组、
-             第 13/14 项 G2/H/I/J 组与 REPRODUCE 资产登记保持有效。当前共 21 项，
+             第 13/14 项 G2/H/I/J 组与 REPRODUCE 资产登记保持有效。
+             2026-12-23 #41 轮：新增第 22–24 项（§7 / §6 项数分解自洽 + §0 产线表每行
+             算式求和成立 + §12.1 开放子项计数 == §9.2 实际 ⏳ 数）；守卫项数从 21 更新到 24。
+             当前共 24 项，
              覆盖面见 REPORT §7 末尾「文档一致性测试的覆盖面」表。
 """
 import io
@@ -375,3 +379,97 @@ def test_readme_directory_listing_matches_disk():
         "README §六 的 CLI 入口清单与磁盘不一致；README 多出 %s / 缺少 %s"
         % (sorted(listed_runs - disk_runs), sorted(disk_runs - listed_runs))
     )
+
+
+# --------------------------------------------------------------- G. 算术 / 口径自洽
+def _count_defined_tests(path):
+    """统计一个文件里实际定义的 `def test_...` 函数个数。"""
+    src = _read(path)
+    return len(re.findall(r"^def (test_\w+)\s*\(", src, re.M))
+
+
+def test_section7_test_count_split_is_arithmetically_consistent():
+    """§7 / §6 的项数分解必须自洽：N = 数学测试 M + 文档一致性测试 D；「其余 K」= M；
+    D = 磁盘上 `tests/test_report_consistency.py` 实际定义的守卫数；§6 与 §7 口径一致。
+
+    clause 来源：#41 轮实测失配——§7 同段写「612 项 = 数学测试 591 项 + 文档一致性测试 21 项」
+                 却把「其余」写成 581 项（#40 轮 602 项时代的残留值），同段自相矛盾。
+    期望值来源：**文档字面**（§7 / §6 的分解式）+ **磁盘实际内容**（本文件里 `def test_` 的条数），
+                 两者互为参照，不依赖任何外部数据。
+    scope：pass = §7 与 §6 的 N / M / D 三元组相同、M + D == N、「其余 K」== M、
+            D == 磁盘守卫函数数、§6 实测 passed 数 == N；
+           fail = 任一分解式不成立 / §6 与 §7 口径分叉 / 文档声明的守卫数与磁盘不符。
+    失败分诊：磁盘守卫数变了但文档没改 ⇒ 改文档的 D 与 N；文档算式自相矛盾 ⇒ 改算式本身
+              （先核对 `pytest --collect-only -q` 实测条数再改）。
+    last-change: 2026-12-23 #41 轮新增（第 22 项）。
+    """
+    sec7 = REPORT_TXT.split("## 7. 复现命令")[1].split("## 8. 产物清单")[0]
+    m = re.search(r"单元测试（(\d+) 项 = \*\*数学测试 (\d+) 项 \+ 文档一致性测试 (\d+) 项\*\*", sec7)
+    assert m, "§7 未找到「单元测试（N 项 = 数学测试 M 项 + 文档一致性测试 D 项）」"
+    n, math_n, doc_n = (int(m.group(i)) for i in (1, 2, 3))
+    assert math_n + doc_n == n, "§7 项数分解不自洽：%d + %d != %d" % (math_n, doc_n, n)
+    mk = re.search(r"其余 (\d+) 项全部针对独立来源的期望值", sec7)
+    assert mk, "§7 未找到「其余 K 项全部针对独立来源的期望值」"
+    k = int(mk.group(1))
+    assert k == math_n, "§7「其余 %d 项」应等于数学测试 %d 项" % (k, math_n)
+    disk_doc = _count_defined_tests(os.path.join(ROOT, "tests", "test_report_consistency.py"))
+    assert doc_n == disk_doc, "§7 声明文档一致性测试 %d 项，磁盘实际定义 %d 项" % (doc_n, disk_doc)
+    sec6 = REPORT_TXT.split("## 6. 未验证")[1].split("## 7. 复现命令")[0]
+    m6 = re.search(r"\*\*口径\*\*：(\d+) = \*\*数学测试 (\d+) 项\*\*.*?\+ \*\*文档一致性测试 (\d+) 项\*\*",
+                   sec6, re.S)
+    assert m6, "§6 未找到「口径：N = 数学测试 M 项 + 文档一致性测试 D 项」"
+    assert (int(m6.group(1)), int(m6.group(2)), int(m6.group(3))) == (n, math_n, doc_n), \
+        "§6 与 §7 的项数口径不一致"
+    m6b = re.search(r"pytest tests/ -q` → \*\*(\d+) passed", sec6)
+    assert m6b and int(m6b.group(1)) == n, "§6 实测 passed 数与 §7 的 N 不一致"
+
+
+def test_section0_pipeline_row_totals_are_arithmetically_consistent():
+    """§0 产线表每行「本轮后全量 N passed（= a + b + …）」的求和必须等于 N。
+
+    clause 来源：#41 轮实测失配——§0 产线表 Y 行写「612 passed（= 591 + 18）」，求和为 609，
+                 算式不成立；且 X / Y 两行把 #40b 之后的当前总数 612 写成了「本轮后」的完成快照。
+    期望值来源：**文档字面**（§0 产线表每行自己声明的 total 与加数），不依赖外部数据；
+                 口径（各行 passed 数是「该行完成时的快照」）取自 §0 上方的说明句。
+    scope：pass = 所有带「本轮后全量 N passed（= …）」的产线行，其加数之和 == N，
+            且解析到的行数不少于 10（防止正则失效导致的假绿）；
+           fail = 某一行的算式求和 ≠ 它声明的 total（Y 行即由此捕获）。
+    失败分诊：算式不成立 ⇒ 按该产线真实完成时的快照重写算式（不要改守卫去迁就文档）；
+              解析行数不足 ⇒ 文档的写法变了（措辞漂移），需同步更新本守卫的匹配式。
+    last-change: 2026-12-23 #41 轮新增（第 23 项）。
+    """
+    sec0 = REPORT_TXT.split("## 0. 结论")[1].split("## 1. 产线 A")[0]
+    rows = [ln for ln in sec0.split("\n") if re.match(r"\|\s*\*\*[A-Za-z0-9]+\.\s", ln)]
+    assert rows, "§0 未解析到任何产线表行"
+    checked = 0
+    for ln in rows:
+        m = re.search(r"本轮后全量\s*\**(\d+)\s*passed\**\s*（=\s*([^；：）]+)", ln)
+        if not m:
+            continue
+        total = int(m.group(1))
+        nums = [int(x) for x in re.findall(r"\d+", m.group(2))]
+        assert nums, "§0 产线表行的算式里没有数字：%s" % ln[:100]
+        assert sum(nums) == total, (
+            "§0 产线表行的算式不成立（求和 %d != 声明 %d）：%s" % (sum(nums), total, ln[:120]))
+        checked += 1
+    assert checked >= 10, "只解析到 %d 行带算式的产线行（守卫失效？）" % checked
+
+
+def test_open_item_count_matches_section9_2():
+    """§12.1 声明的开放子项数必须等于 §9.2 区间内 `⏳` 标记的实际计数。
+
+    clause 来源：§12.1 把 §9.2 称为「权威的开放项清单」并声明子项总数，两处必须一致，
+                 否则读者按 §12.1 的数字规划工作量会与 §9.2 的实际条数对不上。
+    期望值来源：**文档字面**（§9.2 区间内 `⏳` 标记的实际出现次数），不依赖外部数据。
+    scope：pass = §12.1 声明的 N == §9.2 区间内 `⏳` 标记数；
+           fail = 两处不一致（说明 §12.1 的数字过期，或 §9.2 增删了子项但未回填 §12.1）。
+    失败分诊：以 §9.2 的实际条数为准，回填 §12.1 的声明（§9.2 是权威清单）。
+    last-change: 2026-12-23 #41 轮新增（第 24 项）。
+    """
+    sec92 = REPORT_TXT.split("### 9.2")[1].split("### 9.3")[0]
+    actual = sec92.count("\u23f3")
+    m = re.search(r"共\s*(\d+)\s*个\s*`\u23f3 未完成` 子项", REPORT_TXT)
+    assert m, "§12.1 未找到「共 N 个 `⏳ 未完成` 子项」的声明"
+    claimed = int(m.group(1))
+    assert claimed == actual, (
+        "§12.1 声明 %d 个开放子项，§9.2 区间实际 %d 个 ⏳ 标记" % (claimed, actual))

@@ -26,13 +26,13 @@
 
 ## 二、做到什么地步了
 
-**进度快照（2026-12-23，#40 轮）**
+**进度快照（2026-12-23，#41 文档校准轮；数学内容同 #40 轮）**
 
 | 项目 | 状态 |
 |---|---|
 | 台账命题 | **182 条**：已证 144 / 已证伪 17 / 开放 17 / 被阻塞 4 |
 | 产线 | **二十条**（A 计数 / B 证伪检验 / C 障碍量化 / E 构型层 / F 内部结构 / G 筛遗留与视界 / H 认证计数 / I 可容许类均匀性 / J 奇偶屏障 / K 函数域 / M 元结构 / M2 阻碍裕度谱 / M2b 裕度下界极值 / **R 可分辨性谱** / **S 余因子闭合** / **U 稀疏尾闭式分类** / **V 次稀疏带闭式结构** / **W 第三层带半素数余因子闭合** / **X 正交算子簇（Type-II 双线性箱）** / **Y 三个对外接口**） |
-| 永久测试 | **612 项全绿**（数学测试 591 + 文档一致性测试 21） |
+| 永久测试 | **615 项全绿**（数学测试 591 + 文档一致性测试 24） |
 | 变异验证 | 关键产线的测试都做过**变异注入**：必须能被杀掉才认可是有效资产；**等价变异如实登记**，不伪装成 RED |
 | 资产 | 库模块 30 / 测试 29 / CLI 26 / 结果 JSON 34，全部登记在报告 §8 与 `docs/REPRODUCE.md`（含 SHA-256） |
 | 外部锚点 | OEIS A007508 / A007530 / A005597 / A008407；Franze 2010、Booker–Browning 2016、Lichtman 2025 等一手出处（报告 §4.2） |
@@ -65,7 +65,7 @@ Python 3.13 + numpy + scipy + pytest，**不需要编译器**。
 
 ```bash
 cd /e/claude/twinsieve
-python -m pytest tests/ -q          # 先确认环境可跑（预期 612 passed）
+python -m pytest tests/ -q          # 先确认环境可跑（预期 615 passed）
 ```
 
 ### 3.2 五分钟上手
@@ -74,7 +74,7 @@ python -m pytest tests/ -q          # 先确认环境可跑（预期 612 passed�
 
 cd /e/claude/twinsieve
 
-python -m pytest tests/ -q                 # 全部测试（当前 612 项，全绿：612 passed）
+python -m pytest tests/ -q                 # 全部测试（当前 615 项，全绿：615 passed）
 python run_sieve.py --max-n 1000000 --out results/sieve_1e6.json --block 200000
 python run_sifting.py --out results/sifting.json
 python run_stats.py --sieve-json results/sieve_1e6.json --collect-max 10000000 \
