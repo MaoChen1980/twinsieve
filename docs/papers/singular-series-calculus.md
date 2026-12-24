@@ -26,6 +26,7 @@ be its singular series, where ν_q(H) is the number of residue classes occupied 
 6. **Explicit floor.** For fixed H every admissible insertion satisfies 𝔖(H⁺)/𝔖(H) ≥ floor′(H) > 0 — a computable product over the must-collide set, small primes, and a convergent tail (the first stated truncation was falsified by the referee's counterexample ({0,2}, 6) and repaired).
 7. **Width-for-series achievability.** Gains ≍ e^γ·log Y are attainable at span cost ≍ exp((1+o(1))·Y).
 8. **Matching exchange law.** The attainable gain from one insertion in span S is e^γ·log log S·(1+o(1)) — achievable (7) and optimal (8), sharp already for k = 1 at g = W_Y.
+9. **Dual-books equilibrium, first decidable case (Gaussian family).** With the dual term count `N_D = N(ξ_0/D)` given by the GL(2) Weyl law (β = 2) and penalty `D^α` (`α = 3/2` L² book, `α = 2` sup book): in the Weyl region the equilibrium product behaves like `D^{α−2}` — the L² book decreases like `D^{−1/2}` (term-count gain beats derivative penalty), the sup book ties at a constant; beyond the spectral saturation threshold `D_1 = ξ_0/√λ_1` the product equals `D^α` and is strictly increasing (widening harmful), with the equilibrium point in the crossover region left open. The first draft's `D→∞` criterion was falsified by an independent referee (cutoff back-substitution failure + asymptotic-direction misalignment) and repaired here; a large-λ asymptotic may not be evaluated at λ→0.
 
 Novelty: multi-route referee searches (arXiv, general web, full-text extractions; the Hensley–Richards direction compared pointwise) found no published statement of these theorems in general form; the k = 1 special case of Theorem 1 is the classical gap formula. A folklore-risk footnote applies: MathSciNet full text was not searched.
 
@@ -128,6 +129,20 @@ R := 𝔖(H∪{a₀})/𝔖(H) ≤ ∏_{q ≤ Y_*} q/(q−1) ≤ e^γ·log(k log 
 **max_{a₀: diam(H∪{a₀}) ≤ S} R = e^γ·log log S·(1+o(1))** (fixed H, S → ∞).
 
 The *width-for-series exchange rate* is therefore not merely achievable but asymptotically optimal up to the 1+o(1): the maximum attainable singular-series gain from one insertion grows exactly like e^γ·log log(span). Sharpness at the constant level is witnessed already for k = 1 by g = W_Y (referee-verified: R(W_Y) = ∏_{q≤Y} q/(q−1)·Tail(Y), Tail → 1). Novelty: multi-route search found no equivalent published statement (nearest: Hensley–Richards' large-𝔖 phenomenon over diameter-bounded families — orthogonal direction); folklore-risk note applies (elementary derivation; MathSciNet full text not searched).
+
+## 7b. Round #55 addition: the dual-books equilibrium — first decidable case (Gaussian family)
+
+Fix the Gaussian self-dual weight family and let the dual term count be `N_D = N(ξ_0/D)`, where `N` is the GL(2) spectral counting function (Weyl: `N(λ) = Area/(4π)·λ² + O(λ log λ)` in the spectral parameter, Mueller arXiv:0710.2319 Thm 4.2, after Selberg) and `ξ_0 = √(log(1/ε)/π)` is fixed under the **relative-tolerance convention** `Ŵ_D(ξ) ≤ ε·D`. The penalty for the widened dual weight is `P(D) = D^α`, with `α = 3/2` (L² first-derivative book) or `α = 2` (sup book).
+
+**Theorem 9 (equilibrium, corrected form).** Write `A = Area/(4π)`, `λ_1` for the first positive Laplace eigenvalue, `D_1 = ξ_0/√λ_1`.
+
+1. *Weyl region* (`λ = ξ_0/D → ∞`, i.e. `D` small): `Q(D) = N_D·P(D) = A·ξ_0²·D^{α−2}·(1 + O(D|log D|))`. In the L² book (`α = 3/2`) the equilibrium product **decreases like `D^{−1/2}`** as the window widens within this region (term-count gain `D^{−2}` beats the derivative penalty `D^{3/2}`); in the sup book (`α = 2`) it **ties at the constant `A·ξ_0²`**. The Selberg-grade remainder `O(λ log λ)` is `o(λ²)` and already seals this expansion — no sharper Weyl remainder is needed (a negative "input need" from the first draft was a pseudo-requirement and is deleted).
+2. *Saturation region* (`D ≥ D_1`): the counting function saturates, `N_D ≡ 1` (the trivial eigenvalue is counted and the discrete spectrum is locally finite), so `Q(D) = D^α` is **strictly increasing — widening is harmful** in this region, with no further teeth.
+3. *Sawtooth structure*: between spectral jumps `Q` rises (N constant, P rising) and drops by the **multiplicity** of the crossed eigenvalue; the envelope `D^{α−2}` holds only in the Weyl region, and the terminal segment `D ≥ D_1` is tooth-free and increasing. The **equilibrium point `D*` lies in the crossover region** `(ξ_0/λ₀, D_1)` where teeth and the first spectral parameter control — locating `D*` explicitly is left open (it requires crossover-region spectral data; the Weyl exponent alone cannot place it).
+
+**Falsification of the first draft (recorded as referee correction).** The initial `D→∞` form of the criterion was falsified on three counts by an independent referee: (i) the fixed cutoff `ξ_0 = √(log(1/ε))` fails its own inequality under back-substitution (the correct absolute-tolerance cutoff carries `log D` and `1/√π`); (ii) the asymptotic direction was misaligned — Weyl's theorem is "as λ→∞" while the draft took `D→∞ ⇔ λ→0`, so part (a) is *provably false* at large `D` (`N_D ≡ 1` forces `Q = D^α → ∞`, contradicting the stated `o(D^α)` right-hand side) and part (b)'s "sharper remainder needed" inverts in the valid domain (`λ log λ = o(λ²)`); (iii) the sawtooth lacked multiplicity and the terminal monotone segment. Lesson recorded: **a large-λ asymptotic may not be evaluated at λ→0**.
+
+Novelty: eleven-route referee search (Weyl/truncated-spectral, Kuznetsov/test-function optimization, spectral-sum truncation) found no published general equilibrium theorem of this type; the nearest works (Hu–Petrow–Young, Blomer, Guerreiro) optimize test functions per application only.
 
 ## 8. The calculus at a glance
 
