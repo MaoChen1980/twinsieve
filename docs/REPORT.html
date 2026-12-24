@@ -123,7 +123,7 @@
 <tr>
 <td><strong>K. 函数域跨域检验台（第一性原理重推，#26 新增）</strong></td>
 <td>✅ 完成（q ∈ {2,3,5,7}，单进程；K 线 20 项永久测试；本轮后全量 301 passed（= 278 + 20 + 3 文档一致性测试：1 项 K 组在位 + 2 项公开复现资产；R 线加入后 404））</td>
-<td><strong>跨域可容许性对应（K1）</strong>：整数侧「p 阻碍 ⟺ H mod p 覆盖全部剩余类 ⟹ p ≤ k」与函数域侧「π 阻碍 ⟺ H mod π 覆盖全部 <code>q^{deg π}</code> 个剩余类 ⟹ <code>q^{deg π} ≤ k</code>」是<strong>同一形式</strong>的判据（132 例穷举对拍 <strong>0 mismatch</strong>；<strong>标准可容许性判据在两个环上的同构实例化，不是新定理</strong>）；<strong>局部因子跨域同构（K2）</strong>：ℤ 与 <code>F_q[T]</code> 共用同一局部因子代数，<code>2C₂ = 1.320323631693739</code>（截断到 15 位小数；= 2 × OEIS <strong>A005597</strong>，C₂ = 0.6601618158468695…；<strong>A065421 是 Brun 常数 1.902160583104…（OEIS 主值，Sebah），不是 C₂</strong>）在函数域模型下复现；<strong>尾部外推律（K3，项目内观测律）</strong>：<code>V(X) − 2C₂ ≈ C₁/(X log X)</code>，截断值从上方单调趋近极限。<strong>「主项」明确取 <code>1/(X log X)</code></strong>（尾部素数密度 1/log X 的积分）；实测差值/主项<strong>比值随 X 单调上升</strong>（1.1938 → 1.2195 → 1.2363，X = 10⁴/10⁵/10⁶）⇒ <strong>首项常数 C₁ ≈ 1.2–1.24，不是 1</strong>（比值上升与「趋近 1」相反，不能读作首项系数为 1）；仍只作<strong>外推工具</strong>，C₁ 的阶与收敛性未证明；<strong>因子集合依赖律（K4）</strong>：<code>c_q(h)</code> 只依赖 h 的不可约因子集合，不依赖 h 的具体形式（q = 3，h ∈ {1, x, x+1, x²}）；<strong>Ω 奇偶泄漏趋近 1/2（K5，本轮新规律）</strong>：函数域上 z-rough 幸存者按 Ω 奇偶切两半，<code>leak_even</code> 随次数 d 单调上升并趋近 1/2（q=3, d₀=1：0 → 0.25 → 0.3333 → 0.4167 → <strong>0.4444</strong>，d = 3…7）——<strong>4–5 个观测点的趋势，不是定理</strong>；<strong>孪生计数精确枚举（K6）</strong>：模型比 <code>count / 模型值</code> 在 d ≤ 8 上为 0.62–2.17，<strong>无单调趋势</strong>（K7 开放）。<strong>定位</strong>：<strong>跨域借力的检验台</strong>——函数域的孪生猜想<strong>已被证明</strong>（Sawin–Shusterman 2022），因此那里能算出确切答案、再搬回 ℤ 侧作<strong>可检验的预言</strong>；K 线<strong>不是新的筛法原理</strong>，<strong>不构成</strong> ℤ 上孪生素数猜想的证明或证伪（K8）</td>
+<td><strong>跨域可容许性对应（K1）</strong>：整数侧「p 阻碍 ⟺ H mod p 覆盖全部剩余类 ⟹ p ≤ k」与函数域侧「π 阻碍 ⟺ H mod π 覆盖全部 <code>q^{deg π}</code> 个剩余类 ⟹ <code>q^{deg π} ≤ k</code>」是<strong>同一形式</strong>的判据（132 例穷举对拍 <strong>0 mismatch</strong>；<strong>标准可容许性判据在两个环上的同构实例化，不是新定理</strong>）；<strong>局部因子跨域同构（K2）</strong>：ℤ 与 <code>F_q[T]</code> 共用同一局部因子代数，<code>2C₂ = 1.320323631693739</code>（截断到 15 位小数；= 2 × OEIS <strong>A005597</strong>，C₂ = 0.6601618158468695…；<strong>A065421 是 Brun 常数 1.902160583104…（OEIS 主值，Sebah），不是 C₂</strong>）在函数域模型下复现；<strong>尾部外推律（K3，项目内观测律）</strong>：<code>V(X) − 2C₂ ≈ C₁/(X log X)</code>，截断值从上方单调趋近极限。<strong>「主项」明确取 <code>1/(X log X)</code></strong>（尾部素数密度 1/log X 的积分）；实测差值/主项<strong>比值随 X 单调上升</strong>（1.1938 → 1.2195 → 1.2363，X = 10⁴/10⁵/10⁶）<strong>从下方逼近 1.3203236</strong>；<strong>首项常数有理论值 C₁ = 2C₂ = 1.3203236316937391…</strong>（PNT 分部积分：<code>Σ_{p&gt;X} 1/p² ~ 1/(X log X)</code>，<strong>标准论证的显式化、不是新定理</strong>），相对差 ≈ <code>0.88/log X</code>（次主项 <code>O(1/(X log² X))</code>）；仍作<strong>外推工具</strong>用（常数与阶数都不是本项目新结果，旧写法「C₁ ≈ 1.2–1.24」作废，见 C-41）；<strong>因子集合依赖律（K4）</strong>：<code>c_q(h)</code> 只依赖 h 的不可约因子集合，不依赖 h 的具体形式（q = 3，h ∈ {1, x, x+1, x²}）；<strong>Ω 奇偶泄漏趋近 1/2（K5，本轮新规律）</strong>：函数域上 z-rough 幸存者按 Ω 奇偶切两半，<code>leak_even</code> 随次数 d 单调上升并趋近 1/2（q=3, d₀=1：0 → 0.25 → 0.3333 → 0.4167 → <strong>0.4444</strong>，d = 3…7）——<strong>4–5 个观测点的趋势，不是定理</strong>；<strong>孪生计数精确枚举（K6）</strong>：模型比 <code>count / 模型值</code> 在 d ≤ 8 上为 0.62–2.17，<strong>无单调趋势</strong>（K7 开放）。<strong>定位</strong>：<strong>跨域借力的检验台</strong>——函数域的孪生猜想<strong>已被证明</strong>（Sawin–Shusterman 2022），因此那里能算出确切答案、再搬回 ℤ 侧作<strong>可检验的预言</strong>；K 线<strong>不是新的筛法原理</strong>，<strong>不构成</strong> ℤ 上孪生素数猜想的证明或证伪（K8）</td>
 </tr>
 <tr>
 <td><strong>M. 元结构层：统一筛状态 + 硬核零标定（第一性原理重推，#27 新增）</strong></td>
@@ -167,12 +167,12 @@
 </tr>
 <tr>
 <td><strong>X. 正交算子簇（Type-II 双线性箱，#40 新增）</strong></td>
-<td>✅ 完成（#40 轮加入 <strong>69 项</strong>永久测试、#40b 轮修正 X8 口径时 +10 ⇒ 现 <strong>79 项</strong>、#42 轮加入多箱侧 <strong>14 项</strong> ⇒ 现 <strong>93 项</strong>、#43 轮加入装置侧 <strong>19 项</strong> ⇒ 现 <strong>112 项</strong>；12 变异全 RED；本轮后全量 <strong>602 passed</strong>（= 515 + 69 + 18）；<strong>当前全量 777</strong>）</td>
+<td>✅ 完成（#40 轮加入 <strong>69 项</strong>永久测试、#40b 轮修正 X8 口径时 +10 ⇒ 现 <strong>79 项</strong>、#42 轮加入多箱侧 <strong>14 项</strong> ⇒ 现 <strong>93 项</strong>、#43 轮加入装置侧 <strong>19 项</strong> ⇒ 现 <strong>112 项</strong>；12 变异全 RED；本轮后全量 <strong>602 passed</strong>（= 515 + 69 + 18）；<strong>当前全量 773</strong>）</td>
 <td><strong>正交性排雷（X1–X5）</strong>：Kloosterman 相位差只是乘积剩余 <code>u(u+g)</code> 的函数（X1，已证）⇒ <strong>仍在乘性闭包内</strong>；固定模数 q 不能决定 <code>Ω mod 2</code>（X2，已证）；模残差划分的奇偶信息全落在 0 类（X3，已证）；「加性相位打破奇偶屏障」<strong>已证伪</strong>（X5）；<strong>新生成元（X4，已证）</strong>：Type-II 表示重数 <code>ν_B(u)</code> 跳出乘性闭包，恒等式 <code>Σ_{mn=u} λ(m)λ(n) = Σ_u λ(u)ν(u)</code> 成立；<strong>主定理（X6 / X7，已证）</strong>：一般不相交双线性箱定理——<code>M1 ≥ 2</code>、<code>M2 &lt; N1</code>、<code>M2 &lt; p₁²</code>、<code>N2 &lt; p₁^(t+1)</code> ⇒ <code>ν_B ≥ 2 ⇒ 3 ≤ Ω(u) ≤ t+1</code>，t = 2 时 <code>Ω = 3</code> 恰值；<strong>边界见证（X8，已证）</strong>：三条非定义式条件 <code>C1</code>/<code>C2</code>/<code>C3</code> 缺一不可（各一条最小反例见证），<code>C4</code> 在「取最小 <code>t</code>」读法下由定义蕴含（不可违反）、其必要性以固定-<code>t</code> 见证 <code>W_d</code> 给出；<strong>观测级（X9–X11）</strong>：重数下界 <code>ν ≥ r ⇒ Ω ≥ r</code>、<code>u</code> 与 <code>u+g</code> 联合观测 <code>≈ 0.5047</code>（无系统性偏斜）、Box Packing 覆盖率（无上界）。<strong>多箱联合覆盖（#42）</strong>：<strong>空真性界（X12.0）</strong>——<code>u ∈ L3</code> ⇒ <code>u ≥ p₁(z)³</code> ⇒ <code>z &gt; x^{1/3}</code> 时 Ω = 3 层<strong>为空</strong>（<strong>X11 的「z = 50 覆盖 0.0」由此改读为空真性点</strong>，不是算法失效）；<strong>双覆盖算术限制（X12.1）</strong>——Ω = 2 的值永不被双覆盖；<strong>三阶容斥恒等式（X12.2）</strong>——<code>|∪S_i| = Σc − Σd + Σt</code>，<strong>无 ≥ 4 阶项</strong>；<strong>X13 多箱优化器</strong>——确定性贪心 + 首因子区间不交约束，5/5 网格点达到<strong>受限池最优</strong>（全池最优未宣称），最高覆盖率 <strong>1.0</strong>；<strong>装置侧（#43）</strong>：<strong>认证语义（X14.1）</strong>——可容许箱覆盖 <code>u</code> ⇒ <code>u</code> 合数 + 显式素因子 <code>m</code> + <code>Ω(u) ≤ t+1</code> + 可达界 <code>u &lt; p₁^(t+3)</code>（层记号 <code>p₁^(a+2)</code>），<strong>证书单边</strong>（只证合数，<strong>永不证素性</strong>）；<strong>精确刻画（X14.2）</strong>——<code>u</code> 被 <strong>tier 恰为 <code>a−1</code></strong> 的箱覆盖 ⟺ ∃素因子 <code>m</code> 满足 <code>u/p₁^a &lt; m &lt; p₁²</code> 且 <code>m &lt; √u</code>；<strong>保证区 / 可达界（X14.3）</strong>——<code>u &lt; p₁^(a+1)</code> 必有 tier-<code>(a−1)</code> 证书（唯一例外：<code>a = 2</code> 且 <code>u</code> 为素数平方），<code>u ≥ p₁^(a+2)</code> 则无此类证书；<strong>盲区（X14.4）</strong>——undecided ⟺ 素数 / 素数平方 / 每个素因子 <code>≥ p₁²</code> 的复合数；<strong>代价（X14.5）</strong>——算量估算 <code>总代价 = 幸存者数 × π(p₁²−1)</code> 对比 <code>x·log log x</code>：<strong>后处理阶段</strong>小 <code>z</code> 时比值 &lt; 1、经典区 &gt; 1；<strong>分母是整段筛法、分子不含生成 <code>S(z,x)</code> 的筛除代价</strong>，计入后六行<strong>全部 &gt; 1</strong>（<code>z = 7</code> → 1.264），<strong>不构成整体加速</strong>；<strong>成本趋势（X14.6，观测级）</strong>——固定 <code>z</code> 递减、对角线 <code>z ≈ x^(1/4)</code> 递增（渐近形式<strong>仅推导、未数值验证</strong>）；<strong>限制性结论</strong>——认证值与真孪生对在两坐标上都 <code>z</code>-rough ⇒ 仅依赖残差类信息的 Brun / Selberg 型权重给同一权重 ⇒ <strong>装置不能在筛法内部把二者分开</strong>（<strong>不是</strong>对一切方法的否定）。 <strong>定位</strong>：<strong>只新增一个乘性闭包之外的观测并给出其闭式锁</strong>，该锁是<strong>单向</strong>的，<strong>不是新筛法原理</strong>，<strong>不构成</strong>孪生素数猜想的证明或证伪</td>
 </tr>
 <tr>
 <td><strong>Y. 三个对外接口（#40 新增）</strong></td>
-<td>✅ 完成（18 项永久测试；本轮后全量 <strong>602 passed</strong>（= 515 + 69 + 18；X / Y 两线合计 111 项（X 112 + Y 18））；<strong>当前全量 777</strong>）</td>
+<td>✅ 完成（18 项永久测试；本轮后全量 <strong>602 passed</strong>（= 515 + 69 + 18；X / Y 两线合计 111 项（X 112 + Y 18））；<strong>当前全量 773</strong>）</td>
 <td><strong>Y1（解析筛法接口）</strong>：不相交双线性箱对 <code>Ω = 3</code> 三素数之积的<strong>显式积分上界公式</strong> + 7 网格覆盖率记账（<code>α</code> 从 0.0333 到 1.0000）+ <strong>条件式</strong>影响因子 <code>1 − α</code>（<strong>未压低任何经典上界常数</strong>；#42 轮已由 X12 升级为<strong>精确并集覆盖 + 精确重叠修正</strong>，多箱口径下 pair count 过计数达 43.8%）；<strong>Y2（形状生成器）</strong>：Maynard–Tao 多维筛形状生成器（E16 闭式判据，<code>k = 50..200</code> 的 7 个离散点）——跨度匹配对照比<strong>恒为 1.0</strong>（形状近乎唯一）+ 放宽跨度后密度增益为<strong>宽度效应</strong>；<strong>Y3（Sieve-Trap Benchmark）</strong>：50 题（真 25 / 假 25）、14 family、每题带可重算 checker 的<strong>自检题库 / benchmark seed</strong>（<strong>未做第三方模型验证</strong>）。<strong>定位</strong>：对外可交付接口，<strong>都不构成</strong>孪生素数猜想的证明或证伪</td>
 </tr>
 <tr>
@@ -1125,7 +1125,7 @@ C₂ = ∏_{p&gt;2} (1 − 1/(p−1)²) = 0.6601618158468695   (OEIS A005597)
 </tr>
 </tbody>
 </table>
-<p>r = 2 的 mod 7 解析规则（由 (<em>) 手推，不依赖实现）：</em><em>受阻 ⟺ ① 四个块模 7 两两不同（块残差数 = 4）且 ② 恰有一对无序块的差 ≡ ±2 (mod 7)（段数 = 4 − 邻接边数 = 3）</em>*。</p>
+<p>r = 2 的 mod 7 解析规则（由 (*) 手推，不依赖实现）：<strong>受阻 ⟺ ① 四个块模 7 两两不同（块残差数 = 4）且 ② 恰有一对无序块的差 ≡ ±2 (mod 7)（段数 = 4 − 邻接边数 = 3）</strong>。</p>
 <p><strong>候选障碍素数表</strong>（(*) 给出的上界，N = 2P）：</p>
 <table>
 <thead>
@@ -1169,7 +1169,7 @@ C₂ = ∏_{p&gt;2} (1 − 1/(p−1)²) = 0.6601618158468695   (OEIS A005597)
 </tbody>
 </table>
 <p><strong>代码与结果</strong>：<code>twinsieve/clusters.py</code> → <code>block_residues</code> / <code>run_count</code> / <code>obstructed_at_q</code> / <code>obstruction_primes_closed</code> / <code>possible_obstruction_primes</code>；<code>tests/test_clusters.py</code> → <code>test_closed_form_matches_brute_force_on_8651_shapes</code> / <code>test_hand_computed_obstruction_example</code> / <code>test_mod7_rule_for_eight_member_clusters</code> / <code>test_q11_layer_first_appears_at_twelve_members</code> / <code>test_possible_obstruction_primes_follow_the_hierarchy</code>；结果文件 <code>results/cluster_law_v2.json</code> → <code>P5_closed_form</code>。</p>
-<p><strong>新颖性定位</strong>：闭式判据 (<em>) 是本项目自己的推导（把可容许性判据在"块残差 + 段结构"上的表达写了出来），</em><em>不是新的筛法原理，也不构成对孪生素数猜想的任何进展</em>*；它的价值是工程性的——把构型层的可容许性判定从"枚举 + 查表"变成"单形状 O(P²) 的直接判定"，从而让 r ≥ 5、q = 13 层的检验成为可负担的计算。</p>
+<p><strong>新颖性定位</strong>：闭式判据 (*) 是本项目自己的推导（把可容许性判据在"块残差 + 段结构"上的表达写了出来），<strong>不是新的筛法原理，也不构成对孪生素数猜想的任何进展</strong>；它的价值是工程性的——把构型层的可容许性判定从"枚举 + 查表"变成"单形状 O(P²) 的直接判定"，从而让 r ≥ 5、q = 13 层的检验成为可负担的计算。</p>
 <p><strong>口径更正</strong>：此前口述的"9,709 个形状"是加总错误，<strong>正确为 8,651</strong>（214 + 836 + 2,385 + 5,216）；永久测试与结果 JSON 均以 8,651 为准。</p>
 <h4>2.6.8 密度抵消律：HL 主项密度不是粗糙近似（E17）</h4>
 <p><strong>第一性原理重推的出发点</strong>：台账 E11 一直写着「<code>model_fractions</code> 的权重积分从 t₀ = 5 起正是 K_n 污染来源，需按 <code>li_n_asympt</code> 口径重做」。这句话隐含一个前提——<strong>密度权重被计数函数的污染带偏了</strong>。与其改口径，不如回头问：污染到底进不进入密度？</p>
@@ -3892,7 +3892,7 @@ C₂ = ∏_{p&gt;2} (1 − 1/(p−1)²) = 0.6601618158468695   (OEIS A005597)
 <p>产线 S 是 <strong>R 线的机制升级 + 一个新工具（单边盲区证书）</strong>：它<strong>不是新的筛法原理</strong>，<strong>不构成</strong>孪生素数猜想的证明或证伪。它的作用是把 R 线观测到的 flat 灰区从「偶然重合的灰区」升级为「<strong>可解释、可预测、可单边排除</strong>的结构现象」，并给出 z 以上的<strong>递降律</strong>作为下一层计算的入口。</p>
 <h2>2.17 产线 U：稀疏尾闭式分类（#37 新增）</h2>
 <h3>2.17.0 出发点</h3>
-<p>R 线与 S 线已经回答了「<strong>在稠密区</strong>哪些模数 flat、哪些 separating」，但结论都是<strong>逐个模数实测</strong>得到的：闭式判据 (<em>) 与可分辨性谱 R(F, λ) 都不给出「</em><em>给定 p，不必枚举幸存集就能判定</em>*」的公式。</p>
+<p>R 线与 S 线已经回答了「<strong>在稠密区</strong>哪些模数 flat、哪些 separating」，但结论都是<strong>逐个模数实测</strong>得到的：闭式判据 (*) 与可分辨性谱 R(F, λ) 都不给出「<strong>给定 p，不必枚举幸存集就能判定</strong>」的公式。</p>
 <p>U 线换一个更窄、但<strong>完全可判</strong>的问题：<strong>稀疏尾段</strong>（sparse tail）——<code>p</code> 大到只可能有极少的余因子——里，余因子会<strong>塌缩</strong>成 1，于是 flat 的充要条件可以用<strong>一条初等判据</strong>写出来。</p>
 <p><strong>稀疏尾段的定义</strong>（本轮记作 <code>T(x, z, g)</code>）：</p>
 <pre><code>T(x, z, g) = { p 素数 : z &lt; p ≤ x,  p ∤ g,  ⌊(x+g)/p⌋ ≤ z }
@@ -6131,7 +6131,7 @@ T = ∏_{s₀ &lt; q ≤ Q} (q − ν_q(H)) / (q − k)
 <li><strong>可复现工程基准</strong> —— 10¹² 分段筛 + checkpoint/resume + 双重外部交叉校验；旧 checkpoint 捏造 ~10¹¹ 假间隙、续跑负 ETA 两个<strong>真实 bug</strong> 的修复与红→绿测试。<strong>这不是新的计数</strong>，但对写分段筛的人有直接参考价值。</li>
 <li><strong>统计方法校准负结果</strong> —— 连续 Exp(1) 零分布对格点完美数据过度拒绝 <strong>90.5%</strong>、真指数数据被误报 <strong>4%</strong>；卡方律对指数样本方差差 <strong>4.2 倍</strong>；Poisson <strong>只能当尺子、不能当期望值</strong>（J5 与 I4 两条互不依赖的产线同向）。<strong>这是最有引用价值的一类</strong>：方法警示比新计数更耐用。</li>
 <li><strong>可核验的障碍 / 边界证书</strong> —— β₂ 障碍表（完美等分布仍只到 <code>x^0.2344</code>）、J1 盲区 witness（两半<strong>独立计算</strong>的筛数据向量逐项相同）、J2 奇偶泄漏、J3 盲区边界恰在 z、J4 的 2/θ 上界对 13 条历史常数的交叉验证。<strong>新颖性口径</strong>：J3 是<strong>本项目的测量与显式化</strong>（是否文献已有未查重，<strong>不得</strong>仅凭「本轮新规律」称新）；J4 的 <code>C ≤ 2/θ</code> <strong>关系本身是线性筛的标准已知结论</strong>（标准筛法文献 / Lichtman 2025 引言已有），本项目<strong>只做历史常数核对</strong>，<strong>不主张</strong>该关系为新发现。</li>
-<li><strong>可计算判据 + 测试与台账纪律</strong> —— 闭式判据 (<em>)、H1 认证计数恒等式、I2 可容许类数闭式（</em><em>同样可能属标准组合计数，是否文献已有未查重</em><em>）、G 线 leak / 视界 / 最后一层例外、E18 内部结构的项目内首次实测；以及变异验证（等价变异</em><em>如实登记</em>*）、四状态台账 + 范围 + 锚点 + old→new 保留、「期望值必须来自独立来源」。</li>
+<li><strong>可计算判据 + 测试与台账纪律</strong> —— 闭式判据 (*)、H1 认证计数恒等式、I2 可容许类数闭式（<strong>同样可能属标准组合计数，是否文献已有未查重</strong>）、G 线 leak / 视界 / 最后一层例外、E18 内部结构的项目内首次实测；以及变异验证（等价变异<strong>如实登记</strong>）、四状态台账 + 范围 + 锚点 + old→new 保留、「期望值必须来自独立来源」。</li>
 </ol>
 <p><strong>一句话定位</strong>：本项目交付的是<strong>可复现工程基准 + 零分布校准负结果 + 可核验障碍/边界证书 + 测试台账纪律</strong>，<strong>不是</strong>孪生素数猜想的进展，<strong>也不是</strong>新的解析数论定理。要让这四类对他人可用，前提是代码、测试、JSON 公开并附 DOI —— 本项目当前为<strong>已公开于 GitHub（<code>MaoChen1980/twinsieve</code>，无 DOI、未经外部评审）</strong>（§4.4 判准 ③ 已由「本地可复跑」推进为「公开可复跑」；④ 仍不满足）。</p>
 <h3>4.5 本章与后续产线的衔接（交叉引导）</h3>
@@ -6565,7 +6565,7 @@ T = ∏_{s₀ &lt; q ≤ Q} (q − ν_q(H)) / (q − k)
 <li>给出<strong>本域旧框架推不出的新命题</strong>；</li>
 <li>被领域共同体<strong>接受、引用、复用</strong>。</li>
 </ol>
-<p>本项目当前的定位：<strong>满足 (2) 的部分条目</strong>（R 线的零定理 J3 逆向半边证伪、闭式判据 (<em>) 的 8,651 形状 mismatch = 0、H1 认证计数恒等式），(1) 与 (3) 尚未达成。这条判准同时约束「不停扩展可能的命题」——扩展本身不是目的，</em><em>扩展是为了从元结构里推出旧结构推不出的定理</em>*。</p>
+<p>本项目当前的定位：<strong>满足 (2) 的部分条目</strong>（R 线的零定理 J3 逆向半边证伪、闭式判据 (*) 的 8,651 形状 mismatch = 0、H1 认证计数恒等式），(1) 与 (3) 尚未达成。这条判准同时约束「不停扩展可能的命题」——扩展本身不是目的，<strong>扩展是为了从元结构里推出旧结构推不出的定理</strong>。</p>
 <p><strong>关于数学模型</strong></p>
 <ol>
 <li>HL 检验的期望值取自 HL 公式与标准常数（OEIS A005597），<strong>不是</strong>从本项目实现反推的。</li>
@@ -6594,7 +6594,7 @@ T = ∏_{s₀ &lt; q ≤ Q} (q − ν_q(H)) / (q − k)
 <li><code>li_n_asympt</code> 在 x &lt; 10³ 出现非单调（n = 8 时 [10²,10³) 的分档预测为负）——该区间的预测<strong>不可信</strong>，已从判据中排除（台账 E6 范围限制）。</li>
 <li>障碍层级判据的枚举口径：<code>k_max = 12</code>（尾部孪生对的起点 ≤ 12）、r = 1 与 r = 2 两层；<strong>r ≥ 3（N ≥ 10）的枚举已在本轮补上</strong>（r = 3、k_max = 14 的 1,001 形状中 0 个被 mod 11 阻碍；r = 4、k_max = 14 的 2,002 形状中 20 个被 mod 11 阻碍），<strong>实测计数仍未跑</strong>。按 E1 判据（q ≤ N = 2r+4），r = 3（N = 10）<strong>只可能</strong> q ∈ {5, 7}；q = 11 需 N ≥ 11，而 N = 2r+4 恒为偶数，故 q = 11 层最早出现在 <strong>N = 12（r = 4）</strong>（此前台账 E14 写作「r = 3 候选含 q = 11」，与 E1 不一致，已校正）。</li>
 <li>本轮新增模块写入后<strong>必须立即实跑并与独立探针比对</strong>：<code>run_clusters.py</code> 初版把成员数写成 <code>2r+2</code>（应为 <code>2r+4</code>），脚本与探针差 204×，由比对当场暴露并修正（台账 E12）。</li>
-<li>闭式判据 (<em>) 的适用范围：<code>q ≥ 5</code>（需要 <code>b ↦ 6b</code> 为双射）且 <code>q</code> 为奇素数（需要 <code>x ↦ x+2</code> 是单个 q-循环）；<code>q = 2, 3</code> 不适用，由 ν₂ = 1 &lt; 2、ν₃ ≤ 2 &lt; 3 单独处理。此前口述的“9,709 个形状”是加总错误，</em><em>正确为 8,651</em>*。</li>
+<li>闭式判据 (*) 的适用范围：<code>q ≥ 5</code>（需要 <code>b ↦ 6b</code> 为双射）且 <code>q</code> 为奇素数（需要 <code>x ↦ x+2</code> 是单个 q-循环）；<code>q = 2, 3</code> 不适用，由 ν₂ = 1 &lt; 2、ν₃ ≤ 2 &lt; 3 单独处理。此前口述的“9,709 个形状”是加总错误，<strong>正确为 8,651</strong>。</li>
 <li><strong>台账 E11 的前提被推翻（old → new）</strong>：旧前提「密度权重被 K_n 污染、需按 <code>li_n_asympt</code> 口径重做」<strong>不成立</strong>——密度抵消律（§2.6.8）证明 K_n 是计数函数层的常量、其导数为 0，不进入任何密度权重；E11 的真实缺口是「该条件空隙因子模型<strong>从未被实测检验</strong>」，这一检验由 E18 完成。</li>
 <li><strong>E18 的统计口径 caveat</strong>：逐 k 的 z 是二项比例近似，且<strong>各 k 行不独立</strong>（同一份数据），故 Σz² 只能当「总体偏离程度」的描述量，<strong>不能</strong>当严格卡方检验；报告中的结论一律写成「算术依赖模型无系统性偏离（max|z| = 2.74）/ 常数率模型系统性偏离（32/39 行 |z| &gt; 2，max|z| = 10.82）」。另：<code>model_fractions</code> 的积分下限 t₀ = 5 使 w = 1/log⁴t 在 t ∈ [5,10] 贡献约占分母 0.25%（次要口径）。</li>
 </ol>
@@ -7324,7 +7324,7 @@ python -m pytest tests/test_report_consistency.py -q
 <tr>
 <td>24</td>
 <td><code>test_open_item_count_matches_section9_2</code></td>
-<td>§12.1 声明的开放子项数必须等于 §9.2 区间内 <code>⏳</code> 标记的实际计数（当前 59 = 59）</td>
+<td>§12.1 声明的开放子项数必须等于 §9.2 区间内 <code>⏳</code> 标记的实际计数（当前 65 = 65）</td>
 </tr>
 <tr>
 <td>25</td>
@@ -9415,7 +9415,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <tr>
 <td>P195</td>
 <td>「M2c 宽幅异形簇 × 谱互反：'宽度换密度'可同步压低谱侧导数惩罚」（#47 积极构造）</td>
-<td><strong>开放</strong>（新引理 L195<em>）；</em><em>朴素子命题已证伪</em>*</td>
+<td><strong>开放</strong>（新引理 L195*）；<strong>朴素子命题已证伪</strong></td>
 <td>ROUND47 §2（标度推导经 Referee #2 逐行独立复算通过 + L¹ 归一稳健性补强）；M2c 一手 <code>results/widthgain.json</code></td>
 <td><strong>对偶导数反比律（已证，局部正面定理）</strong>：<code>w_D(x) = w(x/D) ⇒ ‖Ŵ_D′‖ = D^{3/2}‖Ŵ′‖</code>（L²）/ <code>D²‖Ŵ′‖_∞</code>（sup）——朴素"宽幅 ⇒ 对偶导数下降"方向相反，证伪对归一稳健。<strong>L195*</strong>：Kuznetsov 对偶项数减少因子（显式未知量）× 导数增长的竞争均衡，Bessel 核特异，双账本（L²/sup）必录；两路文献检索零命中</td>
 </tr>
@@ -9484,7 +9484,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </tr>
 <tr>
 <td>P205</td>
-<td>「宽度换奇异级数交换律的<strong>必要性方向</strong>：<code>R ≤ ∏_{q ≤ Y_*} q/(q−1) ≤ e^γ·log(k log S) + O(1)</code>（Y_<em> = 最大素数截断 primorial ≤ S^k）⇒ </em><em>匹配两侧交换律</em>*：固定 H 时 <code>max R = e^γ·log log S·(1+o(1))</code>」（#52 纯演绎原创数学）</td>
+<td>「宽度换奇异级数交换律的<strong>必要性方向</strong>：<code>R ≤ ∏_{q ≤ Y_*} q/(q−1) ≤ e^γ·log(k log S) + O(1)</code>（Y_* = 最大素数截断 primorial ≤ S^k）⇒ <strong>匹配两侧交换律</strong>：固定 H 时 <code>max R = e^γ·log log S·(1+o(1))</code>」（#52 纯演绎原创数学）</td>
 <td><strong>已证</strong></td>
 <td>ROUND52 §1（三引理 + Mertens/Chebyshev 收尾）；Referee #7 逐字裁决（ROUND52 §2：三引理全过、Y_* 定义域与 Chebyshev 方向修正已采纳、span 上界 S=Θ_H(W_Y) 补齐、k=1 特例 g=6/30/210 全过、g=W_Y 锐性自检 e^γ 渐近达到）；新颖性：多路由零等价命中（Hensley–Richards 方向为最近邻、非等价）</td>
 <td><strong>folklore 风险注</strong>（初等推导，未核 MathSciNet 全文）；与 P203-b（可达）合并 = 交换律两侧定理；Referee #7 建议的更强表述已并入</td>
@@ -9956,9 +9956,9 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | <strong>P190</strong> 平衡区水平预算（#45 入账，被阻塞；阻塞点已替换为 α/β/γ） | ⏳ <strong>P190.1 未完成</strong> — 由 X12.2 导出平衡 Type III 所需水平 <code>θ_req</code> 显式下界，与 <code>θ_avail</code>（FKM 素模 1/2+1/46；筛口径水平待定）做差；按 C-35 的 α/β/γ 三缺口逐项定价 | 纯推导 + FKM/Huang–Xu/Han 一手核对 | 无 CPU |
 | <strong>P192</strong> 周期公式桥（#46 入账，Λ 被阻塞 / μ 已证伪） | ⏳ <strong>P192.1 未完成</strong> — 把"ΛΛ 渐近需零点对相关（GUE）级输入"的归约精确化（零点四重相关的教科书级展开），并评估 Λ 上界通道（→ #47 P194）能否绕开该输入 | 纯推导 + explicit formula 一手核对 | 无 CPU |
 | <strong>P193</strong> 谱互反桥（#46 入账，被阻塞·降级版） | ⏳ <strong>P193.1 未完成</strong> — 三缺口定理化：α 筛口径平衡三元谱理论 / β GL(3) 参数一致 GL(2)-谱亚凸（Han 预印本 ⇒ 一致化）/ γ Λ 权重边界（= P192.1） | 纯推导 + Huang–Xu/KMS/Han 一手核对 | 无 CPU |
-| <strong>P195</strong> 宽幅×谱互反耦合（#47 入账，开放） | ⏳ <strong>P195.1 未完成</strong> — L195<em> 双账本均衡分析：先在 <code>j = 1</code> 与 Gaussian 类可算权族上给出 <code>D^{3/2}</code>（L²）/ <code>D²</code>（sup）导数增长 × 对偶项数减少的正/反可判结论 | 纯推导（符号标度 + Kuznetsov 核文献核对） | 无 CPU |
-| </em><em>P196</em><em> 实位局域化桥（#47 入账，Λ 被阻塞） | ⏳ </em><em>P196.1 未完成</em><em> — 除子型短区间二点矩的方差输入规格化（以 MRT 2019 移位平均技术为起点，明确"固定 g、几乎所有 x"方向差），并核对 Topacogullari <code>8/9</code> 技术能否移植到短区间设定 | 纯推导 + 一手文献核对 | 无 CPU |
-| </em><em>下一轮起点</em><em> | </em><em>按 OpenAI 式「结构同构 / 元结构」路线推进定理级进展</em><em>：先合成能</em><em>生成新命题</em><em>的统一结构，再从中推出旧结构推不出的定理；</em><em>不引入 Lean / 形式化验证</em><em>，用</em><em>计算或推导做逻辑推演与验证</em>* | 见 §12.1.1 | 不占 CPU（推导 + 有限计算 + 证书） |</p>
+| <strong>P195</strong> 宽幅×谱互反耦合（#47 入账，开放） | ⏳ <strong>P195.1 未完成</strong> — L195* 双账本均衡分析：先在 <code>j = 1</code> 与 Gaussian 类可算权族上给出 <code>D^{3/2}</code>（L²）/ <code>D²</code>（sup）导数增长 × 对偶项数减少的正/反可判结论 | 纯推导（符号标度 + Kuznetsov 核文献核对） | 无 CPU |
+| <strong>P196</strong> 实位局域化桥（#47 入账，Λ 被阻塞） | ⏳ <strong>P196.1 未完成</strong> — 除子型短区间二点矩的方差输入规格化（以 MRT 2019 移位平均技术为起点，明确"固定 g、几乎所有 x"方向差），并核对 Topacogullari <code>8/9</code> 技术能否移植到短区间设定 | 纯推导 + 一手文献核对 | 无 CPU |
+| <strong>下一轮起点</strong> | <strong>按 OpenAI 式「结构同构 / 元结构」路线推进定理级进展</strong>：先合成能<strong>生成新命题</strong>的统一结构，再从中推出旧结构推不出的定理；<strong>不引入 Lean / 形式化验证</strong>，用<strong>计算或推导做逻辑推演与验证</strong> | 见 §12.1.1 | 不占 CPU（推导 + 有限计算 + 证书） |</p>
 <h3>9.3 台账维护规则</h3>
 <ol>
 <li><strong>状态词只有四个</strong>（已证 / 已证伪 / 开放 / 被阻塞）；出现第五种模糊态即视为未判定，必须补证据或改写命题。</li>
@@ -10076,8 +10076,8 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 - 台账锚点：§9.1 组 C（含 C5 <strong>已证伪</strong>：「提高等分布水平就能证孪生猜想」不成立）。证据位置：<code>results/sifting.json</code>、<code>twinsieve/sifting.py</code>、<code>twinsieve/barrier.py</code>、<code>tests/test_sifting.py</code>。</p>
 <p><strong>E 线（构型层）</strong>
 - 起点基本命题：孪生簇是否可能有实例，可以只由<strong>偏移集合的模覆盖</strong>决定，无需枚举具体整数。
-- 关键推导节点：闭式判据 (<em>)——设 C 为偏移集合模 q 的像，则 <code>ν_q = |C ∪ (C+2)| = |C| + runs_q(C)</code>，构型受阻 ⟺ <code>|C| + runs_q(C) = q</code>；8,651 个形状枚举与闭式 </em><em>mismatch = 0</em><em>；密度分解律 <code>li_n(x) = li_n_asympt(x) + K_n + o(1)</code>。
-- 结论：障碍层级判据（阻碍素数 5 ≤ q ≤ N，q = 2/3 永不阻碍）；mod 7 在 8 成员簇首次具备障碍资格；q = 11 层最早出现在 </em><em>N = 12</em>*（r = 4）；K_n 只污染计数层。
+- 关键推导节点：闭式判据 (*)——设 C 为偏移集合模 q 的像，则 <code>ν_q = |C ∪ (C+2)| = |C| + runs_q(C)</code>，构型受阻 ⟺ <code>|C| + runs_q(C) = q</code>；8,651 个形状枚举与闭式 <strong>mismatch = 0</strong>；密度分解律 <code>li_n(x) = li_n_asympt(x) + K_n + o(1)</code>。
+- 结论：障碍层级判据（阻碍素数 5 ≤ q ≤ N，q = 2/3 永不阻碍）；mod 7 在 8 成员簇首次具备障碍资格；q = 11 层最早出现在 <strong>N = 12</strong>（r = 4）；K_n 只污染计数层。
 - 台账锚点：§9.1 组 E（E13 开放：K_n 的解析式；E14 开放：r ≥ 3 层的实测计数）。证据位置：<code>twinsieve/clusters.py</code>、<code>twinsieve/hlcount.py</code>、<code>results/cluster_law.json</code>、<code>results/cluster_law_v2.json</code>、<code>tests/test_clusters.py</code>、<code>tests/test_hlcount.py</code>。</p>
 <p><strong>F 线（内部结构）</strong>
 - 起点基本命题：孪生对<strong>内部</strong>（两点之间）的算术结构可能携带信息，而不只是「两点都是素数」。
@@ -10107,7 +10107,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <p><strong>K 线（函数域跨域检验台）</strong>
 - 起点基本命题：函数域 <code>F_q[T]</code> 的孪生猜想<strong>已被证明</strong>（Sawin–Shusterman 2022），那里能算出确切答案，可当<strong>校准器</strong>搬回 ℤ 侧作可检验预言。
 - 关键推导节点：整数侧「p 阻碍 ⟺ H mod p 覆盖全部剩余类 ⇒ p ≤ k」与函数域侧「π 阻碍 ⟺ H mod π 覆盖全部 <code>q^{deg π}</code> 个剩余类 ⇒ <code>q^{deg π} ≤ k</code>」为<strong>同一形式</strong>的判据（132 例对拍 0 mismatch）；局部因子跨域同构。
-- 结论：K1 跨域可容许性对应（<strong>不是新定理</strong>）；K2 <code>2C₂ = 1.320323631693739</code>（= 2 × OEIS <strong>A005597</strong>，C₂ = 0.6601618158468695…；<strong>A065421 是 Brun 常数 1.902160583104…（OEIS 主值，Sebah），不是 C₂</strong>）；K3 尾部外推律 <code>V(X) − 2C₂ ≈ C₁/(X log X)</code>，<strong>主项取 <code>1/(X log X)</code></strong>，差值/主项比值单调上升 1.1938 → 1.2195 → 1.2363 ⇒ <strong>首项常数 C₁ ≈ 1.2–1.24，不是 1</strong>（不可读作「趋近 1」）；K5 Ω 奇偶泄漏随 d 上升趋近 1/2（<strong>仅 4–5 个观测点，不是定理</strong>）。
+- 结论：K1 跨域可容许性对应（<strong>不是新定理</strong>）；K2 <code>2C₂ = 1.320323631693739</code>（= 2 × OEIS <strong>A005597</strong>，C₂ = 0.6601618158468695…；<strong>A065421 是 Brun 常数 1.902160583104…（OEIS 主值，Sebah），不是 C₂</strong>）；K3 尾部外推律 <code>V(X) − 2C₂ ≈ C₁/(X log X)</code>，<strong>主项取 <code>1/(X log X)</code></strong>，差值/主项比值单调上升 1.1938 → 1.2195 → 1.2363 ⇒ 当轮读作「<strong>首项常数 C₁ ≈ 1.2–1.24，不是 1</strong>」（<strong>该常数读法后被复核改写：C₁ = 2C₂ = 1.3203236，实测从下方逼近，见 §10.3 的 C-41</strong>）；K5 Ω 奇偶泄漏随 d 上升趋近 1/2（<strong>仅 4–5 个观测点，不是定理</strong>）。
 - 台账锚点：§9.1 组 K（K8 <strong>已证伪</strong>：不构成 ℤ 侧进展）。证据位置：<code>twinsieve/functionfield.py</code>、<code>results/functionfield.json</code>、<code>tests/test_functionfield.py</code>（20 项）。</p>
 <p><strong>M / M1 线（元结构层）</strong>
 - 起点基本命题：不同产线（构型、筛遗留、认证、奇偶、视界）各自有坐标，但<strong>没有共同坐标系</strong>——「不能把两条线互相对照」是推进受阻的真正原因。
@@ -10407,15 +10407,27 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </tr>
 <tr>
 <td>C-39</td>
-<td>#49 轮 Prover 原稿的两处文字层错误（Referee #4 审计发现并更正）：① P201 占优不等式的 ⟺ 链代数错位（相邻不等式判据误接）——更正后结论不变且加强（全局严格改善 + 容许性可传递）；② P200(ii) 量词缺陷（inf = 0 为 ∃-对版本，不能按固定 H 解读）——量词按裁决改写，并补入 Referee #4 加强命题（固定 H 时 inf_{a₀} &gt; 0）</td>
+<td>#49 轮 Prover 原稿的两处文字层错误（Referee #4 审计发现）：① P201 占优不等式的 ⟺ 链代数错位（相邻不等式判据误接）；② P200(ii) 量词缺陷（inf = 0 为 ∃-对版本，不能按固定 H 解读）</td>
+<td><strong>已更正（结论不变且加强）</strong>：① ⟺ 链重排后结论不变，并补入全局严格改善 + 容许性可传递；② 量词按裁决改写，并补入 Referee #4 加强命题（固定 H 时 inf_{a₀} &gt; 0）</td>
 <td>ROUND49 §2（更正后定稿）；Referee #4 裁决书（§5 逐字引用）</td>
-<td></td>
 </tr>
 <tr>
 <td>C-40</td>
 <td>初版 P203-a 的截断下界 floor（q₀ 截断积）丢弃了严格 &lt; 1 的前缀新类损失因子——对下界而言方向非法</td>
 <td><strong>已证伪 + 修复</strong>：Referee #5 显式反例 (H, a₀) = ({0, 2}, 6)（R/floor ≤ (7/9)·e^{1/25} &lt; 1，纯符号）；修复版 floor′(H)（B-积 × 小素数控制 q/(2(q−1)) × 大素数尾积）已证，定量目标达成</td>
 <td>ROUND50 §1（Referee #5 裁决采纳）；论文 §4c 已同步更正</td>
+</tr>
+<tr>
+<td>C-41</td>
+<td>K3：把三档<strong>尚未收敛</strong>的实测比值直接读成「首项常数 C₁ ≈ 1.2–1.24，不是 1」（C-19 记录的那次口径修正）</td>
+<td><strong>已修正</strong>：常数有理论值 <strong>C₁ = 2C₂ = 1.3203236316937391…</strong>（<code>Σ_{p&gt;X} 1/p² ~ 1/(X log X)</code>，PNT 分部积分的初等推论；<code>V/2C₂ − 1 = Σ_{p&gt;X} 1/p² + O(Σ²)</code>）；实测 1.194 / 1.219 / 1.236 <strong>从下方单调逼近</strong>，相对差 × <code>log X</code> = 0.882 / 0.879 / 0.879 ⇒ 与主项的绝对差是次主项 <code>O(1/(X log² X))</code>。「不是 1」仍成立（极限 = 1.3203236），但 <code>C₁ ≈ 1.2–1.24</code> 这个<strong>把中间值当常数</strong>的写法作废</td>
+<td>§2.11.2（常数来源 + 数值验证）、§9.1 组 K（K3 行）、§12.1 第一批（K3 相关）</td>
+</tr>
+<tr>
+<td>C-42</td>
+<td>X14.5 的 <code>ratio = total/direct</code> 被读成「装置在小 <code>z</code> 时比直接筛法便宜」（C-33 同口径）</td>
+<td><strong>口径收窄</strong>：<code>total</code> 只含<strong>后处理试除</strong>，<code>direct = x·log log x</code> 是<strong>整段筛法</strong>，分子不含生成 <code>S(z,x)</code> 的筛除代价 <code>x·Σ_{p≤z}1/p</code>；计入后 <code>z = 7</code> 行由 <code>0.816062</code> 变为 <code>(1,176,190 + 2,142,810)/2,625,792 = 1.264</code>，六行<strong>全部 &gt; 1</strong> ⇒ <code>ratio &lt; 1</code> 只能读作后处理阶段的相对算量比，<strong>不构成整体筛法加速</strong>（「装置不是捷径」的结论反而被加强）</td>
+<td>§2.23.7 口径框与结论行、§0 产线 X 行、§9.1 组 X（X14.5 行）</td>
 </tr>
 </tbody>
 </table>
@@ -10551,7 +10563,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td><strong>一次性运行变永久测试</strong></td>
 <td>新产物只跑过一次</td>
 <td>把关键断言写成测试，期望值<strong>必须来自独立来源</strong>（OEIS / 论文一手值 / 试除法 / 闭式）</td>
-<td><strong>31 个测试文件、654 项</strong>永久测试（数学测试 624 + 文档一致性测试 30）</td>
+<td><strong>34 个测试文件、773 项</strong>永久测试（数学测试 738 + 文档一致性测试 35）</td>
 </tr>
 <tr>
 <td>9</td>
@@ -10800,7 +10812,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td>已证，16 层 z 网格；纯组合证明；推广到 gap ≠ 2 待做（H8.1）</td>
 </tr>
 <tr>
-<td><strong>闭式障碍判据 (*)</strong></td>
+<td>*<em>闭式障碍判据 (<em>)</em></em></td>
 <td><code>ν_q = |C| + runs_q(C)</code>，受阻 ⟺ <code>|C| + runs_q(C) = q</code></td>
 <td>已证，8,651 形状 mismatch = 0；<strong>E 线</strong></td>
 </tr>
@@ -10949,7 +10961,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </blockquote>
 <h2>12. 未来方向与接手指南</h2>
 <h3>12.1 开放命题的优先级（三批）</h3>
-<p>§9.2 是<strong>权威的开放项清单</strong>（共 71 个 <code>⏳ 未完成</code> 子项，逐条带「需要什么 / 用哪个入口 / 范围限制」）。本章只做<strong>排序与取舍</strong>，不替代它。</p>
+<p>§9.2 是<strong>权威的开放项清单</strong>（共 65 个 <code>⏳ 未完成</code> 子项，逐条带「需要什么 / 用哪个入口 / 范围限制」）。本章只做<strong>排序与取舍</strong>，不替代它。</p>
 <p><strong>排序用的尺子与走法（先分清两件事）</strong>：</p>
 <table>
 <thead>
@@ -11016,9 +11028,9 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </tr>
 <tr>
 <td>K3 相关</td>
-<td>「差值/主项」口径澄清（主项 = <code>1/(X log X)</code>，比值 1.1938 → 1.2363 ⇒ 首项常数 C₁ ≈ 1.2–1.24，不是 1）</td>
+<td>「差值/主项」口径澄清（主项 = <code>1/(X log X)</code>，比值 1.1938 → 1.2363 ⇒ <strong>首项常数 C₁ = 2C₂ = 1.3203236</strong>，实测从下方单调逼近；旧写法「C₁ ≈ 1.2–1.24」把未收敛的中间值当成了常数，见 C-41）</td>
 <td>口径修正</td>
-<td>已在本轮 §0 产线表就地写明，但<strong>外推工具</strong>的说法要靠这一条才站得住</td>
+<td>已在 §2.11.2 就地写明（常数来源 + 三档数值验证），<strong>外推工具</strong>的说法靠这一条才站得住</td>
 </tr>
 <tr>
 <td>H8.1</td>
@@ -11061,7 +11073,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <p><strong>死胡同清单（明确不做）</strong>：① 继续扩 <code>x</code> / <code>k</code> / <code>z</code> 范围（A / B / C / E / F / G / H / I 各线已闭合，加范围是计算纪录，不是命题）；② 继续加统计检验（B 线已给负结果，再加是重复）；③ K 线「迁移到 ℤ 的逻辑通道」——<strong>无已知可行路径</strong>；④ parity-breaking 小规模原型——<strong>无已知可行路径</strong>，失败概率高；⑤ C6.1 的 κ ≠ 2 闸门——<strong>缺 Franze 一手公式，不得凭记忆实现</strong>。</p>
 <h3>12.1.2 四类正交新算子注入蓝图 + 命题生成器（组合引擎）</h3>
 <blockquote>
-<p><strong>状态声明（必须先读）</strong>：本小节列出的<strong>四类新算子、命题生成器、命题模板、三向收割分流、以及 <code>probe42_generator.py</code> 候选</strong> —— <strong>算子簇 ① 已实装并被证伪（X1 / X3 / X5）、算子簇 ② 已实装为产线 X（X1–X11）；算子簇 ③ / ④ </strong>已实装并完成边界测绘<strong>（#44b 轮：§2.25，台账组 O1–O8）；通用命题生成器仍未实现、未检验</strong>。它们是 §11.6 方法论的执行清单，<strong>不是</strong>已交付的成果，也<strong>没有</strong>任何台账条目为它们背书。本小节不构成任何数学结论。</p>
+<p><strong>状态声明（必须先读）</strong>：本小节列出的<strong>四类新算子、命题生成器、命题模板、三向收割分流、以及 <code>probe42_generator.py</code> 候选</strong> —— <strong>算子簇 ① 已实装并被证伪（X1 / X3 / X5）、算子簇 ② 已实装为产线 X（X1–X11）；算子簇 ③ / ④ <strong>已实装并完成边界测绘</strong>（#44b 轮：§2.25，台账组 O1–O8）；通用命题生成器仍未实现、未检验</strong>。它们是 §11.6 方法论的执行清单，<strong>不是</strong>已交付的成果，也<strong>没有</strong>任何台账条目为它们背书。本小节不构成任何数学结论。</p>
 </blockquote>
 <h4>12.1.2.1 为什么是这四类</h4>
 <p>现有观测算子全集是<strong>乘法整除</strong>的：<code>A_d</code>（筛数据向量）、<code>ν_q</code>（可容许性计数）、<code>Ω mod 2</code>（标签）、<code>u mod q</code>（剩余类观测）。它们对<strong>加法平移 <code>+g</code> 天然失明</strong>——这正是 §11.6 第 2 条指出的结构性失明。四类新算子的分工：<strong>加性</strong>（感知 <code>+g</code>）、<strong>张量</strong>（把 <code>u</code> 从一维标量升到多维分解）、<strong>微分</strong>（复刻函数域的「求导降重数」）、<strong>谱</strong>（把逐点统计换成转移算子特征值问题）。</p>
@@ -11263,7 +11275,7 @@ python -m pytest tests/ -q
 <tr>
 <td>这个项目做到哪了</td>
 <td>§0 结论表 + §0.2 推进循环总览</td>
-<td>一屏内看完 20 条产线与 187 条台账的现状</td>
+<td>一屏内看完 23 条产线与 235 条台账的现状</td>
 </tr>
 <tr>
 <td>有哪些假设与取舍</td>
@@ -11461,13 +11473,13 @@ python -m pytest tests/ -q
 </tbody>
 </table>
 <blockquote>
-<p><strong>本项目自己的产物</strong>（闭式判据 (<em>) 、认证计数恒等式 H1、盲区证书 J1、统一筛状态 M0、裕度坐标 ρ_q 与 B(k)、</em><em>可分辨性谱 R(F, λ) 与零定理（R 线）</em><em>、格点零分布口径、硬核零均值标定、</em><em>余因子闭合坐标与单边盲区证书（S 线）</em><em>、</em><em>稀疏尾闭式分类（U 线）</em><em>、</em><em>次稀疏带闭式结构（V 线）</em><em>、</em><em>第三层带半素数余因子闭合（W 线）</em><em>、</em><em>正交算子簇 Type-II 双线性箱（X 线）</em><em>、</em><em>三个对外接口（Y 线）</em><em>、变异验证制度）</em><em>没有外部文献条目可引</em>* —— 它们是本项目产出，引用方式见 §13.3 第 4 条。</p>
+<p><strong>本项目自己的产物</strong>（闭式判据 (*) 、认证计数恒等式 H1、盲区证书 J1、统一筛状态 M0、裕度坐标 ρ_q 与 B(k)、<strong>可分辨性谱 R(F, λ) 与零定理（R 线）</strong>、格点零分布口径、硬核零均值标定、<strong>余因子闭合坐标与单边盲区证书（S 线）</strong>、<strong>稀疏尾闭式分类（U 线）</strong>、<strong>次稀疏带闭式结构（V 线）</strong>、<strong>第三层带半素数余因子闭合（W 线）</strong>、<strong>正交算子簇 Type-II 双线性箱（X 线）</strong>、<strong>三个对外接口（Y 线）</strong>、变异验证制度）<strong>没有外部文献条目可引</strong> —— 它们是本项目产出，引用方式见 §13.3 第 4 条。</p>
 </blockquote>
 <h3>13.2 本项目自产结论 vs 他人成果的边界</h3>
 <p>§4.4b 已用<strong>排除法</strong>逐条划清。这里给一个更短的对照，供写文档时直接引用：</p>
 <ul>
 <li><strong>属于已有发表（不得声称为本项目贡献）</strong>：10¹² 计数与 OEIS A007508 逐档值、最大间隙记录（OEIS A036061 / PrimePages）、C₂ 与 Brun 常数、HL 公式本身、β₂(DHR) = 4.266…、β₂(Λ²Λ⁻) = 4.516、Lichtman 2025 的上界与 θ = 10/17、<strong>函数域孪生猜想已被证明</strong>、可容许性判据本身、parity barrier 本身、Poisson / 卡方 / 几何零分布、函数域局部因子代数、prime quadruplet 计数、PrimePages 的口径。</li>
-<li><strong>属于本项目的净贡献</strong>：可复现工程底座（分段筛 + checkpoint/resume + 外部交叉校验；两个真 bug 的红→绿修复）、统计方法校准的<strong>负结果</strong>（连续 Exp(1) 过度拒绝 90.5% / 真指数误报 4%；卡方律方差差 4.2 倍；Poisson 只能当尺子）、障碍量化与<strong>可核验证书</strong>（β₂ 障碍表、J1 盲区 witness、J2 奇偶泄漏、J3 盲区边界的<strong>正向半边（已升级为定理）</strong>、J4 的 2/θ 上界<strong>历史常数核对表</strong>（关系本身为线性筛已知结论））、可计算判据与工具（闭式判据 (<em>) 、H1 认证计数恒等式、I2 可容许类数闭式、G 线 leak / 视界 / 最后一层例外、E18 内部结构的项目内首次实测、</em><em>R 线可分辨性谱 R(F, λ) 与零定理（坐标化 + 一次自我证伪：J3 逆向半边为假、灰区与随机零模型同阶）</em><em>、</em><em>余因子闭合坐标与单边盲区证书（S 线：镜像恒等式 / 抵消律 / 递降律 —— 机制层的项目内实测）</em><em>、</em><em>稀疏尾闭式分类（U 线：闭式 flat 判据 / mod-3 障碍 / 密度乘积 / 带约束 —— 定理级的项目内演绎证明）</em><em>、</em><em>次稀疏带闭式结构（V 线：余因子谱闭式 / 闭式筛数据 / per-q XOR / mod-3 分情况 —— 定理级的项目内演绎证明，并含两条无条件命题的证伪）</em>*）、测试与台账方法论（变异验证、期望值独立来源、四状态台账与 old→new 保留）。</li>
+<li><strong>属于本项目的净贡献</strong>：可复现工程底座（分段筛 + checkpoint/resume + 外部交叉校验；两个真 bug 的红→绿修复）、统计方法校准的<strong>负结果</strong>（连续 Exp(1) 过度拒绝 90.5% / 真指数误报 4%；卡方律方差差 4.2 倍；Poisson 只能当尺子）、障碍量化与<strong>可核验证书</strong>（β₂ 障碍表、J1 盲区 witness、J2 奇偶泄漏、J3 盲区边界的<strong>正向半边（已升级为定理）</strong>、J4 的 2/θ 上界<strong>历史常数核对表</strong>（关系本身为线性筛已知结论））、可计算判据与工具（闭式判据 (*) 、H1 认证计数恒等式、I2 可容许类数闭式、G 线 leak / 视界 / 最后一层例外、E18 内部结构的项目内首次实测、<strong>R 线可分辨性谱 R(F, λ) 与零定理（坐标化 + 一次自我证伪：J3 逆向半边为假、灰区与随机零模型同阶）</strong>、<strong>余因子闭合坐标与单边盲区证书（S 线：镜像恒等式 / 抵消律 / 递降律 —— 机制层的项目内实测）</strong>、<strong>稀疏尾闭式分类（U 线：闭式 flat 判据 / mod-3 障碍 / 密度乘积 / 带约束 —— 定理级的项目内演绎证明）</strong>、<strong>次稀疏带闭式结构（V 线：余因子谱闭式 / 闭式筛数据 / per-q XOR / mod-3 分情况 —— 定理级的项目内演绎证明，并含两条无条件命题的证伪）</strong>）、测试与台账方法论（变异验证、期望值独立来源、四状态台账与 old→new 保留）。</li>
 <li><strong>属于本项目的净贡献（#39 轮 / 产线 W）</strong>：第三层带（<code>p₁² ≤ ⌊(x+g)/p⌋ &lt; p₁³</code>）的余因子谱闭式（W1）、A 支闭式筛数据（W2 / W3）、<code>Δ_B</code> 无层闭式的结构性负面结论（W4）、共享余因子的二择一与跨带统一性（W5 / W6）、两条无条件命题的证伪（W7 / W9）与锁死存活条件的修正（W8）、加性镜像不可能命题（W10）</li>
 <li><strong>属于本项目的净贡献（#40 轮 / 产线 X + Y）</strong>：正交算子簇的<strong>排雷结论</strong>（加性 / Kloosterman 相位与模残差<strong>全部落在乘性闭包内</strong>，X1 / X2 / X3 / X5）；<strong>第一个跳出乘性闭包的观测算子</strong>——Type-II 表示重数 <code>ν_B(u)</code>（X4）；<strong>一般不相交双线性箱定理</strong>（X6 / X7）与边界见证（X8：三条非定义式条件缺一不可 + <code>C4</code> 的定义式性质与固定-<code>t</code> 见证）；以及三个<strong>对外可交付接口</strong>：解析筛法 <code>Ω = 3</code> 扣除率的显式积分上界（Y1，<strong>条件式</strong>记账）、Maynard–Tao 多维筛形状生成器（Y2）、Sieve-Trap Benchmark 50 题双盲评测集（Y3）。</li>
 <li><strong>组 T（2026 领域动态）不属本项目贡献</strong>：T1–T6 登记的全是<strong>外部事实</strong>（他人预印本 / 已发表结果 / 声称），本项目只做<strong>一手核实与状态标注</strong>，并据此<strong>校准自己的判断</strong>；<strong>不得</strong>把其中任何结果算作本项目的产出。</li>
@@ -11481,7 +11493,7 @@ python -m pytest tests/ -q
 <li><strong>引用本项目产物时的格式</strong>（当前版本）：</li>
 </ol>
 <blockquote>
-<p>Twinsieve project，GitHub 公开仓库 <code>MaoChen1980/twinsieve</code>，分支 <code>main</code>（首个 commit <code>9f982c5</code>；最新提交见仓库历史；<strong>无 DOI、未经外部评审</strong>），<code>docs/REPORT.md</code> §10–§13 与 <code>docs/REPRODUCE.md</code>（含 34 个 <code>results/*.json</code> 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。</p>
+<p>Twinsieve project，GitHub 公开仓库 <code>MaoChen1980/twinsieve</code>，分支 <code>main</code>（首个 commit <code>9f982c5</code>；最新提交见仓库历史；<strong>无 DOI、未经外部评审</strong>），<code>docs/REPORT.md</code> §10–§13 与 <code>docs/REPRODUCE.md</code>（含 40 个 <code>results/*.json</code> 的 SHA-256 指纹）。复现环境：Windows 10.0.26300 / Python 3.13.13 / numpy 2.5.2 / scipy 1.17.1 / pytest 9.0.3，单进程前台。</p>
 </blockquote>
 <p>将来若正式发布，此处改为带版本号与 DOI 的正式引用格式（发布路径见 <code>docs/REPRODUCE.md</code> §7）。
 5. <strong>Palimar 一文</strong>（arXiv:1909.13745v4）因 arXiv 管理员注记与另两文<strong>文字重叠</strong>，<strong>只作指针、不作权威来源</strong>。
