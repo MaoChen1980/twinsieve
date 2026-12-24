@@ -22,7 +22,12 @@ theorem plan_node_no_cover (S : Nat → Prop) (N0 : Nat) (hN : N0 ≤ 59) :
     ¬ covers S N0 :=
   no_refutation_cover_le_59 S N0 hN
 
--- 计划节点 5（已证，无 sorry）：尾段有限切片 [1019, 2000)，含 500 间隙上界。
+-- 计划节点 5（已证，无 sorry）：尾段有限切片 [1019, 2000)，500 间隙内有见证表孪生对。
 theorem plan_node_slice : ∀ N < 2000, 1019 ≤ N →
-    ∃ p < N + 501, N < p ∧ Nat.Prime p ∧ Nat.Prime (p + 2) :=
+    ∃ p ∈ twinStarts, N < p ∧ p < N + 501 :=
   plan_tail_slice
+
+-- 计划节点 6（已证，无 sorry）：见证表 37 项全部为真孪生对起始。
+theorem plan_node_witness_table : ∀ p ∈ twinStarts,
+    Nat.Prime p ∧ Nat.Prime (p + 2) :=
+  twinStarts_correct

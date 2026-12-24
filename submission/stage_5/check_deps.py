@@ -60,6 +60,13 @@ def main() -> int:
     results.append(("plan_tail_slice block has no sorry",
                     slc != "" and not re.search(r"\bsorry\b", slc)))
 
+    results.append(("TwinPrime defines witness table twinStarts",
+                    re.search(r"def twinStarts\b", twin) is not None))
+    results.append(("plan_tail_slice block references twinStarts",
+                    re.search(r"\btwinStarts\b", slc) is not None))
+    results.append(("plan_tail_merged block references twinStarts_correct",
+                    re.search(r"\btwinStarts_correct\b", merged) is not None))
+
     results.append(("ProofPlan references plan_tail_slice",
                     re.search(r"\bplan_tail_slice\b", plan) is not None))
     results.append(("ProofPlan references twin_suffices_for_large",
