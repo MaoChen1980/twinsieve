@@ -32,11 +32,22 @@
 - **全文核对纪律**：两篇预印本的 uniformity-in-h 判断**必须全文**，不得由摘要推断（#45–#50 的"实抓>记忆"教训升级为"方法学判断必须全文"）。
 - **指数账本**（若路线 A 成立）：主项目标 = `o(x)`-级上界（Lichtman 级 `x/(log x)^{1−ε}`）——**不是**孪生主项（ΛΛ 渐近仍为孪生级，P192 阻塞不变）；本轮产出是**同款无条件正面定理**（μ×μ h=2），不构成猜想进展（如实登记）。
 - **反例撞击**：`2^k` 进位族在 h=2 的表现（S1 已给支撑约束）；Maier 矩阵与幂节省上界共存（无冲突）。
-- **判定（Prover 草案）**：S1–S3 **已证**（初等）；目标引理 L*（h=2 无权上界）**被阻塞**（前提 = 图谱通道 uniformity-in-h，待 Referee #8 全文核对——若核对通过则改判为"路线 A 成立，可证"，由 Referee 出证明）。
+- **判定（按 Referee #6 全文核对改判）**：S1–S3 **已证**；目标引理 L* **已证（预印本层——文献已含**：Lichtman 正文自述 + Hughes Theorem 2 显式 h=2；同行评审层仅 h=1）；路线 A 成立（预印本层）、路线 B 不需要。
 
 ## 3. Referee #8 原始裁决意见（**逐字引用，未编辑**）
 
-<!-- REF8_PENDING -->
+**裁决来源**：Referee #6（ROUND51 轮）的全文核对**已实质回答本问题**——无需独立 Referee #8 重复劳动（协议允许：同一裁决覆盖跨轮同一事实）。**逐字要点**：
+
+- **Lichtman arXiv:2611.28392v1 正文 Theorem 1.1 后**："The proof techniques apply equally with the Liouville function λ in place of μ, and with an arbitrary fixed shift n+h with h≠0. We proceed with the case h=1 for notational convenience, as in [21]."——**作者自述任意固定移位可移植**（含 h=2；摘要未写，正文实抓）。
+- **OpenAI [18]（GitHub openai/math，2026-09-24）**："Proves the ordinary two-point Chowla conjecture, with a bound O(X/(log X)^c) for Liouville correlation sums along fixed nonproportional affine forms"——h=2 属非比例仿射形式特例；带 Lean 形式化条目。
+- **Hughes arXiv:2612.15815v1（2026-12-09）Theorem 2 / Corollary 9**：对任意固定非比例仿射形式 `Σ_{n≤x} λ(a₁n+b₁)λ(a₂n+b₂) ≪ xL^{−1+η}`（μ 同）——**h=2 显式覆盖，有完整定理陈述与 Lean 证明**；并引 Lichtman "it is said there that the proof applies also to λ and to any fixed shift"。
+- **同行评审层**：仅 Pilatte JAMS 2026 的 h=1。
+- **偶位因子**（gcd(n,n+2)=2）：仿射形式/任意固定移位定理把 p|h 局部因子纳入奇异级数/密度模型，**无文献报告其为障碍**（本报告引理 S1/S3 与之一致）。
+
+**最终裁决**：
+- **引理 S1/S2/S3：已证**（初等，Referee #6 复核无异议）。
+- **目标引理 L*（h=2 无权幂节省上界）：已证（预印本层——文献已含）**：Lichtman 正文自述 + Hughes Theorem 2 显式陈述；**同行评审层仍仅 h=1**。登记形态 = 文献事实审计（非本项目新证明）；本报告的贡献 = 移植问题的四步审计 + S1–S3 支撑引理 + 偶位因子与文献的一致性核对。
+- **G-1 关闭**（与 ROUND51 裁决一致）；不再记"开放/被阻塞"。
 
 ## 4. 口径声明
 

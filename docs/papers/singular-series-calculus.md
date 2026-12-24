@@ -118,6 +118,20 @@ where c_k := ∏_{q > k+1}(1 − k/((q−1)(q−k−1))) > 0 (first factor 1/(k+
 
 *Reading (achievability only; corrected per the referee).* With span S ≍ e^{(1+o(1))·Y}: the gain is ≍ log S, i.e. **log-gain ≍ log log S** — one log fewer than an earlier draft; the necessary direction is not claimed.
 
+## 4d. Round #52 addition: the necessity direction — a matching two-sided exchange law
+
+**Theorem 8 (necessity upper bound).** Fix an admissible k-tuple H and an admissible insertion a₀ with S = diam(H∪{a₀}) ≥ 2, and let Y_* = max{prime p : ∏_{q≤p} q ≤ S^k} (prime truncation). Then
+
+R := 𝔖(H∪{a₀})/𝔖(H) ≤ ∏_{q ≤ Y_*} q/(q−1) ≤ e^γ·log(k log S) + O(1).
+
+*Proof.* (i) Dropping the strictly-<1 new-class loss factors at q ∉ C(a₀) (legitimate for an upper bound — the mirror image of the illegal direction in the first Theorem 6) gives R ≤ ∏_{q∈C} q/(q−1). (ii) Each collision prime divides some difference |a₀ − a|, distinct primes are coprime, so ∏_{q∈C} q divides ∏_a (a₀−a) ≤ S^k. (iii) Among prime sets with product ≤ X, the product ∏ q/(q−1) is maximised by the initial segment {q ≤ Y(X)} (q↦ q/(q−1) strictly decreasing; exchange argument; downward-closed = initial segment). (iv) θ(Y_*) = log ∏_{q≤Y_*} q ≤ k log S with Chebyshev's *lower* bound θ(Y) ≥ c₁Y gives Y_* ≤ c₁^{-1} k log S; Mertens' theorem ∏_{q≤Y} q/(q−1) = e^γ log Y + O(1) finishes. (Referee #7 verified all four steps and corrected two draft-level slips: the Y_* definition domain and the Chebyshev direction.) ∎
+
+**Corollary (matching two-sided exchange law).** Combining Theorem 8 with the achievability construction (Theorem 7; taking a₁ = min H, t = 1, W_Y > diam(H) gives S = W_Y exactly, so log S = θ(Y) + O_H(1) and log log S = log Y + o(1)), and noting the tail product in Theorem 7 tends to 1 (so c_k upgrades to 1−o(1)):
+
+**max_{a₀: diam(H∪{a₀}) ≤ S} R = e^γ·log log S·(1+o(1))** (fixed H, S → ∞).
+
+The *width-for-series exchange rate* is therefore not merely achievable but asymptotically optimal up to the 1+o(1): the maximum attainable singular-series gain from one insertion grows exactly like e^γ·log log(span). Sharpness at the constant level is witnessed already for k = 1 by g = W_Y (referee-verified: R(W_Y) = ∏_{q≤Y} q/(q−1)·Tail(Y), Tail → 1). Novelty: multi-route search found no equivalent published statement (nearest: Hensley–Richards' large-𝔖 phenomenon over diameter-bounded families — orthogonal direction); folklore-risk note applies (elementary derivation; MathSciNet full text not searched).
+
 ## 5. The calculus at a glance
 
 | Operation | Ratio formula | Sign |
