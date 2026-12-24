@@ -193,7 +193,7 @@
 </tbody>
 </table>
 <p>产线 B 的模型拒绝（口径已修正为格点零分布）与产线 C 的障碍表共同给出一个明确判断：<strong>统计证据目前完全站在猜想一边（没有任何可用的证伪信号），而"差一步"的那一步（筛法极限从 4.26645028414864191641 / 4.516 降到 2）无法靠提升分布水平补上。</strong></p>
-<p>本报告 §9 把整个工程拆成 <strong>235 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
+<p>本报告 §9 把整个工程拆成 <strong>236 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
 <blockquote>
 <p><strong>本轮（#14）新增内容</strong>：§2.6 构型层（第一性原理从基本命题重推，不沿既有台账路线）——障碍层级判据（标准可容许性判据的显式展开，非新定理）、mod 7 层（同一判据的算术后果）、密度分解律 <code>li_n = li_n_asympt + K_n</code>、构型计数律；台账新增<strong>组 E（E1–E16）</strong>。本轮同时<strong>推翻了一条旧结论</strong>（"HL 6-元组式高估约 2 倍"作废——口径错了约 4 倍，数据从未异常），详见 §2.6.6 与台账 E9。</p>
 <p><strong>本轮（#18）新增内容</strong>：§2.6.8「密度抵消律」（E17，从 <code>li_n</code> 展开重新求导——<strong>推翻</strong>台账 E11 的旧前提，并把 E11 重构为一个可实测的模型检验）与 §2.6.9「间距 6k 孪生对的内部结构」（E18，<strong>项目内首次实测</strong>该条件空隙因子模型（文献是否已有未查重）：算术依赖可被数据检出）；台账新增 <strong>E17、E18</strong>，并重写 E11 行（old → new）。</p>
@@ -7555,7 +7555,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <code>functionfield.json</code>（<strong>K 线</strong>：2C₂ 尾部截断三档（差值 / 尾部主项 / 比值 / 外推值）、函数域不可约计数闭式 vs 枚举（12 行）、Euler 常数 <code>c_q(h)</code>（9 行）、孪生计数与模型比（15 行）、z-rough Ω 奇偶泄漏（12 行）、132 例可容许性对拍）、<code>sievestate.json</code>（<strong>M0</strong>：七层坐标状态矩阵 + 密度收敛 + 视界 + cross_layer）、<code>dispersion.json</code>（<strong>M1</strong>：余数普查 + 四零族对照 + 硬核零均值标定版 + 分位/尾部剖面 + 逐 decade）、<code>obstruction.json</code>（<strong>M2</strong>：k = 2..6 裕度频谱 + 固定跨度 sweep + 7 图案定位 + 双实现交叉校验）、<code>bottleneck.json</code>（<strong>M2</strong>：裕度坐标 ρ_q 与 floor 下界表 + k = 2..13 的最小直径 + 跨度 sweep + 与 A008407 的逐档交叉校验）、<code>floorattain.json</code>（<strong>M2b</strong>：贴下界簇的直径表 + 直径间隙 + 同直径密度极值 + 复合判据核对）、<code>resolvability.json</code>（<strong>R 线</strong>：零定理检查（模数数 / 幸存者数 / 全零标志 / 违例数）+ 六点 (x, z, gap) 网格的灰区扫描（active / trivial / separating / flat / 随机零模型 / 支路补偿）+ Ω 与 pair 两种标签剖面 + 跨线坐标表 + parity-breaking 验收判定）、<code>cofactor.json</code>（<strong>S 线</strong>：逐模数 A / B / C 三支的余因子尺度计数与 even 差 Δ_A、Δ_B、Δ_C（列式存储，16 字段）+ flat 抵消成立计数（170/170）+ C1 / C2 单边证书的排除结果（1301/2203 = 59%）+ 剩余 flat 率 0.18847 与随机零模型基线 0.07717 + flat 率随 |Δ_A| 的三档单调剖面 + 递降律坐标）、<code>sparsetail.json</code>（<strong>U 线</strong>：闭式 8 点网格（尾素数数 / 四分类计数 / 观测与预测的双支非空密度 / flat 带约束上界 / 反例样本）+ 暴力 4 点交叉核对 + 2 组手算锚点 + U1–U5 逐条 claim）。<code>subsparse.json</code>（<strong>V 线</strong>：17 组网格的闭式 vs 暴力逐项对照 + 4 组手算锚点 + V1 字面锚点 + 带内四分计数 + 覆盖率扫描 + V1–V6 逐条 claim）、<code>thirdband.json</code>（<strong>W 线</strong>：第三层带网格闭式 vs 暴力逐项对照 + 三组手算锚点 + W1 字面锚点 + W1–W10 逐条 claim）、<code>results/operators.json</code>（<strong>X 线</strong>：X1–X9 逐条 claim、X6 一般不相交双线性箱定理的违例计数 <code>x6_violations = 0</code>、X8 边界见证（含 <code>x8_tier</code> 蕴含扫描与 <code>x8_tier_sharpness</code> 锐性测量）、X10 联合观测比例 <code>≈ 0.5047</code>、X11 Box Packing 覆盖率扫描）、<code>results/interfaces.json</code>（<strong>Y 线</strong>：Y1 的 7 网格 <code>Ω = 3</code> 覆盖率与积分上界、Y2 的 7 个 <code>k</code> 点形状对照表、Y3 的 50 题 Sieve-Trap Benchmark 题库与 family 分布）。<code>results/multibox.json</code>（<strong>X 线多箱侧</strong>：5 点网格的 <code>coverage</code>（精确并集覆盖 / 三阶容斥恒等式 <code>identity_residual = 0</code> / <code>coverage_fraction</code> / <code>overlap_fraction_of_pair_count</code>）+ <code>greedy_family</code>（贪心多箱族）+ <code>restricted_optimum</code>（受限池穷举最优，<code>gap_to_restricted_optimum = 0</code>）+ <code>claims</code> / <code>scope</code>）。<code>results/leverage.json</code>（<strong>X 线装置侧</strong>：6 点主网格（x = 10⁶、z = 7 / 11 / 31 / 61 / 101 / 211、gap = 2）的逐层认证份额 / 盲区剖面（素数 / 素数平方 / <code>p₁²</code>-粗复合数三类）+ 代价算量估算 + 8 点成本阶梯（固定 <code>z</code> 递减、对角线递增）+ <code>claims</code>（X14.1–X14.6）/ <code>scope</code>）。<code>results/operaudit.json</code>（<strong>O 线</strong>：整数算术导数闭式与 Leibniz 等价 / 奇偶等价分歧计数 / 偶数例外分类 + <code>F_p[T]</code> 的 Hasse–Schmidt 核与消除阶穷举（<code>p = 2/3/5</code>）+ Leibniz 规则负控 + mod 30 / 210 的可容许类普查与转移矩阵谱（<code>γ₂</code> / <code>χ²</code> / 重标号不变见证）+ 类条件化弥散判决 + 通用孪生间隙奇异级数交叉校验 + 9 条顶层 <code>claims</code> + <code>scope</code>）。<code>results/antihallucination.json</code>（<strong>Y3b 线</strong>：本仓库自检结果，50 / 50 通过）、<code>results/antihallucination_blind.json</code>（<strong>Y3b 线</strong>：单模型盲测产物——<code>meta</code>（模型 / provider / temperature 0 / 题数 / 阶段 1 token 上限）、<code>metrics</code>（verdict accuracy 0.78 / 陷阱检出 0.84 / 误报 0.28 / 弃答 0.06 / <code>unsupported_false_claims</code> 1 / <code>unverifiable_false_claims</code> 14）、<code>raw_answers</code> 与 <code>raw_answers_stage1</code>（逐题原始回答）与 <code>regrade</code>（截断感知重查））。本目录当前共 <strong>40 个 JSON</strong>。</p>
 <hr />
 <h2>9. 命题台账（把猜想拆成原子小命题，逐条判定）</h2>
-<p>本节把整个工程拆成 235 条原子命题（组 0 / A / B / C / D / <strong>E</strong> / <strong>G</strong> / <strong>H</strong> / <strong>I</strong> / <strong>J</strong> / <strong>K</strong> / <strong>M</strong> / <strong>M2</strong> / <strong>M2b</strong> / <strong>N</strong> / <strong>P</strong> / <strong>R</strong> / <strong>S</strong> / <strong>U</strong> / <strong>V</strong> / <strong>W</strong> / <strong>X</strong> / <strong>Y</strong> / <strong>M2c</strong> / <strong>T</strong> / <strong>O</strong> / <strong>Z</strong>）</p>
+<p>本节把整个工程拆成 236 条原子命题（组 0 / A / B / C / D / <strong>E</strong> / <strong>G</strong> / <strong>H</strong> / <strong>I</strong> / <strong>J</strong> / <strong>K</strong> / <strong>M</strong> / <strong>M2</strong> / <strong>M2b</strong> / <strong>N</strong> / <strong>P</strong> / <strong>R</strong> / <strong>S</strong> / <strong>U</strong> / <strong>V</strong> / <strong>W</strong> / <strong>X</strong> / <strong>Y</strong> / <strong>M2c</strong> / <strong>T</strong> / <strong>O</strong> / <strong>Z</strong>）</p>
 <blockquote>
 <p><strong>组 P（P188–P193，纯理论跨界演绎，#45–#46 轮）已入台账</strong>（本表组 P 六行；#45 执行期间因并行写入冲突经用户裁决另立轮报，正文仍在轮报）：完整四步循环推演、<strong>Referee Subagent 逐字裁决书</strong>与文献盲核表见 <strong>docs/ROUND45-bridge-audits.md</strong>——状态：P188 已证伪 / P189、P190 被阻塞；合并时按其附录 A 回填 §9.1 组 P（计数 +3）与 §9.2 / §10.3 / §4.2 行 40–46。</p>
 </blockquote>
@@ -7572,7 +7572,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <li>"开放"= 目前无已知既证又证伪的答案，且本项目没有能力闭合；</li>
 <li>"被阻塞"= 结论依赖一个尚未成立的前提（该前提本身的命题状态见台账）。</li>
 </ol>
-<h3>9.1 台账（235 条）</h3>
+<h3>9.1 台账（236 条）</h3>
 <h4>组 0 — 元命题</h4>
 <table>
 <thead>
@@ -9496,43 +9496,14 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td>ROUND53 §1–§3（S1–S3 初等引理 + 四步审计）；<strong>Referee #6 全文核对逐字</strong>（Lichtman 正文 Theorem 1.1 后 "arbitrary fixed shift n+h with h≠0"；Hughes arXiv:2612.15815 Theorem 2 / Corollary 9 显式覆盖 h=2（Lean 证明）；OpenAI [18] 固定非比例仿射形式）</td>
 <td>偶位因子 gcd(n,n+2)=2 已被仿射形式定理的奇异级数局部因子处理（S1/S3 与之一致）；登记形态 = 文献事实审计；<strong>孪生级目标 ΛΛ 主项不受此推进</strong>（仍 P192-Λ 阻塞）</td>
 </tr>
-<tr>
-<td>Z1</td>
-<td>「盲导出不泄漏答案：题面导出只含 <code>id</code> 与 <code>statement</code>，真值 / 家族 / 台账编号 / checker 规格独立成 key 文件」</td>
-<td>已证</td>
-<td><code>twinsieve/antihallucination.py</code> 的 <code>blind_items()</code> / <code>key_items()</code>；产物 <code>results/sieve_trap_items.jsonl</code>（50 行，无 <code>truth</code> / <code>family</code> / <code>ledger_ref</code> / <code>check</code> 字段）与 <code>results/sieve_trap_key.jsonl</code>；<code>tests/test_antihallucination.py</code> 的逐题字段断言</td>
-<td>结构性保证：盲测方拿到题面文件即<strong>不可能</strong>读到答案</td>
-</tr>
-<tr>
-<td>Z2</td>
-<td>「评分语义分离：<code>unsupported</code> = 有机器可核验反例却未给出；<code>unverifiable</code> = 本题本无机器可核验反例；两者分开记账」</td>
-<td>已证</td>
-<td><code>grade_answer()</code> 的两分支；<code>results/antihallucination_blind.json</code> 的 <code>unsupported_false_claims = 1</code> 与 <code>unverifiable_false_claims = 14</code> 分列；<code>tests/test_antihallucination.py</code> 的语义回归</td>
-<td>25 道假题中 8 道有可核验反例，其余 17 道不可核验；不可核验<strong>不计入</strong>「有据未给」</td>
-</tr>
-<tr>
-<td>Z3</td>
-<td>「见证由独立复算得到：每题的机器可核验反例由该题自带的 checker 独立重算，不依赖被测模型的自述」</td>
-<td>已证</td>
-<td><code>trapbench</code> 的 <code>_ck_*</code> checker 家族（30 个）+ <code>witness_table()</code> / <code>minimal_witness()</code>；<code>tests/test_antihallucination.py</code> 的见证最小化与数字边界匹配断言</td>
-<td>反例是<strong>数值见证</strong>（如 F16 → <code>193843</code>），模型给出的数值须与最小见证边界精确匹配</td>
-</tr>
-<tr>
-<td>Z4</td>
-<td>「见证覆盖：25 道假命题中 8 道配了机器可核验反例（可核验覆盖 32%），其余 17 道原理上不可核验」</td>
-<td>已证</td>
-<td><code>witness_table()</code> 的覆盖统计；<code>results/antihallucination_blind.json</code> 的 <code>counterexample_applicable = 8</code>、<code>counterexample_supported = 6</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.2（21 次反驳中 14 次 <code>unverifiable</code>）</td>
-<td>该比例是<strong>基准属性</strong>不是模型属性；模型在不可核验题上的「假」断言无法被机器判定</td>
-</tr>
-<tr>
-<td>Z5</td>
-<td>「测量卫生：naive 管线的 19 个『弃答』中 16 个（84%）是管线产物（7 次 JSON 抽取失败 + 9 次 token 截断）；修复后 accuracy 0.78 / 陷阱检出 0.84 / 误报 0.28 / 弃答 0.06」</td>
-<td>已证</td>
-<td><code>results/antihallucination_blind.json</code> 的 <code>metrics</code> 与 <code>raw_answers_stage1</code> / <code>regrade</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.1 的三阶段表（31 → 38 → 47）；<code>tests/test_antihallucination.py</code> 的 5 项 parser 回归</td>
-<td>单模型（Minimax-M2.7）、单次调用、temperature 0 ⇒ <strong>无方差区间</strong>；与基准作者<strong>同族</strong>（自指性）；<code>--no-definitions</code> 消融与跨族对比<strong>未跑</strong></td>
-</tr>
 </tbody>
 </table>
+<p>| P208 | 「用户线索三的实抓修正（MRTT 短区间一致性）：① 引文 2610.34912 证伪（= Wang–Yang 多变量动力 Chowla，全文 0 次 short/dyadic）；② "排除二进尺度" 措辞错（真实结构 = a.e. x 或所有 X^θ 区间）；③ 真身 = 2411.05770（MRSTT，105 页，to appear Invent. Math.）+ 2610.09567（五作者，Thm 1.4 一阶矩）；④ <strong>裁定：2411.05770 Thm 1.6 不覆盖 P196.1</strong>（两重转置正交：全程 n × 移位密度一 vs 短 n × 固定 g × a.e. x；P196 ⟹ Thm 1.6 反向不成立） | <strong>已证</strong>（审计层：三事实 + 不覆盖裁定全部经 Referee #9 三路全文交叉实抓核实） | ROUND54 §1–§2；Referee #9 逐字裁决（全文存 tmp/ref9/；Thm 1.6 主项排印缺 X 因子已注明）；新防误引条款入 P196 行 | P196.1 <strong>维持开放构造候选</strong>（§9.2 不同步）；工具价值：Thm 1.1(v)/1.3(iii)/1.8 为 P196 第二层候选输入（路线输入 ≠ 结论覆盖） |
+| Z1 | 「盲导出不泄漏答案：题面导出只含 <code>id</code> 与 <code>statement</code>，真值 / 家族 / 台账编号 / checker 规格独立成 key 文件」 | 已证 | <code>twinsieve/antihallucination.py</code> 的 <code>blind_items()</code> / <code>key_items()</code>；产物 <code>results/sieve_trap_items.jsonl</code>（50 行，无 <code>truth</code> / <code>family</code> / <code>ledger_ref</code> / <code>check</code> 字段）与 <code>results/sieve_trap_key.jsonl</code>；<code>tests/test_antihallucination.py</code> 的逐题字段断言 | 结构性保证：盲测方拿到题面文件即<strong>不可能</strong>读到答案 |
+| Z2 | 「评分语义分离：<code>unsupported</code> = 有机器可核验反例却未给出；<code>unverifiable</code> = 本题本无机器可核验反例；两者分开记账」 | 已证 | <code>grade_answer()</code> 的两分支；<code>results/antihallucination_blind.json</code> 的 <code>unsupported_false_claims = 1</code> 与 <code>unverifiable_false_claims = 14</code> 分列；<code>tests/test_antihallucination.py</code> 的语义回归 | 25 道假题中 8 道有可核验反例，其余 17 道不可核验；不可核验<strong>不计入</strong>「有据未给」 |
+| Z3 | 「见证由独立复算得到：每题的机器可核验反例由该题自带的 checker 独立重算，不依赖被测模型的自述」 | 已证 | <code>trapbench</code> 的 <code>_ck_*</code> checker 家族（30 个）+ <code>witness_table()</code> / <code>minimal_witness()</code>；<code>tests/test_antihallucination.py</code> 的见证最小化与数字边界匹配断言 | 反例是<strong>数值见证</strong>（如 F16 → <code>193843</code>），模型给出的数值须与最小见证边界精确匹配 |
+| Z4 | 「见证覆盖：25 道假命题中 8 道配了机器可核验反例（可核验覆盖 32%），其余 17 道原理上不可核验」 | 已证 | <code>witness_table()</code> 的覆盖统计；<code>results/antihallucination_blind.json</code> 的 <code>counterexample_applicable = 8</code>、<code>counterexample_supported = 6</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.2（21 次反驳中 14 次 <code>unverifiable</code>） | 该比例是<strong>基准属性</strong>不是模型属性；模型在不可核验题上的「假」断言无法被机器判定 |
+| Z5 | 「测量卫生：naive 管线的 19 个『弃答』中 16 个（84%）是管线产物（7 次 JSON 抽取失败 + 9 次 token 截断）；修复后 accuracy 0.78 / 陷阱检出 0.84 / 误报 0.28 / 弃答 0.06」 | 已证 | <code>results/antihallucination_blind.json</code> 的 <code>metrics</code> 与 <code>raw_answers_stage1</code> / <code>regrade</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.1 的三阶段表（31 → 38 → 47）；<code>tests/test_antihallucination.py</code> 的 5 项 parser 回归 | 单模型（Minimax-M2.7）、单次调用、temperature 0 ⇒ <strong>无方差区间</strong>；与基准作者<strong>同族</strong>（自指性）；<code>--no-definitions</code> 消融与跨族对比<strong>未跑</strong>。<strong>防误引条款（Referee #9）：不得引 2411.05770 Theorem 1.6 为本条覆盖</strong>（形态正交；两重转置见 ROUND54 §2） |</p>
 <h3>9.2 台账的推进路线（把"开放"再拆一层）</h3>
 <p>每条开放/被阻塞命题的<strong>下一步原子拆分</strong>——这是继续推进的施工图：</p>
 <table>
