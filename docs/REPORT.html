@@ -13,7 +13,7 @@
   <!-- Google Scholar: full citation metadata for this document -->
   <meta name="citation_title" content="孪生素数猜想：工程化推进报告">
   <meta name="citation_author" content="Chen, Mao">
-  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_publication_date" content="2026-12-25">
   <meta name="citation_abstract" content="孪生素数猜想是公开未解难题；任何声称&quot;已证明/已证伪&quot;的输出都是编造。本项目做的是把它变成**可计算、可复现、可证伪性检验**的对象，具体交付以下产线：">
   <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/REPORT.html">
   <meta name="citation_language" content="zh">
@@ -27,7 +27,7 @@
     "@type": "Person",
     "name": "Mao Chen"
   },
-  "datePublished": "2026-12-24",
+  "datePublished": "2026-12-25",
   "url": "https://maochen1980.github.io/twinsieve/docs/REPORT.html",
   "description": "孪生素数猜想是公开未解难题；任何声称\"已证明/已证伪\"的输出都是编造。本项目做的是把它变成**可计算、可复现、可证伪性检验**的对象，具体交付以下产线：",
   "language": "zh",
@@ -49,7 +49,7 @@
   <header>
     <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
     <h1>孪生素数猜想：工程化推进报告</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Engineering report (unreviewed)</p>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Engineering report (unreviewed)</p>
     <div class="warn">
       <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
     </div>
@@ -193,7 +193,7 @@
 </tbody>
 </table>
 <p>产线 B 的模型拒绝（口径已修正为格点零分布）与产线 C 的障碍表共同给出一个明确判断：<strong>统计证据目前完全站在猜想一边（没有任何可用的证伪信号），而"差一步"的那一步（筛法极限从 4.26645028414864191641 / 4.516 降到 2）无法靠提升分布水平补上。</strong></p>
-<p>本报告 §9 把整个工程拆成 <strong>242 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
+<p>本报告 §9 把整个工程拆成 <strong>243 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
 <blockquote>
 <p><strong>本轮（#14）新增内容</strong>：§2.6 构型层（第一性原理从基本命题重推，不沿既有台账路线）——障碍层级判据（标准可容许性判据的显式展开，非新定理）、mod 7 层（同一判据的算术后果）、密度分解律 <code>li_n = li_n_asympt + K_n</code>、构型计数律；台账新增<strong>组 E（E1–E16）</strong>。本轮同时<strong>推翻了一条旧结论</strong>（"HL 6-元组式高估约 2 倍"作废——口径错了约 4 倍，数据从未异常），详见 §2.6.6 与台账 E9。</p>
 <p><strong>本轮（#18）新增内容</strong>：§2.6.8「密度抵消律」（E17，从 <code>li_n</code> 展开重新求导——<strong>推翻</strong>台账 E11 的旧前提，并把 E11 重构为一个可实测的模型检验）与 §2.6.9「间距 6k 孪生对的内部结构」（E18，<strong>项目内首次实测</strong>该条件空隙因子模型（文献是否已有未查重）：算术依赖可被数据检出）；台账新增 <strong>E17、E18</strong>，并重写 E11 行（old → new）。</p>
@@ -7572,7 +7572,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <li>"开放"= 目前无已知既证又证伪的答案，且本项目没有能力闭合；</li>
 <li>"被阻塞"= 结论依赖一个尚未成立的前提（该前提本身的命题状态见台账）。</li>
 </ol>
-<h3>9.1 台账（242 条）</h3>
+<h3>9.1 台账（243 条）</h3>
 <h4>组 0 — 元命题</h4>
 <table>
 <thead>
@@ -9460,8 +9460,10 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | Z5 | 「测量卫生：naive 管线的 19 个『弃答』中 16 个（84%）是管线产物（7 次 JSON 抽取失败 + 9 次 token 截断）；修复后 accuracy 0.78 / 陷阱检出 0.84 / 误报 0.28 / 弃答 0.06」 | 已证 | <code>results/antihallucination_blind.json</code> 的 <code>metrics</code> 与 <code>raw_answers_stage1</code> / <code>regrade</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.1 的三阶段表（31 → 38 → 47）；<code>tests/test_antihallucination.py</code> 的 5 项 parser 回归 | 单模型（Minimax-M2.7）、单次调用、temperature 0 ⇒ <strong>无方差区间</strong>；与基准作者<strong>同族</strong>（自指性）；<code>--no-definitions</code> 消融与跨族对比<strong>未跑</strong>。<strong>防误引条款（Referee #9）：不得引 2411.05770 Theorem 1.6 为本条覆盖</strong>（形态正交；两重转置见 ROUND54 §2） |</p>
 <p>| P207 | 「singular-series 论文的投稿格式成稿（INTEGERS / Acta Arith 短文规范：MSC 2010 分类、关键词、节 1–10 重编号、标准参考文献）+ 站点 Scholar citation 元数据同步」 | <strong>已证</strong> | docs/papers/singular-series-calculus.md（重排后八定理）；tests/test_site_guard.py（3 项站点守卫，38/38 全绿）；提交 62552ea / e4b85cd | 审计层交付；论文数学内容不变；MathSciNet 全文仍 UNVERIFIED（folklore 风险注在案） |
 | P209 | 「L195* 首个可判情形（Gaussian 自对偶族）：对偶项数 <code>N_D = N(ξ_0/D)</code>（Weyl β=2）× 惩罚 <code>D^α</code> 的均衡判据 <code>Q(D) = N_D·P(D)</code>」 | <strong>已证伪</strong>（原 D→∞ 判据形态：ξ_0 漏 log D 回代自破；渐近方向错位——Weyl 定理 λ→∞ 而判据取 λ→0，大 D 区 N_D≡1 饱和使 (a) 可证为假）；<strong>修正版已证</strong>（Weyl 区受限判据 (a′)：<code>Q = Aξ_0²D^{α−2}(1+O(D|log D|))</code>——L² 区内宽幅局部有益、sup 打平；大 D 饱和区 <code>Q = D^α</code> 严格递增 = 有害；均衡点 <code>D* ≍ ξ_0/√λ_1</code> 开放） | ROUND55（修正后定稿）；Referee #10 逐字裁决（ROUND55 §4：三重错误 + 修法六条；新颖性 11 组检索零命中）；C-43 | <strong>开放子项 P209.1</strong>：均衡点 D* 显式定位（交叉区谱数据）；Bessel 核与乘积 ansatz 照旧开放；<strong>修正教训：大 λ 渐近式不得代入 λ→0</strong> |
-| P210 | 「2610.09567 Theorem 1.8 的孪生适用性审计：斜率独立假设（逐对 Q-无关）排除一切固定移位星座（d=1 维数墙：任意两个非零 Q¹ 向量必成比例）；d≥2 对角路线主项 O(H) vs 一致误差 o(H²) 渐近式 vacuous；<strong>改写后的卡口 = e-e 固定位移自相关 <code>Σ(Λ−Λ♯)(n)(Λ−Λ♯)(n+2)=o(N)</code>，与 HL 孪生渐近等价</strong>——模型转移不构成归约」 | <strong>已证</strong>（审计层：三承重事实全部经 Referee #11 HTML 全文逐字核实） | ROUND56（六处修订后定稿）；Referee #11 逐字裁决（tmp/ref11/ 三篇全文存档；[10]=2204.03754 Cor 1.9 反证整体读法；2610.03707 quasipolynomial U^k 节省已存在） | <strong>防误引条款</strong>：双侧 U^s 配对为假（反例 1_{mZ}），「‖e‖_{U^s}=o(1) ⇒ e-e=o(N)」是假闭合禁止入账；Λ♯ = Cramér 模型（非截断和）；<strong>开放子项 P210.1</strong>（e-Λ♯ 交叉项可闭合性）；难度等级：与孪生猜想等价。<strong>防误引条款（Referee #12）：PSW 2503.02962 为最近先行（双 a.e. ≠ fixed-g），不得引为覆盖；「三路零命中」表述作废 |
-| P211 | 「复合桥构造（Walsh 加权膨胀图 × MRSTT a.e. 区间均匀性 → 固定 g 短区间除子相关）的可窗化性审计——承重点三裁定：Thm 1.8 = 单相位单因子中心化 discorrelation（<code>*</code> 窗内 AP 极大含前缀和）；Walsh 图估计仅全程（[38] 手稿无 URL ⇒ 路线乙 UNVERIFIED 关闭）；主项指数 <code>k+l−1</code> 错、<code>log^{O(s)}</code> 为幻影因子；</strong>发现先行文献 PSW 2503.02962<strong>（双 a.e.，差 fixed-g 一格） | <strong>已证</strong>（审计层）+ <strong>L* k=l=2 = 可证路线已给出</strong>（Thm 1.8(α=0) 前缀界 → Abel+Shiu → d₂♯ 双格点主项 <code>C(g,2,2)(log X)²H</code>；不需 Gowers/Walsh 窗化；</strong>唯一检查点 L_mm<strong>）；</strong>一般 k,l = 被阻塞** | ROUND57（六处修法 + 裁定路线 §1b + Referee #12 逐字裁决）；存档 tmp/ref12/ | <strong>具名缺口</strong>：固定 g、a.e. x 窗内双因子替换引理（= MRSTT Lem 8.4 窗化 |K|-比例版未证，或 d_k k≥3 Thm 1.8 型幂节省——Rem 1.9 明言不做）；<strong>P196.1 维持开放</strong>（最近先行 = PSW 双 a.e.，差 fixed-g 一格）；开放子项 P211.1（L_mm 核对） |### 9.2 台账的推进路线（把"开放"再拆一层）</p>
+| P210 | 「2610.09567 Theorem 1.8 的孪生适用性审计：斜率独立假设（逐对 Q-无关）排除一切固定移位星座（d=1 维数墙：任意两个非零 Q¹ 向量必成比例）；d≥2 对角路线主项 O(H) vs 一致误差 o(H²) 渐近式 vacuous；<strong>改写后的卡口 = e-e 固定位移自相关 <code>Σ(Λ−Λ♯)(n)(Λ−Λ♯)(n+2)=o(N)</code>，与 HL 孪生渐近等价</strong>——模型转移不构成归约」 | <strong>已证</strong>（审计层：三承重事实全部经 Referee #11 HTML 全文逐字核实） | ROUND56（六处修订后定稿）；Referee #11 逐字裁决（tmp/ref11/ 三篇全文存档；[10]=2204.03754 Cor 1.9 反证整体读法；2610.03707 quasipolynomial U^k 节省已存在） | <strong>防误引条款</strong>：双侧 U^s 配对为假（反例 1_{mZ}），「‖e‖<em>{U^s}=o(1) ⇒ e-e=o(N)」是假闭合禁止入账；Λ♯ = Cramér 模型（非截断和）；<strong>开放子项 P210.1</strong>（e-Λ♯ 交叉项可闭合性）；难度等级：与孪生猜想等价。<strong>防误引条款（Referee #12）：PSW 2503.02962 为最近先行（双 a.e. ≠ fixed-g），不得引为覆盖；「三路零命中」表述作废 |
+| P211 | 「复合桥构造（Walsh 加权膨胀图 × MRSTT a.e. 区间均匀性 → 固定 g 短区间除子相关）的可窗化性审计——承重点三裁定：Thm 1.8 = 单相位单因子中心化 discorrelation（<code>*</code> 窗内 AP 极大含前缀和）；Walsh 图估计仅全程（[38] 手稿无 URL ⇒ 路线乙 UNVERIFIED 关闭）；主项指数 <code>k+l−1</code> 错、<code>log^{O(s)}</code> 为幻影因子；</strong>发现先行文献 PSW 2503.02962<strong>（双 a.e.，差 fixed-g 一格） | <strong>已证</strong>（审计层）+ <strong>L* k=l=2 = 可证路线已给出</strong>（Thm 1.8(α=0) 前缀界 → Abel+Shiu → d₂♯ 双格点主项 <code>C(g,2,2)(log X)²H</code>；不需 Gowers/Walsh 窗化；</strong>唯一检查点 L_mm<strong>）；</strong>一般 k,l = 被阻塞** | ROUND57（六处修法 + 裁定路线 §1b + Referee #12 逐字裁决）；存档 tmp/ref12/ | <strong>具名缺口</strong>：固定 g、a.e. x 窗内双因子替换引理（= MRSTT Lem 8.4 窗化 |K|-比例版未证，或 d_k k≥3 Thm 1.8 型幂节省——Rem 1.9 明言不做）；<strong>P196.1 维持开放</strong>（最近先行 = PSW 双 a.e.，差 fixed-g 一格）；开放子项 P211.1（L_mm 核对） |
+| P212 | 「L_mm 核对——d₂♯ 两点窗内恒等式 fixed-g 读法（P196.1 最短路径唯一检查点）」：(1.3) 逐字代入 k=2 ⇒ <code>P_m = 2·1_{m≤R} + u·1_{R&lt;m≤R²}</code>（u = 1/η − 2；草算 P_m=1 勘误）；五步 Euler 推导（gcd 分解 → μ 对偶 → 分区闭式 → μ-求和）给左端 = <code>σ_{−1}(g)/ζ(2)·t²·(1+o(1))</code>；C(g,2,2) 逐点 Euler 证明（p∤g：c_p = 1−1/p²；p^γ‖g, γ≥1：c_p = (1+x)(1−x^{γ+1})，经三阶有限差分恒等式；Referee #14 逐项 + 数值核对）= <code>σ_{−1}(g)/ζ(2)</code> ⇒ <strong>恒等式成立</strong>；第二承重点 O(M₀²)：固定 η=1/20 的 X^{1/5} 淹没主项 ✗，按 (1.2) 源句取 <strong>η=ε/20</strong> ⇒ M₀² = X^{ε/5} ≪ H ✓  | <strong>已证</strong>（L_mm；Referee #14 独立复核通过，4 处修订全采纳） | ROUND58 §4（Referee #13 系三连失败记录 + Prover 亲证 + Referee #14 逐字裁决）；证明包 tmp/ref14/lmm_proof.md | <strong>路线步 2 被反证</strong>：Abel 交叉项 D·Var = H²X^{−ε/1000}log X 在一切 H ≥ X^ε 压不过主项（ratio ≥ X^{(999/1000)ε}/log → ∞；Referee #12 步 2 的 ⇒ 为假）；逐 m Shiu / Cauchy / 定性 U^s 对偶 / Thm 1.1(v) 四路亦均不成；**Prover 的 U²-对偶修复（H ≥ X^{1/3+ε} 部分范围）因假不等式 U^{2,*} ≤ L^{4/3}（方向反了，Referee #14 反例 I={1..4}, w=1</em>{{1,2}}）撤回（C-44）<strong>；P196.1 全范围维持开放；具名缺口双轨：θ=0 定量 U²（小 H）+ U^{2,*}(d₂(·+g)) polylog 上界（大 H，新）；</strong>防误引条款**：CRT 交叉启发式仅核主项（逐对 O(1) 求和 O(X²) ≫ 主项）；部分范围「已证」表述作废 |</p>
+<h3>9.2 台账的推进路线（把"开放"再拆一层）</h3>
 <p>每条开放/被阻塞命题的<strong>下一步原子拆分</strong>——这是继续推进的施工图：</p>
 <table>
 <thead>
@@ -9885,13 +9887,12 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | <strong>P192</strong> 周期公式桥（#46 入账，Λ 被阻塞 / μ 已证伪） | ⏳ <strong>P192.1 未完成</strong> — 把"ΛΛ 渐近需零点对相关（GUE）级输入"的归约精确化（零点四重相关的教科书级展开），并评估 Λ 上界通道（→ #47 P194）能否绕开该输入 | 纯推导 + explicit formula 一手核对 | 无 CPU |
 | <strong>P193</strong> 谱互反桥（#46 入账，被阻塞·降级版） | ⏳ <strong>P193.1 未完成</strong> — 三缺口定理化：α 筛口径平衡三元谱理论 / β GL(3) 参数一致 GL(2)-谱亚凸（Han 预印本 ⇒ 一致化）/ γ Λ 权重边界（= P192.1） | 纯推导 + Huang–Xu/KMS/Han 一手核对 | 无 CPU |
 | <strong>P195</strong> 宽幅×谱互反耦合（#47 入账，开放） | ⏳ <strong>P195.1 未完成</strong> — L195* 双账本均衡分析：先在 <code>j = 1</code> 与 Gaussian 类可算权族上给出 <code>D^{3/2}</code>（L²）/ <code>D²</code>（sup）导数增长 × 对偶项数减少的正/反可判结论 | 纯推导（符号标度 + Kuznetsov 核文献核对） | 无 CPU |
-| <strong>P196</strong> 实位局域化桥（#47 入账，Λ 被阻塞） | ⏳ <strong>P196.1 未完成</strong> — 除子型短区间二点矩的方差输入规格化（以 MRT 2019 移位平均技术为起点，明确"固定 g、几乎所有 x"方向差），并核对 Topacogullari <code>8/9</code> 技术能否移植到短区间设定 | 纯推导 + 一手文献核对 | 无 CPU |
+| <strong>P196</strong> 实位局域化桥（#47 入账，Λ 被阻塞） | ⏳ <strong>P196.1 未完成</strong> — 固定 g、短区间 a.e.-x 的 d₂(n)d₂(n+g) 主项（L* k=l=2）；<strong>L_mm 检查点已闭合（P212 已证）但路线步 2 交叉项仍开，全范围（X^ε ≤ H ≤ X^{1−ε}）无有效证明</strong>：小 H 段缺 θ=0 定量 U²（MRSTT Rem 1.4 刻意定性；Thm 1.3(iii) 仅 o(log X) ⇒ U^s-对偶恒差 log^{0.386/(2^s−1)} 因子）；大 H 段（H ≥ X^{1/3+ε}）缺 <strong>U^{2,*}(d₂(·+g)) 的 polylog 上界</strong>（现材料仅 L^{4/3} 下界方向；启发式 ~H^{1/4}log^{3/2} 与 c_{k,ε}=O(ε) 组合压不过主项，Referee #14 错误 #5/f）；Abel / 逐 m Shiu / Cauchy / Thm 1.1(v) 四路已证不成（ROUND58 §4.2.5）；最近先行 = PSW 2503.02962（双 a.e.-h，Referee #14 已核<strong>不含固定 g</strong>；其余新颖性检索失败、未核验） | 纯推导 + 一手文献核对 | 无 CPU |
 | <strong>X10</strong> 联合奇偶观测 | ⏳ <strong>X10.1 未完成</strong> — 「u 与 u+g 联合奇偶比例 ≈ 0.5047（无系统性偏斜）」从观测级升级为定理（证明无偏斜渐近形式或给出偏斜可检条件） | 纯推导 + <code>results/operators.json</code> 观测对照 | 无 CPU |
 | <strong>X11</strong> Box Packing 覆盖率 | ⏳ <strong>X11.1 未完成</strong> — 覆盖率扫描（z=3 → 0.0976 … z=50 → 0.0）的渐近上界或无上界证明 | 纯推导 + 现有多箱记账（X12） | 无 CPU |
 | <strong>N8</strong> 计算验证外部前沿 | ⏳ <strong>N8.1 未完成</strong> — 外部记录（10¹² 以上公开计数与间隙记录）与本项目底座的逐档对照表更新 | 抓取 OEIS / PrimePages 对照 | 无 CPU（文献工作） |
 | <strong>P209</strong> 均衡点定位（#55 入账：原判据证伪 / 修正版已证） | ⏳ <strong>P209.1 未完成</strong> — 均衡点 <code>D* ≍ ξ_0/√λ_1</code> 的显式定位：交叉区（齿结构 + 首正谱参数 λ₁ 控制）无渐近工具，需交叉区谱数据或逐段分析 | 纯推导 + 谱间距文献核对 | 无 CPU |
 | <strong>P210</strong> 模型转移卡口（#56 入账，审计层已证；卡口与孪生渐近等价） | ⏳ <strong>P210.1 未完成</strong> — e-Λ♯ 交叉项的可闭合性：所需仅 <code>o(1/log^{0.1}N)</code>（2610.03707 quasipolynomial 节省在 H ≥ X^{5/8+ε} 已给，配 <code>‖Λ♯‖_{U^{s,*}}</code> 上界——未证但可信）；闭合后 e-e 核心仍与孪生等价（诚实边界） | 纯推导 + 2610.03707 全文核对 | 无 CPU |
-| <strong>P211</strong> 复合桥审计（#57 入账；L* k=l=2 证明路线已给出） | ⏳ <strong>P211.1 未完成</strong> — <strong>L_mm 核对</strong>：d₂♯ 两点窗内恒等式 fixed-g 读法在 [29 §3.1 / Prop 8.1 逐字确认（注意 Cor 8.2 是 W-trick 模型非 d_k♯）；核对通过则 L* k=l=2 升级为已证 | 逐字文献核对（MRSTT 全文本地存档 tmp/ref9/） | 无 CPU |
 | <strong>下一轮起点</strong> | <strong>按 OpenAI 式「结构同构 / 元结构」路线推进定理级进展</strong>：先合成能<strong>生成新命题</strong>的统一结构，再从中推出旧结构推不出的定理；<strong>不引入 Lean / 形式化验证</strong>，用<strong>计算或推导做逻辑推演与验证</strong> | 见 §12.1.1 | 不占 CPU（推导 + 有限计算 + 证书） |</p>
 <h3>9.3 台账维护规则</h3>
 <ol>
@@ -10895,7 +10896,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </blockquote>
 <h2>12. 未来方向与接手指南</h2>
 <h3>12.1 开放命题的优先级（三批）</h3>
-<p>§9.2 是<strong>权威的开放项清单</strong>（共 77 个 <code>⏳ 未完成</code> 子项，逐条带「需要什么 / 用哪个入口 / 范围限制」）。本章只做<strong>排序与取舍</strong>，不替代它。</p>
+<p>§9.2 是<strong>权威的开放项清单</strong>（共 76 个 <code>⏳ 未完成</code> 子项，逐条带「需要什么 / 用哪个入口 / 范围限制」）。本章只做<strong>排序与取舍</strong>，不替代它。</p>
 <p><strong>排序用的尺子与走法（先分清两件事）</strong>：</p>
 <table>
 <thead>
@@ -11436,7 +11437,8 @@ python -m pytest tests/ -q
 <blockquote>
 <p><strong>本项目的引用纪律目标</strong>：任何外部读者顺着 §13.1 的指针，能在<strong>一次检索</strong>内找到该条结论的一手来源，并能立刻分清「哪些是已发表的定理、哪些是预印本、哪些是声称、哪些是本项目的产出」。</p>
 </blockquote>
-<p>| C-43 | #55 轮 P209 原始 D→∞ 均衡判据（绝对 ε 下 ξ_0 固定 + Weyl 余项方向） | <strong>已证伪 + 修正</strong>：Referee #10 三重错误——① ξ_0 漏 log D（回代自破：<code>Ŵ_D(ξ_0/D)=D·ε^π ≫ ε</code>）；② 渐近方向错位（定理 λ→∞、判据 λ→0——大 D 区 N_D≡1 饱和使 (a) 可证为假、(b)「不能封口」在有效域内反转为「足以封口」（O(λ log λ)=o(λ²)）、「宽幅有益」在真实大 D 区反向为有害）；③ 阶梯缺终末单调段。修正版（Weyl 区受限判据 + 大 D 饱和区独立陈述）已证；「更锐 Weyl 余项」负向需求为伪、已删除 | ROUND55 §1–§2（修正后定稿）；Referee #10 裁决（ROUND55 §4 逐字） |</p>
+<p>| C-43 | #55 轮 P209 原始 D→∞ 均衡判据（绝对 ε 下 ξ_0 固定 + Weyl 余项方向） | <strong>已证伪 + 修正</strong>：Referee #10 三重错误——① ξ_0 漏 log D（回代自破：<code>Ŵ_D(ξ_0/D)=D·ε^π ≫ ε</code>）；② 渐近方向错位（定理 λ→∞、判据 λ→0——大 D 区 N_D≡1 饱和使 (a) 可证为假、(b)「不能封口」在有效域内反转为「足以封口」（O(λ log λ)=o(λ²)）、「宽幅有益」在真实大 D 区反向为有害）；③ 阶梯缺终末单调段。修正版（Weyl 区受限判据 + 大 D 饱和区独立陈述）已证；「更锐 Weyl 余项」负向需求为伪、已删除 | ROUND55 §1–§2（修正后定稿）；Referee #10 裁决（ROUND55 §4 逐字） |
+| C-44 | #58 轮 Prover 亲证的修复方案（H ≥ X^{1/3+ε} 部分范围经 U²-对偶闭合、「L* k=l=2 部分范围已证」主张） | <strong>已证伪 + 撤回</strong>：Referee #14 指出核心不等式方向反了——AM-GM 给 U² ≤ L⁴，其对偶为 <em><em>U^{2,<em>} ≥ L^{4/3}</em></em> 而非 ≤（显式反例 I={1,2,3,4}, w=1_{{1,2}}：U^{2,</em>} ≥ E[w²]/U²(w) = 0.903 &gt; 0.595 = ‖w‖<em>{4/3}；稀疏族失败因子 ~k^{1/2} → ∞ 不可常数挽救；常函数自检失效）；即使改用正确对偶，w 的 U^{2,*} 真值未知（启发式 H^{1/4}log^{3/2}）与 c</em>{k,ε}=O(ε) 组合仍压不过主项；连带：窗内矩传递改引 Shiu（部分求和被全程 Selberg–Delange 误差 O(X log^{β−1}) 击穿）；<strong>L_mm 本体（P212）不受影响，照常已证</strong> | ROUND58 §4.2/§4.4；Referee #14 裁决（错误 #5/#6） |</p>
   </main>
   <footer>
     <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/REPORT.md">docs/REPORT.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
