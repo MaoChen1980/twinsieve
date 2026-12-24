@@ -193,7 +193,7 @@
 </tbody>
 </table>
 <p>产线 B 的模型拒绝（口径已修正为格点零分布）与产线 C 的障碍表共同给出一个明确判断：<strong>统计证据目前完全站在猜想一边（没有任何可用的证伪信号），而"差一步"的那一步（筛法极限从 4.26645028414864191641 / 4.516 降到 2）无法靠提升分布水平补上。</strong></p>
-<p>本报告 §9 把整个工程拆成 <strong>236 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
+<p>本报告 §9 把整个工程拆成 <strong>238 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
 <blockquote>
 <p><strong>本轮（#14）新增内容</strong>：§2.6 构型层（第一性原理从基本命题重推，不沿既有台账路线）——障碍层级判据（标准可容许性判据的显式展开，非新定理）、mod 7 层（同一判据的算术后果）、密度分解律 <code>li_n = li_n_asympt + K_n</code>、构型计数律；台账新增<strong>组 E（E1–E16）</strong>。本轮同时<strong>推翻了一条旧结论</strong>（"HL 6-元组式高估约 2 倍"作废——口径错了约 4 倍，数据从未异常），详见 §2.6.6 与台账 E9。</p>
 <p><strong>本轮（#18）新增内容</strong>：§2.6.8「密度抵消律」（E17，从 <code>li_n</code> 展开重新求导——<strong>推翻</strong>台账 E11 的旧前提，并把 E11 重构为一个可实测的模型检验）与 §2.6.9「间距 6k 孪生对的内部结构」（E18，<strong>项目内首次实测</strong>该条件空隙因子模型（文献是否已有未查重）：算术依赖可被数据检出）；台账新增 <strong>E17、E18</strong>，并重写 E11 行（old → new）。</p>
@@ -6735,7 +6735,7 @@ T = ∏_{s₀ &lt; q ≤ Q} (q − ν_q(H)) / (q − k)
 </tr>
 <tr>
 <td>~~全量单元测试在最后一轮改动后重跑~~</td>
-<td>✅ <code>python -m pytest tests/ -q</code> → <strong>773 passed in SECS s</strong>（2026-12-24 #44c 后全量实测：收集 773 条 = 数学测试 738 项<strong>全过</strong> + 文档一致性测试 35 项<strong>全过</strong>，零失败；本轮把文档口径一次性对齐到 #44c（README 计数与产线键、operaudit / antihallucination 资产登记、§7 守卫数 35-vs-33、§9.1 台账条数 226）；上一次 #44b 轮实测为 737 passed / 6 failed in 1077.22s（6 红全部为并行会话在途文档漂移项，零数学测试失败）；#44b 产线 O 轮新增 <code>twinsieve/arithderivative.py</code> + <code>twinsieve/transfer.py</code> + <code>run_operaudit.py</code> + <code>tests/test_operaudit.py</code>（64 项）；项数链修正见 §10.3 的 C-37：679 + 64 = 743；本轮为 743 + 28（反幻觉数学测试）+ 2（新增文档守卫）= 773（<code>pytest --collect-only -q</code> 实测 773 条）；历史耗时参考：#44 轮后 1170.59s；耗时随机器负载与用例规模浮动（本项目历史全量实测落在 <strong>76–1171s</strong> 区间；耗时字面量为该次回填实测，字面量回填本身是纯文档改动、不改变测试项数））（历史项数链 <strong>139</strong>（#18 后）/ <strong>166</strong>（#20 后）/ <strong>185</strong>（#21 后）/ <strong>212</strong>（#23 后）/ <strong>242</strong>（#24 后）/ <strong>267</strong>（#25 后）/ <strong>278</strong>（#25 后，含 11 项文档一致性测试）/ <strong>301</strong>（#26 后，含 14 项文档一致性测试）/ <strong>339</strong>（#27 后，含 15 项文档一致性测试）/ <strong>366</strong>（#28 后，含 17 项文档一致性测试）/ <strong>383</strong>（#29 后，含 18 项文档一致性测试）/ <strong>384</strong>（#30 后，含 19 项文档一致性测试）/ <strong>385</strong>（#33 后，含 20 项文档一致性测试）/ <strong>386</strong>（#33b 后，含 21 项文档一致性测试）/ <strong>404</strong>（#34 后，含 21 项文档一致性测试）/ <strong>425</strong>（#36 后，含 21 项文档一致性测试）/ <strong>449</strong>（#37 后，含 21 项文档一致性测试）/ <strong>473</strong>（#38 后，含 21 项文档一致性测试）/ <strong>515</strong>（#39 后，含 21 项文档一致性测试）/ <strong>602</strong>（#40 后，含 21 项文档一致性测试）/ <strong>612</strong>（#40b 后，含 21 项文档一致性测试）/ <strong>615</strong>（#41 后，含 24 项文档一致性测试）/ <strong>632</strong>（#42 后，含 27 项文档一致性测试）/ <strong>743</strong>（#44b 后，含 33 项文档一致性测试；#46/#47 合并轮实测修正，见 C-37）/ <strong>773</strong>（#44c 后，含 35 项文档一致性测试）见 §0.2 对应行的「本轮产物」列）；<strong>口径</strong>：773 = <strong>数学测试 738 项</strong>（<code>pytest --collect-only -q</code> 实测 773 条，其中 35 条来自 <code>tests/test_report_consistency.py</code>）+ <strong>文档一致性测试 35 项</strong>（同一文件）；<strong>文档测试只核对「文档 ↔ 磁盘」一致性，不构成数学证据</strong></td>
+<td>✅ <code>python -m pytest tests/ -q</code> → <strong>777 passed in 801.58s</strong>（2026-12-24 #56 账本建完整轮全量实测：收集 777 条 = 数学测试 741 项【含 3 项站点守卫】+ 文档一致性测试 36 项【含新富度守卫】；回填前实测 775 passed + 2 红即本两计数测试，回填后全绿；上一次 #44c 实测 773 passed in 13:21 量级，耗时随机器负载浮动）；<strong>口径</strong>：777 = <strong>数学测试 741 项</strong>（<code>pytest --collect-only -q</code> 实测 777 条，其中 36 条来自 <code>tests/test_report_consistency.py</code>、3 条站点守卫计入数学项）+ <strong>文档一致性测试 36 项</strong>（同一文件）；<strong>文档测试只核对「文档 ↔ 磁盘」一致性，不构成数学证据</strong></td>
 </tr>
 <tr>
 <td>W 线：稠密区（第四层带 <code>M ≥ p₁³</code>）的闭式刻画</td>
@@ -7040,9 +7040,9 @@ T = ∏_{s₀ &lt; q ≤ Q} (q − ν_q(H)) / (q − k)
 <p><strong>完整复现指南见 <a href="REPRODUCE.md"><code>docs/REPRODUCE.md</code></a></strong>（环境版本、逐条命令、每个断言的<strong>期望值独立来源</strong>、<code>results/*.json</code> 的 SHA-256 清单、DOI 与公开状态说明）。本节是它的摘要，<strong>两者同源</strong>——冲突以 <code>docs/REPRODUCE.md</code> 与本节共同满足一致性测试为准。</p>
 <pre><code class="language-bash">cd /e/claude/twinsieve
 
-# 单元测试（773 项 = **数学测试 738 项 + 文档一致性测试 35 项**；
+# 单元测试（777 项 = **数学测试 741 项 + 文档一致性测试 36 项**（数学项含 3 项站点守卫）；
 #           文档一致性测试 = tests/test_report_consistency.py，只检查文档与磁盘是否一致；
-#           其余 738 项全部针对独立来源的期望值：
+#           其余 741 项全部针对独立来源的期望值：
 #           试除法 / 论文值 / 几何分布解析矩 / 构型计数律 / 手算闭式判据 /
 #           密度抵消律解析式 / 标准可容许性定义 / 遗留层 F1-F2 / 视界 H1 / 试除法 /
 #           认证计数恒等式 H1 / HL 局部主项 2C2*z/log^2z / 可容许类闭式 vs gcd 暴力 /
@@ -7181,7 +7181,7 @@ python -m pytest tests/test_antihallucination.py -q   # 反幻觉评测门控协
 # 外部模型盲测（需 API key；单模型、单次、temperature 0）：
 # python run_antihallucination.py blind --max-tokens 4000 --out results/antihallucination_blind.json
 
-# 文档 ↔ 磁盘一致性（35 项；覆盖 §0/§6/§7/README 的项数与台账条数、§9.1 标题与实际行数、
+# 文档 ↔ 磁盘一致性（36 项；覆盖 §0/§6/§7/README 的项数与台账条数、§9.1 标题与实际行数、
 #           §7/§8 资产在磁盘存在、库模块与 CLI 登记完整性、§4.2 每行必带一手出处、
 #           文献状态区分、范围声明与定位纪律、J 组与 K 组与 M 组与 M2 组与 M2b 组台账行在位、
 #           公开复现资产清单 docs/REPRODUCE.md 存在且逐个登记 results/*.json 与 SHA-256、
@@ -7196,7 +7196,7 @@ python -m pytest tests/test_antihallucination.py -q   # 反幻觉评测门控协
 #           组 M2c 的 M2c.1-M2c.7 七行在位且状态合法、§2.24 章节与 M2c.1-M2c.7 编号在位）
 python -m pytest tests/test_report_consistency.py -q
 </code></pre>
-<p><strong>文档一致性测试的覆盖面</strong>（<code>tests/test_report_consistency.py</code>，<strong>35 项</strong>；</p>
+<p><strong>文档一致性测试的覆盖面</strong>（<code>tests/test_report_consistency.py</code>，<strong>36 项</strong>；</p>
 <table>
 <thead>
 <tr>
@@ -7555,7 +7555,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <code>functionfield.json</code>（<strong>K 线</strong>：2C₂ 尾部截断三档（差值 / 尾部主项 / 比值 / 外推值）、函数域不可约计数闭式 vs 枚举（12 行）、Euler 常数 <code>c_q(h)</code>（9 行）、孪生计数与模型比（15 行）、z-rough Ω 奇偶泄漏（12 行）、132 例可容许性对拍）、<code>sievestate.json</code>（<strong>M0</strong>：七层坐标状态矩阵 + 密度收敛 + 视界 + cross_layer）、<code>dispersion.json</code>（<strong>M1</strong>：余数普查 + 四零族对照 + 硬核零均值标定版 + 分位/尾部剖面 + 逐 decade）、<code>obstruction.json</code>（<strong>M2</strong>：k = 2..6 裕度频谱 + 固定跨度 sweep + 7 图案定位 + 双实现交叉校验）、<code>bottleneck.json</code>（<strong>M2</strong>：裕度坐标 ρ_q 与 floor 下界表 + k = 2..13 的最小直径 + 跨度 sweep + 与 A008407 的逐档交叉校验）、<code>floorattain.json</code>（<strong>M2b</strong>：贴下界簇的直径表 + 直径间隙 + 同直径密度极值 + 复合判据核对）、<code>resolvability.json</code>（<strong>R 线</strong>：零定理检查（模数数 / 幸存者数 / 全零标志 / 违例数）+ 六点 (x, z, gap) 网格的灰区扫描（active / trivial / separating / flat / 随机零模型 / 支路补偿）+ Ω 与 pair 两种标签剖面 + 跨线坐标表 + parity-breaking 验收判定）、<code>cofactor.json</code>（<strong>S 线</strong>：逐模数 A / B / C 三支的余因子尺度计数与 even 差 Δ_A、Δ_B、Δ_C（列式存储，16 字段）+ flat 抵消成立计数（170/170）+ C1 / C2 单边证书的排除结果（1301/2203 = 59%）+ 剩余 flat 率 0.18847 与随机零模型基线 0.07717 + flat 率随 |Δ_A| 的三档单调剖面 + 递降律坐标）、<code>sparsetail.json</code>（<strong>U 线</strong>：闭式 8 点网格（尾素数数 / 四分类计数 / 观测与预测的双支非空密度 / flat 带约束上界 / 反例样本）+ 暴力 4 点交叉核对 + 2 组手算锚点 + U1–U5 逐条 claim）。<code>subsparse.json</code>（<strong>V 线</strong>：17 组网格的闭式 vs 暴力逐项对照 + 4 组手算锚点 + V1 字面锚点 + 带内四分计数 + 覆盖率扫描 + V1–V6 逐条 claim）、<code>thirdband.json</code>（<strong>W 线</strong>：第三层带网格闭式 vs 暴力逐项对照 + 三组手算锚点 + W1 字面锚点 + W1–W10 逐条 claim）、<code>results/operators.json</code>（<strong>X 线</strong>：X1–X9 逐条 claim、X6 一般不相交双线性箱定理的违例计数 <code>x6_violations = 0</code>、X8 边界见证（含 <code>x8_tier</code> 蕴含扫描与 <code>x8_tier_sharpness</code> 锐性测量）、X10 联合观测比例 <code>≈ 0.5047</code>、X11 Box Packing 覆盖率扫描）、<code>results/interfaces.json</code>（<strong>Y 线</strong>：Y1 的 7 网格 <code>Ω = 3</code> 覆盖率与积分上界、Y2 的 7 个 <code>k</code> 点形状对照表、Y3 的 50 题 Sieve-Trap Benchmark 题库与 family 分布）。<code>results/multibox.json</code>（<strong>X 线多箱侧</strong>：5 点网格的 <code>coverage</code>（精确并集覆盖 / 三阶容斥恒等式 <code>identity_residual = 0</code> / <code>coverage_fraction</code> / <code>overlap_fraction_of_pair_count</code>）+ <code>greedy_family</code>（贪心多箱族）+ <code>restricted_optimum</code>（受限池穷举最优，<code>gap_to_restricted_optimum = 0</code>）+ <code>claims</code> / <code>scope</code>）。<code>results/leverage.json</code>（<strong>X 线装置侧</strong>：6 点主网格（x = 10⁶、z = 7 / 11 / 31 / 61 / 101 / 211、gap = 2）的逐层认证份额 / 盲区剖面（素数 / 素数平方 / <code>p₁²</code>-粗复合数三类）+ 代价算量估算 + 8 点成本阶梯（固定 <code>z</code> 递减、对角线递增）+ <code>claims</code>（X14.1–X14.6）/ <code>scope</code>）。<code>results/operaudit.json</code>（<strong>O 线</strong>：整数算术导数闭式与 Leibniz 等价 / 奇偶等价分歧计数 / 偶数例外分类 + <code>F_p[T]</code> 的 Hasse–Schmidt 核与消除阶穷举（<code>p = 2/3/5</code>）+ Leibniz 规则负控 + mod 30 / 210 的可容许类普查与转移矩阵谱（<code>γ₂</code> / <code>χ²</code> / 重标号不变见证）+ 类条件化弥散判决 + 通用孪生间隙奇异级数交叉校验 + 9 条顶层 <code>claims</code> + <code>scope</code>）。<code>results/antihallucination.json</code>（<strong>Y3b 线</strong>：本仓库自检结果，50 / 50 通过）、<code>results/antihallucination_blind.json</code>（<strong>Y3b 线</strong>：单模型盲测产物——<code>meta</code>（模型 / provider / temperature 0 / 题数 / 阶段 1 token 上限）、<code>metrics</code>（verdict accuracy 0.78 / 陷阱检出 0.84 / 误报 0.28 / 弃答 0.06 / <code>unsupported_false_claims</code> 1 / <code>unverifiable_false_claims</code> 14）、<code>raw_answers</code> 与 <code>raw_answers_stage1</code>（逐题原始回答）与 <code>regrade</code>（截断感知重查））。本目录当前共 <strong>40 个 JSON</strong>。</p>
 <hr />
 <h2>9. 命题台账（把猜想拆成原子小命题，逐条判定）</h2>
-<p>本节把整个工程拆成 236 条原子命题（组 0 / A / B / C / D / <strong>E</strong> / <strong>G</strong> / <strong>H</strong> / <strong>I</strong> / <strong>J</strong> / <strong>K</strong> / <strong>M</strong> / <strong>M2</strong> / <strong>M2b</strong> / <strong>N</strong> / <strong>P</strong> / <strong>R</strong> / <strong>S</strong> / <strong>U</strong> / <strong>V</strong> / <strong>W</strong> / <strong>X</strong> / <strong>Y</strong> / <strong>M2c</strong> / <strong>T</strong> / <strong>O</strong> / <strong>Z</strong>）</p>
+<p>本节把整个工程拆成 238 条原子命题（组 0 / A / B / C / D / <strong>E</strong> / <strong>G</strong> / <strong>H</strong> / <strong>I</strong> / <strong>J</strong> / <strong>K</strong> / <strong>M</strong> / <strong>M2</strong> / <strong>M2b</strong> / <strong>N</strong> / <strong>P</strong> / <strong>R</strong> / <strong>S</strong> / <strong>U</strong> / <strong>V</strong> / <strong>W</strong> / <strong>X</strong> / <strong>Y</strong> / <strong>M2c</strong> / <strong>T</strong> / <strong>O</strong> / <strong>Z</strong>）</p>
 <blockquote>
 <p><strong>组 P（P188–P193，纯理论跨界演绎，#45–#46 轮）已入台账</strong>（本表组 P 六行；#45 执行期间因并行写入冲突经用户裁决另立轮报，正文仍在轮报）：完整四步循环推演、<strong>Referee Subagent 逐字裁决书</strong>与文献盲核表见 <strong>docs/ROUND45-bridge-audits.md</strong>——状态：P188 已证伪 / P189、P190 被阻塞；合并时按其附录 A 回填 §9.1 组 P（计数 +3）与 §9.2 / §10.3 / §4.2 行 40–46。</p>
 </blockquote>
@@ -7572,7 +7572,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <li>"开放"= 目前无已知既证又证伪的答案，且本项目没有能力闭合；</li>
 <li>"被阻塞"= 结论依赖一个尚未成立的前提（该前提本身的命题状态见台账）。</li>
 </ol>
-<h3>9.1 台账（236 条）</h3>
+<h3>9.1 台账（238 条）</h3>
 <h4>组 0 — 元命题</h4>
 <table>
 <thead>
@@ -9504,7 +9504,8 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | Z3 | 「见证由独立复算得到：每题的机器可核验反例由该题自带的 checker 独立重算，不依赖被测模型的自述」 | 已证 | <code>trapbench</code> 的 <code>_ck_*</code> checker 家族（30 个）+ <code>witness_table()</code> / <code>minimal_witness()</code>；<code>tests/test_antihallucination.py</code> 的见证最小化与数字边界匹配断言 | 反例是<strong>数值见证</strong>（如 F16 → <code>193843</code>），模型给出的数值须与最小见证边界精确匹配 |
 | Z4 | 「见证覆盖：25 道假命题中 8 道配了机器可核验反例（可核验覆盖 32%），其余 17 道原理上不可核验」 | 已证 | <code>witness_table()</code> 的覆盖统计；<code>results/antihallucination_blind.json</code> 的 <code>counterexample_applicable = 8</code>、<code>counterexample_supported = 6</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.2（21 次反驳中 14 次 <code>unverifiable</code>） | 该比例是<strong>基准属性</strong>不是模型属性；模型在不可核验题上的「假」断言无法被机器判定 |
 | Z5 | 「测量卫生：naive 管线的 19 个『弃答』中 16 个（84%）是管线产物（7 次 JSON 抽取失败 + 9 次 token 截断）；修复后 accuracy 0.78 / 陷阱检出 0.84 / 误报 0.28 / 弃答 0.06」 | 已证 | <code>results/antihallucination_blind.json</code> 的 <code>metrics</code> 与 <code>raw_answers_stage1</code> / <code>regrade</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.1 的三阶段表（31 → 38 → 47）；<code>tests/test_antihallucination.py</code> 的 5 项 parser 回归 | 单模型（Minimax-M2.7）、单次调用、temperature 0 ⇒ <strong>无方差区间</strong>；与基准作者<strong>同族</strong>（自指性）；<code>--no-definitions</code> 消融与跨族对比<strong>未跑</strong>。<strong>防误引条款（Referee #9）：不得引 2411.05770 Theorem 1.6 为本条覆盖</strong>（形态正交；两重转置见 ROUND54 §2） |</p>
-<h3>9.2 台账的推进路线（把"开放"再拆一层）</h3>
+<p>| P207 | 「singular-series 论文的投稿格式成稿（INTEGERS / Acta Arith 短文规范：MSC 2010 分类、关键词、节 1–10 重编号、标准参考文献）+ 站点 Scholar citation 元数据同步」 | <strong>已证</strong> | docs/papers/singular-series-calculus.md（重排后八定理）；tests/test_site_guard.py（3 项站点守卫，38/38 全绿）；提交 62552ea / e4b85cd | 审计层交付；论文数学内容不变；MathSciNet 全文仍 UNVERIFIED（folklore 风险注在案） |
+| P209 | 「L195* 首个可判情形（Gaussian 自对偶族）：对偶项数 <code>N_D = N(ξ_0/D)</code>（Weyl β=2）× 惩罚 <code>D^α</code> 的均衡判据 <code>Q(D) = N_D·P(D)</code>」 | <strong>已证伪</strong>（原 D→∞ 判据形态：ξ_0 漏 log D 回代自破；渐近方向错位——Weyl 定理 λ→∞ 而判据取 λ→0，大 D 区 N_D≡1 饱和使 (a) 可证为假）；<strong>修正版已证</strong>（Weyl 区受限判据 (a′)：<code>Q = Aξ_0²D^{α−2}(1+O(D|log D|))</code>——L² 区内宽幅局部有益、sup 打平；大 D 饱和区 <code>Q = D^α</code> 严格递增 = 有害；均衡点 <code>D* ≍ ξ_0/√λ_1</code> 开放） | ROUND55（修正后定稿）；Referee #10 逐字裁决（ROUND55 §4：三重错误 + 修法六条；新颖性 11 组检索零命中）；C-43 | <strong>开放子项 P209.1</strong>：均衡点 D* 显式定位（交叉区谱数据）；Bessel 核与乘积 ansatz 照旧开放；<strong>修正教训：大 λ 渐近式不得代入 λ→0</strong> |### 9.2 台账的推进路线（把"开放"再拆一层）</p>
 <p>每条开放/被阻塞命题的<strong>下一步原子拆分</strong>——这是继续推进的施工图：</p>
 <table>
 <thead>
@@ -9578,13 +9579,13 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </tr>
 <tr>
 <td></td>
-<td>C6.2 若 β₂ 的下界可被推到 2，"所需分布水平 D &gt; x^2.133" 是否随之放宽</td>
+<td>⏳ <strong>C6.2 未完成</strong> — 若 β₂ 的下界可被推到 2，"所需分布水平 D &gt; x^2.133" 是否随之放宽</td>
 <td>障碍表按新的 β₂ 重算</td>
 <td>依赖 C6.1</td>
 </tr>
 <tr>
 <td></td>
-<td>C6.3 是否存在<strong>绕过等分布水平</strong>的路线（如 Fourier 变换 / 互作用式方法）</td>
+<td>⏳ <strong>C6.3 未完成</strong> — 是否存在<strong>绕过等分布水平</strong>的路线（如 Fourier 变换 / 互作用式方法）</td>
 <td>文献调研 + 可计算的小规模原型</td>
 <td>无</td>
 </tr>
@@ -9602,13 +9603,13 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </tr>
 <tr>
 <td><strong>D1</strong> 更大规模统计面</td>
-<td>D1.1 10⁸ 级 Brun 部分和（纯累加，workers=1、低优先级）</td>
+<td>⏳ <strong>D1.1 未完成</strong> — 10⁸ 级 Brun 部分和（纯累加，workers=1、低优先级）</td>
 <td><code>run_stats.py --collect-max 1e8</code></td>
 <td><strong>需要 CPU 空闲</strong>；用户已两次反馈资源紧张 → 默认不启动，需用户放行</td>
 </tr>
 <tr>
 <td></td>
-<td>D1.2 10⁸ 级 KS（需在 10⁸ 内枚举孪生对并计算局部标准化间隙）</td>
+<td>⏳ <strong>D1.2 未完成</strong> — 10⁸ 级 KS（需在 10⁸ 内枚举孪生对并计算局部标准化间隙）</td>
 <td>同上</td>
 <td>同上</td>
 </tr>
@@ -9698,7 +9699,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </tr>
 <tr>
 <td><strong>E15</strong> <code>li_n_asympt</code> 有效下界</td>
-<td>E15.1 逐档扫描 x₀，找出渐近差开始单调、且实测/预测比值落入 1 ± 0.05 的最小档</td>
+<td>⏳ <strong>E15.1 未完成</strong> — 逐档扫描 x₀，找出渐近差开始单调、且实测/预测比值落入 1 ± 0.05 的最小档</td>
 <td>逐档扫描 + 比值表</td>
 <td>无</td>
 </tr>
@@ -9896,7 +9897,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </tr>
 <tr>
 <td><strong>P0</strong> 总命题</td>
-<td>P0.1 一旦 C6 或 C7 之一闭合 → P0 直接闭合；在此之前 P0 保持"开放"</td>
+<td>⏳ <strong>P0.1 未完成</strong> — 一旦 C6 或 C7 之一闭合 → P0 直接闭合；在此之前 P0 保持"开放"</td>
 <td>—</td>
 <td>依赖 C6 / C7</td>
 </tr>
@@ -9929,6 +9930,10 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | <strong>P193</strong> 谱互反桥（#46 入账，被阻塞·降级版） | ⏳ <strong>P193.1 未完成</strong> — 三缺口定理化：α 筛口径平衡三元谱理论 / β GL(3) 参数一致 GL(2)-谱亚凸（Han 预印本 ⇒ 一致化）/ γ Λ 权重边界（= P192.1） | 纯推导 + Huang–Xu/KMS/Han 一手核对 | 无 CPU |
 | <strong>P195</strong> 宽幅×谱互反耦合（#47 入账，开放） | ⏳ <strong>P195.1 未完成</strong> — L195* 双账本均衡分析：先在 <code>j = 1</code> 与 Gaussian 类可算权族上给出 <code>D^{3/2}</code>（L²）/ <code>D²</code>（sup）导数增长 × 对偶项数减少的正/反可判结论 | 纯推导（符号标度 + Kuznetsov 核文献核对） | 无 CPU |
 | <strong>P196</strong> 实位局域化桥（#47 入账，Λ 被阻塞） | ⏳ <strong>P196.1 未完成</strong> — 除子型短区间二点矩的方差输入规格化（以 MRT 2019 移位平均技术为起点，明确"固定 g、几乎所有 x"方向差），并核对 Topacogullari <code>8/9</code> 技术能否移植到短区间设定 | 纯推导 + 一手文献核对 | 无 CPU |
+| <strong>X10</strong> 联合奇偶观测 | ⏳ <strong>X10.1 未完成</strong> — 「u 与 u+g 联合奇偶比例 ≈ 0.5047（无系统性偏斜）」从观测级升级为定理（证明无偏斜渐近形式或给出偏斜可检条件） | 纯推导 + <code>results/operators.json</code> 观测对照 | 无 CPU |
+| <strong>X11</strong> Box Packing 覆盖率 | ⏳ <strong>X11.1 未完成</strong> — 覆盖率扫描（z=3 → 0.0976 … z=50 → 0.0）的渐近上界或无上界证明 | 纯推导 + 现有多箱记账（X12） | 无 CPU |
+| <strong>N8</strong> 计算验证外部前沿 | ⏳ <strong>N8.1 未完成</strong> — 外部记录（10¹² 以上公开计数与间隙记录）与本项目底座的逐档对照表更新 | 抓取 OEIS / PrimePages 对照 | 无 CPU（文献工作） |
+| <strong>P209</strong> 均衡点定位（#55 入账：原判据证伪 / 修正版已证） | ⏳ <strong>P209.1 未完成</strong> — 均衡点 <code>D* ≍ ξ_0/√λ_1</code> 的显式定位：交叉区（齿结构 + 首正谱参数 λ₁ 控制）无渐近工具，需交叉区谱数据或逐段分析 | 纯推导 + 谱间距文献核对 | 无 CPU |
 | <strong>下一轮起点</strong> | <strong>按 OpenAI 式「结构同构 / 元结构」路线推进定理级进展</strong>：先合成能<strong>生成新命题</strong>的统一结构，再从中推出旧结构推不出的定理；<strong>不引入 Lean / 形式化验证</strong>，用<strong>计算或推导做逻辑推演与验证</strong> | 见 §12.1.1 | 不占 CPU（推导 + 有限计算 + 证书） |</p>
 <h3>9.3 台账维护规则</h3>
 <ol>
@@ -10932,7 +10937,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </blockquote>
 <h2>12. 未来方向与接手指南</h2>
 <h3>12.1 开放命题的优先级（三批）</h3>
-<p>§9.2 是<strong>权威的开放项清单</strong>（共 65 个 <code>⏳ 未完成</code> 子项，逐条带「需要什么 / 用哪个入口 / 范围限制」）。本章只做<strong>排序与取舍</strong>，不替代它。</p>
+<p>§9.2 是<strong>权威的开放项清单</strong>（共 75 个 <code>⏳ 未完成</code> 子项，逐条带「需要什么 / 用哪个入口 / 范围限制」）。本章只做<strong>排序与取舍</strong>，不替代它。</p>
 <p><strong>排序用的尺子与走法（先分清两件事）</strong>：</p>
 <table>
 <thead>
@@ -11473,6 +11478,7 @@ python -m pytest tests/ -q
 <blockquote>
 <p><strong>本项目的引用纪律目标</strong>：任何外部读者顺着 §13.1 的指针，能在<strong>一次检索</strong>内找到该条结论的一手来源，并能立刻分清「哪些是已发表的定理、哪些是预印本、哪些是声称、哪些是本项目的产出」。</p>
 </blockquote>
+<p>| C-43 | #55 轮 P209 原始 D→∞ 均衡判据（绝对 ε 下 ξ_0 固定 + Weyl 余项方向） | <strong>已证伪 + 修正</strong>：Referee #10 三重错误——① ξ_0 漏 log D（回代自破：<code>Ŵ_D(ξ_0/D)=D·ε^π ≫ ε</code>）；② 渐近方向错位（定理 λ→∞、判据 λ→0——大 D 区 N_D≡1 饱和使 (a) 可证为假、(b)「不能封口」在有效域内反转为「足以封口」（O(λ log λ)=o(λ²)）、「宽幅有益」在真实大 D 区反向为有害）；③ 阶梯缺终末单调段。修正版（Weyl 区受限判据 + 大 D 饱和区独立陈述）已证；「更锐 Weyl 余项」负向需求为伪、已删除 | ROUND55 §1–§2（修正后定稿）；Referee #10 裁决（ROUND55 §4 逐字） |</p>
   </main>
   <footer>
     <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/REPORT.md">docs/REPORT.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
