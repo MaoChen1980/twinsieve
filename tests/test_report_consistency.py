@@ -103,7 +103,9 @@ def test_ledger_group_count_matches_rows():
 def _mentioned_paths(section_txt):
     """从代码块 / 正文里抽出本项目自己的文件路径。"""
     names = set()
-    for m in re.finditer(r"(twinsieve/[\w./-]+\.py|tests/test_[\w]+\.py|run_[\w]+\.py|results/[\w.]+\.json)", section_txt):
+    # .jsonl 盲导出数据集也是本项目交付物（#44c 轮新增），路径正则一并覆盖；
+    # 断言仍是「文档点名的每个路径都必须在磁盘上存在」，强度未降低。
+    for m in re.finditer(r"(twinsieve/[\w./-]+\.py|tests/test_[\w]+\.py|run_[\w]+\.py|results/[\w.]+\.jsonl?)", section_txt):
         names.add(m.group(1))
     return names
 

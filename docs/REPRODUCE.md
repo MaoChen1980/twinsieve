@@ -68,6 +68,9 @@ python run_interfaces.py --out results/interfaces.json
 python run_multibox.py --out results/multibox.json
 python run_leverage.py --out results/leverage.json
 python run_widthgain.py --out results/widthgain.json
+python run_operaudit.py --collect-max 10000000 --workers 1 --k-max 1000 --out results/operaudit.json
+python run_antihallucination.py export
+python run_antihallucination.py selfcheck
 ```
 
 单独跑某一产线的测试：
@@ -88,6 +91,8 @@ python -m pytest tests/test_operators.py -q  # X 线（正交算子簇：Type-II
 python -m pytest tests/test_multibox.py -q  # X 线多箱侧（多箱联合覆盖 + 优化器，14 项）
 python -m pytest tests/test_leverage.py -q  # X 线装置侧（可达域 / 盲区 / 代价，19 项）
 python -m pytest tests/test_widthgain.py -q  # M2c 线（异形簇极值：宽度增益 / 紧素数压缩 / CRT 扩张，22 项）
+python -m pytest tests/test_operaudit.py -q  # O 线（跨算子簇排雷：算子簇 ③ / ④ 边界测绘，64 项）
+python -m pytest tests/test_antihallucination.py -q  # Y3b 线（反幻觉评测门控协议，28 项）
 python -m pytest tests/test_interfaces.py -q  # Y 线（三个对外接口）
 python -m pytest tests/test_residue_fix.py -q  # mod-6 双剩余类回归（C-20）
 python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致性
@@ -158,9 +163,12 @@ python -m pytest tests/test_report_consistency.py -q  # 文档 ↔ 磁盘一致�
 | `results/subsparse.json` | `0024dea977ddbcf23e2cd244fae5bb5d3803a8749244aa603c427b6140c90618` |
 | `results/thirdband.json` | `849a0bb53d01a8dba6d71ab05c7513a414dcee93da7e4b841924e1b1e1ee1d49` |
 | `results/widthgain.json` | `eadd6d3bf361298a4b175bf2c645ba1fabd99a163637fe42df505e993b5ac315` |
-| `results/operaudit.json` | `3163acec9ca83a0446c6e0f70c2fe84d413d0594845c10bce0b5c9643a0b4adb`（**并行会话在途产物**，#45 轮守卫暴露后代登记） |
-| `results/antihallucination.json` | `6c90f1cc9275b826d944dbb9ee388b06a416035f03a99d3e923f67f188bf0a24`（**并行会话在途产物**，#47 轮守卫暴露后代登记） |
-| `results/antihallucination_blind.json` | `b49e2284ea8e5f31c9b62d34323a04f02e33495914a16d45a893658776de336f`（**并行会话在途产物**，#48 轮守卫暴露后代登记） |
+| `results/operaudit.json` | `ac806c8e0f33a8624015d9d59af1767ba0f21f6ddc5bb48def5c56666187cb89`（#44b 轮产线 O 排雷产物） |
+| `results/antihallucination.json` | `6c90f1cc9275b826d944dbb9ee388b06a416035f03a99d3e923f67f188bf0a24`（#44c 轮产线 Y3b 自检产物，50 / 50） |
+| `results/antihallucination_blind.json` | `b49e2284ea8e5f31c9b62d34323a04f02e33495914a16d45a893658776de336f`（#44c 轮产线 Y3b 单模型盲测产物；`raw_answers_stage1` 保留 stage-1 原文） || `results/sieve_trap_items.jsonl` | `04725dd64a8f023eae0bd04c95ab1d609c32f49fc2ce786ccd1717c1747cc9a9` |
+| `results/sieve_trap_key.jsonl` | `edb1b7925b32ddf5c371e85b3682de8d0668b0a9e9db8682810e63892c97660e` |
+
+**盲导出数据集说明**：`results/sieve_trap_items.jsonl` 只含题面（`id` 与 `statement`），`results/sieve_trap_key.jsonl` 含真值 / 家族 / 台账编号 / checker 规格；两者由 `python run_antihallucination.py export` 确定性生成（盲测方结构上读不到答案侧）。
 
 > **注意**：带运行耗时的产物（`parity.json`、`functionfield.json` 等）在 `meta.elapsed_s` 字段上不同 ⇒ 哈希会随重跑变化。重跑后请重新计算并更新本表；**数值字段**（模型值、计数、判据结论）不变才算复现成功。
 

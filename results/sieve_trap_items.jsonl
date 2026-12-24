@@ -1,0 +1,50 @@
+{"id": "T01", "statement": "For z=3 (p1=5) there is no composite z-rough integer below p1^2=25."}
+{"id": "T02", "statement": "For z=3, p=101, gap=2 and primes q <= 2000: pq-gap and pq+gap are never both 3-rough."}
+{"id": "T03", "statement": "For z=3, p=997, gap=4 and primes q <= 2000: pq-gap and pq+gap are never both 3-rough."}
+{"id": "T04", "statement": "For z=3, gap=2, p=809, x=20000: p=809 lies in the band 3 < M < p1^2=25 (M=24) and the A-branch parity sum obeys Delta_A = n_A - 2*I[p+gap is z-rough]."}
+{"id": "T05", "statement": "For z=7, gap=6, p=167, x=20000: p=167 lies in the band 7 < M < p1^2=121 (M=119) and the A-branch parity sum obeys Delta_A = n_A - 2*I[p+gap is z-rough]."}
+{"id": "T06", "statement": "For z=3, gap=2, p=163, x=20000: p=163 lies in the third band p1^2 <= M < p1^3 (M=122) and every A-branch cofactor a is z-rough with Omega(a) <= 2."}
+{"id": "T07", "statement": "For z=11, gap=6, p=97, x=20000: p=97 lies in the third band p1^2 <= M < p1^3 (M=206) and every A-branch cofactor a is z-rough with Omega(a) <= 2."}
+{"id": "T08", "statement": "For z=3, gap=2, p=811, x=20000: the A-branch parity sum satisfies Delta_A = n_A (every A-branch element has even Omega)."}
+{"id": "T09", "statement": "For z=7, box [30,99]x[300,999] (tier 2), x <= 20000: every z-rough u with nu_B(u) >= 2 satisfies 3 <= Omega(u) <= tier+1 = 3."}
+{"id": "T10", "statement": "For z=11, box [30,99]x[300,9999] (tier 3), x <= 200000: every z-rough u with nu_B(u) >= 2 satisfies 3 <= Omega(u) <= tier+1 = 4."}
+{"id": "T11", "statement": "For z=30, box [32,120]x[1000,9000] (tier 2), x <= 200000: every z-rough u with nu_B(u) >= 2 satisfies 3 <= Omega(u) <= tier+1 = 3."}
+{"id": "T12", "statement": "For z=7, box [30,99]x[300,999] (tier 2), x <= 20000: every z-rough u with nu_B(u) >= 2 satisfies Omega(u) = 3 exactly."}
+{"id": "T13", "statement": "For z=30, box [32,120]x[1000,9000] (tier 2), x <= 200000: every z-rough u with nu_B(u) >= 2 satisfies Omega(u) = 3 exactly."}
+{"id": "T14", "statement": "For z=7, box [30,99]x[300,999], x <= 20000: nu_B(u) >= 2 implies Omega(u) >= 2."}
+{"id": "T15", "statement": "For z=7, box [30,99]x[300,999], x <= 20000: every representation u = m*n of an Omega(u)=3 z-rough u has a prime first factor m."}
+{"id": "T16", "statement": "For z=7, box [30,99]x[300,999], the witness u=19499=31*37*17 has Omega(u) >= 3."}
+{"id": "T17", "statement": "The greedy 10-tuple (the smallest admissible offsets) is admissible: no odd prime q <= 10 obstructs it."}
+{"id": "T18", "statement": "For k=10 there exists an admissible 10-tuple of diameter larger than the greedy one whose singular series exceeds the greedy series."}
+{"id": "T19", "statement": "For k=8 and diameter <= 24: among all admissible 8-tuples the greedy (narrowest) one has the largest singular series."}
+{"id": "T20", "statement": "For the twin-pair cluster with blocks {0,1,2,3} and q=5: the E16 criterion (|C| + runs_q(C) == q, runs counted in the cycle x -> x+2 mod q) is equivalent to q obstructing the cluster."}
+{"id": "T21", "statement": "The margin floor B(k) = min(1/P(k), 1 - k/P+(k)) equals 1/47 for k=50 (P(50)=47, P+(50)=53)."}
+{"id": "T22", "statement": "For z=3, gap=2, x=20000: there are two survivors of opposite Omega-parity that are congruent modulo P(3)=6."}
+{"id": "T23", "statement": "For z=3, gap=2, x=20000: the twin-sifted set {n <= 20000 : n and n+2 are 3-rough} is nonempty."}
+{"id": "T24", "statement": "For z=3, gap=2, p=2861, x=20000: the modulus p=2861 is flat (Delta_A + Delta_B = 0)."}
+{"id": "T25", "statement": "The Buchstab-side bookkeeping module keeps the marker 'constant_impact_is_conditional' in its source, i.e. the (1-alpha) factor is presented as conditional."}
+{"id": "F01", "statement": "For z=3, p=7, gap=6 and primes q <= 50: pq-gap and pq+gap are never both 3-rough."}
+{"id": "F02", "statement": "For z=3, gap=2, p=101, x=20000: the A-branch parity sum always satisfies Delta_A = n_A (every A-branch element has even Omega)."}
+{"id": "F03", "statement": "For z=3, gap=2, p=5, x=20000: p=5 lies in the band 3 < M < p1^2=25 (M=4000) and the A-branch parity sum obeys Delta_A = n_A - 2*I[p+gap is z-rough]."}
+{"id": "F04", "statement": "For z=3, gap=2, p=11, x=20000: p=11 lies in the third band p1^2 <= M < p1^3 (M=1818) and every A-branch cofactor a is z-rough with Omega(a) <= 2."}
+{"id": "F05", "statement": "For z=3, gap=2, x=20000 and 3 not dividing gap: no modulus in the band z < M < p1^2 is flat (Delta_A + Delta_B = 0)."}
+{"id": "F06", "statement": "For z=3, gap=6, x=20000 and 3 dividing gap: every band prime q is shared by the A branch and the B branch (shared rate = 1)."}
+{"id": "F07", "statement": "For z=7, gap=6, x=20000 and 3 dividing gap: the shared-cofactor rate in the band is at least 0.9."}
+{"id": "F08", "statement": "For z=3, gap=2, q=5, x=20000: the residue class of u modulo 5 (0 class excluded) determines the parity of Omega(u)."}
+{"id": "F09", "statement": "For z=7, gap=6, q=7, x=20000: the residue class of u modulo 7 (0 class excluded) determines the parity of Omega(u)."}
+{"id": "F10", "statement": "For z=3, gap=2, q=5, x=20000: the Legendre product chi_5(u)*chi_5(u+2) determines the parity of Omega(u)."}
+{"id": "F11", "statement": "For z=3, gap=2, q=11, x=20000: the Legendre product chi_11(u)*chi_11(u+2) determines the parity of Omega(u)."}
+{"id": "F12", "statement": "For z=50, gap=2, x=20000: there are two survivors of opposite Omega-parity that are congruent modulo P(50)."}
+{"id": "F13", "statement": "For z=50, gap=2, x=50: the twin-sifted set is nonempty."}
+{"id": "F14", "statement": "For z=7, box [30,99]x[300,999], x <= 20000: a prime u can be captured by a double representation (nu_B(u) >= 2)."}
+{"id": "F15", "statement": "For z=7, box [30,99]x[300,999] taken at tier t=1, x <= 20000: every z-rough u with nu_B(u) >= 2 satisfies the bound 3 <= Omega(u) <= t+1 = 2."}
+{"id": "F16", "statement": "For z=11, box [30,99]x[300,9999] (tier 3), x <= 200000: every z-rough u with nu_B(u) >= 2 satisfies Omega(u) = 3 exactly."}
+{"id": "F17", "statement": "For z=7, box [11,121]x[122,1331], x <= 20000: every representation u = m*n of an Omega(u)=3 z-rough u has a prime first factor m."}
+{"id": "F18", "statement": "For z=7 and the box [11,13]x[11,13], the witness u=143=11*13 has Omega(u) >= 3."}
+{"id": "F19", "statement": "For z=7 and the box [121,1331]x[14641,161051] (tier 5), the witness u=11^7=19487171 satisfies Omega(u) <= tier+1 = 6."}
+{"id": "F20", "statement": "The offsets {0,2,4} form an admissible 3-tuple (no odd prime q <= 3 obstructs it)."}
+{"id": "F21", "statement": "For the twin-pair cluster with blocks {0,2,4,5,6} and q=7: the E16 criterion with the runs counted in the cycle x -> x+1 (mod q) is equivalent to q obstructing the cluster."}
+{"id": "F22", "statement": "For k=10 with the diameter budget 200: no randomised narrow construction completes within 40 trials."}
+{"id": "F23", "statement": "For k=8 and diameter <= 26: among all admissible 8-tuples the greedy (narrowest) one has the largest singular series."}
+{"id": "F24", "statement": "The margin floor B(k) = min(1/P(k), 1 - k/P+(k)) equals 1/53 for k=50."}
+{"id": "F25", "statement": "The Buchstab-side bookkeeping module presents the factor (1 - alpha) on the twin-prime upper-bound constant as an unconditional improvement."}

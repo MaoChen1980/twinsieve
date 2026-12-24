@@ -30,6 +30,8 @@ The construction (CRT class assignment making H occupy exactly q−2 classes at 
 
 The theorems are elementary, entirely deductive, and were verified by an independent referee; novelty searches (arXiv + general web, multiple query families) found no published statement of Theorems 1–3 in general form (the k = 1 special case of Theorem 1 is the classical gap formula). A folklore-risk footnote applies: the searches covered arXiv and general web, not MathSciNet full text.
 
+**Round #49 addition.** The range characterization is completed: the insertion ratios are unbounded in *both* directions — sup = ∞ (Theorem 4: the explicit CRT family a₀ = a₁ + t·W_Y, with Mertens asymptotics e^γ·log Y on the collision gains and a bounded-below loss tail) and inf = 0 (Theorem 3) — together with a term-wise collision-domination structure theorem for optimal insertions (Theorem 5).
+
 This paper makes no claim toward proving or disproving the twin prime conjecture: the singular series is the conjectural main-term coefficient, and the calculus concerns its exact algebraic structure, independent of the conjecture's truth.
 
 ---
@@ -80,12 +82,26 @@ by Mertens' theorem ∏_{q ≤ Y} q/(q−1) = e^γ log Y + O(1). ∎
 
 **Consequences for weight construction.** In sieve-optimization practice (Maynard–Tao tuple growth), Theorem 3 shows that careless superset growth can silently destroy the singular series — the ratio has no positive lower bound over admissible one-point extensions — while Theorem 2 shows dilation never loses. The safe widening direction is dilation; arbitrary supersets require the per-prime accounting of Theorem 1.
 
+## 4b. Two-sided unboundedness and optimal insertion (round #49 addition)
+
+**Theorem 4 (two-sided unboundedness).** For every admissible k-tuple H (k ≥ 1):
+(i) **sup = ∞.** For Y ≥ k+1 let W_Y = ∏_{q ≤ Y} q and set a₀ = a₁ + t·W_Y (t ≥ 1, chosen so a₀ exceeds max H). Then H⁺ = H ∪ {a₀} is admissible (collisions at every q ≤ Y keep ν_q(H⁺) = ν_q(H) ≤ q−1; for q > Y, ν ≤ k+1 < q) and
+
+𝔖(H⁺)/𝔖(H) ≥ (∏_{q ≤ Y} q/(q−1)) · ∏_{q > Y} (1 − k/((q−1)(q−k))) = (e^γ·log Y + O(1))·(1 − o(1)) → ∞,
+
+by Mertens' theorem and the convergence of the loss tail. In particular the insertion ratios are unbounded above for every fixed admissible H.
+(ii) **inf = 0.** Theorem 3's counterexample family (Referee #3's construction) attains ratios tending to 0.
+
+*Proof of (i).* At each prime q ≤ Y: a₀ ≡ a₁ (mod q) since q | t·W_Y — collision, local factor q/(q−1). At q > Y (with Y ≥ k+1): admissibility of H⁺ needs ν ≤ q−1, and ν_q(H⁺) ≤ ν_q(H) + 1 ≤ k+1 < q; the local loss factor is 1 − ν_q/((q−1)(q−ν_q)) ≥ 1 − k/((q−1)(q−k)) > 0, and the tail product over q > Y converges to a positive constant c_k ≥ exp(−Σ_{q > Y} k/((q−1)(q−k))) = exp(−O(k/(Y log Y))) → 1. Assembling with Mertens' product gives ratio ≥ c_k·e^γ·log Y·(1+o(1)) → ∞. ∎
+
+**Theorem 5 (collision domination; optimal insertion).** For a fixed H, the local factor at prime q is strictly larger when the insertion *collides* (q/(q−1)) than when it *opens a fresh class* (1 − ν/((q−1)(q−ν))), for every ν ≥ 1 — the comparison q(q−ν−1) vs (q−1)(q−ν) reduces to 0 < ν. Hence among insertions, enlarging the collision set C(a₀) improves the ratio factor-by-factor at every prime; the CRT family of Theorem 4(i) (collisions at the smallest primes) is optimal in this term-wise sense, with ratio ≥ e^γ·log M + O(1) when collisions cover all primes up to M. ∎
+
 ## 5. The calculus at a glance
 
 | Operation | Ratio formula | Sign |
 |---|---|---|
-| dilation ×m | ∏_{q | m} (1−1/q)/(1−ν_q/q) | ≥ 1 always (equality iff q | g(H)) |
-| add element +a₀ | ∏_{C} q/(q−1) × ∏_{N} (1 − ν/((q−1)(q−ν))) | competition; **can be arbitrarily small** (Thm 3) |
+| dilation ×m | ∏_{q \| m} (1−1/q)/(1−ν_q/q) | ≥ 1 always (equality iff q \| g(H)) |
+| add element +a₀ | ∏_{C} q/(q−1) × ∏_{N} (1 − ν/((q−1)(q−ν))) | competition; **can be arbitrarily small** (Thm 3) **and arbitrarily large** (Thm 4) |
 | translate +t | 1 | invariant |
 
 ## 6. Provenance and verification protocol
