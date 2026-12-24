@@ -32,7 +32,7 @@
 |---|---|
 | 台账命题 | **226 条**：已证 176 / 已证伪 20 / 开放 20 / 被阻塞 9 / 已复核 1 |
 | 产线 | **二十三条**（A 计数 / B 证伪检验 / C 障碍量化 / E 构型层 / F 内部结构 / G 筛遗留与视界 / H 认证计数 / I 可容许类均匀性 / J 奇偶屏障 / K 函数域 / M 元结构 / M2 阻碍裕度谱 / M2b 裕度下界极值 / **R 可分辨性谱** / **S 余因子闭合** / **U 稀疏尾闭式分类** / **V 次稀疏带闭式结构** / **W 第三层带半素数余因子闭合** / **X 正交算子簇（Type-II 双线性箱）** / **M2c 异形簇极值（宽度增益 / 紧素数压缩）** / **Y 三个对外接口** / **O 跨算子簇排雷（算子簇 ③ / ④ 边界测绘）** / **Y3b AI 反幻觉基准**） |
-| 永久测试 | **773 项全绿**（数学测试 738 + 文档一致性测试 35） |
+| 永久测试 | **777 项全绿**（数学测试 741【含 3 项站点守卫】 + 文档一致性测试 36） |
 | 变异验证 | 关键产线的测试都做过**变异注入**：必须能被杀掉才认可是有效资产；**等价变异如实登记**，不伪装成 RED |
 | 资产 | 库模块 36 / 测试 34 / CLI 31 / 结果 JSON 40，全部登记在报告 §8 与 `docs/REPRODUCE.md`（含 SHA-256） |
 | 外部锚点 | OEIS A007508 / A007530 / A005597 / A008407；Franze 2010、Booker–Browning 2016、Lichtman 2025 等一手出处（报告 §4.2） |
@@ -65,7 +65,7 @@ Python 3.13 + numpy + scipy + pytest，**不需要编译器**。
 
 ```bash
 cd /e/claude/twinsieve
-python -m pytest tests/ -q          # 先确认环境可跑（预期 773 passed）
+python -m pytest tests/ -q          # 先确认环境可跑（预期 777 passed）
 ```
 
 ### 3.2 五分钟上手
@@ -74,7 +74,7 @@ python -m pytest tests/ -q          # 先确认环境可跑（预期 773 passed�
 
 cd /e/claude/twinsieve
 
-python -m pytest tests/ -q                 # 全部测试（当前 773 项，全绿：773 passed）
+python -m pytest tests/ -q                 # 全部测试（当前 777 项，全绿：777 passed）
 python run_sieve.py --max-n 1000000 --out results/sieve_1e6.json --block 200000
 python run_sifting.py --out results/sifting.json
 python run_stats.py --sieve-json results/sieve_1e6.json --collect-max 10000000 \
@@ -179,7 +179,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **236 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **238 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；

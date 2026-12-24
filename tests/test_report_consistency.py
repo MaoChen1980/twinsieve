@@ -35,7 +35,9 @@ last-change: 2026-12-23 #33 轮：新增第 20 项 `test_bill_of_progress_chapte
              2026-12-24 #44 轮：新增第 31–33 项（宽度侧 5 个资产与论文在 §7 / §8 登记且在盘上存在
              + M2c 台账七行在 §9.1 在位且状态合法（M2c.1–M2c.3 / M2c.5–M2c.7「已证」、M2c.4「开放」）
              + §2.24 章节与 M2c.1–M2c.7 编号在位）；守卫项数从 30 更新到 33。
-             当前共 35 项，
+             2026-12-24 #56 轮：新增第 36 项 `test_ledger_richness_invariants`
+             （被阻塞行具名前提 / 开放行 9.2 ⏳ / 组 P 证伪行 C-xx 回链）；守卫项数从 35 更新到 36。
+             当前共 36 项，
              覆盖面见 REPORT §7 末尾「文档一致性测试的覆盖面」表。
 """
 import io
@@ -808,3 +810,41 @@ def test_antihallucination_assets_paper_and_ledger_rows_registered():
     for key in ["Z1", "Z2", "Z3", "Z4", "Z5"]:
         assert key in rows, "§9.1 缺少台账行：%s" % key
         assert re.search(r"\|\s*(已证|已证伪|开放|被阻塞)\s*\|", rows[key]),             "§9.1 台账行 %s 找不到状态词：%s" % (key, rows[key][:120])
+
+
+def test_ledger_richness_invariants():
+    """账本富度三不变量（standing clause：用户「账本要丰富，否则会漏掉突破点」指令的机械化）。
+
+    clause 来源：2026-12-24 用户指令——账本是记录，必须丰富扎实，否则漏掉突破点与方向。
+    期望值来源：**文档字面**（§9.1 状态列 + §9.2 ⏳ 标记 + §10.3 C-xx 表），不依赖外部数据。
+    scope：
+      ① 被阻塞行（状态列含「被阻塞」）必须具名外部前提——行内含 arXiv id / §4.x 引用 /
+         「阻塞点」/「权重边界」/ 交叉命题号 P19x / GEH-2 / 零点对相关 之一；
+      ② 开放主行（状态列含「开放」且不含「已证」「被阻塞」）必须在 §9.2 有带 ⏳ 的
+         同号子行；
+      ③ 组 P 的证伪主行（状态列以「已证伪」开头且 id 以 P 开头）必须回链 §10.3 的 C-xx
+         （新约定自 #45 起；历史组不溯及——它们早于 C-xx 回链约定）。
+    失败分诊：缺前提 → 行内补具名前提；缺 ⏳ → §9.2 加行（同步 §12.1 计数）；
+              缺 C-xx → §10.3 建条目并回链。
+    last-change: 2026-12-24 #56 轮新增（第 36 项；守卫项数从 35 更新到 36）。
+    """
+    sec91 = _section(REPORT_TXT, "### 9.1", "### 9.2")
+    sec92 = _section(REPORT_TXT, "### 9.2", "### 9.3")
+    rows = []
+    for m in re.finditer(r"^\| (\*\*)?([A-Za-z]+\d[\w.]*)\*{0,2} \|.*$", sec91, re.M):
+        cells = m.group(0).split("|")
+        if len(cells) >= 4:
+            rows.append((m.group(2), cells[3], m.group(0)))
+    assert len(rows) >= 230, "只解析到 %d 行（解析器失效？）" % len(rows)
+    premise = re.compile(r"arXiv:\d{4}\.\d+|§4\.\d|阻塞点|权重边界|\bP19\d\b|GEH-2|零点对相关")
+    for rid, st, ln in rows:
+        if "被阻塞" in st:
+            assert premise.search(ln), "被阻塞行 %s 未具名外部前提" % rid
+    for rid, st, ln in rows:
+        if "开放" in st and "已证" not in st and "被阻塞" not in st:
+            base = rid.split(".")[0]
+            assert re.search(r"⏳[^\n]*\b" + re.escape(base) + r"\b", sec92), \
+                "开放行 %s 在 §9.2 缺 ⏳ 下一步" % rid
+    for rid, st, ln in rows:
+        if rid.startswith("P") and st.lstrip("*").startswith("已证伪"):
+            assert re.search(r"C-\d{2}", ln), "组 P 证伪行 %s 缺 §10.3 C-xx 回链" % rid

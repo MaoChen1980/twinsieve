@@ -1,0 +1,1414 @@
+ 
+ Higher order uniformity of the primes and cancellation of the Möbius function in shorter intervals 
+ Skip to main content 
+ Report GitHub Issue 
+ × 
+ Title: 
+ Content selection saved. Describe the issue below: 
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Contents 
+ Reading mode 
+ Colour theme 
+ Abstract. 
+ 1 Introduction 
+ 1.1 Higher order uniformity results 
+ 1.2 Results on short sums of arithmetic functions 
+ 1.3 A result on short patterns in the primes 
+ 1.4 Plan for the paper 
+ 1.5 Limiting cases 
+ 1.6 Notation 
+ 2 Mean and large value results for Dirichlet polynomials 
+ 3 Bounding Dirichlet polynomial mean values via a one-variable check 
+ 4 A Heath-Brown–Iwaniec type trilinear estimate 
+ 5 A Baker–Harman–Pintz type trilinear estimate 
+ 6 Higher order uniformity in short intervals 
+ 6.1 Combinatorial decomposition 
+ 6.2 Trilinear sums 
+ 6.3 Proof of Theorem  
+ 7 Sums of the Möbius function over short intervals 
+ 7.1 Ramaré extraction and comparison 
+ 7.2 The Dirichlet polynomial estimate 
+ 8 Computational lemmas 
+ 9 Multiplicative functions and almost primes in short intervals 
+ References 
+ License: CC BY 4.0
+arXiv:2610.09567v1 [math.NT] 07 Oct 2026 
+ Higher order uniformity of the primes and cancellation of the Möbius function in shorter intervals 
+ Kaisa Matomäki
+ Address:  Department of Mathematics and Statistics, University of Turku, 20014 Turku, Finland
+ Email address: ksmato@utu.fi 
+ , 
+ Mayank Pandey
+ Address:  Courant Institute of Mathematical Sciences, 251 Mercer Street, New York, NY, 10012
+ Email address: mayankpandey9973@gmail.com 
+ , 
+ Javier Pliego
+ Address:  Departamento de Matemáticas, Facultad de Ciencias, Universidad Autónoma de Madrid, Ciudad Universitaria de Cantoblanco, 28049 Madrid, Spain
+ Email address: javier.pliego@uam.es 
+ , 
+ Joni Teräväinen
+ Address:  Department of Pure Mathematics and Mathematical Statistics, University of Cambridge, Cambridge CB3 0WB, UK
+ Email address: joni.p.teravainen@gmail.com 
+ and 
+ Mengdi Wang
+ Address:  École Polytechnique Fédérale de Lausanne (EPFL), Lausanne, Switzerland
+ Email address: mengdi.wang@epfl.ch 
+ Abstract. 
+ We prove the Gowers uniformity of the von Mangoldt function minus its Cramér model in all short intervals $[X,X+X^{3/5+\varepsilon}]$ , improving on the work of the first and fourth authors with Shao and Tao, where the exponent was $5/8$ . This also implies a local-to-global theorem for linear equations in primes in such short intervals. 
+ We also show that the Möbius function has cancellation in all intervals $[X,X+X^{19/35+\varepsilon}]$ , improving on the work of the first and fourth authors, where the exponent was $11/20$ . 
+ Both improvements are based on improved treatment of trilinear sums over short intervals which naturally reduces to estimating mean values of products of three Dirichlet polynomials. In a general setting, we reduce the task of estimating mean values of products of Dirichlet polynomials with given large value bounds to the task of showing that a certain piecewise linear function is positive. This reduction allows recent large value estimates to be incorporated. 
+ Combining this general framework with the most recent large value estimates stemming from the work of Guth and Maynard, we prove a Heath-Brown–Iwaniec type estimate for type I/II sums in intervals of length $X^{19/35+\varepsilon}$ and a Baker–Harman–Pintz parallelogram type estimate for general trilinear sums in intervals of length $X^{3/5+\varepsilon}$ . 
+ 1. Introduction 
+ 1.1. Higher order uniformity results 
+ Our first main result concerns higher order uniformity of the von Mangoldt function $\Lambda$ minus its Cramér model in all short intervals of length $X^{3/5+\varepsilon}$ . The Cramér model $\Lambda_{X}^{\sharp}$ is defined, following [ 10 , (1.1)] , by 
+ (1.1) 
+ $\Lambda_{X}^{\sharp}(n)\coloneqq\frac{\mathcal{P}(R)}{\varphi(\mathcal{P}(R))}\,\mathbf{1}_{(n,\mathcal{P}(R))=1},\quad\text{with }R=\exp(\log^{1/10}X)\quad\text{and}\quad\mathcal{P}(R)=\prod_{p 
+ The following theorem improves on the work of the first and fourth authors with Shao and Tao [ 10 , Theorem 1.5(i)] , where the interval length $X^{5/8+\varepsilon}$ for the Gowers uniformity of $\Lambda-\Lambda^{\sharp}$ was obtained. 
+ Theorem 1.1 (Higher order uniformity of $\Lambda$ ) . 
+ Let $s\geqslant 1$ be an integer and $\varepsilon>0$ . Uniformly for $X\geqslant 3$ and 
+ $X^{3/5+\varepsilon}\leqslant H\leqslant X,$ 
+ one has 1 1 
+ 1 
+ See Section  1.6 for the definition of the Gowers norm 
+ (1.2) 
+ $\left\lVert\Lambda-\Lambda_{X}^{\sharp}\right\rVert_{U^{s}(X,X+H]}=o_{s,\varepsilon}(1).$ 
+ By applying the inverse theorem for the Gowers norms, Theorem  1.1 reduces to showing discorrelation of the von Mangoldt function minus its model against all fixed complexity nilsequences. Such an estimate is the key technical input for proving Theorem  1.1 , and since the approach via combinatorial decompositions is quite flexible, it naturally leads to a similar result for the Möbius function. 
+ Theorem 1.2 (Nilsequence discorrelation) . 
+ Let $d,D\in\mathbb{N}$ , let $\varepsilon>0$ , $\delta\in(0,1/2)$ , $X\geqslant 3$ , and 
+ $X^{3/5+\varepsilon}\leqslant H\leqslant X^{1-\varepsilon}.$ 
+ Let $G/\Gamma$ be a filtered nilmanifold 2 2 
+ 2 
+ The symbols relating to nilsequences have the same meanings as in [ 10 , Section 2.3] . of degree at most $d$ , dimension at most $D$ , and complexity at most $1/\delta$ , and let $F\colon G/\Gamma\to\mathbb{C}$ be a Lipschitz function of norm at most $1/\delta$ . Then, for every $A>0$ , 
+ (1.3) 
+ $\displaystyle\sup_{g\in\Poly(\mathbb{Z}\to G)}\left\lvert\sum_{X 
+ $\displaystyle\ll_{A,\varepsilon,d,D}\delta^{-O_{d,D}(1)}\frac{H}{\log^{A}X},$ 
+ (1.4) 
+ $\displaystyle\sup_{g\in\Poly(\mathbb{Z}\to G)}\left\lvert\sum_{X 
+ $\displaystyle\ll_{A,\varepsilon,d,D}\delta^{-O_{d,D}(1)}\frac{H}{\log^{A}X}.$ 
+ Remarks. 
+ (1) 
+ We could also obtain a similar improvement for the $k\geqslant 4$ case of  [ 10 , Theorem 1.1(iii)] concerning higher order uniformity of the $k$ -fold divisor function $d_{k}$ . We leave the details for the interested reader. 
+ (2) 
+ For the von Mangoldt function, this result improves on  [ 10 , Theorem 1.1] , where one had $H\in[X^{5/8+\varepsilon},X^{1-\varepsilon}]$ . 
+ (3) 
+ For the Möbius function, this result improves on  [ 10 , Theorem 1.1(iv)] , where the length range was the same but the savings were a small power of logarithm. The smaller savings already sufficed for proving the Gowers uniformity of $\mu$ in short intervals $(X,X+X^{3/5+\varepsilon}]$ in  [ 10 , Theorem 1.5(iii)] , so we do not state this consequence here. 
+ As in  [ 10 ] , we obtain an immediate corollary for polynomial phases. 
+ Corollary 1.3 (Polynomial phases) . 
+ Let $\varepsilon>0$ , $d\geqslant 1$ , $A>0$ , $X\geqslant 3$ , and $X^{3/5+\varepsilon}\leqslant H\leqslant X^{1-\varepsilon}$ . For every polynomial $P\in\mathbb{R}[Y]$ of degree at most $d$ , 
+ (1.5) 
+ $\left\lvert\sum_{X 
+ Moreover, we have 
+ (1.6) 
+ $\left\lvert\sum_{X 
+ unless, writing 
+ $P(\lfloor X\rfloor+m)=\alpha_{0}+\alpha_{1}m+\cdots+\alpha_{d}m^{d},$ 
+ there exists an integer $1\leqslant q\leqslant\log^{O_{A,d,\varepsilon}(1)}X$ such that 
+ (1.7) 
+ $\max_{1\leqslant j\leqslant d}H^{j}\left\lVert q\alpha_{j}\right\rVert_{\mathbb{R}/\mathbb{Z}}\leqslant\log^{O_{A,d,\varepsilon}(1)}X.$ 
+ We also remark that, for the Möbius function and when $\deg P=1$ , an upcoming work of the third and fifth authors  [ 12 , Theorem 1.1] extends the orthogonality estimate ( 1.5 ) to the range $X^{0.58+\varepsilon}\leqslant H\leqslant X$ , albeit with a weaker error term $O(H(\log X)^{-1/3+\varepsilon})$ , thereby providing only a small logarithmic saving. 
+ Proof of Corollary  1.3 assuming Theorem  1.2 . 
+ Polynomial phases are nilsequences on the filtered torus $\mathbb{R}/\mathbb{Z}$ with filtration degree $d$ , so ( 1.5 ) follows directly from Theorem  1.2 . For ( 1.6 ), write $\Lambda=(\Lambda-\Lambda_{X}^{\sharp})+\Lambda_{X}^{\sharp}$ . The first term is covered by Theorem  1.2 ; the second is a standard major arc calculation for the Cramér model ( 1.1 ), giving a negligible contribution unless ( 1.7 ) holds. This is the argument of [ 10 , Corollary 1.3] with $5/8$ replaced by $3/5$ .
+∎ 
+ 1.2. Results on short sums of arithmetic functions 
+ Using variants of the arithmetic inputs that go into our higher order uniformity results also leads to improvements in several results about untwisted short sums of multiplicatively defined sequences. In particular, we obtain cancellation for sums of the Möbius function in shorter intervals than was previously known, improving on the work of the first and fourth authors [ 11 , Theorem 1.1] , who had the exponent $11/20=0.55$ in place of $19/35\approx 0.54286$ . 
+ Theorem 1.4 (Möbius sums in short intervals) . 
+ Let $\varepsilon>0$ . Uniformly for $X\geqslant 3$ and 
+ $X^{19/35+\varepsilon}\leqslant H\leqslant X,$ 
+ one has 
+ (1.8) 
+ $\left|\sum_{X 
+ We can similarly improve other results in  [ 11 ] . Firstly, we can sharpen the exponent in a result about sums of two squares in short intervals ( [ 11 , Theorem 1.2] ) from $11/20$ to $19/35$ . 
+ Theorem 1.5 . 
+ Let $N_{0}(X)$ be the number of integers $\leqslant X$ that are expressible as sums of two squares of integers. Let $\varepsilon>0$ be fixed. Uniformly for $X\geqslant 3$ and $X^{19/35+\varepsilon}\leqslant H\leqslant X,$ one has 
+ $N_{0}(X+H)-N_{0}(X)=\frac{CH}{\log^{1/2}X}+O\left(\frac{H}{\log^{2/3-\varepsilon}X}\right),$ 
+ where $C=\frac{1}{\sqrt{2}}\prod_{p\equiv 3\,(\mathrm{mod}\,4)}(1-1/p^{2})^{-1/2}$ is the Landau–Ramanujan constant. 
+ Likewise, we can improve the exponent $\theta_{k}$ for which the expected asymptotic formula for the sum of the $k$ -fold divisor functions $d_{k}$ on short intervals of length $H\geqslant X^{\theta_{k}+\varepsilon}$ is valid. The previous best known value for $\theta_{k}$ when $k\geqslant 5$ was $\theta_{k}=11/20$ (see  [ 11 , Theorem 1.3] ). 
+ Theorem 1.6 . 
+ Let $\varepsilon>0$ and let $k\geqslant 5$ be an integer. Uniformly for $X\geqslant 3$ and $X^{19/35+\varepsilon}\leqslant H\leqslant X$ one has 
+ $\sum_{X 
+ where $P_{k-1}$ is an explicit polynomial of degree $k-1$ (see [ 14 , equation (5.36) in Section II.5.4] ) 3 3 
+ 3 
+ In  [ 11 , Theorem 1.3] the main term is simplified to $HQ_{k-1}(\log X)$ where $Q_{k-1}=P_{k-1}+P_{k-1}^{\prime}$ in the current paper’s notation, but in fact this is only valid if $H/X\ll(\log X)^{1-k/3+k\varepsilon}$ , and for $H$ close to $X$ one must retain the difference above. . 
+ Lastly, we include a result concerning $E_{2}$ almost primes, that is, numbers of the shape $p_{1}p_{2}$ with $p_{1},p_{2}$ primes, improving the exponent $11/20$ in  [ 11 , Theorem 1.4] . 
+ Theorem 1.7 . 
+ Let $\varepsilon>0$ . Uniformly for $X\geqslant 100$ and $X^{19/35+\varepsilon}\leqslant H\leqslant X$ one has 
+ $\sum_{\begin{subarray}{c}X 
+ 1.3. A result on short patterns in the primes 
+ Theorem  1.1 also yields an asymptotic local-to-global theorem for primes in short intervals, improving on [ 10 , Theorem 1.7] . The deduction of the following theorem from Theorem  1.1 is the same as  [ 10 , Proof of Theorem 1.7 in Section 10] and we will not repeat it in this paper. 
+ Theorem 1.8 (Linear equations in primes in short intervals of exponent $3/5$ ) . 
+ Let $\varepsilon>0$ and $X^{3/5+\varepsilon}\leqslant H\leqslant X^{1-\varepsilon}$ . Let $d,t\geqslant 1$ be integers and let $L\geqslant 1$ . Let $\Psi=(\psi_{1},\ldots,\psi_{t})$ be a system of affine linear forms $\psi_{i}\colon\mathbb{Z}^{d}\to\mathbb{Z}$ of the shape 
+ $\psi_{i}(\mathbf{n})=\dot{\psi}_{i}\cdot\mathbf{n}+\psi_{i}(0),\qquad\dot{\psi}_{i}\in\mathbb{Z}^{d},$ 
+ with $0 
+ (1.9) 
+ $\sum_{\mathbf{n}\in K\cap\mathbb{Z}^{d}}\prod_{i=1}^{t}\Lambda(\psi_{i}(\mathbf{n}))=\beta_{\infty}\prod_{p}\beta_{p}+o_{d,t,L,\varepsilon}(H^{d}),$ 
+ where 
+ $\beta_{\infty}=\vol\bigl(K\cap\Psi^{-1}(\mathbb{R}_{>0}^{t})\bigr)$ 
+ and 
+ $\beta_{p}=\mathbb{E}_{\mathbf{n}\in(\mathbb{Z}/p\mathbb{Z})^{d}}\prod_{i=1}^{t}\frac{p}{p-1}\mathbf{1}_{\psi_{i}(\mathbf{n})\not\equiv 0\pmod{p}}.$ 
+ Remark 1.9 . 
+ Note that for all primes $p$ one has
+ $\beta_{p}=1+O_{d,t,L}(p^{-2})$ . Thus the Euler product in
+( 1.9 ) converges absolutely. It is zero if and only if
+one of the local factors $\beta_{p}$ vanishes. 
+ 1.4. Plan for the paper 
+ Using Heath-Brown’s identity, the work of  [ 10 ] on the case of non-abelian nilmanifolds, and a standard Perron formula argument, we reduce our main task to bounding mean values of products of Dirichlet polynomials. 
+ In Section  2 we collect some known mean and large value results for Dirichlet polynomials. In Section  3 we reduce the task of estimating mean values of products of Dirichlet polynomials with given large value bounds to the task of showing that a piecewise linear function is positive. This reduction is directly adaptable to other contexts. 
+ In Sections  4 and  5 we utilise the results of the two previous sections to prove new mean value estimates for products of three Dirichlet polynomials. The elementary proofs that the corresponding piecewise linear functions are positive are postponed to Section  8 . 
+ In Section  6 we prove Theorem  1.1 through nilsequence discorrelation, and in Section  7 we prove Theorem  1.4 , using Ramaré’s identity. 
+ 1.5. Limiting cases 
+ In the proofs of the above theorems, there are some limiting cases for the lengths of the Dirichlet polynomials arising from Heath-Brown’s identity which force one to impose the restrictions $H\geqslant X^{3/5+\varepsilon}$ and $H\geqslant X^{19/35+\varepsilon}$ respectively, preventing any further improvement (apart from possibly improving on the $+\varepsilon$ , in the spirit of Heath-Brown’s work  [ 7 ] ) without new arithmetic information. In the setting of Theorem 1.1 , the particular case in which there are four Dirichlet polynomials of length $X^{1/4+o(1)}$ entails bounding the large value set of the polynomials “corresponding to the $7/10$ -line”, and this does not seem to be tractable whenever $H\leqslant X^{3/5}$ with the current technology available. A similar situation occurs in the context of Theorems 1.4 – 1.7 for the case of five Dirichlet polynomials of length $X^{1/5+o(1)}$ and the large value set of the polynomials “corresponding to the $5/7$ -line” (see Remarks 4.3 and 5.4 for a more technical discussion). 
+ 1.6. Notation 
+ We use the usual Landau and Vinogradov notation $O(\cdot),o(\cdot),\ll,\gg,\asymp$ . Implied constants may depend on fixed structural parameters such as the degree of the Gowers norms, nilmanifold degree and dimension, the number of forms in a linear system, and on $\varepsilon>0$ , but not on $X$ and $H$ . 
+ As in [ 10 , (1.4)] , for an interval $I\subset\mathbb{R}$ of length $\geqslant 1$ and a function $f$ on $I\cap\mathbb{Z}$ , define the maximal progression norm 
+ (1.10) 
+ $\left\lvert\sum_{n\in I\cap\mathbb{Z}}f(n)\right\rvert^{\,*}\coloneqq\sup_{P\subseteq I\cap\mathbb{Z}}\left\lvert\sum_{n\in P}f(n)\right\rvert,$ 
+ where $P$ ranges over all arithmetic progressions contained in $I\cap\mathbb{Z}$ . 
+ As in [ 10 , Definition 2.1] , we define the total variation norm as follows. Let $P$ be an arithmetic progression and let $f\colon P\to\mathbb{C}$ .
+Define 
+ $\|f\|_{\mathrm{TV}(P)}\coloneqq\sup_{n\in P}|f(n)|+\sup_{\begin{subarray}{c}k\geqslant 1\\
+n_{1} 
+ We set $\|f\|_{\mathrm{TV}(P)}=0$ when $P=\emptyset$ .
+If $q\geqslant 1$ is an integer, we also write 
+ $\|f\|_{\mathrm{TV}(P;q)}\coloneqq\sum_{a\bmod q}\|f\|_{\mathrm{TV}(P\cap(a+q\mathbb{Z}))}.$ 
+ For an integer $s\geqslant 1$ and a finitely supported function $f\colon\mathbb{Z}\to\mathbb{C}$ , define the unnormalised Gowers norm by 
+ (1.11) 
+ $\left\lVert f\right\rVert_{U^{s}(\mathbb{Z})}\coloneqq\left(\sum_{x,h_{1},\ldots,h_{s}\in\mathbb{Z}}\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f(x+\omega_{1}h_{1}+\cdots+\omega_{s}h_{s})\right)^{1/2^{s}},$ 
+ where $\mathcal{C}$ denotes complex conjugation and
+ $|\omega|=\omega_{1}+\cdots+\omega_{s}$ . For a bounded interval
+ $I\subset\mathbb{R}$ containing an integer and an arbitrary function
+ $f\colon\mathbb{Z}\to\mathbb{C}$ , set 
+ (1.12) 
+ $\left\lVert f\right\rVert_{U^{s}(I)}\coloneqq\frac{\left\lVert f\mathbf{1}_{I}\right\rVert_{U^{s}(\mathbb{Z})}}{\left\lVert\mathbf{1}_{I}\right\rVert_{U^{s}(\mathbb{Z})}}.$ 
+ Finally, we write $e(x)=e^{2\pi ix}$ for $x\in\mathbb{R}$ . 
+ Acknowledgements 
+ KM was supported by the Research Council of Finland grants 364214 and 370133. JP was partially supported by the project PID2024-156180NB-I00 funded by MICINN-Spain. JT was supported by the European Union’s Horizon Europe research and innovation programme under ERC grant agreement no. 101162746. MW was supported by the Swiss National Science Foundation grant TMSGI2-211214. 
+ AI Declaration 
+ ChatGPT Pro was used to draft Figure  1 and to suggest the idea of simplifying the three-variable computational check to a one-variable check as we now do in Lemma  3.1 . It also helped with the proofs of the computational Lemmas  4.2 and  5.2 and with proofreading. 
+ 2. Mean and large value results for Dirichlet polynomials 
+ In this section we collect mean and large value results for Dirichlet polynomials. Let $s\in\mathbb{C}$ . We say that a Dirichlet polynomial 
+ $A(s):=\sum_{n\in\mathbb{N}}\frac{a(n)}{n^{s}}$ 
+ has length at most $N$ if the coefficients are supported on $[1,N]$ . 
+ Definition 2.1 . 
+ Let $\nu\geqslant 0$ and $T\geqslant 1$ , and let $\mathcal{T}\subseteq[T,2T]$ be a subset. Suppose that $A(s)$ is a Dirichlet polynomial whose coefficients are supported on $(X^{\beta},2X^{\beta}]$ with $\beta>0$ . We define $\mathcal{N}_{A}(\nu;\mathcal{T})$ to be the maximal cardinality of a $1$ -separated subset $\mathcal{U}\subseteq\mathcal{T}$ such that 
+ $|A(1/2+it)|\geqslant X^{\beta(\frac{1}{2}-\nu)}\qquad\text{for all }t\in\mathcal{U}.$ 
+ For example, if $|a(n)|\leqslant 1$ , then [ 4 , Theorem 1.1] implies 
+ $\mathcal{N}_{A}(\nu;[T,2T])\ll T^{o(1)}(X^{2\beta\nu}+X^{\beta(4\nu-2/5)}+TX^{\beta(4\nu-8/5)}).$ 
+ We will bound $\mathcal{N}_{A}(\nu;\mathcal{T})$ by $X^{\mathcal{K}(\beta,\nu;\tau)+o(1)}$ , where the function $\mathcal{K}(\beta,\nu;\tau)$ is defined as follows. 
+ Definition 2.2 . 
+ We define the functions $\mathcal{K},\mathcal{K}_{0}\colon\mathbb{R}_{+}\times\mathbb{R}_{\geqslant 0}\times(0,1]\to\mathbb{R}$ via 
+ $\mathcal{K}_{0}(\beta,\nu;\tau):=\min\left\{\tau+\beta(6\nu-2),\max\left\{\tau+\beta\left(4\nu-\frac{8}{5}\right),\frac{\tau}{2}+\beta(4\nu-1)\right\},\tau+\beta(2\nu-1)\right\},$ 
+ and 
+ $\mathcal{K}(\beta,\nu;\tau):=\min\left\{\tau,\max\left\{2\beta\nu,\mathcal{K}_{0}(\beta,\nu;\tau)\right\}\right\}.$ 
+ To provide some intuition, we point out that the three terms in $\mathcal{K}_{0}(\beta,\nu;\tau)$ arise from the Halász–Montgomery–Huxley large values estimates, the Chen–Gupta–Li large values estimates  [ 2 ] (that refine Guth–Maynard’s bound), and the diagonal contribution in the second moment estimate, respectively. 
+ Lemma 2.3 (Large values estimates) . 
+ Let $B\geqslant 1$ be fixed. Let $\beta>0$ , $X\geqslant 3$ , and 
+ $A(s)=\sum_{X^{\beta} 
+ Let $T=X^{\tau}$ with $\tau\in(0,1]$ .
+Then the following statements hold: 
+ (i) 
+ For every $\nu\geqslant 0$ and every fixed $k\in\mathbb{N}$ , we have 
+ (2.1) 
+ $\mathcal{N}_{A}(\nu;[T,2T])\ll X^{\mathcal{K}(\beta k,\nu;\tau)+o(1)}.$ 
+ (ii) 
+ There is a constant $C=C(B)>0$ such that the following holds. Let 
+ $a(n)=\mathbf{1}_{n\in I}\chi(n)\log^{r}n,$ 
+ where $I\subseteq(X^{\beta},2X^{\beta}]$ is an interval, $\chi$ is a Dirichlet character of modulus $\ll\log^{B}X$ and $r\in\{0,1\}$ . Let $\mathcal{T}\subseteq[T,2T]$ be such that 
+ (2.2) 
+ $|A(1/2+it)|\geqslant\frac{X^{\beta/2}}{T}\log^{C}X$ 
+ for every $t\in\mathcal{T}$ . Then, if $\tau>1/\sqrt{\log X}$ , for every $\nu\geqslant 0$ we have 
+ (2.3) 
+ $\mathcal{N}_{A}(\nu;\mathcal{T})\ll X^{\tau+2\beta(2\nu-1)+o(1)}.$ 
+ Proof. 
+ Proof of (i). We first note that it suffices to prove 
+ (2.4) 
+ $\mathcal{N}_{A}(\nu;[T,2T])\ll X^{\mathcal{K}(\beta,\nu;\tau)+o(1)}.$ 
+ Indeed, let $k\in\mathbb{N}$ be fixed and write 
+ $A(s)^{k}=\sum_{n\in\mathbb{N}}\frac{c_{k}(n)}{n^{s}}.$ 
+ The coefficients are supported on $N^{k} 
+ $|c_{k}(n)|\leqslant d_{Bk}(n)\log^{Bk}X.$ 
+ Split 
+ $A(s)^{k}=\sum_{\ell=0}^{k-1}A_{k,\ell}(s),\qquad A_{k,\ell}(s)=\sum_{2^{\ell}N^{k} 
+ Let $\mathcal{U}\subseteq[T,2T]$ be a $1$ -separated set on which 
+ $|A(1/2+it)|\geqslant X^{\beta(1/2-\nu)}.$ 
+ Then, for every $t\in\mathcal{U}$ , at least one
+ $\ell\in\{0,\ldots,k-1\}$ satisfies 
+ $|A_{k,\ell}(1/2+it)|\geqslant\frac{1}{k}X^{k\beta(1/2-\nu)}.$ 
+ We partition $\mathcal{U}$ according to the least such $\ell$ . Since
+ $2^{\ell+1}N^{k}=X^{k\beta+O_{k}(1/\log X)}$ , applying
+( 2.4 ) to each $A_{k,\ell}$ , with the parameters changed
+by $O_{B,k,\beta,\nu}(1/\log X)$ , gives 
+ $\#\mathcal{U}\ll_{B,k}X^{\mathcal{K}(k\beta,\nu;\tau)+o(1)},$ 
+ where we used that $\mathcal{K}$ is piecewise linear. This proves the
+reduction to ( 2.4 ). 
+ We now turn to the proof of ( 2.4 ). Recall that $T=X^{\tau}$ . If $\mathcal{K}(\beta,\nu;\tau)=\tau$ , then $X^{\mathcal{K}(\beta,\nu;\tau)}=X^{\tau}=T$ and the claim is trivial. We may therefore assume henceforth that 
+ (2.5) 
+ $\mathcal{K}(\beta,\nu;\tau)=\max\left\{2\beta\nu,\mathcal{K}_{0}(\beta,\nu;\tau)\right\}\leqslant\tau.$ 
+ Set $N=X^{\beta}$ and $V=N^{1/2-\nu}$ , and let
+ $\mathcal{U}\subseteq[T,2T]$ be any $1$ -separated set such that 
+ $|A(1/2+it)|\geqslant V\qquad\text{for }t\in\mathcal{U}.$ 
+ Write 
+ $G\coloneqq\sum_{N 
+ By the second moment large values theorem [ 8 , Theorem 9.7] , one has 
+ (2.6) 
+ $\#\mathcal{U}\ll(N+T)GV^{-2}\log(2N)\ll(X^{2\beta\nu}+X^{\tau+\beta(2\nu-1)})X^{o(1)}.$ 
+ By Huxley’s large values estimate in the form of [ 8 , Corollary 9.9] , one has 
+ (2.7) 
+ $\#\mathcal{U}\ll\left(GNV^{-2}+G^{3}NTV^{-6}\right)\log^{6}(2T)\ll(X^{2\beta\nu}+X^{\tau+\beta(6\nu-2)})X^{o(1)}.$ 
+ Next we apply the large value results of Guth and
+Maynard  [ 4 ] , together with the refinement due to Chen,
+Gupta, and Li  [ 2 ] . Let $C_{B}$ be sufficiently large and set 
+ $A^{\ast}(it)\coloneqq N^{1/2-C_{B}/\log\log N}A(1/2+it)=\sum_{N 
+ where 
+ $b(n)=\frac{a(n)}{N^{C_{B}/\log\log N}}\left(\frac{N}{n}\right)^{1/2}.$ 
+ The standard bound for the divisor function shows that if $C_{B}$ is large enough, then $|b(n)|\leqslant 1$ for all $n$ . Moreover, for
+ $t\in\mathcal{U}$ , 
+ $|A^{\ast}(it)|\geqslant V^{\ast},\qquad V^{\ast}\coloneqq N^{1-\nu-C_{B}/\log\log N}.$ 
+ Suppose first that $\beta\geqslant 5\tau/6$ . Then, for all sufficiently
+large $X$ , 
+ $N=X^{\beta}\geqslant(2T)^{2/3}.$ 
+ We may therefore apply
+ [ 2 , Theorem 1.1] , with $q=q_{1}=1$ and height $2T$ , to the
+points $-t$ with $t\in\mathcal{U}$ . It gives 
+ $\#\mathcal{U}\ll(2T)^{o(1)}\left(N^{2}(V^{\ast})^{-2}+(2T)^{1/2}N^{3}(V^{\ast})^{-4}+2TN^{2}(V^{\ast})^{-4}+2TN^{12/5}(V^{\ast})^{-4}\right).$ 
+ The third term is dominated by the fourth. Since
+ $V^{\ast}=N^{1-\nu+o(1)}$ , we obtain 
+ (2.8) 
+ $\#\mathcal{U}\ll\left(X^{2\beta\nu}+X^{\tau/2+\beta(4\nu-1)}+X^{\tau+4\beta\nu-8\beta/5}\right)X^{o(1)}.$ 
+ If instead $\beta\leqslant 5\tau/6$ , we have from [ 4 , Theorem 1.1] with $V=N^{1-\nu+o(1)}$ that 
+ $\#\mathcal{U}\ll\big(X^{2\beta\nu}+X^{\tau+\beta(4\nu-8/5)}+X^{\beta(4\nu-2/5)}\big)X^{o(1)}.$ 
+ Noting that $\beta(4\nu-2/5)\leqslant\tau/2+4\beta\nu-\beta$ whenever $\beta\leqslant 5\tau/6$ , we can also conclude estimate ( 2.8 ) in this case. 
+ Now ( 2.4 ) follows by comparing the estimates ( 2.6 ), ( 2.7 ), and ( 2.8 ) with ( 2.5 ) and the definition of $\mathcal{K}_{0}(\beta,\nu;\tau)$ . 
+ Proof of (ii). Now we assume that $a(n)=\mathbf{1}_{n\in I}\chi(n)\log^{r}n$ for some Dirichlet character $\chi$ of modulus $\ll\log^{O(1)}X$ , some interval $I\subseteq(X^{\beta},2X^{\beta}]$ , and some $r\in\{0,1\}$ . 
+ Write $N=X^{\beta}$ . Perron’s formula and the fourth moment estimate for Dirichlet $L$ -functions give that there is a constant
+ $C_{0}=C_{0}(B)>0$ such that, for every $1$ -separated set
+ $\mathcal{U}\subseteq[T,2T]$ , 
+ (2.9) 
+ $\sum_{t\in\mathcal{U}}|A(1/2+it)|^{4}\ll\left(T+\#\mathcal{U}\left(\frac{1}{T^{2}}+\frac{N^{2}}{T^{4}}\right)\right)\log^{C_{0}}X;$ 
+ this follows from the proof of
+ [ 1 , Lemma 9] and partial summation to remove
+the coefficients $\log^{r}n$ . 
+ Let $\nu\geqslant 0$ be arbitrary. Let $\mathcal{U}$ be a $1$ -separated subset of 
+ $\left\{t\in\mathcal{T}:|A(1/2+it)|\geqslant N^{1/2-\nu}\right\}.$ 
+ We choose the constant $C=C(B)$ in ( 2.2 ) so that
+ $4C>C_{0}+10$ . If $\nu\geqslant 1/2$ , the trivial bound
+ $\#\mathcal{U}\ll T$ for a $1$ -separated subset of $[T,2T]$ gives 
+ $\mathcal{N}_{A}(\nu;\mathcal{T})\ll T\leqslant X^{\tau+2\beta(2\nu-1)},$ 
+ so we may suppose that $\nu 
+ The definition of $\mathcal{U}$ and
+( 2.9 ) give 
+ (2.10) 
+ $\displaystyle\#\mathcal{U}$ 
+ $\displaystyle\ll N^{4\nu-2}T\log^{C_{0}}X+\#\mathcal{U}\left(N^{4\nu-2}T^{-2}+N^{4\nu}T^{-4}\right)\log^{C_{0}}X.$ 
+ Since $\nu 1/\sqrt{\log X}$ , we have 
+ (2.11) 
+ $N^{4\nu-2}T^{-2}\log^{C_{0}}X=o(1).$ 
+ Now, let $\nu_{1}$ be defined by 
+ $N^{1/2-\nu_{1}}=\frac{N^{1/2}}{T}\log^{C}X.$ 
+ The hypothesis $\tau>1/\sqrt{\log X}$ gives, for all sufficiently
+large $X$ , 
+ $\nu_{1}=\frac{\tau\log X-C\log\log X}{\beta\log X}>0.$ 
+ If $\nu_{1}\leqslant\nu$ , assumption ( 2.2 ) shows that every
+ $t\in\mathcal{T}$ belongs to the level sets corresponding to both
+ $\nu_{1}$ and $\nu$ . Hence 
+ $\mathcal{N}_{A}(\nu;\mathcal{T})=\mathcal{N}_{A}(\nu_{1};\mathcal{T}),$ 
+ and it is enough to prove ( 2.3 ) with $\nu_{1}$ in
+place of $\nu$ . We may therefore replace $\nu$ by $\nu_{1}$ in this
+case and hence assume that $\nu\leqslant\nu_{1}$ . It follows that 
+ $N^{4\nu}T^{-4}\leqslant N^{4\nu_{1}}T^{-4}=\frac{1}{\log^{4C}X}.$ 
+ Combining with ( 2.10 ) and ( 2.11 ) we obtain 
+ $\#\mathcal{U}\ll N^{4\nu-2}T\log^{C_{0}}X+o(\#\mathcal{U})=X^{\tau+2\beta(2\nu-1)+o(1)}+o(\#\mathcal{U}),$ 
+ and ( 2.3 ) follows. This completes the proof of the lemma.
+∎ 
+ We shall also require the following second moment estimate for sparse sets in Section 3. 
+ Lemma 2.4 (Sparse mean square) . 
+ Let $N,T\geqslant 2$ and 
+ $A(s)=\sum_{N 
+ with $a(n)\in\mathbb{C}$ . Let $\mathcal{U}\subset[-T,T]$ be $1$ -separated. Then, for $\eta\in(0,1/2]$ , 
+ $\sum_{t\in\mathcal{U}}|A(it)|^{2}\ll_{\eta}\left(N+|\mathcal{U}|\cdot T^{\frac{9}{2}\cdot\eta^{3/2}}N^{1-\eta}\log^{2/3}T\right)\sum_{N 
+ Proof. 
+ The proof is a slight variant of the proof of the Halász–Montgomery mean value theorem (see e.g.  [ 8 , Theorem 9.6] ). For a similar variant for prime-supported Dirichlet polynomials, see  [ 9 , Lemma 4.4] . 
+ By the duality principle (see e.g.  [ 8 , Section 7.1] ), it suffices to show that, for any complex coefficients $c(t)$ , one has 
+ (2.12) 
+ $\sum_{N 
+ Let $w$ be a smooth non-negative compactly supported function such that $w(x)=1$ for $x\in[1,2]$ . Its Mellin transform 
+ $\widetilde{w}(z)=\int_{0}^{\infty}w(x)x^{z-1}\,\textnormal{d}x$ 
+ satisfies, for $1/2\leqslant\sigma\leqslant 2$ , 
+ (2.13) 
+ $\widetilde{w}(\sigma+it)\ll(1+|t|)^{-10}.$ 
+ By inserting this smooth weight $w$ , we have 
+ (2.14) 
+ $\displaystyle\sum_{N 
+ For the inner summation, Mellin inversion on a line $c>1$ gives 
+ $w\left(\frac{n}{N}\right)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}\widetilde{w}(z)N^{z}n^{-z}\,\textnormal{d}z.$ 
+ Hence 
+ $\sum_{n}w\left(\frac{n}{N}\right)n^{-i(t_{1}-t_{2})}=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}\widetilde{w}(z)N^{z}\zeta(z+i(t_{1}-t_{2}))\,\textnormal{d}z.$ 
+ Moving the contour to $\operatorname{Re}(z)=1-\eta$ crosses a pole at $z=1+i(t_{2}-t_{1})$ . This gives 
+ $\sum_{n}w\left(\frac{n}{N}\right)n^{-i(t_{1}-t_{2})}=\widetilde{w}(1+i(t_{2}-t_{1}))N^{1+i(t_{2}-t_{1})}+\frac{1}{2\pi i}\int_{1-\eta-i\infty}^{1-\eta+i\infty}\widetilde{w}(z)N^{z}\zeta(z+i(t_{1}-t_{2}))\,\textnormal{d}z.$ 
+ We bound the integral using ( 2.13 ) and a result of Ford  [ 3 , Theorem 1] , which for $|t|\geqslant 3$ and $\sigma\in[1/2,1]$ gives 
+ $|\zeta(\sigma+it)|\leqslant 100(|t|+1)^{\frac{9}{2}(1-\sigma)^{3/2}}\log^{2/3}(|t|+2).$ 
+ For $|t|\leqslant 3$ , we instead use
+ $|\zeta(1-\eta+it)|\ll_{\eta}1$ . This leads to 
+ $\displaystyle\left|\int_{1-\eta-i\infty}^{1-\eta+i\infty}\widetilde{w}(z)N^{z}\zeta(z+i(t_{1}-t_{2}))\,\textnormal{d}z\right|$ 
+ $\displaystyle\leqslant N^{1-\eta}\int_{-\infty}^{\infty}|\widetilde{w}(1-\eta+iu)||\zeta(1-\eta+i(u+t_{1}-t_{2}))|\,\,\textnormal{d}u$ 
+ $\displaystyle\ll_{\eta}N^{1-\eta}\int_{-\infty}^{\infty}\frac{(|u+t_{1}-t_{2}|+1)^{\frac{9}{2}\eta^{3/2}}\log^{2/3}(|u+t_{1}-t_{2}|+2)}{(1+|u|)^{10}}\,\,\textnormal{d}u$ 
+ $\displaystyle\ll_{\eta}N^{1-\eta}(1+|t_{1}|+|t_{2}|)^{\frac{9}{2}\eta^{3/2}}\log^{2/3}(2+|t_{1}|+|t_{2}|).$ 
+ Thus, one concludes from ( 2.14 ) and the above estimates that 
+ $\displaystyle\sum_{N 
+ $\displaystyle\ll N\sum_{t_{1},t_{2}\in\mathcal{U}}|c(t_{1})\overline{c(t_{2})}|\cdot|\widetilde{w}(1+i(t_{2}-t_{1}))|$ 
+ $\displaystyle+N^{1-\eta}\sum_{t_{1},t_{2}\in\mathcal{U}}|c(t_{1})\overline{c(t_{2})}|(1+|t_{1}|+|t_{2}|)^{\frac{9}{2}\eta^{3/2}}\log^{2/3}(2+|t_{1}|+|t_{2}|).$ 
+ The claim ( 2.12 ) now follows from the inequality $|c(t_{1})\overline{c(t_{2})}|\leqslant(|c(t_{1})|^{2}+|c(t_{2})|^{2})/2$ , the rapid decay of $\widetilde{w}$ (see ( 2.13 )) and the assumption that $\mathcal{U}$ is $1$ -separated.
+∎ 
+ 3. Bounding Dirichlet polynomial mean values via a one-variable check 
+ The following simple lemma allows us to reduce a multivariable check to a one-variable check. There and later we use the convention that the infimum of an empty set is $\infty$ . 
+ Lemma 3.1 . 
+ Let $\tau>0$ , $\varepsilon_{0}>0$ , $J\in\mathbb{N}$ and $I\subseteq\mathbb{R}_{\geqslant 0}$ . For each $j\in\{1,\dotsc,J\}$ , let $\beta_{j}\geqslant 0$ , let $H_{j}\colon I\to[0,\tau],$ and define 
+ $P_{j}(t)=\inf\{\beta_{j}y\colon y\in I,H_{j}(y)\geqslant t\}.$ 
+ Assume that 
+ (3.1) 
+ $\sum_{j=1}^{J}P_{j}(t)>t+\varepsilon_{0}\qquad\text{ for all }t\in[0,\tau].$ 
+ Then, for arbitrary $y_{1},\dotsc,y_{J}\in I$ one has 
+ (3.2) 
+ $\min_{j\in\{1,\dotsc,J\}}H_{j}(y_{j}) 
+ Proof. 
+ We argue by contradiction and assume that ( 3.2 ) fails. Thus there exist $y_{1},\dotsc,y_{J}\in I$ and $t_{0}\in\mathbb{R}$ such that 
+ $\min_{j\in\{1,\dotsc,J\}}H_{j}(y_{j})\geqslant t_{0}\geqslant\sum_{j=1}^{J}\beta_{j}y_{j}-\varepsilon_{0}.$ 
+ By the range of $H_{j}$ , we can assume that $t_{0}\in[0,\tau].$ For each $j\in\{1,\dotsc,J\}$ , by the definition of $P_{j}(t)$ , the inequality $H_{j}(y_{j})\geqslant t_{0}$ implies that $P_{j}(t_{0})\leqslant\beta_{j}y_{j}$ . Thus 
+ $t_{0}\geqslant\sum_{j=1}^{J}\beta_{j}y_{j}-\varepsilon_{0}\geqslant\sum_{j=1}^{J}P_{j}(t_{0})-\varepsilon_{0}.$ 
+ Consequently, the assumption ( 3.1 ) fails, and the claim follows.
+∎ 
+ The following proposition reduces the task of bounding a mean value of a product of Dirichlet polynomials using large value estimates to a one-variable check. In the following two sections we shall prove two applications of Proposition  3.2 and the estimates in Section  2 . These applications are tailored for our needs, and one could similarly prove variants of these results for other needs. 
+ Proposition 3.2 . 
+ Let $\varepsilon>0$ be small but fixed and let $B\geqslant 1$ . Let $X\geqslant 2,\,T=X^{\tau}$ with $\tau\in(0,1/2)$ and let $\mathcal{T}\subseteq[T,2T]$ . Let $J\geqslant 3$ be a fixed integer and let $\beta_{j}\geqslant\varepsilon$ for $j=1,\dotsc,J$ be numbers satisfying $\beta_{1}+\dotsb+\beta_{J}=1$ . For $1\leqslant j\leqslant J$ , let 
+ $A_{j}(s)=\sum_{X^{\beta_{j}} 
+ be a Dirichlet polynomial for which $a_{j}(n)\ll d_{B}(n)\log^{B}X$ for all $n$ . Suppose that there exists $j_{0}\in\{1,\dotsc,J\}$ such that 
+ $\sup_{t\in\mathcal{T}}\big|A_{j_{0}}(1/2+it)\big|\ll_{C}\frac{X^{\beta_{j_{0}}/2}}{\log^{C}X}$ 
+ for every $C\geqslant 1.$ 
+ For each $1\leqslant j\leqslant J$ , suppose that the function $H_{j}\colon\mathbb{R}_{\geqslant 0}\to[0,\tau]$ is such that 
+ (3.3) 
+ $\mathcal{N}_{A_{j}}(\nu;\mathcal{T})\leqslant X^{H_{j}(\nu)+\varepsilon^{20}}$ 
+ for all $\nu\in[\varepsilon^{6},\varepsilon^{-1}]$ .
+Define the functions $P_{j}\colon[0,\tau]\to[0,\infty]$ via 
+ $P_{j}(t)=\inf\{\beta_{j}\nu\colon\nu\in[\varepsilon^{6},\varepsilon^{-1}],H_{j}(\nu)\geqslant t\}.$ 
+ Assume that 
+ $\sum_{j=1}^{J}P_{j}(t)>t+\varepsilon^{10}\qquad\text{ for every }t\in[0,\tau].$ 
+ Then 
+ $\int_{\mathcal{T}}|A_{1}(1/2+it)A_{2}(1/2+it)\dotsm A_{J}(1/2+it)|\,\textnormal{d}t\ll_{\varepsilon,A,B}\frac{X^{1/2}}{\log^{A}X}$ 
+ for every $A>0$ . 
+ Remark 3.3 . 
+ By Lemma  2.3 , for $\nu\in[\varepsilon^{6},\varepsilon^{-1}]$ we may take 
+ $H_{j}(\nu)=\min_{1\leqslant k\leqslant K_{\varepsilon}}\mathcal{K}(k\beta_{j},\nu;\tau),\qquad K_{\varepsilon}=\lceil\varepsilon^{-7}\rceil.$ 
+ Note that using larger $k$ would not be helpful. Indeed, if $k>K_{\varepsilon}$ , then
+ $2k\beta_{j}\nu\geqslant 2>\tau$ , and hence
+ $\mathcal{K}(k\beta_{j},\nu;\tau)=\tau$ , so such $k$ cannot decrease the
+displayed minimum. 
+ Proof. 
+ By a standard reduction, it suffices to show that, for any $1$ -separated subset $\mathcal{U}\subseteq\mathcal{T}$ we have, for any $A\geqslant 1$ , 
+ (3.4) 
+ $\displaystyle\sum_{t\in\mathcal{U}}|A_{1}(1/2+it)\dotsm A_{J}(1/2+it)|\ll_{\varepsilon,A,B}\frac{X^{1/2}}{\log^{A}X}$ 
+ We split $\mathcal{U}=\mathcal{U}_{1}\sqcup\mathcal{U}_{2}\sqcup\mathcal{U}_{3}$ , where $\mathcal{U}_{1}$ consists of those $t\in\mathcal{U}$ for which there exists $j_{1}\in\{1,\dotsc,J\}$ such that $|A_{j_{1}}(1/2+it)|\leqslant X^{-1/2}$ , $\mathcal{U}_{2}$ consists of those $t\in\mathcal{U}\setminus\mathcal{U}_{1}$ for which there exists $j_{2}\in\{1,\dotsc,J\}$ such that $|A_{j_{2}}(1/2+it)|\geqslant X^{\beta_{j_{2}}(1/2-\varepsilon^{6})}$ , and finally, we set $\mathcal{U}_{3}=\mathcal{U}\setminus(\mathcal{U}_{1}\cup\mathcal{U}_{2})$ . It suffices to show that, for each $k\in\{1,2,3\}$ , we have 
+ $S_{k}:=\sum_{t\in\mathcal{U}_{k}}|A_{1}(1/2+it)A_{2}(1/2+it)\dotsm A_{J}(1/2+it)|\ll_{\varepsilon,A,B}\frac{X^{1/2}}{\log^{A}X}$ 
+ for every $A\geqslant 1$ . 
+ Estimation of $S_{1}.$ For $j\in\{1,\dotsc,J\}$ , let $\mathcal{U}_{1,j}$ consist of those $t\in\mathcal{U}_{1}$ for which $j$ is the least index satisfying 
+ $|A_{j}(1/2+it)|\leqslant X^{-1/2}.$ 
+ Then $\mathcal{U}_{1}=\bigsqcup_{j=1}^{J}\mathcal{U}_{1,j}$ .
+For $t\in\mathcal{U}_{1,j}$ we use for $\ell\neq j$ the crude estimate 
+ $|A_{\ell}(1/2+it)|\leqslant\sum_{X^{\beta_{\ell}} 
+ Combining this estimate with the fact that $\beta_{1}+\cdots+\beta_{J}=1$ and $\beta_{j}\geqslant\varepsilon$ , we then deduce that the contribution of $\mathcal{U}_{1,j}$ to $S_{1}$ is 
+ $\#\mathcal{U}_{1,j}\cdot\frac{1}{X^{1/2}}\cdot X^{(1-\beta_{j})/2+o(1)}\leqslant\#\mathcal{U}_{1,j}\cdot X^{-\varepsilon/2+o(1)}.$ 
+ Since $\#\mathcal{U}\ll X^{\tau}\leqslant X^{1/2}$ , we obtain, for all sufficiently large $X$ and any $A\geqslant 1$ , that 
+ $S_{1}\ll\#\mathcal{U}_{1}\cdot X^{-\varepsilon/2+o(1)}\ll_{\varepsilon,A}\frac{X^{1/2}}{\log^{A}X}.$ 
+ Estimation of $S_{2}$ . Let us first bound $\#\mathcal{U}_{2}$ . For $j\in\{1,\dotsc,J\}$ , let $\mathcal{U}_{2,j}$ consist of those $t\in\mathcal{U}_{2}$ for which $j$ is the least index satisfying 
+ $|A_{j}(1/2+it)|\geqslant X^{\beta_{j}(1/2-\varepsilon^{6})}.$ 
+ Then $\mathcal{U}_{2}=\bigsqcup_{j=1}^{J}\mathcal{U}_{2,j}$ . Let $j\in\{1,\dotsc,J\}$ . Choose $k_{j}\in\mathbb{N}$ so that $k_{j}\beta_{j}\in[1,2]$ . Lemma  2.3 , applied to $\mathcal{U}_{2,j}$ with $k=k_{j}$ and $\nu=\varepsilon^{6}$ , gives 
+ $\#\mathcal{U}_{2,j}\ll X^{\min\{\tau,\max\{2k_{j}\beta_{j}\varepsilon^{6},\mathcal{K}_{0}(k_{j}\beta_{j},\varepsilon^{6};\tau)\}\}+o(1)}.$ 
+ Since 
+ $\mathcal{K}_{0}(k_{j}\beta_{j},\varepsilon^{6};\tau)\leqslant\tau+k_{j}\beta_{j}(2\varepsilon^{6}-1)\leqslant\tau+2\varepsilon^{6}-1 
+ we obtain 
+ $\#\mathcal{U}_{2}\ll\sum_{j=1}^{J}X^{2k_{j}\beta_{j}\varepsilon^{6}+o(1)}\ll_{\varepsilon}X^{4\varepsilon^{6}+o(1)}.$ 
+ To estimate $S_{2}$ , we next partition $\{1,\dotsc,J\}=\{j_{0}\}\sqcup\mathcal{J}_{1}\sqcup\mathcal{J}_{2}$ , where $\mathcal{J}_{1}$ and $\mathcal{J}_{2}$ are non-empty, and, for $k\in\{1,2\}$ , set 
+ $M_{k}=\prod_{j\in\mathcal{J}_{k}}X^{\beta_{j}},\qquad B_{k}(s)=\prod_{j\in\mathcal{J}_{k}}A_{j}(s)=\sum_{M_{k} 
+ Splitting each $B_{k}(s)$ into $O_{\varepsilon}(1)$ dyadic Dirichlet polynomials and applying Lemma  2.4 with $\eta=\varepsilon^{4}$ to each of them, we obtain 
+ $\displaystyle\sum_{t\in\mathcal{U}_{2}}|B_{k}(1/2+it)|^{2}$ 
+ $\displaystyle\ll\left(M_{k}+|\mathcal{U}_{2}|T^{\frac{9}{2}\varepsilon^{6}}M_{k}^{1-\varepsilon^{4}}\right)\log^{O_{B,\varepsilon}(1)}X$ 
+ $\displaystyle\ll M_{k}\left(1+X^{10\varepsilon^{6}-\varepsilon^{5}}\right)\log^{O_{B,\varepsilon}(1)}X\ll M_{k}\log^{O_{B,\varepsilon}(1)}X$ 
+ once $\varepsilon$ is sufficiently small. Thus, by the pointwise bound for $A_{j_{0}}(1/2+it)$ and the Cauchy–Schwarz inequality, we obtain, for any $C\geqslant 1$ , 
+ $S_{2}\ll_{B,C}\frac{X^{\beta_{j_{0}}/2}}{\log^{C}X}(M_{1}M_{2})^{1/2}\log^{O(1)}X.$ 
+ This is $\ll X^{1/2}/\log^{A}X$ for any $A\geqslant 1$ . 
+ Estimation of $S_{3}$ . We split into level sets according to the sizes of $|A_{j}(1/2+it)|$ . 
+ For $j\in\{1,\dotsc,J\}$ , we define 
+ $\nu_{j,\ell}=\min\left\{\varepsilon^{-1},\varepsilon^{6}+\frac{\ell\log 2}{\beta_{j}\log X}\right\},\qquad 0\leqslant\ell\leqslant L_{j}$ 
+ with 
+ $L_{j}=\left\lceil\frac{\beta_{j}(\varepsilon^{-1}-\varepsilon^{6})\log X}{\log 2}\right\rceil.$ 
+ Now 
+ $\beta_{j}\left(\frac{1}{2}-\nu_{j,0}\right)=\beta_{j}\left(\frac{1}{2}-\varepsilon^{6}\right),\quad\beta_{j}\left(\frac{1}{2}-\nu_{j,L_{j}}\right)\leqslant\beta_{j}\left(\frac{1}{2}-\varepsilon^{-1}\right)\leqslant-\frac{1}{2}.$ 
+ Thus, for every $t\in\mathcal{U}_{3}$ and every $j$ , there is an
+ $\ell_{j}\in\{0,\ldots,L_{j}-1\}$ such that 
+ $X^{\beta_{j}(1/2-\nu_{j,\ell_{j}+1})} 
+ Partitioning $\mathcal{U}_{3}$ according to
+ $(\ell_{1},\ldots,\ell_{J})$ , and using 
+ $0\leqslant\beta_{j}(\nu_{j,\ell_{j}+1}-\nu_{j,\ell_{j}})\leqslant\frac{\log 2}{\log X},$ 
+ we obtain 
+ $S_{3}\ll 2^{J}\log^{J}X\max_{\ell_{1},\ldots,\ell_{J}}X^{\sum_{j=1}^{J}\beta_{j}(\frac{1}{2}-\nu_{j,\ell_{j}+1})}\min_{j}\mathcal{N}_{A_{j}}(\nu_{j,\ell_{j}+1};\mathcal{U}_{3}).$ 
+ In particular by assumption ( 3.3 ), we have $S_{3}\ll X^{1/2}\log^{-A}X$ if 
+ $\min_{j\in\{1,\dotsc,J\}}H_{j}(\nu_{j})\leqslant\beta_{1}\nu_{1}+\dotsb+\beta_{J}\nu_{J}-\varepsilon^{10}\quad\text{for every $\nu_{1},\dotsc,\nu_{J}\in[\varepsilon^{6},\varepsilon^{-1}]$}.$ 
+ By Lemma  3.1 , this happens if, for every $t\in[0,\tau]$ , we have 
+ $\sum_{j=1}^{J}P_{j}(t)>t+\varepsilon^{10},$ 
+ and the claim follows.
+∎ 
+ 4. A Heath-Brown–Iwaniec type trilinear estimate 
+ We now prove a trilinear estimate for Dirichlet polynomials in the spirit of the work of Heath-Brown and Iwaniec [ 6 , Lemma 2] . 
+ Lemma 4.1 (Heath-Brown–Iwaniec trilinear estimates) . 
+ Let $\varepsilon>0$ and $B\geqslant 1$ . Set $T_{0}\coloneqq\exp(\log^{1/4}X)$ and let 
+ $T_{1}=X^{\tau_{1}},\qquad\tau_{1}:=\frac{16}{35}-\varepsilon.$ 
+ Let $\beta_{1},\beta_{2},\beta_{3}\in[\varepsilon,\tau_{1}]$ be such that $\beta_{1}+\beta_{2}+\beta_{3}=1$ . For $j\in\{1,2,3\}$ , let 
+ $A_{j}(s)=\sum_{X^{\beta_{j}} 
+ where $|a_{j}(n)|\ll d_{B}(n)\log^{B}X$ . Assume further that
+ $a_{1}(n)=\mathbf{1}_{n\in I}\chi(n)\log^{r}n$ for some interval
+ $I\subseteq(X^{\beta_{1}},2X^{\beta_{1}}]$ , some $r\in\{0,1\}$ ,
+and some Dirichlet character $\chi$ of modulus $\ll\log^{B}X$ . 
+ Then 
+ (4.1) 
+ $\int_{T_{0}}^{T_{1}}|A_{1}(1/2+it)A_{2}(1/2+it)A_{3}(1/2+it)|\,\textnormal{d}t\ll_{A,B}\frac{X^{1/2}}{\log^{A}X}$ 
+ for every $A>0$ . 
+ An important computational step in the proof of Lemma  4.1 is the following lemma which we will prove in Section  8 . 
+ Lemma 4.2 . 
+ Let $\varepsilon\in(0,1/100),\,\tau_{1}=\frac{16}{35}-\varepsilon$ and $\tau\in[\varepsilon,\tau_{1}]$ . Let $\beta_{1},\beta_{2},\beta_{3}\in[\varepsilon,\tau_{1}]$ with $\beta_{1}+\beta_{2}+\beta_{3}=1$ . For $\nu\geqslant 0$ , define 
+ $\displaystyle H_{1,\tau}(\nu)$ 
+ $\displaystyle:=\max\left\{0,\min\{\tau+2\beta_{1}(2\nu-1),\mathcal{K}(2\beta_{1},\nu;\tau)\}\right\}$ 
+ $\displaystyle H_{2,\tau}(\nu)$ 
+ $\displaystyle:=\min\{\mathcal{K}(\beta_{2},\nu;\tau),\mathcal{K}(2\beta_{2},\nu;\tau)\}$ 
+ $\displaystyle H_{3,\tau}(\nu)$ 
+ $\displaystyle:=\min\{\mathcal{K}(\beta_{3},\nu;\tau),\mathcal{K}(2\beta_{3},\nu;\tau)\}.$ 
+ For $j\in\{1,2,3\}$ , define the function $P_{j,\tau}\colon[0,\tau]\to\mathbb{R}_{\geqslant 0}$ via 
+ $P_{j,\tau}(t)=\inf\{\beta_{j}\nu\colon\nu\in[\varepsilon^{6},\varepsilon^{-1}],H_{j,\tau}(\nu)\geqslant t\}.$ 
+ Then, for every $t\in[0,\tau]$ , we have 
+ (4.2) 
+ $P_{1,\tau}(t)+P_{2,\tau}(t)+P_{3,\tau}(t)>t+\varepsilon^{10}.$ 
+ Proof of Lemma  4.1 assuming Lemma  4.2 . 
+ Notice first that by our assumption on the coefficients $a_{1}(n)$ (use e.g.  [ 10 , Lemma 3.9(i)] and partial summation), we have for every $A>0$ the bound 
+ $\sup_{T_{0}\leqslant t\leqslant T_{1}}|A_{1}(1/2+it)|\ll\frac{X^{\beta_{1}/2}}{\log^{A}X}.$ 
+ Combining the preceding bound with the Cauchy–Schwarz inequality and the mean value theorem gives, for every $A>0$ , 
+ $\displaystyle\int_{T_{0}}^{X^{\varepsilon}}|A_{1}(1/2+it)A_{2}(1/2+it)A_{3}(1/2+it)|\,\textnormal{d}t$ 
+ $\displaystyle\ll_{A}\frac{X^{\beta_{1}/2}}{\log^{A}X}\left(\int_{T_{0}}^{X^{\varepsilon}}|A_{2}(1/2+it)|^{2}\,\textnormal{d}t\int_{T_{0}}^{X^{\varepsilon}}|A_{3}(1/2+it)|^{2}\,\textnormal{d}t\right)^{1/2}$ 
+ $\displaystyle\ll_{A,B}\frac{X^{\beta_{1}/2}}{\log^{A}X}\left((X^{\varepsilon}+X^{\beta_{2}})(X^{\varepsilon}+X^{\beta_{3}})\right)^{1/2}\log^{O_{B}(1)}X.$ 
+ Since $\beta_{2},\beta_{3}\geqslant\varepsilon$ and $\beta_{1}+\beta_{2}+\beta_{3}=1$ , the right-hand side is $\ll X^{1/2}/\log^{A}X$ for every $A>0$ . 
+ Thus, by dyadic splitting, it suffices to show that, for every
+ $T\in[X^{\varepsilon},T_{1}]$ and 
+ $\mathcal{I}_{T}=[T,\min\{2T,T_{1}\}],$ 
+ we have 
+ $\int_{\mathcal{I}_{T}}|A_{1}(1/2+it)A_{2}(1/2+it)A_{3}(1/2+it)|\,\textnormal{d}t\ll_{A,B}\frac{X^{1/2}}{\log^{A}X}.$ 
+ Let $C=C(B)$ be as in Lemma  2.3 (ii) and let
+ $\mathcal{I}_{T}=\mathcal{T}_{1}\sqcup\mathcal{T}_{2}$ , where
+ $\mathcal{T}_{1}$ consists of those $t\in\mathcal{I}_{T}$ for which 
+ $|A_{1}(1/2+it)| 
+ and $\mathcal{T}_{2}=\mathcal{I}_{T}\setminus\mathcal{T}_{1}$ . 
+ By the Cauchy-Schwarz inequality and the mean value theorem (see e.g.  [ 8 , Theorem 9.1] ) it follows that 
+ $\displaystyle\int_{\mathcal{T}_{1}}|A_{1}(1/2+it)A_{2}(1/2+it)A_{3}(1/2+it)|\,\textnormal{d}t$ 
+ $\displaystyle\ll\frac{X^{\beta_{1}/2}}{T}\log^{C}X\left(\int_{\mathcal{T}_{1}}|A_{2}(1/2+it)|^{2}\,\textnormal{d}t\int_{\mathcal{T}_{1}}|A_{3}(1/2+it)|^{2}\,\textnormal{d}t\right)^{1/2}$ 
+ $\displaystyle\ll_{B}\frac{X^{\beta_{1}/2}}{T}\left((T+X^{\beta_{2}})(T+X^{\beta_{3}})\right)^{1/2}\log^{O_{B}(1)}X$ 
+ $\displaystyle\ll_{B}\left(X^{\beta_{1}/2}+\frac{X^{(\beta_{1}+\beta_{2})/2}+X^{(\beta_{1}+\beta_{3})/2}}{T_{0}^{1/2}}+\frac{X^{(\beta_{1}+\beta_{2}+\beta_{3})/2}}{T_{0}}\right)\log^{O_{B}(1)}X$ 
+ $\displaystyle\ll_{A,B}\frac{X^{1/2}}{\log^{A}X}$ 
+ for every $A>0$ . 
+ Thus it suffices to show that 
+ $\int_{\mathcal{T}_{2}}|A_{1}(1/2+it)A_{2}(1/2+it)A_{3}(1/2+it)|\,\textnormal{d}t\ll_{A,B}\frac{X^{1/2}}{\log^{A}X}.$ 
+ Write $T=X^{\tau}$ with $\tau\in[\varepsilon,\tau_{1}]$ . Note that, for
+ $t\in\mathcal{T}_{2}$ , one has 
+ $|A_{1}(1/2+it)|\geqslant\frac{X^{\beta_{1}/2}}{T}\log^{C}X.$ 
+ We deduce from Lemma  2.3 (i) and (ii) that, for every
+ $\nu\geqslant 0$ , 
+ $\mathcal{N}_{A_{1}}(\nu;\mathcal{T}_{2})\ll X^{\max\left\{0,\min\{\tau+2\beta_{1}(2\nu-1),\mathcal{K}(2\beta_{1},\nu;\tau)\}\right\}+o(1)}.$ 
+ Besides, for $j\in\{2,3\}$ and $\nu\geqslant 0$ , we have by Lemma  2.3 
+ $\mathcal{N}_{A_{j}}(\nu;\mathcal{T}_{2})\ll\min\{X^{\mathcal{K}(\beta_{j},\nu;\tau)+o(1)},X^{\mathcal{K}(2\beta_{j},\nu;\tau)+o(1)}\}.$ 
+ The desired estimate now follows from Proposition  3.2 and Lemma  4.2 . This completes the proof.
+∎ 
+ Remark 4.3 . 
+ The example $(\beta_{1},\beta_{2},\beta_{3})=(1/5,2/5,2/5)$ is a limiting case which shows that one cannot take $\tau_{1}=16/35$ in Lemma  4.2 : Set $\nu=2/7$ and observe that then 
+ $H_{1,\tau_{1}}\Big(\frac{2}{7}\Big)=\tau_{1}+2\beta_{1}(2\nu-1)=\tau_{1}-\frac{6\beta_{1}}{7}=2/7,$ 
+ $H_{2,\tau_{1}}\Big(\frac{2}{7}\Big)=\tau_{1}+\beta_{2}(2\nu-1)=\tau_{1}-\frac{3\beta_{2}}{7}=2/7,$ 
+ $H_{3,\tau_{1}}\Big(\frac{2}{7}\Big)=\tau_{1}+\beta_{3}(2\nu-1)=\tau_{1}-\frac{3\beta_{3}}{7}=2/7.$ 
+ Hence, taking $t=2/7$ it follows that $P_{j,\tau_{1}}(2/7)\leqslant 2\beta_{j}/7$ for each $1\leqslant j\leqslant 3$ , and thus 
+ $P_{1,\tau_{1}}\Big(\frac{2}{7}\Big)+P_{2,\tau_{1}}\Big(\frac{2}{7}\Big)+P_{3,\tau_{1}}\Big(\frac{2}{7}\Big)\leqslant\frac{2}{7}=t,$ 
+ so ( 4.2 ) does not hold. 
+ In more classical language, these computations correspond to the fact that with current understanding of the large values of Dirichlet polynomials, we cannot rule out the scenario that 
+ $\displaystyle\left|\sum_{n\sim X^{\beta_{j}}}\frac{a_{j}(n)}{n^{1/2+it}}\right|\geqslant X^{\beta_{j}(1/2-2/7)}\qquad j=1,2,3$ 
+ for $\gg X^{2/7}$ one-separated points $t\in[-X^{\tau_{1}},X^{\tau_{1}}]$ , where $a_{1}(n)=1$ and $|a_{j}(n)|\ll d_{B}(n)$ for $j=2,3$ and some fixed $B$ . 
+ In order to obtain the exponent $19/35-\varepsilon$ in Theorems 1.4 , 1.5 , 1.6 and 1.7 , we would need to essentially have the bound 
+ $\int_{X^{\varepsilon}}^{X^{\tau_{1}+\varepsilon}}\left|\sum_{n\sim X^{1/5}}\frac{1}{n^{1/2+it}}\right|^{5}\,\textnormal{d}t\ll\frac{X^{1/2}}{\log^{A}X},$ 
+ and it is the above-mentioned scenario which prevents us from obtaining this. 
+ 5. A Baker–Harman–Pintz type trilinear estimate 
+ We now prove a trilinear estimate for Dirichlet polynomials in the spirit of the work of Baker, Harman, and Pintz (see  [ 5 , Lemma 7.3] ). 
+ Lemma 5.1 (Baker–Harman–Pintz trilinear estimates) . 
+ Let $\varepsilon>0$ and $B\geqslant 1$ . Let 
+ $1\leqslant T_{1}\leqslant X^{2/5-\varepsilon}$ 
+ and $\mathcal{T}\subseteq[-T_{1},T_{1}]$ .
+Let $\beta_{1},\beta_{2},\beta_{3}\in[\varepsilon,1/2]$ be such that $\beta_{2}\leqslant\beta_{3}\leqslant\beta_{1}$ and $\beta_{1}+\beta_{2}+\beta_{3}=1$ . For $j\in\{1,2,3\}$ , let 
+ (5.1) 
+ $\displaystyle A_{j}(s)=\sum_{X^{\beta_{j}} 
+ where 
+ $|a_{j}(n)|\ll_{B}d_{B}(n)\log^{B}X$ 
+ and 
+ (5.2) 
+ $\sup_{|t|\leqslant T_{1}}|A_{2}(1/2+it)|\ll_{A}\frac{X^{\beta_{2}/2}}{\log^{A}X}$ 
+ for every $A\geqslant 1.$ 
+ Then 
+ (5.3) 
+ $\int_{\mathcal{T}}|A_{1}(1/2+it)A_{2}(1/2+it)A_{3}(1/2+it)|\,\textnormal{d}t\ll_{A,B}\frac{X^{1/2}}{\log^{A}X}$ 
+ for every $A\geqslant 1.$ 
+ An important computational step in the proof of Lemma  5.1 is the following lemma which we will prove in Section  8 . 
+ Lemma 5.2 . 
+ Let $\varepsilon,\varepsilon_{0}>0$ , $\tau\in[\varepsilon,\frac{2}{5}-\varepsilon]$ , and, for $\beta\geqslant\varepsilon$ , define the function $H_{\beta,\tau}\colon\mathbb{R}_{\geqslant 0}\to[0,\tau]$ via 
+ (5.4) 
+ $\displaystyle H_{\beta,\tau}(\nu)$ 
+ $\displaystyle:=\min_{k\in\{1,2\}}\mathcal{K}(k\beta,\nu;\tau)$ 
+ and the function $P_{\beta,\tau}\colon[0,\tau]\to\mathbb{R}_{\geqslant 0}$ via 
+ $P_{\beta,\tau}(t)=\inf\{\beta\nu\colon\nu\in[\varepsilon^{6},\varepsilon^{-1}],H_{\beta,\tau}(\nu)\geqslant t\}.$ 
+ Then, for every $\beta_{1}\in[2/5,1/2]$ and $\beta_{2},\beta_{3}\in[1/5,1/3]$ with $\beta_{1}+\beta_{2}+\beta_{3}=1$ and every $t\in[0,\tau]$ , we have 
+ (5.5) 
+ $P_{\beta_{1},\tau}(t)+P_{\beta_{2},\tau}(t)+P_{\beta_{3},\tau}(t)>t+\varepsilon^{10}.$ 
+ Proof of Lemma  5.1 assuming Lemma  5.2 . 
+ By the Cauchy–Schwarz inequality, the mean value theorem for Dirichlet polynomials (see e.g.  [ 8 , Theorem 9.1] ), and the pointwise hypothesis ( 5.2 ), 
+ $\displaystyle\int_{\mathcal{T}\cap[-2X^{\varepsilon},2X^{\varepsilon}]}|A_{1}(1/2+it)A_{2}(1/2+it)A_{3}(1/2+it)|\,\,\textnormal{d}t$ 
+ $\displaystyle\leqslant\sup_{|t|\leqslant T_{1}}|A_{2}(1/2+it)|\left(\int_{-2X^{\varepsilon}}^{2X^{\varepsilon}}|A_{1}(1/2+it)|^{2}\,\,\textnormal{d}t\right)^{1/2}\left(\int_{-2X^{\varepsilon}}^{2X^{\varepsilon}}|A_{3}(1/2+it)|^{2}\,\,\textnormal{d}t\right)^{1/2}$ 
+ $\displaystyle\ll_{A,B}\frac{X^{1/2}}{\log^{A}X}$ 
+ for any $A\geqslant 1$ .
+By dyadic splitting and symmetry (using complex conjugates of coefficients), it is enough to prove ( 5.3 ) with $\mathcal{T}$ replaced by 
+ $\mathcal{T}_{T}=\mathcal{T}\cap[T,2T],\qquad[T,2T]\subseteq[X^{\varepsilon},T_{1}].$ 
+ Suppose first that $\beta_{1}-\beta_{3}\leqslant 1/5$ . The Dirichlet polynomial Baker–Harman–Pintz parallelogram estimate in [ 5 , Lemma 7.3] , in the form used in the proof of [ 10 , Lemma 3.5(i)] , applies with $\theta=3/5$ , since 
+ $|\beta_{1}-\beta_{3}|\leqslant\frac{1}{5}=2\theta-1,\qquad 1-\beta_{1}-\beta_{3}=\beta_{2}\leqslant\frac{1}{3} 
+ and its pointwise hypothesis for the factor corresponding to $\beta_{2}$ is precisely ( 5.2 ). This gives 
+ $\int_{\mathcal{T}_{T}}|A_{1}(1/2+it)A_{2}(1/2+it)A_{3}(1/2+it)|\,\,\textnormal{d}t\ll_{A,B}\frac{X^{1/2}}{\log^{A}X}.$ 
+ It remains to consider $\beta_{1}-\beta_{3}>1/5$ . Since $\beta_{3}=1-\beta_{1}-\beta_{2}$ , the ordering of the $\beta_{j}$ shows that the closure of this region is the triangular region with $(\beta_{1},\beta_{2},\beta_{3})\in\mathfrak{T}_{\triangle}$ , where 
+ (5.6) 
+ $\mathfrak{T}_{\triangle}\coloneqq\operatorname{conv}\left\{\left(\frac{7}{15},\frac{4}{15},\frac{4}{15}\right),\left(\frac{1}{2},\frac{1}{4},\frac{1}{4}\right),\left(\frac{1}{2},\frac{1}{5},\frac{3}{10}\right)\right\},$ 
+ where $\operatorname{conv}$ denotes the convex hull. In particular, this triangle is contained in the compact region 
+ (5.7) 
+ $\beta_{1}\in\left[\frac{2}{5},\frac{1}{2}\right],\qquad\beta_{2},\beta_{3}\in\left[\frac{1}{5},\frac{3}{10}\right];$ 
+ see Figure  1 . 
+ $\beta_{1}$ $\beta_{2}$ $\frac{1}{3}$ $\frac{2}{5}$ $\frac{7}{15}$ $\frac{1}{2}$ $\frac{3}{5}$ $\frac{1}{30}$ $\frac{1}{5}$ $\frac{4}{15}$ $\frac{1}{3}$ $\left(\frac{1}{3},\frac{1}{3}\right)$ $\left(\frac{7}{15},\frac{4}{15}\right)$ $\left(\frac{1}{2},\frac{1}{4}\right)$ $\left(\frac{1}{2},\frac{1}{5}\right)$ $\beta_{2}\geqslant 1-2\beta_{1}$ $\beta_{2}\leqslant\frac{1}{2}-\frac{1}{2}\beta_{1}$ $\beta_{2}\leqslant\frac{6}{5}-2\beta_{1}$ 
+ Figure 1. Trilinear exponent region. The green region is covered by the Baker–Harman–Pintz parallelogram estimate; the triangular region is the remaining region. 
+ Write $T=X^{\tau}$ with $\tau\in[\varepsilon,2/5-\varepsilon]$ . By Lemma  2.3 , for any $\nu\geqslant 0$ and $j\in\{1,2,3\}$ , 
+ $\mathcal{N}_{A_{j}}(\nu;\mathcal{T}_{T})\ll X^{\min_{k\in\{1,2\}}\mathcal{K}(k\beta_{j},\nu;\tau)+o(1)}.$ 
+ Now Proposition  3.2 and Lemma  5.2 give the required estimate on $\mathcal{T}_{T}$ . Summing the dyadic blocks completes the proof.
+∎ 
+ Remark 5.3 . 
+ By extending the proof of Lemma  5.2 to a wider region of $\beta_{1},\beta_{2},\beta_{3}$ (allowing larger $k$ in ( 5.4 )) we could avoid appealing to the Baker–Harman–Pintz parallelogram estimate. However, now we emphasise the new region we needed to cover. 
+ Remark 5.4 . 
+ The instance $(\beta_{1},\beta_{2},\beta_{3})=(1/2,1/4,1/4)$ is a limiting case and shows that one cannot take $\tau=2/5$ in Lemma   5.2 . Indeed, set $\nu=3/10$ and observe that then 
+ $\displaystyle H_{\beta_{1},\tau}(3/10)$ 
+ $\displaystyle=2\beta_{1}\nu=3/10,$ 
+ $\displaystyle H_{\beta_{3},\tau}(3/10)=H_{\beta_{2},\tau}(3/10)$ 
+ $\displaystyle=\min\Big(\tau+\beta_{2}(2\nu-1),4\beta_{2}\nu\Big)=\min(3/10,3/10)=3/10$ 
+ Hence, taking $t=3/10$ it follows that $P_{\beta_{j},\tau}(3/10)\leqslant 3\beta_{j}/10$ for each $1\leqslant j\leqslant 3$ , and hence 
+ $P_{\beta_{1},\tau}(3/10)+P_{\beta_{2},\tau}(3/10)+P_{\beta_{3},\tau}(3/10)\leqslant\frac{3}{10}=t,$ 
+ in which case  ( 5.5 ) does not hold. 
+ In a more classical language, these computations correspond to the fact that with current understanding of the large values of Dirichlet polynomials, we cannot rule out the scenario that, for bounded coefficients $a_{j}(n)$ , 
+ $\left|\sum_{n\sim X^{\beta_{j}}}\frac{a_{j}(n)}{n^{1/2+it}}\right|\geqslant X^{\beta_{j}(1/2-3/10)}$ 
+ for $\gg X^{3/10}$ one-separated points $t\in[-X^{\tau},X^{\tau}]$ . 
+ In order to obtain the exponent $3/5-\varepsilon$ in Theorem  1.1 , we would need to essentially have, for $T=X^{O(1)}$ , the bound 
+ $\int_{X^{\varepsilon}}^{X^{\tau+\varepsilon}}\left|\sum_{n\sim X^{1/4}}\frac{1}{n^{1/2+it+iT}}\right|^{4}\,\textnormal{d}t\ll\frac{X^{1/2}}{\log^{A}X},$ 
+ and it is the above-mentioned scenario which prevents us from obtaining this — the coefficients $a_{j}(n)=n^{-iT}$ prevent us from using type I information once $T$ is a largish power of $X$ . 
+ 6. Higher order uniformity in short intervals 
+ The purpose of this section is to prove the nilsequence discorrelation estimates for $\mu$ and $\Lambda-\Lambda_{X}^{\sharp}$ given in Theorem 1.2 . As stated before, we use the same nilsequence terminology as in  [ 10 , Section 2.3] . 
+ Before deducing Theorem  1.1 from Theorem  1.2 , we state a result that allows us to reduce that theorem to the range $H\leqslant X^{1-\varepsilon}$ (cf. also  [ 15 , Section 7] ). 
+ Lemma 6.1 (Gluing Gowers norms on adjacent intervals) . 
+ Let $s\in\mathbb{N}$ . Let $a\in\mathbb{R}$ and $H\geqslant 2L\geqslant 4$ , and write $I=(a,a+H]$ . Then, for every $f\colon\mathbb{Z}\to\mathbb{C}$ , 
+ $\|f\|_{U^{s}(I)}\ll_{s}\max_{\begin{subarray}{c}I^{\prime}\subseteq I\text{ an interval}\\
+L/2 
+ Proof. 
+ Set 
+ $m=\left\lceil\frac{H}{L}\right\rceil,\qquad\ell=\frac{H}{m}.$ 
+ Then $L/2 
+ $I_{j}=(a+j\ell,a+(j+1)\ell],\qquad 0\leqslant j 
+ and write $f_{j}=f\mathbf{1}_{I_{j}}$ . 
+ For a tuple $\boldsymbol{i}=(i_{\omega})_{\omega\in\{0,1\}^{s}}$ , with each $i_{\omega}\in\{0,\ldots,m-1\}$ , set 
+ $\Lambda_{\boldsymbol{i}}=\sum_{x,h_{1},\ldots,h_{s}\in\mathbb{Z}}\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f_{i_{\omega}}(x+\omega_{1}h_{1}+\cdots+\omega_{s}h_{s}).$ 
+ By multilinearity, we have 
+ (6.1) 
+ $\|f\mathbf{1}_{I}\|_{U^{s}(\mathbb{Z})}^{2^{s}}=\sum_{\boldsymbol{i}}\Lambda_{\boldsymbol{i}}.$ 
+ We first count the tuples $\boldsymbol{i}$ for which
+ $\Lambda_{\boldsymbol{i}}$ can be nonzero. Suppose that such a tuple $\boldsymbol{i}$ is fixed and let $x,h_{1},\ldots,h_{s}$ be such that $\prod_{\omega\in\{0,1\}^{s}}\mathcal{C}^{|\omega|}f_{i_{\omega}}(x+\omega_{1}h_{1}+\cdots+\omega_{s}h_{s})\neq 0$ . Writing, for $\omega\in\{0,1\}^{s}$ , 
+ $n_{\omega}=x+\omega_{1}h_{1}+\cdots+\omega_{s}h_{s},$ 
+ we have 
+ $n_{\omega}=(1-|\omega|)n_{\boldsymbol{0}}+\sum_{r=1}^{s}\omega_{r}n_{\boldsymbol{e}_{r}}.$ 
+ The condition $n_{\omega}\in I_{i_{\omega}}$ gives 
+ $i_{\omega}=(1-|\omega|)i_{\boldsymbol{0}}+\sum_{r=1}^{s}\omega_{r}i_{\boldsymbol{e}_{r}}+O_{s}(1).$ 
+ Therefore, once 
+ $i_{\boldsymbol{0}},i_{\boldsymbol{e}_{1}},\ldots,i_{\boldsymbol{e}_{s}}$ 
+ have been chosen, there are only $O_{s}(1)$ possibilities for every
+remaining $i_{\omega}$ . Hence at most $O_{s}(m^{s+1})$ 
+tuples $\boldsymbol{i}$ contribute. 
+ For each such tuple, the Gowers–Cauchy–Schwarz inequality gives 
+ (6.2) 
+ $|\Lambda_{\boldsymbol{i}}|\leqslant\prod_{\omega\in\{0,1\}^{s}}\|f_{i_{\omega}}\|_{U^{s}(\mathbb{Z})}.$ 
+ Writing 
+ $\eta=\max_{\begin{subarray}{c}I^{\prime}\subseteq I\text{ an interval}\\
+L/2 
+ we have 
+ $\|f_{j}\|_{U^{s}(\mathbb{Z})}\leqslant\eta\|\mathbf{1}_{I_{j}}\|_{U^{s}(\mathbb{Z})}\ll_{s}\eta\ell^{(s+1)/2^{s}}.$ 
+ Combining this with ( 6.2 ) yields 
+ $|\Lambda_{\boldsymbol{i}}|\ll_{s}\eta^{2^{s}}\ell^{s+1}.$ 
+ Summing over the $O_{s}(m^{s+1})$ possible tuples $\boldsymbol{i}$ that contribute non-trivially to ( 6.1 ), we obtain 
+ (6.3) 
+ $\|f\mathbf{1}_{I}\|_{U^{s}(\mathbb{Z})}^{2^{s}}\ll_{s}\eta^{2^{s}}m^{s+1}\ell^{s+1}=\eta^{2^{s}}H^{s+1}.$ 
+ Finally, 
+ (6.4) 
+ $\|\mathbf{1}_{I}\|_{U^{s}(\mathbb{Z})}^{2^{s}}\asymp_{s}H^{s+1}.$ 
+ Dividing ( 6.3 ) by ( 6.4 ) and taking $2^{s}$ -th roots proves the claim.
+∎ 
+ Proof of Theorem  1.1 assuming Theorem  1.2 . 
+ Let $\eta=\min\{\varepsilon/2,1/10\}$ . For $H\leqslant X^{1-\eta}$ , the result follows from Theorem  1.2 , with $\eta$ in place of $\varepsilon$ , by the inverse theorem for the Gowers norms and the transference argument in [ 10 , Proof of Theorem 1.5 in Section 9] , with just $5/8$ replaced by $3/5$ . 
+ Suppose now that $H>X^{1-\eta}$ and set $L=X^{1-\eta}/2$ . By Lemma  6.1 , it suffices to show that whenever $I^{\prime}=(Y,Y+H^{\prime}]\subseteq(X,X+H]$ is an interval with 
+ $L/2 
+ we have 
+ (6.5) 
+ $\|\Lambda-\Lambda_{X}^{\sharp}\|_{U^{s}(I^{\prime})}=o_{s}(1).$ 
+ Now $X\leqslant Y\leqslant 2X$ and, for all sufficiently large $X$ , 
+ $Y^{3/5+\eta}\leqslant H^{\prime}\leqslant Y^{1-\eta}.$ 
+ The first part of the proof, applied with base point $Y$ , therefore gives 
+ $\|\Lambda-\Lambda_{Y}^{\sharp}\|_{U^{s}(I^{\prime})}=o_{s,\varepsilon}(1).$ 
+ Let $w=w(X)$ tend to infinity sufficiently slowly and let $\Lambda_{w}$ be as in [ 10 , Section 9] . The argument proving [ 10 , (9.17)] , using [ 10 , Lemma 9.6(i) and Remark 9.2] , is uniform in the sieve level permitted there. Applied with base point $Y$ to the sieve levels defining $\Lambda_{X}^{\sharp}$ and $\Lambda_{Y}^{\sharp}$ , it gives 
+ $\|\Lambda_{X}^{\sharp}-\Lambda_{w}\|_{U^{s}(I^{\prime})}+\|\Lambda_{Y}^{\sharp}-\Lambda_{w}\|_{U^{s}(I^{\prime})}=o_{s,\varepsilon}(1)$ 
+ uniformly for such $I^{\prime}$ . The triangle inequality now gives ( 6.5 ), and thus Theorem  1.1 follows.
+∎ 
+ 6.1. Combinatorial decomposition 
+ The following elementary lemma is the combinatorial decomposition needed after applying Heath-Brown’s identity. 
+ Lemma 6.2 (Type I, Type $\mathrm{I}_{2}$ , Type II trichotomy) . 
+ Let $k\geqslant 1$ and let $\alpha_{1},\ldots,\alpha_{k}\geqslant 0$ with $\sum_{j\leqslant k}\alpha_{j}=1$ . For $J\subseteq\{1,\ldots,k\}$ write $\alpha_{J}=\sum_{j\in J}\alpha_{j}$ . At least one of the following alternatives holds. 
+ (i) 
+ $\alpha_{j}\geqslant 2/5$ for some $j$ . 
+ (ii) 
+ $\alpha_{j}+\alpha_{\ell}\geqslant 3/5$ for some distinct $j,\ell$ . 
+ (iii) 
+ There is a subset $J^{*}$ with $2/5\leqslant\alpha_{J^{*}}\leqslant 3/5$ , and there is a partition $\{1,\ldots,k\}=J_{1}\sqcup J_{2}\sqcup J_{3}$ such that $\alpha_{J_{r}}\in[1/10,1/2]$ for $r=1,2,3$ . 
+ Proof. 
+ We assume that both (i) and (ii) fail and will show that case (iii) must hold. We begin by finding a set $J^{*}$ such that $2/5\leqslant\alpha_{J^{*}}\leqslant 3/5$ . Without loss of generality, suppose $\alpha_{1}\geqslant\alpha_{2}\geqslant\cdots\geqslant\alpha_{k}\geqslant 0$ . 
+ If $\alpha_{2}\geqslant 1/5$ , then we set $J^{*}=\{1,2\}$ and the desired bound follows from $\alpha_{1}\geqslant\alpha_{2}$ and the assumption that $\alpha_{1}+\alpha_{2} 
+ Otherwise, let $j^{*}$ be the least index such that $\sum_{1\leqslant j\leqslant j^{*}}\alpha_{j}\geqslant 2/5$ and set $J^{*}=\{1,2,\dots,j^{*}\}$ . Since we are not in case (i) , we have $j^{*}\geqslant 2$ , and hence $\alpha_{j^{*}}\leqslant\alpha_{2} 
+ $\frac{2}{5}\leqslant\alpha_{J^{*}}=\sum_{1\leqslant j 
+ Therefore, such a set $J^{*}$ exists in both cases. 
+ Set $J_{1}=J^{*}$ if $\alpha_{J^{*}}\leqslant 1/2$ , and otherwise set $J_{1}=(J^{*})^{c}$ . Then $2/5\leqslant\alpha_{J_{1}}\leqslant 1/2$ and $1/2\leqslant\alpha_{J_{1}^{c}}\leqslant 3/5$ . Moreover, $|J_{1}^{c}|\geqslant 2$ , since we are not in case (i) . It remains to partition $J_{1}^{c}$ into two sets $J_{2}$ and $J_{3}$ satisfying the required bounds. First suppose that there exists $j^{\prime}\in J_{1}^{c}$ such that $\alpha_{j^{\prime}}\geqslant 1/10$ . Then set $J_{2}=\{j^{\prime}\}$ and $J_{3}=J_{1}^{c}\backslash J_{2}$ . In this case $1/10\leqslant\alpha_{J_{2}} 
+ $1/10 
+ Otherwise, $\alpha_{j} 
+ $3/10 
+ This proves that case (iii) always occurs when $(i)$ and $(ii)$ fail.
+∎ 
+ Definition 6.3 . 
+ We call $a\colon\mathbb{N}\to\mathbb{R}$ an admissible trilinear component if there exist exponents $\gamma_{1},\gamma_{2},\gamma_{3}\in[1/10,1/2]$ and functions $\alpha_{1},\alpha_{2},\alpha_{3}\colon\mathbb{N}\to\mathbb{R}$ such that the following conditions hold. 
+ (i) 
+ We have 
+ (6.6) 
+ $\frac{1}{10}\leqslant\gamma_{2}\leqslant\gamma_{3}\leqslant\gamma_{1}\leqslant\frac{1}{2},\qquad\gamma_{1}+\gamma_{2}+\gamma_{3}=1.$ 
+ and 
+ $a=\alpha_{1}*\alpha_{2}*\alpha_{3}.$ 
+ (ii) 
+ The functions $\alpha_{j}$ are such that, for some $Z\asymp X$ , we have 
+ $\operatorname{supp}(\alpha_{j})\subseteq[Z^{\gamma_{j}},2Z^{\gamma_{j}}].$ 
+ Moreover, each $\alpha_{j}$ has the form 
+ $\alpha_{j}(n)=\mathbf{1}_{I_{j}}(n)(b_{j,1}*\cdots*b_{j,\ell_{j}})(n),\qquad I_{j}\subseteq[Z^{\gamma_{j}},2Z^{\gamma_{j}}],$ 
+ where $I_{j}$ is an interval, $\ell_{1}+\ell_{2}+\ell_{3}\leqslant 20$ , every $b_{j,r}$ is one of 
+ $\mathbf{1}_{J},\qquad(\log\cdot)\mathbf{1}_{J},\qquad\mu\mathbf{1}_{J}$ 
+ for an interval $J\subseteq(N,2N]$ , at most one of all the elementary factors is logarithmically weighted, and a Möbius factor has $N\ll Z^{1/10}$ . 
+ We now use Heath-Brown’s identity to reduce the Möbius and von Mangoldt functions to Type I, $\mathrm{I}_{2}$ and II sums, in the sense of  [ 10 , Definition 4.1] . 
+ Proposition 6.4 (Heath-Brown reduction) . 
+ Each of the functions $\mu$ and $\Lambda$ admits a representation on $(X,X+H]$ as a linear combination of $O(\log^{O(1)}X)$ sums with coefficients satisfying $|a(n)|\ll d_{20}(n)\log X$ of the following forms. 
+ (a) 
+ (Type I sums) 
+We have $a=\alpha*\beta$ , where 
+ $\operatorname{supp}(\alpha)\subset[1,X^{3/5}\log^{O(1)}X],\qquad\sum_{n\leqslant A}|\alpha(n)|^{2}\ll A\log^{O(1)}X$ 
+ for every $A\geqslant 1$ , and the factor $\beta$ is a dyadic $1$ -weighted or logarithmically weighted factor, and $\|\beta\|_{\TV(\mathbb{N})}\ll\log^{O(1)}X$ . 
+ (b) 
+ (Type $I_{2}$ sums) 
+We have $a=\alpha*\beta_{1}*\beta_{2}$ , where 
+ $\operatorname{supp}(\alpha)\subset[1,X^{2/5}\log^{O(1)}X]\qquad\sum_{n\leqslant A}|\alpha(n)|^{2}\ll A\log^{O(1)}X,$ 
+ for every $A\geqslant 1$ , and 
+ $\|\beta_{1}\|_{\TV(\mathbb{N})}+\|\beta_{2}\|_{\TV(\mathbb{N})}\ll\log^{O(1)}X.$ 
+ (c) 
+ (Type II sums) We have $a=\alpha*\beta$ , where $\textnormal{supp}(\alpha)\subseteq(M,2M]$ , $\textnormal{supp}(\beta)\subseteq(N,2N]$ and 
+ $M,N\in[X^{2/5}\log^{-O(1)}X,X^{3/5}\log^{O(1)}X],$ 
+ and moreover the coefficient sequences satisfy $\sum_{M and $\sum_{N for $k=1,2$ . 
+ Furthermore, every Type II component may be taken to be an admissible trilinear component. 
+ Furthermore, if we define 
+ $\Lambda_{X,\mathrm{I}}^{\sharp}(n)\coloneqq\frac{\mathcal{P}(R)}{\varphi(\mathcal{P}(R))}\sum_{\begin{subarray}{c}d\leqslant X^{3/10}\\
+d\mid(n,\mathcal{P}(R))\end{subarray}}\mu(d),$ 
+ then this function has a Type I representation as above and 
+ (6.7) 
+ $\sum_{X 
+ Proof. 
+ Apply the Heath-Brown identities for $\Lambda$ and $\mu$ in [ 10 , Lemma 2.16] , with $L=10$ , and subdivide every factor dyadically. That lemma gives at most $20$ factors, each of type $\mathbf{1}_{J}$ , $(\log\cdot)\mathbf{1}_{J}$ , or $\mu\mathbf{1}_{J}$ , with at most one logarithmic factor and with every Möbius factor of length $\ll X^{1/10}$ . Lemma  6.2 , applied to the resulting support exponents and followed by a dyadic subdivision of each of the three grouped product variables, produces respectively the Type I alternative in Proposition  6.4 (a), the Type $\mathrm{I}_{2}$ alternative in Proposition  6.4 (b), and the admissible trilinear alternative in Definition  6.3 , with the moment estimates following from the standard divisor bounds, while the assertion concerning $\Lambda_{X,\mathrm{I}}^{\sharp}$ and its error is [ 10 , (4.7)–(4.8)] .
+∎ 
+ 6.2. Trilinear sums 
+ The new arithmetic input leading to our improvement is the following trilinear estimate. 
+ Proposition 6.5 (High frequency trilinear major arcs at the $3/5$ scale) . 
+ Let $A,B\geqslant 1$ and $\varepsilon>0$ be fixed. Let 
+ $X^{3/5+\varepsilon}\leqslant H\leqslant X^{1-\varepsilon},$ 
+ and let $a_{n}$ be any admissible trilinear component arising from Proposition  6.4 (c) . There is a constant $C_{A}=C(A,B,\varepsilon)>0$ such that, uniformly for 
+ $\frac{X}{H}\log^{C_{A}}X\leqslant|T|\leqslant X^{B},$ 
+ one has 
+ (6.8) 
+ $\left\lvert\sum_{X 
+ Proof. 
+ Let
+ $P=\{b_{0} 1.10 ) is attained for ( 6.8 ). It suffices to show that 
+ (6.9) 
+ $\Big|\sum_{n\in P}a_{n}n^{iT}\Big|\ll_{A,B,\varepsilon}\frac{H}{\log^{A}X}.$ 
+ By the divisor bound, $a_{n}\ll_{\varepsilon}X^{\varepsilon/4}$ , so that 
+ $\sum_{n\in P}|a_{n}|\ll_{A,B,\varepsilon}X^{\varepsilon/4}\left(\frac{L}{q}+1\right).$ 
+ This gives ( 6.9 ) unless $L\geqslant HX^{-\varepsilon/2}$ and $q\leqslant X^{\varepsilon/2}$ . 
+ Write $d=(a,q)$ , $q=dq^{\prime}$ and $a=da^{\prime}$ , so that $(a^{\prime},q^{\prime})=1$ . Shiu’s bound [ 13 , Theorem 1] , applied after $n=dm$ , gives 
+ (6.10) 
+ $\displaystyle\sum_{n\in P}|a_{n}|\ll\left(\frac{L}{d\varphi(q^{\prime})}+1\right)d_{20}(d)\log^{O(1)}X\ll\frac{L}{q^{1/2}}\log^{O(1)}X.$ 
+ It follows, on taking $A_{1}$ sufficiently large in terms of $A,B,\varepsilon$ , that ( 6.9 ) holds if $L \log^{A_{1}}X$ . We may therefore assume that 
+ $L\geqslant H\log^{-A_{1}}X\quad\text{ and }\quad q\leqslant\log^{A_{1}}X.$ 
+ By the orthogonality of Dirichlet characters, we have 
+ $\displaystyle\sum_{\begin{subarray}{c}b_{0} 
+ $\displaystyle=\sum_{\begin{subarray}{c}b_{0} 
+ (6.11) 
+ $\displaystyle=\frac{1}{\varphi(q^{\prime})}\sum_{\chi\,(\mathrm{mod}\,q^{\prime})}\overline{\chi(a^{\prime})}\sum_{\begin{subarray}{c}b_{0} 
+ Write $u_{0}=\lfloor b_{0}\rfloor+1/2$ and $v_{0}=\lfloor b_{0}+L\rfloor+1/2$ , and let $T_{1}\coloneqq\frac{X}{H}\log^{B_{1}}X$ with $B_{1}$ sufficiently large. The truncated Perron formula then gives 
+ (6.12) 
+ $\displaystyle\begin{aligned} \sum_{n}a_{n}\mathbf{1}_{d\mid n}\chi(n/d)n^{iT}\mathbf{1}_{[u_{0},v_{0}]}(n)&=\frac{1}{2\pi i}\int_{1/2-iT_{1}}^{1/2+iT_{1}}\frac{v_{0}^{s}-u_{0}^{s}}{s}\sum_{n}a_{n}n^{-s+iT}\mathbf{1}_{d\mid n}\chi(n/d)\,\textnormal{d}s\\
+\quad&+O\left(\frac{X}{T_{1}}\log^{O(1)}X+X^{o(1)}\right),\end{aligned}$ 
+ where the error bound follows from Shiu’s bound after a dyadic subdivision by distance from the half-integer endpoints. Note that 
+ $\frac{v_{0}^{1/2+it}-u_{0}^{1/2+it}}{1/2+it}\ll\frac{L}{X^{1/2}}.$ 
+ Fix a representation $a=\alpha_{1}*\alpha_{2}*\alpha_{3}$ and parameters
+ $Z,\gamma_{1},\gamma_{2},\gamma_{3}$ as in
+Definition  6.3 .
+For each factorisation $d_{1}d_{2}d_{3}=d$ , set 
+ $\displaystyle r_{j}$ 
+ $\displaystyle=\frac{d}{d_{1}\cdots d_{j}},$ 
+ $\displaystyle\mathcal{M}_{j}(s)$ 
+ $\displaystyle=\sum_{\begin{subarray}{c}d_{j}\mid n\\
+(n/d_{j},r_{j})=1\end{subarray}}\alpha_{j}(n)\chi(n/d_{j})n^{-s+iT},\qquad 1\leqslant j\leqslant 3.$ 
+ Note that the number of factorisations is $O(\log^{O_{A_{1}}(1)}X)$ . Splitting the convolution variables successively according to
+ $d_{1}=(n_{1},d)$ and $d_{2}=(n_{2},d/d_{1})$ yields 
+ $\displaystyle\sum_{d\mid n}a_{n}\chi(n/d)n^{-s+iT}=\sum_{d_{1}d_{2}d_{3}=d}\mathcal{M}_{1}(s)\mathcal{M}_{2}(s)\mathcal{M}_{3}(s).$ 
+ The polynomials $\mathcal{M}_{j}(s)$ have supports on $[Z^{\gamma_{j}},2Z^{\gamma_{j}}]$ with the exponents in ( 6.6 ). Thus, returning to ( 6.12 ), we reduce matters to the normalised Dirichlet polynomial estimate, for some $A_{2}$ sufficiently large in terms of $A_{1}$ , namely 
+ (6.13) 
+ $\int_{-T_{1}}^{T_{1}}\left\lvert\mathcal{M}_{1}(1/2+it)\mathcal{M}_{2}(1/2+it)\mathcal{M}_{3}(1/2+it)\right\rvert\,\textnormal{d}t\ll_{A,B,\varepsilon}\frac{Z^{1/2}}{\log^{A_{2}}X},$ 
+ uniformly for all Dirichlet characters $\chi\pmod{q^{\prime}}$ and all divisor allocations. If $C_{A}>B_{1}+2$ , then for $|t|\leqslant T_{1}$ , 
+ $Z^{\varepsilon/3}\leqslant|t-T|\leqslant Z^{B+1}.$ 
+ Recall that each $\alpha_{j}$ is a Dirichlet convolution of a bounded number of indicator sequences of intervals, or logarithmically weighted such indicators, or copies of Möbius function. We open the elementary convolutions in the shortest factor $\mathcal{M}_{2}$ . We distribute the divisibility condition among the elementary
+variables by the same successive gcd decomposition and remove
+the resulting coprimality conditions by Möbius inversion.
+This introduces only a polylogarithmic loss. One of the boundedly many factor polynomials has length $Z^{c+o(1)}$ for some $c=c(\varepsilon)>0$ ; after the other variables are fixed, it remains an interval sum with coefficient $1$ , $\mu$ or $\log$ and a character of polylogarithmic modulus. Applying e.g. [ 10 , Lemma 3.9(i),(ii)] with $X=2Z^{B+1}$ (and partial summation for $\log$ ) to that factor, and the trivial bound to the others, gives 
+ $\sup_{t\in[-T_{1},T_{1}]}\left\lvert\mathcal{M}_{2}(1/2+it)\right\rvert\ll_{A,B,\varepsilon}Z^{\gamma_{2}/2}\log^{-A^{\prime}}X$ 
+ for every $A^{\prime}>0$ . Moreover, $T_{1}\leqslant Z^{2/5-\varepsilon/3}$ for sufficiently large $X$ , and the support and coefficient hypotheses of Lemma  5.1 hold. Hence that lemma applies with $Z$ in place of $X$ . Taking $A^{\prime}$ sufficiently large gives ( 6.13 ). This completes the proof.
+∎ 
+ 6.3. Proof of Theorem  1.2 
+ We first observe that the argument in [ 10 , Theorems 3.1 and 4.2] reduces the nilsequence discorrelation problem in the range $X^{3/5+\varepsilon}\leqslant H\leqslant X^{1-\varepsilon}$ to an abelian Type II obstruction. 
+ Proposition 6.6 (Nilsequence discorrelation up to an abelian
+Type II obstruction) . 
+ Let $\varepsilon>0$ and $d,D,A\geqslant 1$ . Suppose that 
+ $2\leqslant X^{3/5+\varepsilon}\leqslant H\leqslant X^{1-\varepsilon}.$ 
+ Let $G/\Gamma$ be a filtered nilmanifold of degree at most $d$ ,
+dimension at most $D$ , and complexity at most $\log^{A}X$ . Let $F\colon G/\Gamma\to\mathbb{C}$ have zero mean and satisfy 
+ $\|F\|_{\mathrm{Lip}}\leqslant\log^{A}X,$ 
+ let $g:\mathbb{Z}\to G$ be polynomial, and let 
+ $f\in\{\Lambda-\Lambda_{X}^{\sharp},\mu\}.$ 
+ Then 
+ (6.14) 
+ $\left|\sum_{X 
+ unless the following exceptional alternative holds. 
+ There exist $A_{1}=C(d,D,A,\varepsilon)>0$ , an admissible trilinear component $h$ 
+arising from Proposition  6.4 (c) and a real number 
+ $|T|\leqslant(X/H)^{d+1}\log^{A_{1}}X$ 
+ such that 
+ (6.15) 
+ $\displaystyle\left|\sum_{X 
+ $\displaystyle\gg_{d,D,A,\varepsilon}H\log^{-A_{1}}X,$ 
+ (6.16) 
+ $\displaystyle\left|\sum_{X 
+ $\displaystyle\gg_{d,D,A,\varepsilon}H\log^{-A_{1}}X.$ 
+ Proof. 
+ We argue by induction on the dimension of $G/\Gamma$ . The zero-dimensional case is immediate, since a function with mean zero on a one-point nilmanifold vanishes. 
+ Choose $C_{0}=C_{0}(d,D,A,\varepsilon)$ sufficiently large. On enlarging $C_{0}$ , we may assume that it dominates all logarithmic powers in Proposition  6.4 . Moreover, we may assume that 
+ (6.17) 
+ $\sum_{X 
+ Indeed, for $f=\mu$ this is immediate, while for $f=\Lambda-\Lambda_{X}^{\sharp}$ it follows from Shiu’s bound and the definition of $\Lambda_{X}^{\sharp}$ . Let $A_{1}$ be sufficiently large in terms of $d,D,A,\varepsilon,C_{0}$ to absorb any logarithmic losses that follow. 
+ Choose $E>A+C_{0}+10$ . By the Fourier decomposition of [ 10 , Proposition 2.9] , we have 
+ $F=\sum_{\xi\in\Xi}F_{\xi}+O(\log^{-E}X),\qquad|\Xi|+\max_{\xi\in\Xi}\|F_{\xi}\|_{\mathrm{Lip}}\ll\log^{O_{d,D,A,E}(1)}X,$ 
+ where $F_{\xi}$ oscillates with central frequency $\xi$ . For each $\xi\in\Xi$ , define 
+ $m_{\xi}=\int_{G/\Gamma}F_{\xi},\qquad F_{\xi}^{0}=F_{\xi}-m_{\xi}.$ 
+ Then $F_{\xi}^{0}$ has mean zero; if $\xi\neq 0$ , Haar invariance gives $m_{\xi}=0$ , while the zero-frequency component factors through the quotient by the centre. The error term is controlled by ( 6.17 ), the constants $m_{\xi}$ by the major arc estimate of [ 10 , Theorem 3.1(i)] , and every component invariant under a positive-dimensional central subgroup by the induction hypothesis on the corresponding quotient. Consequently, after enlarging $A_{1}$ , we may assume, unless the exceptional alternative has already occurred, that $\dim Z(G)=1$ and that $F$ oscillates with a non-zero central frequency. 
+ By Proposition  6.4 , the function $f$ can be represented as a linear combination of $O(\log^{O(1)}X)$ functions $h$ of the following forms: 
+ (i) 
+ $h$ is a $(\log^{-A_{1}}X,X^{3/5+\varepsilon/5})$ type I sum; 
+ (ii) 
+ $h$ is a $(\log^{-A_{1}}X,X^{2/5+\varepsilon/5})$ type I 2 sum; 
+ (iii) 
+ $h$ is a $(\log^{-A_{1}}X,A_{II}^{-},A_{II}^{+})$ type II sum satisfying 
+ (6.18) 
+ $\displaystyle X^{2/5}\log^{-O(1)}X\ll A_{II}^{-}\leqslant A_{II}^{+}\ll X^{3/5+\varepsilon/5}.$ 
+ For $f=\Lambda-\Lambda_{X}^{\sharp}$ , the $L^{1}$ error in the last sentence of Proposition  6.4 is smaller than every required logarithmic loss. If the claimed discorrelation estimate fails, we have 
+ (6.19) 
+ $\left|\sum_{X 
+ Then the triangle inequality and the number of components give one function $h$ of one of the above types for which 
+ (6.20) 
+ $\displaystyle\left|\sum_{X 
+ We apply [ 10 , Theorem 4.2] to this component. In the Type I and Type $I_{2}$ cases, and in the non-abelian Type II case, it gives one of the following alternatives: 
+ Case 1: 
+ a non-trivial horizontal character $\eta:G\to\mathbb{R}/\mathbb{Z}$ of Lipschitz norm $O_{d,D}(\log^{O_{d,D,A,A_{1}}(1)}X)$ satisfies 
+ (6.21) 
+ $\displaystyle\|\eta\circ g\|_{C^{\infty}[X,X+H]}\ll_{d,D}\log^{O_{A_{1}}(1)}X;$ 
+ Case 2: 
+ the component $h$ is Type II and the nilmanifold is abelian. 
+ The size alternative in [ 10 , Theorem 4.2(i),(ii),(iv)] cannot occur. Indeed, the corresponding quantities in the three cases satisfy 
+ $X^{3/5+\varepsilon/5}=o(H),\qquad X^{1/3}(X^{2/5+\varepsilon/5})^{2/3}=X^{3/5+2\varepsilon/15}=o(H),$ 
+ and, by ( 6.18 ), 
+ $\max\{A_{II}^{+},X/A_{II}^{-}\}\ll X^{3/5+\varepsilon/5}\log^{O(1)}X=o(H).$ 
+ In Case 2, since $\dim Z(G)=1$ , the group $G$ is one-dimensional. The single-frequency property therefore gives 
+ $F(g(n)\Gamma)=b\,e(P(n))$ 
+ for some $b\in\mathbb{C}$ and some polynomial $P:\mathbb{Z}\to\mathbb{R}$ of degree at most $d$ . The original failed correlation ( 6.19 ) and the component correlation ( 6.20 ) give now 
+ (6.22) 
+ $\displaystyle\left|\sum_{X 
+ $\displaystyle\gg_{d,D,A,\varepsilon}H\log^{-A_{1}}X,$ 
+ (6.23) 
+ $\displaystyle\left|\sum_{X 
+ $\displaystyle\gg_{d,D,A,\varepsilon}H\log^{-A_{1}}X.$ 
+ After normalising by $b$ , [ 10 , Theorem 4.2(iii)] gives an integer $q\ll\log^{O_{A_{1}}(1)}X$ and a number $|T|\leqslant(X/H)^{d+1}\log^{O_{A_{1}}(1)}X$ such that 
+ (6.24) 
+ $\displaystyle\|e(P(n))n^{-iT}\|_{\mathrm{TV}((X,X+H]\cap\mathbb{Z};q)}$ 
+ $\displaystyle\ll_{d,D,A,\varepsilon}\log^{O(A_{1})}X,$ 
+ By [ 10 , Lemma 2.2(iii)] , combining ( 6.22 ) and ( 6.23 ) with ( 6.24 ) and enlarging $A_{1}$ give ( 6.15 ) and ( 6.16 ). This is the exceptional alternative in the statement. 
+ Therefore, it remains to consider the case in which ( 6.21 ) holds. As in [ 10 , Section 4.2] , we apply [ 10 , Lemma 2.11] to factor $g\in\Poly(\mathbb{Z}\to G)$ as $g=\varepsilon g^{\prime}\gamma$ , where $\varepsilon$ is smooth, $\gamma$ is rational and $g^{\prime}\in\Poly(\mathbb{Z},\ker\eta)$ . Freezing $\varepsilon$ and $\gamma$ incurs an error of $O(H\log^{-A-1}X)$ and splits $(X,X+H]$ into $O(\log^{O_{A_{1}}(1)}X)$ arithmetic progressions $P_{j}$ , as in [ 10 , Section 4.2] . On each $P_{j}$ , we are therefore reduced to a nilsequence $F_{j}(g_{j}(n)\Gamma_{j})$ on a proper rational subnilmanifold $G_{j}/\Gamma_{j}$ satisfying $\dim G_{j} 
+ With the constants in this factorisation fixed, choose $B^{\prime}$ sufficiently large in terms of $A_{1},A,d,D,\varepsilon$ to absorb the number of progressions and all other logarithmic losses. If the induction hypothesis, applied to the mean-zero part of some $F_{j}$ on the original interval $(X,X+H]$ , yields its exceptional alternative, then it gives ( 6.15 ) and ( 6.16 ), together with the required bound for $T$ , with a possibly larger logarithmic exponent. We enlarge the final value of $A_{1}$ to that exponent. Otherwise, after subtracting the mean of $F_{j}$ , the major arc estimate and the induction hypothesis, both applied with saving exponent $B^{\prime}$ , give 
+ $\Big|\sum_{n\in P_{j}}f(n)F_{j}(g_{j}(n)\Gamma_{j})\Big|^{*}\ll\frac{H}{\log^{B^{\prime}}X}.$ 
+ Intersecting an arbitrary arithmetic progression with the $P_{j}$ and summing the resulting estimates gives 
+ $\Big|\sum_{X 
+ as claimed. This completes the induction and hence the proof.
+∎ 
+ Proof of Theorem  1.2 . 
+ Let $f\in\{\mu,\Lambda-\Lambda_{X}^{\sharp}\}$ . Subtracting the mean of
+ $F$ , the constant part is bounded by [ 10 , Theorem 3.1(i)] ;
+thus we may suppose that $F$ has mean zero. The Lipschitz norm of the new $F$ is at most $2/\delta$ . Fix a sufficiently large
+ $M=M(A,d,D)$ , and write 
+ $A^{\prime}=\max\{A,M+1\}.$ 
+ If $\delta 
+ $\left|\sum_{X 
+ is at most $\delta^{-O_{d,D}(1)}H\log^{-A}X$ once the exponent
+implicit in $O_{d,D}(1)$ is chosen sufficiently large. If
+ $\delta\geqslant\log^{-M}X$ , the complexity of $G/\Gamma$ is at most
+ $\log^{M}X$ . We apply Proposition  6.6 
+to $\overline{F}$ with $A^{\prime}$ in place of $A$ . We reach 
+ $\left|\sum_{X 
+ unless the alternative of that proposition holds. 
+ It remains to rule out the alternative of
+Proposition  6.6 . Let $h,T$ and $A_{1}$ be as
+there. We apply Proposition  6.5 with $A_{1}+10$ and $d+2$ in place of $A$ and $B$ 
+and let $C_{2}=C_{2}(A_{1}+10,d+2,\varepsilon)$ be the constant denoted $C_{A}$ there.
+If 
+ $\frac{X}{H}\log^{C_{2}}X\leqslant|T|\leqslant\left(\frac{X}{H}\right)^{d+1}\log^{A_{1}}X,$ 
+ then $|T|\leqslant X^{d+2}$ for all sufficiently large $X$ , and
+Proposition  6.5 gives 
+ $\left|\sum_{X 
+ contradicting ( 6.16 ). 
+ Suppose instead that 
+ $|T| 
+ Then 
+ (6.25) 
+ $\|n^{iT}\|_{\mathrm{TV}((X,X+H]\cap\mathbb{Z})}\ll 1+\sum_{\begin{subarray}{c}X 
+ Combining this with ( 6.15 ) and
+ [ 10 , Lemma 2.2(iii)] , we obtain 
+ $\left|\sum_{X 
+ The major arc estimate of [ 10 , Theorem 3.1(i)] , applied with
+saving exponent $A_{1}+C_{2}+1$ , contradicts this. Hence the alternative
+in Proposition  6.6 cannot occur, and the theorem
+follows.
+∎ 
+ 7. Sums of the Möbius function over short intervals 
+ The aim of this section is to prove Theorem  1.4 . Let us first give the relevant combinatorial decomposition lemma. 
+ Lemma 7.1 (Type I, Type II, Type I/II trichotomy) . 
+ Let $\tau\in(0,1/2)$ , let $0\leqslant\eta 
+ (i) 
+ There is an index $j_{0}\in\{1,\dotsc,k\}$ such that $\alpha_{j_{0}}>\tau$ . 
+ (ii) 
+ There is a partition $\{1,\dotsc,k\}=J_{1}\sqcup J_{2}$ with $\alpha_{J_{1}},\alpha_{J_{2}}\in[\tau,S-\tau].$ 
+ (iii) 
+ There is an index $j_{0}\in\{1,\dotsc,k\}$ and a partition $\{1,\dotsc,k\}=\{j_{0}\}\sqcup J_{1}\sqcup J_{2}$ such that $S-2\tau and, for $r\in\{1,2\}$ , we have 
+ $S-2\tau 
+ Proof. 
+ Assume that (i) and (ii) fail. After discarding zero terms, choose maximal disjoint sets $J_{1},J_{2}\subseteq\{1,\dotsc,k\}$ such that $\alpha_{J_{1}},\alpha_{J_{2}} 
+ Let us first show that $|J_{0}|=1$ . Since $S\geqslant 2\tau$ , we have $J_{0}\neq\emptyset$ . Assume for contradiction that there exist distinct $r_{1},r_{2}\in J_{0}$ . By maximality, 
+ $\alpha_{J_{1}\cup\{r_{1}\}},\alpha_{J_{2}\cup\{r_{2}\}}\geqslant\tau.$ 
+ Since we are not in case (ii) , neither sum lies in $[\tau,S-\tau]$ , so both exceed $S-\tau$ . But then 
+ $S\geqslant\alpha_{J_{1}\cup\{r_{1}\}}+\alpha_{J_{2}\cup\{r_{2}\}}>2(S-\tau)\geqslant S,$ 
+ which is a contradiction. Hence $|J_{0}|=1$ , so $J_{0}=\{j_{0}\}$ for some $j_{0}\in\{1,\ldots,k\}$ . 
+ Since case (i) fails, $\alpha_{j_{0}}\leqslant\tau$ . Moreover, neither $J_{1}$ nor $J_{2}$ is empty, since otherwise $S 
+ $\alpha_{j_{0}}=S-\alpha_{J_{1}}-\alpha_{J_{2}}>S-2\tau,$ 
+ and, for $\{r,s\}=\{1,2\}$ , 
+ $\alpha_{J_{r}}=S-\alpha_{j_{0}}-\alpha_{J_{s}}>S-2\tau.$ 
+ Thus if $(i)$ and $(ii)$ fail, we are indeed in case (iii) .
+∎ 
+ We prove Theorem  1.4 following the overall strategy of Matomäki–Teräväinen  [ 11 ] . We spell out the reduction from the short interval Möbius sum to a comparison of Dirichlet polynomial components, since this is where the Heath-Brown – Iwaniec type estimate is used. 
+ 7.1. Ramaré extraction and comparison 
+ Choose parameters 
+ (7.1) 
+ $P\coloneqq\exp(\log^{2/3+\eta_{0}}X),\qquad Q\coloneqq X^{1/(\log\log X)^{2}},$ 
+ where $\eta_{0}>0$ is chosen sufficiently small in terms of $\varepsilon$ , and satisfies $\eta_{0} [ 11 , Lemma 3.1] with $2\eta_{0}$ in place of $\varepsilon$ , we obtain, uniformly for $X^{2\eta_{0}}\leqslant H\leqslant X$ , 
+ (7.2) 
+ $\sum_{X 
+ with coefficients satisfying $|a_{r}|\leqslant d(r)$ . With the choice ( 7.1 ), the error term in ( 7.2 ) is $\ll H(\log X)^{-1/3+2\eta_{0}+o(1)}$ , and is therefore $O(H\log^{-1/3+\varepsilon}X)$ by the choice of $\eta_{0}$ . 
+ We next decompose the main term in
+( 7.2 ). Apply Heath-Brown’s identity [ 8 , (13.38)] to $\mu(n)$ with parameter $K=20$ , and then decompose all variables dyadically. The identity has $2j-1$ variables in its $j$ th summand, and after adjoining dummy variables equal to $1$ , this expresses the main term as a linear combination of $O(\log^{2K+2}X)$ sums of the following form: 
+ (7.3) 
+ $S_{\mathcal{I}}\coloneqq\sum_{\begin{subarray}{c}prn_{1}\cdots n_{2K-1}\in\mathcal{I}\\
+p\in(P_{1},2P_{1}],\,r\in(R,2R],n_{j}\in(N_{j},2N_{j}]\\
+p\leqslant Q\end{subarray}}a_{r}\alpha_{1}(n_{1})\cdots\alpha_{2K-1}(n_{2K-1}),$ 
+ where $P_{1}\in[P,Q],\,R\in[1/2,X^{\eta_{0}}],\,N_{j}\geqslant 1/2$ , and 
+ (7.4) 
+ $P_{1}RN_{1}\cdots N_{2K-1}\asymp X.$ 
+ For $1\leqslant j\leqslant K-1$ , the coefficient $\alpha_{j}(n)$ is an interval indicator (or a dummy factor supported at $1$ , with $N_{j}=1/2$ ); for $K\leqslant j\leqslant 2K-1$ , it is the Möbius function restricted to an interval with $N_{j}\leqslant(2X)^{1/K}$ (or a dummy factor supported at $1$ , with $N_{j}=1/2$ ). In particular, every factor of length greater than $(2X)^{1/K}$ is a $1$ -weighted factor. 
+ Finally, define 
+ (7.5) 
+ $Y\coloneqq X\exp\bigl(-3\log^{1/3}X\bigr).$ 
+ For each dyadic component, we compare the summation over
+ $(X,X+H]$ with the corresponding summation over
+ $(X,X+Y]$ . The required comparison is provided by the following
+proposition. 
+ Proposition 7.2 . 
+ Let $\varepsilon>0$ , $B_{0}>0$ , and $X^{19/35+\varepsilon}\leqslant H\leqslant Y$ . Let $S_{\mathcal{I}}$ be any dyadic component of the form ( 7.3 ). Then 
+ (7.6) 
+ $S_{(X,X+H]}=\frac{H}{Y}S_{(X,X+Y]}+O_{\varepsilon,B_{0}}\left(\frac{H}{\log^{B_{0}}X}\right).$ 
+ The estimate is uniform in the dyadic parameters satisfying ( 7.4 ). 
+ Proof of Theorem  1.4 assuming Proposition  7.2 . 
+ If $H>Y$ , the Vinogradov–Korobov estimate for the summatory Möbius function gives 
+ $\left|\sum_{X 
+ so there is nothing to prove. We may therefore assume that $H\leqslant Y$ . 
+ Choose $B_{0}=100$ in Proposition  7.2 to compensate for the $O(\log^{2K+2}X)$ dyadic components. Summing ( 7.6 ) and recombining Heath-Brown’s identity and ( 7.2 ) gives 
+ (7.7) 
+ $\sum_{X 
+ For some $c>0$ , the main term on the right-hand side is $\ll H\exp(-c\log^{3/5}X(\log\log X)^{-1/5})$ by the classical zero-free region for $\zeta(s)$ , so Theorem  1.4 follows.
+∎ 
+ 7.2. The Dirichlet polynomial estimate 
+ We conclude this section with the proof of Proposition  7.2 . 
+ Proof of Proposition  7.2 . 
+ Fix $A>B_{0}$ sufficiently large in terms of $K=20$ to absorb the fixed logarithmic losses in this proof. 
+ For $1\leqslant j\leqslant 2K-1$ , write 
+ $\beta_{j}=\max\left\{\frac{\log N_{j}}{\log X},0\right\},\qquad\beta_{2K}=\max\left\{\frac{\log R}{\log X},0\right\},\qquad\rho=\frac{\log P_{1}}{\log X},$ 
+ and set $S=\sum_{j=1}^{2K}\beta_{j}$ . By ( 7.4 ), 
+ $S=1-\rho+O(1/\log X),\qquad 0\leqslant\rho\leqslant\frac{1}{(\log\log X)^{2}}+O(1/\log X).$ 
+ Thus, for $X$ sufficiently large, Lemma  7.1 applies to $\beta_{1},\dotsc,\beta_{2K}$ with 
+ $\tau=\frac{16}{35}-\frac{\varepsilon}{4},\qquad\eta=\frac{2}{(\log\log X)^{2}}.$ 
+ We split into cases. 
+ Case 1: Lemma  7.1 (i) holds. 
+Now there is an index $j_{0}$ with $\beta_{j_{0}}>\tau.$ Since $\tau>2/K$ , $\alpha_{j_{0}}$ is an interval indicator. Write its supporting interval as $I_{j_{0}}=(u,v]$ . Putting the sum over $n_{j_{0}}$ inside, in this case we obtain, for some $|b_{m}|\leqslant d_{100}(m)$ , 
+ $S_{(X,X+H]}-\frac{H}{Y}S_{(X,X+Y]}=\sum_{m\leqslant 2X/N_{j_{0}}}b_{m}\left(\sum_{\begin{subarray}{c}X/m 
+ Now the difference in the parentheses is $O(1)$ unless 
+ $X 
+ There are $O(Y/N_{j_{0}}+1)$ integers $m$ for which one of these holds, and for each of them the difference in the parentheses is $O(1+HN_{j_{0}}/X)=O(HN_{j_{0}}/X)$ . Shiu’s bound for the divisor bounded coefficients $b_{m}$ thus gives 
+ $S_{(X,X+H]}-\frac{H}{Y}S_{(X,X+Y]}\ll\left(\frac{X}{N_{j_{0}}}+\frac{HY}{X}+\frac{HN_{j_{0}}}{X}\right)\log^{O(1)}X.$ 
+ Since $N_{j_{0}}\in(X^{\tau},2X/P]$ , $H\geqslant X^{19/35+\varepsilon}$ , and $Y/X=\exp(-3\log^{1/3}X)$ , this is $\ll_{A,\varepsilon}H/\log^{A}X$ as claimed. 
+ Case 2: Lemma  7.1 (ii) or (iii) holds. 
+By a standard reduction using Perron’s formula (see e.g.  [ 5 , Lemma 7.2] ), it is enough to prove that, for every $A\geqslant 1$ , 
+ (7.8) 
+ $\int_{T_{0}}^{T_{1}}\left|P_{1}(1/2+it)N_{2K}(1/2+it)\prod_{j=1}^{2K-1}N_{j}(1/2+it)\right|\,\textnormal{d}t\ll_{A}\frac{X^{1/2}}{\log^{A}X},$ 
+ where 
+ $T_{0}=\exp(\log^{1/3}X),\qquad T_{1}=\frac{X^{1+\varepsilon/2}}{H}\leqslant X^{16/35-\varepsilon/2},$ 
+ and 
+ $P_{1}(s)=\sum_{P_{1} 
+ for $1\leqslant j\leqslant 2K-1$ . 
+ Case 2.1: Lemma  7.1 (ii) holds. 
+Let $J_{1}\sqcup J_{2}=\{1,\dotsc,2K\}$ be the partition in the lemma and set, for $\ell\in\{1,2\}$ , 
+ $A_{\ell}(s)=\prod_{j\in J_{\ell}}N_{j}(s),$ 
+ and 
+ $\beta_{J_{\ell}}\coloneqq\sum_{j\in J_{\ell}}\beta_{j},$ 
+ so that $A_{\ell}(s)$ has length $X^{\beta_{J_{\ell}}}$ . 
+ Alternative (ii) of Lemma  7.1 gives 
+ (7.9) 
+ $\tau\leqslant\beta_{J_{1}},\beta_{J_{2}}\leqslant S-\tau.$ 
+ Since $\tau=\frac{16}{35}-\frac{\varepsilon}{4}$ , 
+ (7.10) 
+ $T_{1}\leqslant X^{16/35-\varepsilon/2}=X^{\tau-\varepsilon/4}\leqslant\min\{X^{\beta_{J_{1}}},X^{\beta_{J_{2}}}\}.$ 
+ For every $B_{0}>0$ , by the zero-free region estimate in the form used in [ 11 , Lemma 4.3] , we have 
+ (7.11) 
+ $\sup_{T_{0}\leqslant|t|\leqslant T_{1}}|P_{1}(1/2+it)|\ll_{B_{0}}P_{1}^{1/2}\log^{-B_{0}}X.$ 
+ The Cauchy–Schwarz inequality, followed by the mean-value theorem for Dirichlet polynomials (see e.g.  [ 8 , Theorem 9.1] ), ( 7.10 ), and ( 7.4 ) yields 
+ $\displaystyle\int_{T_{0}}^{T_{1}}|P_{1}(1/2+it)A_{1}(1/2+it)A_{2}(1/2+it)|\,\,\textnormal{d}t$ 
+ $\displaystyle\ll_{B_{0}}P_{1}^{1/2}\log^{-B_{0}}X\left(\int_{T_{0}}^{T_{1}}|A_{1}(1/2+it)|^{2}\,\,\textnormal{d}t\right)^{1/2}\left(\int_{T_{0}}^{T_{1}}|A_{2}(1/2+it)|^{2}\,\,\textnormal{d}t\right)^{1/2}$ 
+ $\displaystyle\ll P_{1}^{1/2}\log^{-B_{0}}X\left(T_{1}+X^{\beta_{J_{1}}}\right)^{1/2}\left(T_{1}+X^{\beta_{J_{2}}}\right)^{1/2}\log^{O(1)}X$ 
+ $\displaystyle\ll P_{1}^{1/2}(X^{\beta_{J_{1}}+\beta_{J_{2}}})^{1/2}\log^{-B_{0}+O(1)}X\ll\frac{X^{1/2}}{\log^{B_{0}-O(1)}X}$ 
+ Choosing $B_{0}$ sufficiently large therefore gives ( 7.8 ). 
+ Case 2.2: Lemma  7.1 (iii) holds. 
+Let $\{1,\dotsc,2K\}=\{j_{0}\}\sqcup J_{1}\sqcup J_{2}$ be the partition in the lemma, and set $\beta_{J_{r}}=\sum_{j\in J_{r}}\beta_{j}$ . Then 
+ $S-2\tau 
+ Moreover, 
+ $S-2\tau=\frac{3}{35}+\frac{\varepsilon}{2}-\rho+O(1/\log X)>\frac{1}{K}$ 
+ for sufficiently large $X$ . Hence $j_{0}\leqslant K-1$ , so $N_{j_{0}}(s)$ is an interval-indicator factor. Absorb $P_{1}(s)$ into either of the other two blocks and subdivide the two product supports into $O_{K}(1)$ dyadic pieces. For a fixed piece, write the product as $L(s)M(s)N(s)$ , with $L(s)=N_{j_{0}}(s)$ , let $L_{0},M_{0},N_{0}$ be the lengths of the polynomials, and set $\widetilde{X}=L_{0}M_{0}N_{0}\asymp_{K}X$ . Writing 
+ $L_{0}=\widetilde{X}^{\gamma_{1}},\quad M_{0}=\widetilde{X}^{\gamma_{2}},\quad N_{0}=\widetilde{X}^{\gamma_{3}},$ 
+ we have $\gamma_{1},\gamma_{2},\gamma_{3}\in[\varepsilon/8,16/35-\varepsilon/8]$ with $\gamma_{1}+\gamma_{2}+\gamma_{3}=1$ . Furthermore, for sufficiently large $X$ , 
+ $T_{1}\leqslant\widetilde{X}^{16/35-\varepsilon/8},\qquad T_{0}\geqslant\exp(\log^{1/4}\widetilde{X}).$ 
+ Lemma  4.1 , applied with $\widetilde{X}$ in place of $X$ and $\varepsilon/8$ in place of $\varepsilon$ , now gives ( 7.8 ).
+∎ 
+ 8. Computational lemmas 
+ In this section we prove Lemmas  4.2 and  5.2 . Note that each of these is a claim about positivity of a piecewise linear function (of the shape $P_{1}(t)+P_{2}(t)+P_{3}(t)-t-\varepsilon^{10}$ ). A brute force approach would be to check the inequality at all the possible break-points of these functions. Here we provide different proofs, based on looking at slopes of the piecewise linear functions. 
+ Before turning to the proofs of Lemmas  4.2 and  5.2 , for $\beta\geqslant\varepsilon$ and $t\in[0,\tau]$ , we define and study the function 
+ (8.1) 
+ $\displaystyle\begin{aligned} R_{\beta,\tau}(t)&:=\beta\inf\{\nu\geqslant 0\colon\mathcal{K}(\beta,\nu;\tau)\geqslant t\}\\
+&=\max\left\{0,\min\Bigl\{\frac{t}{2},\max\Bigl\{\frac{t-\tau+2\beta}{6},\min\Bigl\{\frac{t-\tau+\frac{8}{5}\beta}{4},\frac{t-\frac{\tau}{2}+\beta}{4}\Bigr\},\frac{t-\tau+\beta}{2}\Bigr\}\Bigr\}\right\}.\end{aligned}$ 
+ Splitting into cases, we obtain the following explicit formulas.
+If $\varepsilon\leqslant\beta\leqslant\tau/2$ , then 
+ (8.2) 
+ $R_{\beta,\tau}(t)=\begin{cases}0,&\text{if $0\leqslant t\leqslant\tau-2\beta$,}\\
+\frac{t-\tau+2\beta}{6},&\text{if $\tau-2\beta\leqslant t\leqslant\tau-\frac{4}{5}\beta$,}\\
+\frac{t-\tau+\frac{8}{5}\beta}{4},&\text{if $\tau-\frac{4}{5}\beta\leqslant t\leqslant\tau-\frac{2}{5}\beta$},\\
+\frac{t-\tau+\beta}{2},&\text{if $\tau-\frac{2}{5}\beta\leqslant t\leqslant\tau$}.\end{cases}$ 
+ If $\tau/2\leqslant\beta\leqslant 5\tau/6$ , then 
+ (8.3) 
+ $\displaystyle R_{\beta,\tau}(t)=\begin{cases}\frac{t}{2},&\text{if $0\leqslant t\leqslant\beta-\frac{\tau}{2}$,}\\
+\frac{t-\tau+2\beta}{6},&\text{if $\beta-\frac{\tau}{2}\leqslant t\leqslant\tau-\frac{4}{5}\beta$},\\
+\frac{t-\tau+\frac{8}{5}\beta}{4},&\text{if $\tau-\frac{4}{5}\beta\leqslant t\leqslant\tau-\frac{2}{5}\beta$},\\
+\frac{t-\tau+\beta}{2},&\text{if $\tau-\frac{2}{5}\beta\leqslant t\leqslant\tau$}.\end{cases}$ 
+ If $5\tau/6\leqslant\beta\leqslant\tau$ , then 
+ (8.4) 
+ $\displaystyle R_{\beta,\tau}(t)=\begin{cases}\frac{t}{2},&\text{if $0\leqslant t\leqslant\beta-\frac{\tau}{2}$,}\\
+\frac{t-\frac{\tau}{2}+\beta}{4},&\text{if $\beta-\frac{\tau}{2}\leqslant t\leqslant\frac{3\tau}{2}-\beta$},\\
+\frac{t-\tau+\beta}{2},&\text{if $\frac{3\tau}{2}-\beta\leqslant t\leqslant\tau$}.\end{cases}$ 
+ Finally, if $\beta>\tau$ , then 
+ (8.5) 
+ $R_{\beta,\tau}(t)=\frac{t}{2}.$ 
+ Proof of Lemma  4.2 . 
+ First of all, we observe that $H_{j,\tau}(\nu)$ is nondecreasing in $\tau\in[\varepsilon,\tau_{1}]$ . As a consequence, $\{\nu:H_{j,\tau}(\nu)\geqslant t\}\subseteq\{\nu:H_{j,\tau_{1}}(\nu)\geqslant t\}$ . From the definition of $P_{j,\tau}$ in Lemma  4.2 we thus have for $\tau\in[\varepsilon,\tau_{1}]$ and $0\leqslant t\leqslant\tau$ that 
+ $P_{j,\tau}(t)\geqslant P_{j,\tau_{1}}(t).$ 
+ For convenience, set $P_{j}(t)=P_{j,\tau_{1}}(t)$ and $R_{\beta}(t)=R_{\beta,\tau_{1}}(t)$ . It then suffices to prove that 
+ (8.6) 
+ $\displaystyle F(t):=P_{1}(t)+P_{2}(t)+P_{3}(t)-t>\varepsilon^{10}$ 
+ for all $0\leqslant t\leqslant\tau_{1}$ . 
+ Since $\nu$ takes values in the interval $[\varepsilon^{6},\varepsilon^{-1}]$ , we can conclude the above inequality when $t$ is rather small. Indeed, for all $t\in[0,\tau_{1}]$ one has 
+ $P_{1}(t)+P_{2}(t)+P_{3}(t)\geqslant(\beta_{1}+\beta_{2}+\beta_{3})\varepsilon^{6}=\varepsilon^{6}.$ 
+ Thus, for $t\leqslant\varepsilon^{6}/2$ , we have 
+ $F(t)\geqslant\frac{\varepsilon^{6}}{2}>\varepsilon^{10}.$ 
+ Let us assume below that $\varepsilon^{6}/2 4.2 and $R_{\beta}(t)$ in ( 8.1 ) that 
+ (8.7) 
+ $\displaystyle P_{2}(t)\geqslant\max\left\{R_{\beta_{2}}(t),\frac{1}{2}R_{2\beta_{2}}(t)\right\}.$ 
+ Similarly, 
+ (8.8) 
+ $\displaystyle P_{3}(t)\geqslant\max\left\{R_{\beta_{3}}(t),\frac{1}{2}R_{2\beta_{3}}(t)\right\},\qquad P_{1}(t)\geqslant\max\left\{\frac{t-\tau_{1}+2\beta_{1}}{4},\frac{1}{2}R_{2\beta_{1}}(t)\right\}.$ 
+ We shall prove ( 8.6 ) for $t\in[\varepsilon^{6}/2,\tau_{1}]$ using these piecewise-linear lower
+bounds. 
+ We first make a preliminary reduction. By ( 8.8 ), ( 8.7 ) and ( 8.1 ), we have, for $\beta_{2},\beta_{3}\leqslant\tau_{1}$ , 
+ $\displaystyle P_{1}(t)+P_{2}(t)+P_{3}(t)$ 
+ $\displaystyle\geqslant\frac{t-\tau_{1}+2\beta_{1}}{4}+\min\left\{\frac{t}{4},\frac{t-\tau_{1}+2\beta_{2}}{4}\right\}+\frac{t-\tau_{1}+\beta_{3}}{2}$ 
+ $\displaystyle=\min\left\{t-\frac{3}{4}\tau_{1}+\frac{\beta_{1}+\beta_{3}}{2},\frac{1}{2}+t-\tau_{1}\right\}.$ 
+ The second term in the minimum is $t+3/70+\varepsilon>t+\varepsilon^{10}$ . The first term is strictly greater than $t+\varepsilon^{10}$ if 
+ $\beta_{1}+\beta_{3}>\frac{3}{2}\tau_{1}+2\varepsilon^{10}\iff\beta_{2} 
+ Thus, using also the symmetry between $\beta_{2}$ and $\beta_{3}$ , we may restrict ourselves to the case 
+ $\beta_{2},\beta_{3}\in\left[1-\frac{3}{2}\tau_{1}-2\varepsilon^{10},\tau_{1}\right]\subseteq[11/35+\varepsilon,\tau_{1}].$ 
+ In particular, after interchanging $\beta_{2}$ and $\beta_{3}$ if necessary, we assume from now on that 
+ $\frac{11}{35}+\varepsilon\leqslant\beta_{2}\leqslant\beta_{3}\leqslant\tau_{1}.$ 
+ Since $\varepsilon\in(0,1/100)$ , we have $11/35+\varepsilon\geqslant\tau_{1}/2$ , so $\beta_{2},\beta_{3}\geqslant\tau_{1}/2$ in this range. When $\beta\geqslant\tau_{1}/2$ let 
+ (8.9) 
+ $\displaystyle p(\beta)=\beta-\tau_{1}/2$ 
+ denote the first breakpoint of ( 8.3 ) and ( 8.4 ), thus the end of the initial slope- $1/2$ segment. Similarly let 
+ (8.10) 
+ $\displaystyle r(\beta)=\begin{cases}\tau_{1}-2\beta/5,\qquad&\text{ if }\beta\leqslant 5\tau_{1}/6;\\
+3\tau_{1}/2-\beta,&\text{ if }5\tau_{1}/6\leqslant\beta\leqslant\tau_{1},\end{cases}$ 
+ denote the last breakpoint of ( 8.2 ), ( 8.3 ) and ( 8.4 ), thus the beginning of the final slope- $1/2$ segment. Then $r(\beta)$ is a continuous and non-increasing function in $\beta$ . Since $R_{\beta_{2}}(t)=R_{\beta_{3}}(t)=t/2$ whenever $0\leqslant t\leqslant p(\beta_{2})\leqslant p(\beta_{3})$ , we then have 
+ $F(t)\geqslant P_{1}(t)\geqslant\beta_{1}\varepsilon^{6}\geqslant\varepsilon^{7}>\varepsilon^{10},$ 
+ as desired. 
+ It therefore remains to consider the case $p(\beta_{2})\leqslant t\leqslant\tau_{1}$ . We divide the rest of the argument into two cases depending on whether $\beta_{1}\geqslant\tau_{1}/2$ or $\beta_{1} 
+ Case 1: $\beta_{1}\geqslant\tau_{1}/2$ .
+Define 
+ $F_{+}(t)=R_{\beta_{2}}(t)+R_{\beta_{3}}(t)+\frac{t-\tau_{1}+2\beta_{1}}{4}-t.$ 
+ From ( 8.7 )–( 8.8 ), it suffices to show that $F_{+}(t)>\varepsilon^{10}$ whenever $t\in[p(\beta_{2}),\tau_{1}]$ . We shall show that $F_{+}(t)$ attains its minimum at $t=r(\beta_{2})$ . 
+ When $t\in[p(\beta_{2}),r(\beta_{2})]$ , the slope of $R_{\beta_{2}}$ is at most $1/4$ , and the slope of $R_{\beta_{3}}$ is at most $1/2$ . Therefore the slope of $F_{+}(t)$ is at most $0$ .
+On the other hand, when $t\geqslant r(\beta_{2})\geqslant r(\beta_{3})$ both $R_{\beta_{2}}$ and $R_{\beta_{3}}$ are on their final branches (noting $r(\beta)$ is non-increasing), hence both of them have slope $1/2$ . Thus in this range $F_{+}$ has slope 
+ $1/2+1/2+1/4-1=1/4\geqslant 0.$ 
+ Consequently, $F_{+}$ attains its minimum at $r(\beta_{2})$ , and the minimum is 
+ $\displaystyle F_{+}(r(\beta_{2}))$ 
+ $\displaystyle=\frac{r(\beta_{2})-\tau_{1}+\beta_{2}}{2}+\frac{r(\beta_{2})-\tau_{1}+\beta_{3}}{2}+\frac{r(\beta_{2})-\tau_{1}+2\beta_{1}}{4}-r(\beta_{2})$ 
+ $\displaystyle=\frac{r(\beta_{2})}{4}-\frac{5}{4}\tau_{1}+\frac{1}{2}.$ 
+ If $\beta_{2}\leqslant 5\tau_{1}/6$ , then $r(\beta_{2})=\tau_{1}-2\beta_{2}/5$ and therefore, 
+ $F_{+}(r(\beta_{2}))=-\tau_{1}-\frac{\beta_{2}}{10}+\frac{1}{2}\geqslant\frac{1}{2}-\frac{13\tau_{1}}{12}>\varepsilon^{10},$ 
+ If instead $\beta_{2}>5\tau_{1}/6$ , then $r(\beta_{2})=\frac{3\tau_{1}}{2}-\beta_{2}$ . Using also $\beta_{2}\leqslant(1-\beta_{1})/2\leqslant 1/2-\tau_{1}/4$ , we obtain 
+ $F_{+}(r(\beta_{2}))=\frac{1}{2}-\frac{7\tau_{1}}{8}-\frac{\beta_{2}}{4}\geqslant\frac{3}{8}-\frac{13\tau_{1}}{16}>\varepsilon^{10}.$ 
+ This proves ( 8.6 ) in Case 1. 
+ Case 2: $\beta_{1} .
+Define 
+ $F_{-}(t)=R_{\beta_{2}}(t)+R_{\beta_{3}}(t)+R_{2\beta_{1}}(t)/2-t.$ 
+ For $t\in[p(\beta_{2}),r(\beta_{2})]$ , the slopes of $R_{\beta_{2}}$ , $R_{\beta_{3}}$ , and $R_{2\beta_{1}}/2$ are at most $1/4$ , $1/2$ , and $1/4$ , respectively, so the slope of $F_{-}$ is $\leqslant 0$ in this interval. For $t\in[r(\beta_{2}),\tau_{1}]$ , the first two slopes equal $1/2$ and the slope of $R_{2\beta_{1}}$ is non-negative, so the slope of $F_{-}$ is $\geqslant 0$ in this interval. Therefore $F_{-}$ attains its minimum at $r(\beta_{2})$ , and the minimum is 
+ $\displaystyle F_{-}(r(\beta_{2}))$ 
+ $\displaystyle=\frac{r(\beta_{2})-\tau_{1}+\beta_{2}}{2}+\frac{r(\beta_{2})-\tau_{1}+\beta_{3}}{2}+\frac{R_{2\beta_{1}}(r(\beta_{2}))}{2}-r(\beta_{2})$ 
+ $\displaystyle=\frac{1}{2}-\frac{\beta_{1}}{2}-\tau_{1}+\frac{R_{2\beta_{1}}(r(\beta_{2}))}{2}.$ 
+ Thus it suffices to show that 
+ (8.11) 
+ $\displaystyle R_{2\beta_{1}}(r(\beta_{2}))>2\tau_{1}+\beta_{1}-1+2\varepsilon^{10}$ 
+ Consider this for a fixed $\beta_{1} 8.11 ) for $\beta_{2}=(1-\beta_{1})/2$ . For $\beta_{1} 
+ (8.12) 
+ $H(\beta_{1}):=R_{2\beta_{1}}\left(\frac{3\tau_{1}}{2}+\frac{\beta_{1}-1}{2}\right)-(2\tau_{1}+\beta_{1}-1+2\varepsilon^{10})>0.$ 
+ Looking carefully at ( 8.2 ), ( 8.3 ), ( 8.4 ), ( 8.5 ), we see that the slope of $H(\beta_{1})$ is $\leqslant 0$ when the argument of $R_{2\beta_{1}}$ is $ 
+ (8.13) 
+ $\frac{3\tau_{1}}{2}+\frac{\beta_{1}-1}{2}=r(2\beta_{1})$ 
+ If we had $2\beta_{1}\leqslant 5\tau_{1}/6$ , it would follow that 
+ $r(2\beta_{1})=\tau_{1}-\frac{4\beta_{1}}{5}.$ 
+ In this case 
+ $\frac{3\tau_{1}}{2}+\frac{\beta_{1}-1}{2}-r(2\beta_{1})=\frac{\tau_{1}}{2}-\frac{1}{2}+\frac{13}{10}\beta_{1}\leqslant\frac{25}{24}\tau_{1}-\frac{1}{2} 
+ Thus ( 8.13 ) does not have a solution with $2\beta_{1}\leqslant 5\tau_{1}/6$ and $H(\beta_{1})$ is non-increasing in this range. 
+ For $2\beta_{1}>5\tau_{1}/6$ , by the definition of $r(\beta)$ , 
+ $\frac{3\tau_{1}}{2}+\frac{\beta_{1}-1}{2}=\frac{3\tau_{1}}{2}-2\beta_{1}\iff\beta_{1}=\frac{1}{5}$ 
+ and 
+ $R_{2/5}\left(\frac{3\tau_{1}}{2}+\frac{\frac{1}{5}-1}{2}\right)=\frac{\frac{3\tau_{1}}{2}-\frac{2}{5}-\tau_{1}+\frac{2}{5}}{2}=\frac{\tau_{1}}{4}.$ 
+ Thus 
+ $H(1/5)=\frac{\tau_{1}}{4}-(2\tau_{1}+\frac{1}{5}-1+2\varepsilon^{10})=-\frac{7\tau_{1}}{4}+\frac{4}{5}-2\varepsilon^{10}.$ 
+ Recalling $\tau_{1}=16/35-\varepsilon$ , we see that $H(1/5)=\frac{7}{4}\varepsilon-2\varepsilon^{10}>0$ and the claim follows.
+∎ 
+ Proof of Lemma  5.2 . 
+ Set $\tau^{*}=2/5-\varepsilon$ and, for convenience, set $P_{\beta}(t)=P_{\beta,\tau^{\ast}}(t)$ and $R_{\beta}(t)=R_{\beta,\tau^{\ast}}(t)$ . Arguing as in the beginning of the proof of Lemma  4.2 , it suffices to show that 
+ (8.14) 
+ $\displaystyle F(t):=P_{\beta_{1}}(t)+P_{\beta_{2}}(t)+P_{\beta_{3}}(t)-t>\varepsilon^{10}$ 
+ for all $t\in[\varepsilon^{6}/2,\tau^{\ast}]$ . Note that, for all $\beta\in\{\beta_{1},\beta_{2},\beta_{3}\}$ , 
+ (8.15) 
+ $P_{\beta}(t)\geqslant\max\Big\{R_{\beta}(t),\frac{R_{2\beta}(t)}{2}\Big\}.$ 
+ We may assume that $\beta_{2}\leqslant\beta_{3}$ . Since
+ $\beta_{2}\geqslant 1/5$ and $\beta_{1}\geqslant 2/5$ , we have
+ $\beta_{1},2\beta_{2}\geqslant\tau^{*}$ . We therefore deduce from ( 8.15 ) and the definition
+of $R_{\beta}(t)$ that 
+ $P_{\beta_{1}}(t)\geqslant R_{\beta_{1}}(t)=\frac{t}{2}\qquad\text{ and }\qquad P_{\beta_{2}}(t)\geqslant\frac{R_{2\beta_{2}}(t)}{2}=\frac{t}{4}.$ 
+ Therefore, 
+ $P_{\beta_{1}}(t)+P_{\beta_{2}}(t)+P_{\beta_{3}}(t)-t\geqslant P_{\beta_{3}}(t)-\frac{t}{4}\geqslant R_{\beta_{3}}(t)-\frac{t}{4}.$ 
+ The remaining task is to prove that for all $t\in[\varepsilon^{6}/2,\tau^{*}]$ we have 
+ (8.16) 
+ $\displaystyle R_{\beta_{3}}(t)-\frac{t}{4}>\varepsilon^{10}.$ 
+ First of all, we notice that 
+ (8.17) 
+ $\beta_{3}\geqslant(1-\beta_{1})/2\geqslant 1/4\geqslant\tau^{*}/2.$ 
+ If $R_{\beta_{3}}(t)=t/2$ , then ( 8.16 ) is immediate. In particular we can concentrate on the range $\beta_{3}\in[1/4,\tau^{\ast}].$ Looking at the slopes of $R_{\beta}(t)$ in ( 8.3 ) and ( 8.4 ), we see that the left-hand side of ( 8.16 ) is minimal when $t=r(\beta_{3})$ with 
+ (8.18) 
+ $\displaystyle r(\beta)=\begin{cases}\tau^{\ast}-2\beta/5,\qquad&\text{ if }\beta\leqslant 5\tau^{\ast}/6;\\
+3\tau^{\ast}/2-\beta,&\text{ if }5\tau^{\ast}/6\leqslant\beta\leqslant\tau^{\ast},\end{cases}$ 
+ and 
+ $R_{\beta_{3}}(r(\beta_{3}))-\frac{r(\beta_{3})}{4}=\frac{r(\beta_{3})-\tau^{\ast}+\beta_{3}}{2}-\frac{r(\beta_{3})}{4}=\frac{r(\beta_{3})-2\tau^{\ast}+2\beta_{3}}{4}.$ 
+ Now, for $\beta_{3}\in[5\tau^{\ast}/6,\tau^{\ast}]$ , we obtain 
+ $R_{\beta_{3}}(r(\beta_{3}))-\frac{r(\beta_{3})}{4}=\frac{\beta_{3}-\tau^{\ast}/2}{4}\geqslant\frac{\tau^{\ast}}{12}>\varepsilon^{10}.$ 
+ and for $\beta_{3}\in[1/4,5\tau^{\ast}/6]$ , we obtain 
+ $R_{\beta_{3}}(r(\beta_{3}))-\frac{r(\beta_{3})}{4}=\frac{-\tau^{*}+8\beta_{3}/5}{4}\geqslant\frac{\varepsilon}{4}>\varepsilon^{10},$ 
+ which completes the proof.
+∎ 
+ 9. Multiplicative functions and almost primes in short intervals 
+ In this section we shall briefly indicate how to prove Theorems 1.5 , 1.6 and 1.7 . In case $H\in[X^{0.98},X]$ we split the interval $(X,X+H]$ into intervals of length $X^{0.9}$ and apply the result with this $H$ for each subinterval. Hence we can assume that $H\in[X^{19/35+\varepsilon},X^{0.98}]$ . 
+ We may assume that $\varepsilon\in(0,1/100)$ . The discussion in  [ 11 , Section 5.1] reduces the proofs of Theorems  1.5 and  1.6 to comparison estimates of the form ( 7.6 ). The resulting dyadic components contain a bounded number of factors with divisor-bounded coefficients, allowing fixed powers of
+ $\log X$ . Every factor of length greater than $(2X)^{1/20}$ is
+an interval sum weighted by a Dirichlet character of bounded
+modulus, possibly with a logarithmic weight. 
+ The proof of Proposition  7.2 
+extends to these components, since the extra short factors satisfy
+the same divisor moment bounds, and $S-2\tau>1/20$ guarantees
+that the singleton in case (iii) is a
+character-weighted interval factor. Case (i) uses periodicity and partial summation, case (ii) uses the character-weighted
+prime polynomial estimate, and case (iii) uses
+Lemma  4.1 with a character weight. This yields Theorems  1.5 and  1.6 
+whenever $X^{19/35+\varepsilon}\leqslant H\leqslant Y$ . 
+ We now turn our attention to Theorem 1.7 . Take $k=100$ and write $P=\exp((\log\log X)^{2})$ and $Q=X^{\varepsilon}$ . Note that, as will become transparent later, we deliberately chose a different $k$ from the one taken in   [ 11 , Section 5.2] . Consider 
+ $P(s)=\sum_{P_{1} 
+ where $P_{1}N_{1}\ldots N_{2k}\asymp X$ , $P_{1}\in[P,Q]$ , $N_{i}\geqslant 1/2$ , and 
+ $a_{i}(n)\equiv\begin{cases}1\ \text{ or }\log n\ \text{ or }1_{n=1},&\text{if }i\leqslant k,\\[4.0pt]
+\mu(n)1_{n\leqslant(2X)^{1/k}}\ \text{ or }\ 1_{n=1},&\text{if }k+1\leqslant i\leqslant 2k.\end{cases}$ 
+ The discussion in   [ 11 , Section 5.2] leading to equation (5.7) reduces matters to showing that 
+ $\int_{T_{0}}^{T_{1}}\Big\lvert P\Big(\frac{1}{2}+it\Big)N_{1}\Big(\frac{1}{2}+it\Big)\ldots N_{2k}\Big(\frac{1}{2}+it\Big)\Big\rvert dt\ll_{A}\frac{X^{1/2}}{\log^{A}X},$ 
+ with 
+ $T_{0}:=X^{0.01},\qquad T_{1}:=\frac{X^{1+\varepsilon/10}}{H}.$ 
+ As was done in   [ 11 ] , we split the interval $[T_{0},T_{1}]$ into two parts, namely 
+ $\mathcal{T}_{1}=\{t\in[T_{0},T_{1}]:\lvert P(1/2+it)\rvert>P_{1}^{1/2}\log^{-10A}X\}$ 
+ and its complement $\mathcal{T}_{2}=[T_{0},T_{1}]\setminus\mathcal{T}_{1}$ . In order to estimate the contribution coming from $\mathcal{T}_{2}$ we follow the same procedure that was taken in the course of the proof of Proposition 7.2 to deduce  ( 7.8 ), the only difference being that the bound $\lvert P(1/2+it)\rvert\leqslant P_{1}^{1/2}\log^{-10A}X$ stemming from the definition of $\mathcal{T}_{2}$ should replace the estimate  ( 7.11 ) utilised there. 
+ For the integral 
+ (9.1) 
+ $\int_{\mathcal{T}_{1}}\Big\lvert P\Big(\frac{1}{2}+it\Big)N_{1}\Big(\frac{1}{2}+it\Big)\ldots N_{2k}\Big(\frac{1}{2}+it\Big)\Big\rvert dt\ll_{A}\frac{X^{1/2}}{\log^{A}X},$ 
+ we consider two cases. Suppose first that $N_{i}\leqslant(2X)^{1/k}$ for all $i\leqslant 2k$ . Then, recalling that $k=100$ one may make a partition $\{1,\ldots 2k\}=\{j_{0}\}\sqcup J_{1}\sqcup J_{2}$ with $M_{1}:=\prod_{j\in J_{1}}N_{j}\in[X^{0.48},X^{1/2}]$ , and $M_{2}:=\prod_{j\in J_{2}}N_{j}\in[X^{0.48},X^{0.52}]$ and $N_{j_{0}}\geqslant X^{1/1000}$ . One then follows the procedure in the proof of Case 2.1 of Proposition 7.2 to get  ( 9.1 ) by employing the pointwise bound $N_{j_{0}}(1/2+it)\ll N_{j_{0}}^{1/2}\log^{-A}X$ stemming from [ 10 , Lemma 3.9] and applying Cauchy–Schwarz to the Dirichlet polynomials $\prod_{j\in J_{1}}N_{j}(1/2+it)$ and $\prod_{j\in J_{2}}N_{j}(1/2+it)$ . It is worth noting that in order to get the desired estimate, one should have 
+ $\frac{P_{1}^{1/2}N_{j_{0}}^{1/2}}{\log^{A}X}(T_{1}+M_{1})^{1/2}(T_{1}+M_{2})^{1/2}\ll\frac{X^{1/2}}{\log^{A}X}.$ 
+ This holds in particular when $M_{1},M_{2}\geqslant T_{1}$ which is the case for us. 
+ If instead there is some $j_{0}\leqslant 2k$ for which $N_{j_{0}}>(2X)^{1/k}$ then either $a_{j_{0}}(n)=1$ or $a_{j_{0}}(n)=\log n.$ Therefore, one can combine Weyl’s method to estimate $N_{j_{0}}(1/2+it)$ and the bound $\lvert\mathcal{T}_{1}\rvert\ll X^{o(1)}$ to derive ( 9.1 ) (see   [ 11 , Section 5.2] for further details). 
+ References 
+ [1] 
+ R. C. Baker, G. Harman, and J. Pintz (1997) 
+ The exceptional set for Goldbach’s problem in short intervals .
+ In Sieve Methods, Exponential Sums, and their Applications in Number Theory , G. R. H. Greaves, G. Harman, and M. N. Huxley (Eds.) ,
+ London Mathematical Society Lecture Note Series , Vol. 237 , pp. 1–54 .
+ External Links: Document 
+ Cited by: §2 .
+ [2] 
+ B. Chen, V. Gupta, and Y. C. Li (2025) 
+ Large Value Estimates for Dirichlet Polynomials with Characters and Zero Density of Dirichlet $L$ -Functions .
+ arXiv e-prints , pp. arXiv:2507.08296 .
+ External Links: Document ,
+ 2507.08296 
+ Cited by: §2 ,
+ §2 ,
+ §2 .
+ [3] 
+ K. Ford (2002) 
+ Vinogradov’s integral and bounds for the Riemann zeta function .
+ Proc. London Math. Soc. (3) 85 ( 3 ), pp. 565–633 .
+ External Links: ISSN 0024-6115,1460-244X ,
+ Document ,
+ Link ,
+ MathReview (D. R. Heath-Brown) 
+ Cited by: §2 .
+ [4] 
+ L. Guth and J. Maynard (2026) 
+ New large value estimates for Dirichlet polynomials .
+ Ann. of Math. (2) 203 ( 2 ), pp. 623–675 .
+ External Links: Document ,
+ 2405.20552 
+ Cited by: §2 ,
+ §2 ,
+ §2 .
+ [5] 
+ G. Harman (2007) 
+ Prime-detecting sieves .
+ London Mathematical Society Monographs , Princeton University Press .
+ Cited by: §5 ,
+ §5 ,
+ §7.2 .
+ [6] 
+ D. R. Heath-Brown and H. Iwaniec (1979) 
+ On the difference between consecutive primes .
+ Invent. Math. 55 , pp. 49–69 .
+ External Links: Document 
+ Cited by: §4 .
+ [7] 
+ D. R. Heath-Brown (1988) 
+ The number of primes in a short interval .
+ J. Reine Angew. Math. 389 , pp. 22–63 .
+ External Links: ISSN 0075-4102,1435-5345 ,
+ Document ,
+ Link ,
+ MathReview (R. C. Vaughan) 
+ Cited by: §1.5 .
+ [8] 
+ H. Iwaniec and E. Kowalski (2004) 
+ Analytic number theory .
+ American Mathematical Society Colloquium Publications , Vol. 53 , American Mathematical Society .
+ Cited by: §2 ,
+ §2 ,
+ §2 ,
+ §2 ,
+ §4 ,
+ §5 ,
+ §7.1 ,
+ §7.2 .
+ [9] 
+ K. Matomäki and M. Radziwiłł (2020) 
+ Multiplicative functions in short intervals II .
+ arXiv e-prints , pp. arXiv:2007.04290 .
+ External Links: Document ,
+ 2007.04290 
+ Cited by: §2 .
+ [10] 
+ K. Matomäki, X. Shao, T. Tao, and J. Teräväinen (2023) 
+ Higher uniformity of arithmetic functions in short intervals I. All intervals .
+ Forum Math. Pi 11 , pp. e29 .
+ External Links: Document ,
+ 2204.03754 
+ Cited by: item 1 ,
+ item 2 ,
+ item 3 ,
+ §1.1 ,
+ §1.1 ,
+ §1.1 ,
+ §1.1 ,
+ §1.3 ,
+ §1.4 ,
+ §1.6 ,
+ §1.6 ,
+ §4 ,
+ §5 ,
+ §6.1 ,
+ §6.1 ,
+ §6.2 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6.3 ,
+ §6 ,
+ §6 ,
+ §6 ,
+ §9 ,
+ footnote 2 .
+ [11] 
+ K. Matomäki and J. Teräväinen (2023) 
+ On the Möbius function in all short intervals .
+ J. Eur. Math. Soc. (JEMS) 25 ( 4 ), pp. 1207–1225 .
+ External Links: Document ,
+ 1911.09076 
+ Cited by: §1.2 ,
+ §1.2 ,
+ §1.2 ,
+ §1.2 ,
+ §7.1 ,
+ §7.2 ,
+ §7 ,
+ §9 ,
+ §9 ,
+ §9 ,
+ §9 ,
+ §9 ,
+ footnote 3 .
+ [12] 
+ J. Pliego and M. Wang 
+ Discorrelation of the Möbius function with linear phases in short intervals .
+ in preparation .
+ Cited by: §1.1 .
+ [13] 
+ P. Shiu (1980) 
+ A Brun–Titchmarsh theorem for multiplicative functions .
+ J. Reine Angew. Math. 313 , pp. 161–170 .
+ Cited by: §6.2 .
+ [14] 
+ G. Tenenbaum (2015) 
+ Introduction to analytic and probabilistic number theory .
+ Third edition , Graduate Studies in Mathematics , Vol. 163 , American Mathematical Society, Providence, RI .
+ External Links: ISBN 978-0-8218-9854-3 ,
+ Document ,
+ Link ,
+ MathReview Entry 
+ Cited by: Theorem 1.6 .
+ [15] 
+ J. Teräväinen (2026) 
+ Quantitative Gowers uniformity of the primes in intervals of length $X^{5/8+\varepsilon}$ .
+ arXiv e-prints , pp. arXiv:2610.03707 .
+ External Links: 2610.03707 
+ Cited by: §6 .
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ L
+ A 
+ T
+ E 
+ xml 
+ .
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ Click the "Report Issue" ( 
+ ) button, located in the page header. 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
