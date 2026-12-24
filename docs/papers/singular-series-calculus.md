@@ -98,21 +98,25 @@ by Mertens' theorem and the convergence of the loss tail. In particular the inse
 
 ## 4c. Round #50 addition: an explicit floor for fixed H, and the width-for-series exchange law
 
-**Theorem 6 (explicit floor).** Let B(H) = {prime q : ν_q(H) = q−1} (the *must-collide* set: every admissible insertion must collide at such q, otherwise ν⁺ = ν+1 = q destroys admissibility). Then for every admissible insertion a₀ ∉ H:
+**Theorem 6 (explicit floor — corrected form; the first stated version is falsified, see below).** Let B(H) = {prime q : ν_q(H) = q−1} (the *must-collide* set). Then for every admissible insertion a₀ ∉ H:
 
-𝔖(H⁺)/𝔖(H) ≥ ∏_{q ∈ B(H)} q/(q−1)  ×  ∏_{q ∉ B(H), q > 2(k+2)} (1 − k/((q−1)(q−k−1))) =: floor(H) > 0.
+𝔖(H⁺)/𝔖(H) ≥ floor′(H) := ∏_{q ∈ B(H)} q/(q−1) × ∏_{q ∉ B(H), 3 ≤ q ≤ k+1} q/(2(q−1)) × ∏_{q ∉ B(H), q ≥ k+2} (1 − k/((q−1)(q−k−1))) > 0.
 
-*Proof.* At q ∈ B(H): every admissible insertion collides (else inadmissible), local factor q/(q−1) ≥ 1. At q ∉ B(H): if the insertion collides the factor is q/(q−1) > 1 (only raises the ratio — discard for the floor); if it opens a fresh class the factor is 1 − ν/((q−1)(q−ν)) ≥ 1 − k/((q−1)(q−k−1)) for q > k+1 (ν ≤ k). The tail product over q > 2(k+2) converges to a positive constant (Σ k/((q−1)(q−k−1)) ≤ O(k/q₀)); the finite prefix is a product of positive terms. ∎
+*Proof.* At q ∈ B(H): every admissible insertion collides (else inadmissible), factor q/(q−1) ≥ 1. At 3 ≤ q ∉ B(H), q ≤ k+1: a fresh class has ν⁺ = ν+1 ≤ q−1, and the exact local factor is (q/(q−1))·((q−ν−1)/q)·(q/(q−ν)); with ν ≤ q−2 this is ≥ q/(2(q−1)) (referee-supplied small-prime control). At q ≥ k+2, q ∉ B(H): factor ≥ 1 − k/((q−1)(q−k−1)) (ν ≤ k). Tail product converges to a positive constant; partial products converge to the pointwise value. ∎
+
+**Falsification of the first stated version (Referee #5, symbolic).** Our first draft truncated the loss product at q₀ = 2(k+2), discarding the strictly-<1 fresh-class loss factors at q ≤ q₀ — an illegal direction for a lower bound. Explicit counterexample: (H, a₀) = ({0, 2}, 6), k = 2, B(H) = {2, 3}, B-product = 3; the exact ratio R = (7/3)·∏_{q ≥ 11}(1 − 2/((q−1)(q−2))) while floor(H) = 3·∏_{q ≥ 11}(1 − 2/((q−1)(q−3))); the quotient R/floor = (7/9)·∏_{q ≥ 11}(1 + 2/[(q−2)(q²−4q+1)]) ≤ (7/9)·e^{1/25} < 1. The quantitative goal survives in the corrected form: inf_{a₀} ≥ floor′(H) > 0 — the explicit form of Referee #4's fixed-H strengthening.
 
 This is the quantitative form of Referee #4's strengthening: for **fixed** H the insertion ratios are bounded below by an explicitly computable positive function of H — the "inf = 0" phenomenon requires varying H itself (Theorem 3's family has |H| → ∞).
 
-**Theorem 7 (width-for-series exchange law; achievability).** For every Y ≥ k+1 there exists an admissible insertion a₀ (a₀ = a₁ + t·W_Y, W_Y = ∏_{q ≤ Y} q, t ≥ 1) with
+**Theorem 7 (width-for-series exchange law; achievability).** For every Y ≥ k+1 there exists an admissible insertion a₀ = a₁ + t·W_Y (W_Y = ∏_{q ≤ Y} q, t ∈ {1, …, k+1} bounded) with
 
-𝔖(H⁺)/𝔖(H) ≥ c_k·e^γ·log Y·(1 − o(1))  and  span(H⁺) ≥ t·W_Y = exp((1+o(1))·Y).
+𝔖(H⁺)/𝔖(H) ≥ c_k·e^γ·log Y·(1 − o(1))  and  diam(H⁺) ≥ t·W_Y = exp((1+o(1))·Y),
 
-*Proof.* Same collision construction as Theorem 4(i): a₀ ≡ a₁ (mod q) for every q ≤ Y, so the local factors at q ≤ Y are the collision gains ∏ q/(q−1) = e^γ·log Y·(1+o(1)) (Mertens); the tail product over q > Y is bounded below by c_k > 0 as in Theorem 6. The span claim is immediate from the construction. ∎
+where c_k := ∏_{q > k+1}(1 − k/((q−1)(q−k−1))) > 0 (first factor 1/(k+1); convergent positive product, valid for all Y ≥ k+1).
 
-*Reading (achievability only).* To multiply 𝔖 by e^γ·log Y it suffices to widen the span to exp(exp((1+o(1))·Y)) — the *width-for-series exchange rate* is log-gain ≍ log log(span). The necessary direction (a matching lower bound on the span needed for a given gain) is **not claimed** and is left open.
+*Proof.* Same collision construction as Theorem 4(i); Mertens for the gains; the tail product is bounded below by c_k as above. The span claim is immediate. ∎
+
+*Reading (achievability only; corrected per the referee).* With span S ≍ e^{(1+o(1))·Y}: the gain is ≍ log S, i.e. **log-gain ≍ log log S** — one log fewer than an earlier draft; the necessary direction is not claimed.
 
 ## 5. The calculus at a glance
 
