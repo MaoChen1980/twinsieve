@@ -43,7 +43,7 @@
 
 产线 B 的模型拒绝（口径已修正为格点零分布）与产线 C 的障碍表共同给出一个明确判断：**统计证据目前完全站在猜想一边（没有任何可用的证伪信号），而"差一步"的那一步（筛法极限从 4.26645028414864191641 / 4.516 降到 2）无法靠提升分布水平补上。**
 
-本报告 §9 把整个工程拆成 **233 条**原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——**这是"工程化"的落地形式**：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。
+本报告 §9 把整个工程拆成 **234 条**原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——**这是"工程化"的落地形式**：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。
 
 > **本轮（#14）新增内容**：§2.6 构型层（第一性原理从基本命题重推，不沿既有台账路线）——障碍层级判据（标准可容许性判据的显式展开，非新定理）、mod 7 层（同一判据的算术后果）、密度分解律 `li_n = li_n_asympt + K_n`、构型计数律；台账新增**组 E（E1–E16）**。本轮同时**推翻了一条旧结论**（"HL 6-元组式高估约 2 倍"作废——口径错了约 4 倍，数据从未异常），详见 §2.6.6 与台账 E9。
 
@@ -2792,7 +2792,7 @@ T = ∏_{q ∈ 𝒬(H)} (q − ν_q(H)) / (q − k)
 | 34 | 自述「They have no parity problem」 | Jonathan Weber | arXiv:1204.5728v3 | **非主流、未经外部验证——仅作指针** | §4.6.5 |
 | 35 | **H₁ ≤ 176**（作者自述链：Zhang 7×10⁷ → Polymath8a 4680 → Maynard 600 → Polymath8b 246 → Stadlmann 240 → Song–Yue 236 → Axiom 212 → OpenAI 186 → Sharifi 182 → 本文 176） | Zhao Song、Song Yue | arXiv:2612.03693 | **预印本**（未评审） | §4.6.1、§4.9 |
 | 36 | **H₁ ≤ 168**（300 页手稿；其摘要链多出 176 一档，并自述「we prove that H₁ ≤ 168」） | Zhao Song、Song Yue | `https://hexagonmath.org/pdf/2612.01611v1` | **预印本 / 报告级手稿**（未经同行评审） | §4.6.1、§4.9 |
-| 37 | **二元 Chowla 界改进**：`Σ_{n≤x} μ(n)μ(n+1) ≪_ε x/(log x)^{1−ε}`，并推出 `Σ_{p≤x} μ(p+2) ≪_ε π(x)/(log x)^{1/2−ε}` | Jared Duker Lichtman | arXiv:2611.28392 | **预印本**（未评审） | §4.6.4、§4.9 |
+| 37 | **二元 Chowla 界改进**：`Σ_{n≤x} μ(n)μ(n+1) ≪_ε x/(log x)^{1−ε}`，并推出 `Σ_{p≤x} μ(p+2) ≪_ε π(x)/(log x)^{1/2−ε}`；**正文自述（Referee #6 实抓）**：证明技术对 λ 与任意固定移位 `h≠0` 同样适用（h=1 仅为记号方便） | Jared Duker Lichtman | arXiv:2611.28392v1（2026-11-20，36 页） | **预印本**（未评审） | §4.6.4、§4.9、ROUND51 G-1 关闭依据 |
 | 38 | **Guth–Maynard 大值估计正式发表**（`N(σ,T) ≪ T^{30(1−σ)/13}`；短区间素数渐近 `x^{17/30}`） | Larry Guth、James Maynard | doi:10.4007/annals.2026.203.2.6；arXiv:2405.20552 | **已发表**（Annals of Mathematics 203(2), 623–675, 2026） | §4.9 |
 | 39 | **HL-Chowla 的特征 2 函数域版本**（对 `µ(P+h)`、`λ(P+h)` 给出显式率；不经 Riemann 假设；平方自由比例上两号各占一半） | Changlong Du | `https://hexagonmath.org/pdf/2612.01583v1` | **预印本**（未评审） | §4.6.7、§4.9 |
 
@@ -3614,7 +3614,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 
 ## 9. 命题台账（把猜想拆成原子小命题，逐条判定）
 
-本节把整个工程拆成 233 条原子命题（组 0 / A / B / C / D / **E** / **G** / **H** / **I** / **J** / **K** / **M** / **M2** / **M2b** / **N** / **P** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **M2c** / **T** / **O** / **Z**）
+本节把整个工程拆成 234 条原子命题（组 0 / A / B / C / D / **E** / **G** / **H** / **I** / **J** / **K** / **M** / **M2** / **M2b** / **N** / **P** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **M2c** / **T** / **O** / **Z**）
 > **组 P（P188–P193，纯理论跨界演绎，#45–#46 轮）已入台账**（本表组 P 六行；#45 执行期间因并行写入冲突经用户裁决另立轮报，正文仍在轮报）：完整四步循环推演、**Referee Subagent 逐字裁决书**与文献盲核表见 **docs/ROUND45-bridge-audits.md**——状态：P188 已证伪 / P189、P190 被阻塞；合并时按其附录 A 回填 §9.1 组 P（计数 +3）与 §9.2 / §10.3 / §4.2 行 40–46。
 
 - **陈述**：可独立判真伪的一句话（不含"大约""看起来"这类不可判定的词）；
@@ -3629,7 +3629,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 3. "开放"= 目前无已知既证又证伪的答案，且本项目没有能力闭合；
 4. "被阻塞"= 结论依赖一个尚未成立的前提（该前提本身的命题状态见台账）。
 
-### 9.1 台账（233 条）
+### 9.1 台账（234 条）
 
 #### 组 0 — 元命题
 
@@ -3957,8 +3957,8 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | T4 | Guth–Maynard 大值估计与短区间素数渐近**已正式发表** | **已证**（外部事实登记） | §4.2；Annals 203(2) 2026, 623–675，doi:10.4007/annals.2026.203.2.6；arXiv:2405.20552 | **已发表**（权威引用） |
 | T5 | 2026 年出现多份 AI 驱动的数学手稿与形式化验证项目（OpenAI / Anthropic 等） | **已证**（外部事实登记） | §4.2 行 35–39；§4.9 | 状态一律如实登记为「**预印本 / 声称 / 仅机器检查通过**」；**本项目不据此改动任何结论** |
 | T6 | 本项目公开状态 = **已公开（GitHub）、无 DOI、未经外部评审** | **已证**（本项目事实） | §0 范围声明、§12.4、§13.3 | GitHub **不签发 DOI**；补 Zenodo 归档见 §13.3 第 4 条 |
-| T7 | Pilatte 图谱法（加权图特征值 + 非回溯游走，Helfgott–Radziwiłł–Pilatte 框架）：两点半径对数 Chowla 边界 `Σ λ(n)λ(n+1)/n ≪ (log x)^{1−c}`（绝对 c > 0）——**图谱通道**（非周期/谱互反类） | Cédric Pilatte | arXiv:2310.19357（abs 页逐字实抓 2026-12-24） | **预印本**（未评审；方法描述来自 Lichtman arXiv:2611.28392 引言转述） | P204 再审计、§4.2 行 37 关联 |
-| T8 | Walsh 除子函数移位相关**首项渐近**（Shifted convolutions of divisor functions——除子型权重可传输侧的新无条件锚点） | Miguel N. Walsh | arXiv:2610.40439（v2, 2026-11-12；abs 页逐字：leading asymptotic for the shifted correlations of divisor functions；无条件性摘要未显式——标待核） | **预印本** | P204 再审计、P203-b 对照 |
+| T7 | Pilatte 图谱法（加权图特征值 + 非回溯游走，Helfgott–Radziwiłł–Pilatte 框架）：两点半径对数 Chowla 边界 `Σ λ(n)λ(n+1)/n ≪ (log x)^{1−c}`（绝对 c > 0）——**图谱通道**（非周期/谱互反类） | Cédric Pilatte | arXiv:2310.19357v3；**J. Amer. Math. Soc. 2026**（online 2026-09-10，DOI 10.1090/jams/1084——Referee #6 Crossref 实抓更正） | **已发表**（期刊；方法在正文 §4 可实抓：non-backtracking operators + Ihara–Bass） | P204 再审计、§4.2 行 37 关联 |
+| T8 | Walsh 除子函数移位相关**首项渐近**（Shifted convolutions of divisor functions——除子型权重可传输侧的新无条件锚点） | Miguel N. Walsh | arXiv:2610.40439（v2, 2026-11-12）；**Theorem 1.1（Referee #6 全文实抓）**：全部 `k,l≥1`、任意固定 `h≠0`、主项 `S_{k,l}(h)/((k−1)!(l−1)!)·x(log x)^{k+l−2}∫Φ`、误差 `O(x(log x)^{k+l−2−η})`，**陈述无条件**（含 d₃×d₃）；方法 = weighted-dilation graph estimates（OpenAI [38] 手稿，未评审） | **预印本**（关键输入为未评审手稿） | P204 更正、P203-b 对照；**图谱通道出非零主项的实例** |
 | O1 | 整数算术导数 `D` 的闭式 `D(n) = Σ_{p∣n} v_p(n)·(n/p)` 与 Leibniz 规则等价：闭式与递归展开在 `n ≤ 2000` **全域** **0 mismatch** | 已证 | `twinsieve/arithderivative.py::integer_derivative_audit`；`results/operaudit.json` 的 `cluster3_integer` | 抽样 `leibniz_grid = 200` 的因数对 `20000` 组；`closed_form_vs_leibniz_mismatches = []`、`leibniz_law_violations = []` |
 | O2 | 奇偶等价 `D(n) ≡ Ω(n) (mod 2)` 对一切**奇数** n 成立 ⇒ 在 z-rough 幸存者集（`z ≥ 2` 时全为奇数）上与 `Ω mod 2` **完全等价** ⇒ 算子簇 ③ 的整数侧**无增量可分辨力** | 已证 | `results/operaudit.json` 的 `cluster3_integer.parity_disagreement_odd_count`；§2.25.1 | 偶数例外已分类（`n = 2m` 且 m 奇 ⇒ `D ≡ 1`；`4 ∣ n` ⇒ `D ≡ 0`）；`D` **非**乘法型但**落在乘性闭包内**（X5 的同一机制） |
 | O3 | Hasse–Schmidt 微分的核**精确刻画** `ker D^{(1)} = F_p[T^p]`，`D^{(k)}` 在 `F_p[T^p]` 的陪集上取常值 ⇒ 对 Frobenius 方向盲；由 Lucas 定理 `D^{(k)}(h^p) = 0`（`1 ≤ k ≤ p−1`） | 已证 | `twinsieve/arithderivative.py::frobenius_audit`（`p = 2 / 3 / 5` 逐项穷举）；`results/operaudit.json` 的 `cluster3_function_field` | 多项式个数 `64 / 81 / 125`，核维数 `8 / 9 / 5`；三条特征上 claims 全 true |
@@ -3978,7 +3978,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | P189 | 「MRT 平均化 Chowla + GTZ 幂零逆定理可证固定移位 `μ(n)μ(n+2)` 非平凡抵消」（卡点 B 符号半边） | **被阻塞** | ROUND45 §3；外部前沿 Lichtman（预印本，REPORT §4.2 行 37）与 Tao log 权定理（行 42）；Referee #46 复查 LSS arXiv:2402.17994 | **阻塞点**：B1 = 复杂度一致的**有效**幂零正交（损失端已被 Leng–Sah–Sawhney 拟多项式界（预印本）解决——Referee 确认"拟多项式 = exp((log δ⁻¹)^{O(1)}) 型、非多项式"）+ B2 = 固定尺度熵减。范围：只给符号半边 |
 | P190 | 「GL(3) Voronoi + Kim–Shahidi 可在 `p_i ≈ x^{1/3}` 平衡区建立无条件次幂级误差界」（卡点 A） | **被阻塞**（阻塞点已替换，C-35） | ROUND45 §4 + **ROUND46 §3（P193 审计）**；Topacogullari QJM 67 (2016) 331–363；Huang–Xu ANT 17 (2023) | **阻塞点替换（C-35，Referee 特别裁定降级成立有条件）**：GRC 退出关键路径；新阻塞 = **α** 筛口径平衡三元谱理论（良因子化+合成模+移位配对，无发表覆盖）+ **β** GL(3) 参数一致 GL(2)-谱亚凸（Han 预印本仅固定 π）+ **γ** Λ 权重边界；α–β 闭合前误差 ≥ 主项 |
 | P191 | 「纯非阿基米德传输泛函的加法平移传输通道恒为零」（𝒯 范畴内 No-Go）+ U0′ 阿基米德必要性公理 | **已证**（范畴内定理） | ROUND46 §1（完整证明）；J1/R1 证书；局部类域论（离散系数约定） | **三处强制标注（Referee）**：① `H¹` 引用依赖离散系数约定；② 边际内容 = W10 + J1/R1 + P188-T2 的范畴化重述，不得当作独立新约束引用；③ U0′ = 预检过滤器，对"含退化阿基米德分量"的桥零约束力（P192-Λ 即此死法）。期望值来源 = 范畴公理 + J1/R1 证书 + LCC |
-| P192 | 「自守周期公式（Waldspurger / Ichino–Ikeda / Kuznetsov）可传输固定移位 `+2` 两点相关」（卡点 B） | **被阻塞**（Λ 半边）；**μ 半边已证伪**（作为主项通道） | ROUND46 §2；Motohashi ÉNS 27 (1994) 529–572；Topacogullari QJM 67 (2016)（`d₃×d` 幂节省、对移位一致）；Waldspurger Compositio 54 (1985)；Ichino–Ikeda GAFA 19 (2010) | **Λ 半边**：固定 (d,e) 层谱传输有幂节省（U0′ 满足：移位经阿基米德相位 `4π√(nh)/c` 进入），但外层 μ-加权谱平均无定理 ⇒ **阻塞点 = 零点对相关（GUE）级输入**（Referee 纠正 Prover 的"密度假设级"：DH 不充分不对应）。**μ 半边**：通道域为空（周期公式不含固定加性移位；1/ζ 非自守——folk lemma）⇒ U0 失败而非指数失败 |
+| P192 | 「自守周期公式（Waldspurger / Ichino–Ikeda / Kuznetsov）可传输固定移位 `+2` 两点相关」（卡点 B） | **被阻塞**（Λ 半边）；**μ 半边已证伪**（作为主项通道） | ROUND46 §2；Motohashi ÉNS 27 (1994) 529–572；Topacogullari QJM 67 (2016)（`d₃×d` 幂节省、对移位一致）；Waldspurger Compositio 54 (1985)；Ichino–Ikeda GAFA 19 (2010) | **Λ 半边**：固定 (d,e) 层谱传输有幂节省（U0′ 满足：移位经阿基米德相位 `4π√(nh)/c` 进入），但外层 μ-加权谱平均无定理 ⇒ **阻塞点 = 零点对相关（GUE）级输入**（Referee 纠正 Prover 的"密度假设级"：DH 不充分不对应）。**μ 半边**：通道域为空（周期公式不含固定加性移位；1/ζ 非自守——folk lemma）⇒ U0 失败而非指数失败。交叉引用（Referee #6 建议）：其他通道（图扩张等）对 μμ 的 `o(x)` 级结果见 T7/T8 与 §4.2 行 37——**不改变本行的通道证伪** |
 | P193 | 「GL(3)×GL(2) 谱互反可将均衡区对偶转为 GL(2) 无条件谱平均，替代 GL(3) Ramanujan」（卡点 A） | **被阻塞**（阻塞点降级版） | ROUND46 §3；实抓文献链 = Huang–Xu ANT 17 (2023) 1715–1752 + KMS arXiv:2006.07819 + Han arXiv:2612.09870（π 固定）+ Blomer–Khan Duke 168 (2019)（GL(2) 对象）；特别裁定见 ROUND46 §7 | **特别裁定（Referee）：P190 降级成立（有条件）**——GRC 退出关键路径，#45"唯一主瓶颈"定位被推翻；代价 = 三个定理形状缺口 α/β/γ（β 非 Prover 所称纯阿基米德引理，规模更大且最强锚点为预印本）；α–β 闭合前平衡带误差 ≥ 主项。Prover 三处文献错配已撤销替换 |
 | P194 | 「光滑除子型上界筛权 `Λ♯`（`Λ ≤ Λ♯`）+ Kuznetsov 谱评估可产生**独立于 θ 的**孪生上界常数改进」（#47 积极构造） | **已证伪**（作为可行路径；范围锁定为标准 Selberg 型组装）+ **θ-传输律已证**（标准框架的显式组装） | ROUND47 §1；Referee #2 逐字裁决与独立历史分类复核；Lichtman arXiv:2109.02851（Alg. Number Th. 19:1 (2025)，msp.org 记录；`x^{10/17}` 与 "π₂(x) ≲ 3.29956Π(x)" 逐字实抓）；Topacogullari QJM 67 (2016)（截断 `8/9`、光滑 `≈7/8`）；Drappeau PLMS 114 (2017)（`x^{1−δ/k}`；Titchmarsh 幂级 GRH 条件不采）；Bettin–Chandee Adv. Math. 328 (2018)（**工具论文**，节省 1/20 vs DFI 1/48，无除子卷积应用——改归类） | **θ-传输律**：常数 = f(θ, β₂(κ))，谱贡献必经 θ 入账（J4 律 `θ ≤ 1 ⇒ 常数 ≥ 2`；C 线 β₂ 一手值）；历史分类复核（锥形状改进 / 水平提升）无反例。**范围锁定**：不排除框架外"常数直接依赖谱数据的非 Selberg 型权体系" |
 | P195 | 「M2c 宽幅异形簇 × 谱互反：'宽度换密度'可同步压低谱侧导数惩罚」（#47 积极构造） | **开放**（新引理 L195*）；**朴素子命题已证伪** | ROUND47 §2（标度推导经 Referee #2 逐行独立复算通过 + L¹ 归一稳健性补强）；M2c 一手 `results/widthgain.json` | **对偶导数反比律（已证，局部正面定理）**：`w_D(x) = w(x/D) ⇒ ‖Ŵ_D′‖ = D^{3/2}‖Ŵ′‖`（L²）/ `D²‖Ŵ′‖_∞`（sup）——朴素"宽幅 ⇒ 对偶导数下降"方向相反，证伪对归一稳健。**L195\***：Kuznetsov 对偶项数减少因子（显式未知量）× 导数增长的竞争均衡，Bessel 核特异，双账本（L²/sup）必录；两路文献检索零命中 |
@@ -3990,7 +3990,8 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | P201 | 「最优添元的逐素数占优结构：碰撞恒严格优于新类；最优族 = 前 M 个最小素数的 CRT 碰撞族（比率 ≥ e^γ·log M）」（#49 纯演绎原创数学） | **已证**（局部正面定理；Referee #4：结论真且强于原稿——⟺ 链代数错位已更正、`C(a₀′) ⊇ C(a₀)` 时全局严格改善且容许性可传递；限定词 M ≥ π(k+1) 已补） | ROUND49 §2（占优不等式独立复核） | 初等代数；范围限定：插入族内部的最优性，不主张全局最优（比值还依赖 H 自身 ν-剖面） |
 | P202 | 「奇异级数演算三定理（比率公式/膨胀律/两侧无界）无等价先发表处；12 路检索路由查重 + 合并成稿（`docs/papers/singular-series-calculus.md`，四定理 + 逐素数占优 + 双账本）」（#49） | **已证**（作为查重事实登记：12 路检索路由零等价命中——含 Granville 55 页全文提取、Maynard 全文引理清单、MathOverflow 全文、MDPI 全文；两处无锚定检索器转述被拒收） | ROUND49 §3 + Referee #4 查重表 | **folklore 风险注**：Halberstam–Richert 教材全文与 GPY 全文未核，标 UNVERIFIED；k=1 特例为教科书经典，成稿已显式隔离引用 |
 | P203 | 「奇异级数微扰演算的定量化：**(a) 固定 H 显式正下界 floor′(H)**（必碰撞集 B-积 × 小素数控制 × 大素数尾积，均显式）；**(b) 宽度换奇异级数可达交换律**（碰撞族 a₀ = a₁ + t·W_Y 给出增益 ≥ c_k·e^γ·log Y，跨度 ≥ exp((1+o(1))Y)）」（#50 纯演绎原创数学） | **已证**（(a) 初版截断式被 Referee #5 反例证伪后按 floor′ 修复版已证；(b) 逐行通过，附四条文字修正） | ROUND50 §1–§2（完整证明）；Referee #5 逐字裁决（ROUND50 §4：反例 ({0,2}, 6) 的 R/floor ≤ (7/9)·e^{1/25} < 1 符号证明）；论文 `docs/papers/singular-series-calculus.md` §4c | (a) 的定量目标（Referee #4 inf > 0 的显式化）修复后达成；(b) 只主张可达性；(a) 初版的证伪入 C-40 |
-| P204 | 「权重边界判据适用范围再审计：Pilatte 图谱通道（图特征值/非回溯游走）与 Walsh 除子移位渐近是否逃逸 P192 的周期/谱通道限定」——结论：**判据存活，须加通道类型限定词**（图谱通道是第三类通道：对 μ×λ 相关给出幂节省**上界**而非渐近，不推翻边界；Walsh 渐近强化除子型可传输侧） | **已证**（适用范围限定定理化；两新工具实抓入账 T7/T8） | ROUND51（通道类型再审计，含 Referee #6 裁决）+ ROUND49/50 演算 + T7/T8 实抓 + Lichtman arXiv:2611.28392（预印本，REPORT §4.2 行 37） | 上界 vs 渐近的通道分界 = 后续审计对象（P205 候选） |
+| P204 | 「权重边界判据适用范围再审计：Pilatte 图谱通道（图特征值/非回溯游走）与 Walsh 除子移位渐近是否逃逸 P192 的周期/谱通道限定」——结论：**判据存活，须加通道类型限定词**（图谱通道是第三类通道：对 μ×λ 相关给出幂节省**上界**而非渐近，不推翻边界；Walsh 渐近强化除子型可传输侧） | **已证**（审计层；非解析命题；**分类为自创标签**——Referee #6 裁决：P204-a 不矛盾成立、P204-b"分类定理化"不成立已降格为两轴表；两新工具实抓入账 T7/T8） | ROUND51（通道类型再审计，含 Referee #6 逐字裁决）+ ROUND49/50 演算 + T7/T8 实抓 + Lichtman arXiv:2611.28392（预印本，§4.2 行 37；正文自述任意固定 h≠0） | G-1 已按裁决关闭（预印本层）；P192 状态不动（备注加交叉引用） |
+| P205 | 「宽度换奇异级数交换律的**必要性方向**：`R ≤ ∏_{q ≤ Y_*} q/(q−1) ≤ e^γ·log(k log S) + O(1)`（Y_* = 最大素数截断 primorial ≤ S^k）⇒ **匹配两侧交换律**：固定 H 时 `max R = e^γ·log log S·(1+o(1))`」（#52 纯演绎原创数学） | **已证** | ROUND52 §1（三引理 + Mertens/Chebyshev 收尾）；Referee #7 逐字裁决（ROUND52 §2：三引理全过、Y_* 定义域与 Chebyshev 方向修正已采纳、span 上界 S=Θ_H(W_Y) 补齐、k=1 特例 g=6/30/210 全过、g=W_Y 锐性自检 e^γ 渐近达到）；新颖性：多路由零等价命中（Hensley–Richards 方向为最近邻、非等价） | **folklore 风险注**（初等推导，未核 MathSciNet 全文）；与 P203-b（可达）合并 = 交换律两侧定理；Referee #7 建议的更强表述已并入 |
 | Z1 | 「盲导出不泄漏答案：题面导出只含 `id` 与 `statement`，真值 / 家族 / 台账编号 / checker 规格独立成 key 文件」 | 已证 | `twinsieve/antihallucination.py` 的 `blind_items()` / `key_items()`；产物 `results/sieve_trap_items.jsonl`（50 行，无 `truth` / `family` / `ledger_ref` / `check` 字段）与 `results/sieve_trap_key.jsonl`；`tests/test_antihallucination.py` 的逐题字段断言 | 结构性保证：盲测方拿到题面文件即**不可能**读到答案 |
 | Z2 | 「评分语义分离：`unsupported` = 有机器可核验反例却未给出；`unverifiable` = 本题本无机器可核验反例；两者分开记账」 | 已证 | `grade_answer()` 的两分支；`results/antihallucination_blind.json` 的 `unsupported_false_claims = 1` 与 `unverifiable_false_claims = 14` 分列；`tests/test_antihallucination.py` 的语义回归 | 25 道假题中 8 道有可核验反例，其余 17 道不可核验；不可核验**不计入**「有据未给」 |
 | Z3 | 「见证由独立复算得到：每题的机器可核验反例由该题自带的 checker 独立重算，不依赖被测模型的自述」 | 已证 | `trapbench` 的 `_ck_*` checker 家族（30 个）+ `witness_table()` / `minimal_witness()`；`tests/test_antihallucination.py` 的见证最小化与数字边界匹配断言 | 反例是**数值见证**（如 F16 → `193843`），模型给出的数值须与最小见证边界精确匹配 |
