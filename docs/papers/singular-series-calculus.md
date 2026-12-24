@@ -96,6 +96,24 @@ by Mertens' theorem and the convergence of the loss tail. In particular the inse
 
 **Theorem 5 (collision domination; optimal insertion).** For a fixed H, the local factor at prime q is strictly larger when the insertion *collides* (q/(q−1)) than when it *opens a fresh class* (1 − ν/((q−1)(q−ν))), for every ν ≥ 1 — the comparison q(q−ν−1) vs (q−1)(q−ν) reduces to 0 < ν. Hence among insertions, enlarging the collision set C(a₀) improves the ratio factor-by-factor at every prime; the CRT family of Theorem 4(i) (collisions at the smallest primes) is optimal in this term-wise sense, with ratio ≥ e^γ·log M + O(1) when collisions cover all primes up to M. ∎
 
+## 4c. Round #50 addition: an explicit floor for fixed H, and the width-for-series exchange law
+
+**Theorem 6 (explicit floor).** Let B(H) = {prime q : ν_q(H) = q−1} (the *must-collide* set: every admissible insertion must collide at such q, otherwise ν⁺ = ν+1 = q destroys admissibility). Then for every admissible insertion a₀ ∉ H:
+
+𝔖(H⁺)/𝔖(H) ≥ ∏_{q ∈ B(H)} q/(q−1)  ×  ∏_{q ∉ B(H), q > 2(k+2)} (1 − k/((q−1)(q−k−1))) =: floor(H) > 0.
+
+*Proof.* At q ∈ B(H): every admissible insertion collides (else inadmissible), local factor q/(q−1) ≥ 1. At q ∉ B(H): if the insertion collides the factor is q/(q−1) > 1 (only raises the ratio — discard for the floor); if it opens a fresh class the factor is 1 − ν/((q−1)(q−ν)) ≥ 1 − k/((q−1)(q−k−1)) for q > k+1 (ν ≤ k). The tail product over q > 2(k+2) converges to a positive constant (Σ k/((q−1)(q−k−1)) ≤ O(k/q₀)); the finite prefix is a product of positive terms. ∎
+
+This is the quantitative form of Referee #4's strengthening: for **fixed** H the insertion ratios are bounded below by an explicitly computable positive function of H — the "inf = 0" phenomenon requires varying H itself (Theorem 3's family has |H| → ∞).
+
+**Theorem 7 (width-for-series exchange law; achievability).** For every Y ≥ k+1 there exists an admissible insertion a₀ (a₀ = a₁ + t·W_Y, W_Y = ∏_{q ≤ Y} q, t ≥ 1) with
+
+𝔖(H⁺)/𝔖(H) ≥ c_k·e^γ·log Y·(1 − o(1))  and  span(H⁺) ≥ t·W_Y = exp((1+o(1))·Y).
+
+*Proof.* Same collision construction as Theorem 4(i): a₀ ≡ a₁ (mod q) for every q ≤ Y, so the local factors at q ≤ Y are the collision gains ∏ q/(q−1) = e^γ·log Y·(1+o(1)) (Mertens); the tail product over q > Y is bounded below by c_k > 0 as in Theorem 6. The span claim is immediate from the construction. ∎
+
+*Reading (achievability only).* To multiply 𝔖 by e^γ·log Y it suffices to widen the span to exp(exp((1+o(1))·Y)) — the *width-for-series exchange rate* is log-gain ≍ log log(span). The necessary direction (a matching lower bound on the span needed for a given gain) is **not claimed** and is left open.
+
 ## 5. The calculus at a glance
 
 | Operation | Ratio formula | Sign |
