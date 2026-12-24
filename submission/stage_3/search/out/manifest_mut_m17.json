@@ -1,0 +1,111 @@
+{
+  "chain_sha256": "48fb0600b5afc4294944bd2f9ab70ab71ae618c3c39cca2cc0fe56ae39967433",
+  "coverings": [],
+  "first_witnesses": [
+    {
+      "first_uncovered_odd_n": 23,
+      "mask": 1,
+      "moduli": [
+        3
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 19,
+      "mask": 2,
+      "moduli": [
+        5
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 29,
+      "mask": 3,
+      "moduli": [
+        3,
+        5
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 23,
+      "mask": 4,
+      "moduli": [
+        7
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 23,
+      "mask": 5,
+      "moduli": [
+        3,
+        7
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 27,
+      "mask": 6,
+      "moduli": [
+        5,
+        7
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 29,
+      "mask": 7,
+      "moduli": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 19,
+      "mask": 8,
+      "moduli": [
+        9
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 23,
+      "mask": 9,
+      "moduli": [
+        3,
+        9
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 19,
+      "mask": 10,
+      "moduli": [
+        5,
+        9
+      ]
+    }
+  ],
+  "params": {
+    "l_max": 1000000,
+    "m_max": 17,
+    "n0": 19,
+    "prefix": 500000
+  },
+  "pool": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17
+  ],
+  "schema": "twin-cover-search/1",
+  "space": {
+    "checked": 255,
+    "completeness_ok": true,
+    "enumerated": 255,
+    "lcm_pruned": 0,
+    "subsets_total": 255
+  },
+  "verdicts": {
+    "COVERING": 0,
+    "WITNESS": 255
+  }
+}

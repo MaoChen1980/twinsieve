@@ -1,0 +1,8 @@
+# CLAIM
+
+```
+CLAIM: NONE (STAGE 0 FEASIBILITY)
+```
+
+Stage 0 只做可行性判定，不声称 PROOF，不声称 REFUTATION。
+判定正文见 [FEASIBILITY.md](FEASIBILITY.md)。

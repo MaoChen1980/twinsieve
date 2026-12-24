@@ -1,0 +1,1829 @@
+ 
+ Quantitative Gowers uniformity of the primesin intervals of length 𝑋^{5/8+𝜀} 
+ Skip to main content 
+ Report GitHub Issue 
+ × 
+ Title: 
+ Content selection saved. Describe the issue below: 
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Contents 
+ Reading mode 
+ Colour theme 
+ Abstract. 
+ 1 Statement of the result 
+ 1.1 Applications and extensions 
+ 1.2 Outline of the proof 
+ 1.3 Acknowledgements 
+ 2 Notation 
+ 3 Quantitative nilsequence inputs 
+ 3.1 Nilsequence conventions 
+ 4 Type I and Type $I_{2}$ estimates in short intervals 
+ 4.1 The Type I case 
+ 4.2 The Type $I_{2}$ case 
+ 5 An efficient non-abelian Type II inverse theorem 
+ 6 Model functions and decomposition in short intervals 
+ 6.1 Models functions over short intervals 
+ 6.2 Arithmetic decomposition 
+ 6.3 Abelian correlations and major arcs 
+ 7 Step descent and proofs of the main results 
+ References 
+ License: arXiv.org perpetual non-exclusive license
+arXiv:2610.03707v2 [math.NT] 22 Oct 2026 
+ Quantitative Gowers uniformity of the primes
+ in intervals of length $X^{5/8+\varepsilon}$ 
+ Joni Teräväinen
+ Address:  Department of Pure Mathematics and Mathematical Statistics, University of Cambridge, CB3 0WB, UK
+ Email address: joni.p.teravainen@gmail.com 
+ Abstract. 
+ We prove the first quantitative bounds for the Gowers norms of the von Mangoldt function minus a Siegel corrected model function in short intervals. The result applies to intervals $(X,X+H]$ with $H\geq X^{5/8+\varepsilon}$ and gives quasipolynomial savings for the $U^{k}(X,X+H]$ norm. The main new ingredient is an efficient non-abelian Type II inverse theorem with explicit dependence on the nilsequence dimension. We prove this inverse theorem by applying Leng’s efficient equidistribution theorem directly to an unweighted corner correlation in four variables, hence replacing the factorisation and subgroup argument in the non-abelian Type II proof of Matomäki, Shao, Tao and the author. 
+ In joint work with Florian Richter, we use this quantitative result as one ingredient in proving the existence of infinitely many sum-product patterns of the form $\{x,x+y,xy\}$ in the shifted primes $\mathbb{P}-1$ . 
+ 1. Statement of the result 
+ In this paper, we establish quantitative Gowers norm bounds for the von Mangoldt function $\Lambda$ , suitably normalised, in short intervals. To state such results, we first need to define a suitable model function to which $\Lambda$ can be compared. For $w\geq 2$ , we first define the Cramér model $\Lambda_{w}$ by 
+ $\Lambda_{w}(n)=\frac{P(w)}{\varphi(P(w))}\mathbf{1}_{(n,P(w))=1},\qquad P(w)=\prod_{p\leq w}p.$ 
+ To refine this model, we take into account the possible Siegel zero of $L$ -functions.
+A level $w$ Siegel zero is a real zero $\beta$ of some Dirichlet $L$ -function $L(s,\chi)$ satisfying $\beta\geq 1-c_{0}/\log w$ , where $c_{0}>0$ is a small absolute constant and $\chi$ is a primitive real Dirichlet
+character modulo an integer $q\leq w$ called the exceptional conductor . The Landau–Page theorem
+ [ 12 , Corollary 11.10] gives at most one such pair $(\beta,\chi)$ . We then define the Siegel model $\widetilde{\Lambda}_{w}$ by 
+ $\widetilde{\Lambda}_{w}(n)=\Lambda_{w}(n)\bigl(1-\chi(n)n^{\beta-1}\bigr)$ 
+ when the pair $(\beta,\chi)$ exists, and we set $\widetilde{\Lambda}_{w}=\Lambda_{w}$ otherwise. 
+ We will consider the Gowers norms of $\Lambda-\widetilde{\Lambda}_{w}$ over short intervals. For $k\geq 1$ and a finitely supported function $f\colon\mathbb{Z}\to\mathbb{C}$ , we define the integer Gowers norm 
+ $\|f\|_{U^{k}(\mathbb{Z})}\coloneqq\left(\sum_{n,h_{1},\ldots,h_{k}\in\mathbb{Z}}\prod_{\omega\in\{0,1\}^{k}}\mathcal{C}^{|\omega|}f(n+\omega_{1}h_{1}+\cdots+\omega_{k}h_{k})\right)^{1/2^{k}},$ 
+ where $\mathcal{C}$ denotes complex conjugation.
+If $I\subset\mathbb{Z}$ is a nonempty finite interval and $f\colon I\to\mathbb{C}$ , we extend $f$ by zero outside $I$ and define the normalised interval Gowers norm
+by 
+ $\|f\|_{U^{k}(I)}\coloneqq\frac{\|f\mathbf{1}_{I}\|_{U^{k}(\mathbb{Z})}}{\|\mathbf{1}_{I}\|_{U^{k}(\mathbb{Z})}}.$ 
+ These quantities are norms when $k\geq 2$ and seminorms when $k=1$ . 
+ With this notation, it was shown in  [ 11 , Proposition 4.6] that the normalised von Mangoldt function obeys the quantitative Gowers norm bound 
+ (1.1) 
+ $\displaystyle\|\Lambda-\widetilde{\Lambda}_{w}\|_{U^{k}[X]}\ll_{k}\exp(-(\log w)^{c_{k}})$ 
+ in the range $\exp((\log\log X)^{1/c_{k}})\leq w\leq\exp((\log X)^{1/10})$ for some $c_{k}>0$ . This is a slight extension of the work of Leng  [ 7 ] that obtained quasipolynomial bounds for the Gowers norms of the primes, using the Leng–Sah–Sawhney quantitative inverse theorem  [ 8 ] as one input. This improved on the work of Tao and the author  [ 15 ] , which in turn improved on the original Green–Tao–Ziegler qualitative bound in  [ 2 ] ,  [ 3 ] ,  [ 5 ] (with these earlier works using slightly different normalisations). 
+ For Gowers norms over short intervals, a qualitative bound 
+ (1.2) 
+ $\displaystyle\|\Lambda-\widetilde{\Lambda}_{w}\|_{U^{k}(X,X+H]}=o_{w\to\infty}(1)+o_{X\to\infty;w}(1)$ 
+ was proved by Matomäki, Shao, Tao and the author  [ 10 ] , in the range $H\geq X^{5/8+\varepsilon}$ , with $\varepsilon>0$ fixed (using in fact $\Lambda_{w}$ as the model function, but this is easily seen to be equivalent in the qualitative setting). We remark that inserting the Leng–Sah–Sawhney quasipolynomial inverse theorem into the arguments in  [ 10 ] does not lead to an immediate efficient quantification of the argument due to the need to track the dimension dependence of the nilsequences involved and, most importantly, the weak dimension dependencies in the Type II non-abelian nilsequence arguments of that paper. 
+ In this paper, we give a different, quantitative proof of this Type II estimate and prove the following simultaneous strengthening of ( 1.1 ) and ( 1.2 ). 
+ Theorem 1.1 (Short interval quantitative uniformity) . 
+ Let $k\geq 2$ be an integer, let $\varepsilon>0$ , and set $a_{k}=2^{-k-2}$ . There is some $c=c(k,\varepsilon)>0$ such that the following holds.
+If 
+ (1.3) 
+ $2\leq X^{5/8+\varepsilon}\leq H\leq X$ 
+ and 
+ (1.4) 
+ $2\leq w\leq\exp\bigl((\log X)^{1/10}\bigr),$ 
+ then 
+ (1.5) 
+ $\|\Lambda-\widetilde{\Lambda}_{w}\|_{U^{k}(X,X+H]}\ll_{k,\varepsilon}w^{-a_{k}}+\exp\bigl(-(\log X)^{c}\bigr).$ 
+ 1.1. Applications and extensions 
+ The quantification of the short interval Gowers norm estimate for the primes in  [ 10 ] naturally leads to quantifications of many consequences of such arguments, such as asymptotics for the linear pattern sums of the form 
+ $\displaystyle\sum_{\mathbf{n}\in(X,X+H]^{d}\cap\mathbb{Z}^{d}}\Lambda(L_{1}(\mathbf{n}))\cdots\Lambda(L_{k}(\mathbf{n})),$ 
+ with $(L_{1},\ldots,L_{k})$ a finite complexity system of affine-linear forms in $d$ variables, where qualitative estimates were obtained in  [ 10 , Theorem 1.7] . Here, the input from the current paper should produce arbitrary power of logarithm savings on the error term in the local-to-global asymptotic. We leave the details of this to the interested reader. 
+ The main new application where qualitative estimates would not suffice is in a joint work with Florian Richter  [ 14 ] , where we use this result as one ingredient for showing the existence of infinitely many sum-product patterns $\{x,x+y,xy\}$ , with $x,y\in\mathbb{N}$ arbitrarily large, in the set of shifted primes $\mathbb{P}-1$ . 
+ Finally, most of the arguments in this paper are not specific to the von Mangoldt function, and one would expect that the same methods can be used to prove quantitative short interval Gowers norm bounds also for some other arithmetic functions, such as the Möbius function (as in the qualitative setting in  [ 10 ] ). There are however some minor technicalities to do with proving major arc estimates for the normalised function $\mu-\mu_{\textnormal{Siegel}}$ , where the Siegel model $\mu_{\textnormal{Siegel}}$ is defined in  [ 15 ] . We leave the details of resolving these to the interested reader. 
+ 1.2. Outline of the proof 
+ We give a brief outline of the main ideas in the proof of Theorem  1.1 . 
+ For simplicity, we assume in this outline that $w=\exp((\log X)^{1/10})$ and $X^{5/8+\varepsilon}\leq H\leq X^{1-\varepsilon}$ . The extension of the roughness parameter range is handled by estimating the Gowers norm of the difference between model functions with different parameters, and the length extension is handled by splitting long intervals into shorter ones. 
+ The starting point of the argument is the quasipolynomial inverse theorem of Leng, Sah and Sawhney  [ 8 ] . Applied to the $1$ -bounded function $(\Lambda-\widetilde{\Lambda}_{w})/(2\log X)$ on $(X,X+H]$ , this shows that the only way ( 1.5 ) can fail is if there exists a nilmanifold $G/\Gamma$ of step and degree at most $k-1$ , of complexity $\leq\exp((\log X)^{c^{\prime}})$ and dimension $\leq(\log X)^{c^{\prime}}$ , and a $1$ -bounded nilsequence $F(g(\cdot)\Gamma)$ of Lipschitz norm $\leq\exp((\log X)^{c^{\prime}})$ such that 
+ (1.6) 
+ $\displaystyle\left|\sum_{X<n\leq X+H}(\Lambda-\widetilde{\Lambda}_{w})(n)F(g(n)\Gamma)\right|\geq\exp(-(\log X)^{c^{\prime}})H$ 
+ where $c^{\prime}<\sqrt{c}$ and $c>0$ is small enough in terms of $k,\varepsilon$ . A vertical Fourier reduction either lowers the step directly or allows us to assume that $F$ is a vertical nilcharacter of nonzero frequency $\xi$ and that the last nontrivial lower central subgroup of $G$ is one-dimensional. 
+ As in  [ 10 ] , we apply Heath-Brown’s identity to decompose $\Lambda-\widetilde{\Lambda}_{w}$ into type I, Type $I_{2}$ and Type II sums; see Definition  4.1 (we also obtain character-twisted type $I$ sums in the case of a Siegel zero; we ignore this technicality here).
+The number of terms in this decomposition is polylogarithmic, so the pigeonhole principle provides us with a function $f$ that is one of these three types, with either good $\ell^{2}$ norm control or total variation norm control for each convolution factor, such that we have the nilsequence correlation bound 
+ (1.7) 
+ $\displaystyle\left|\sum_{X<n\leq X+H}f(n)F(g(n)\Gamma)\right|\geq\exp(-(\log X)^{c^{\prime}})H.$ 
+ In the Type I, Type $I_{2}$ and non-abelian Type II cases,
+we then seek from the assumption ( 1.7 ) a factorisation through a lower step nilmanifold: 
+ (1.8) 
+ $\displaystyle g=\varepsilon g_{*}\gamma,\qquad\varepsilon,\gamma\in\operatorname{poly}(\mathbb{Z},G),\qquad g_{*}\in\operatorname{poly}(\mathbb{Z},G_{*}),$ 
+ with appropriate smoothness bounds on $\varepsilon$ , rationality bounds on $\gamma$ , complexity bounds on the new nilmanifold $G_{*}/\Gamma_{*}$ , and crucially, lower step for $G_{*}$ than $G$ . As in the work of Leng  [ 7 ] , this descent on step rather than dimension is crucial for preserving the good shape of savings, as the step is bounded whereas the dimension can be large. 
+ The argument then naturally splits into four steps: 
+ (i) 
+ Type I correlation large $\implies$ factorisation through a lower step nilmanifold. 
+ (ii) 
+ Type $I_{2}$ correlation large $\implies$ factorisation through a lower step nilmanifold. 
+ (iii) 
+ Type II: factorisation through a lower step nilmanifold and ruling out the abelian case. 
+ (iv) 
+ Step descent and handling the step $0$ case. 
+ The need for quantitative dimension dependence for bounds leads to additional difficulties compared with  [ 10 ] when handling such steps 1 1 
+ 1 
+ The inverse statements in that paper yield a horizontal character with controlled smoothness, which enables dimension reduction but not necessarily a step reduction. , and in particular requires the use of the quantitative equidistribution theory of Leng  [ 7 ] . The main new ingredients are 
+ (1) 
+ Concatenation of local factorisations; 
+ (2) 
+ A direct four-variable Type II argument; 
+ (3) 
+ A quantitatively stronger abelian Type II argument, with the Siegel correction. 
+ We now explain these ingredients more precisely. 
+ Ingredient (1). In the Type I, Type $I_{2}$ and non-abelian Type II cases, we show that ( 1.7 ) forces a factorisation through a lower step nilmanifold. For Type I sums, applying the usual reductions to remove the bounded variation sequence at the cost of passing to progressions, and applying Leng’s efficient equidistribution theorem (in the slightly modified form of Theorem  3.13 ), the conclusion from ( 1.7 ) is that for many integers $a$ in a suitable range (depending on the Type I parameters), we have factorisations of the type 
+ $\displaystyle g(a(r_{a}+q_{a}n))=\varepsilon_{a}(n)g_{a}(n)\gamma_{a}(n),\qquad r_{a}\in\mathbb{Z},\qquad 1\leq q_{a}\leq\exp((\log X)^{c^{\prime\prime}}),$ 
+ for some $c^{\prime\prime}>0$ , where $\varepsilon_{a}$ is smooth, $\gamma_{a}$ is rational and $g_{a}$ takes values in a lower step subgroup $G_{a}$ , which may depend on $a$ . We then show in Lemma  4.2 that this leads to a single factorisation ( 1.8 ) for the whole polynomial sequence $g$ , with control on the complexity bounds. To our knowledge, such arguments have not been stated before even in the qualitative setting, although the concatenation of smooth classical polynomial sequences, such as the projections $\eta\circ g$ to a horizontal character, is standard (and plays an important technical role here as well). For Type $I_{2}$ sums, after performing a hyperbola decomposition as in  [ 10 ] , and again applying Leng’s theorem after some manipulations to remove bounded variation coefficients, the assumption ( 1.7 ) leads, for many pairs $(b,q)$ , to (essentially) factorisations of the type 
+ $\displaystyle g((m_{b,q}+nq)(n_{b,q}-nb))=\varepsilon_{b,q}(n)g_{b,q}(n)\gamma_{b,q}(n),$ 
+ where $\varepsilon_{b,q}$ is smooth, $\gamma_{b,q}$ is rational and $g_{b,q}$ takes values in a lower step subgroup with bounds on its complexity. In Lemma  4.4 , we show that this again necessarily leads to a single factorisation ( 1.8 ). In the Type $I_{2}$ argument, this quadratic path concatenation is first applied to the dilated sequences $g(a\cdot)$ , after which we concatenate in the outer variable $a$ , similarly to the Type I case. 
+ Ingredient (2). After having handled the steps (i) and (ii), we are left with handling the Type II sum implication (iii). The handling of such sums in the non-abelian case is the most novel part of the argument, and here our arguments differ from the analysis of non-abelian Type II sums in  [ 10 ] , where one performed a reduction to a thin set and a dimension reduction argument. We instead argue as follows. After using Cauchy–Schwarz to remove the coefficients, we apply Leng’s theorem directly to the polynomial sequence 
+ $\displaystyle(g(ab),g(a^{\prime}b),g(ab^{\prime}),g(a^{\prime}b^{\prime}))\in\operatorname{poly}(\mathbb{Z}^{4},G^{4}).$ 
+ Leng’s theorem provides a set of horizontal characters on $G^{4}$ whose compositions with this polynomial sequence have controlled $C^{\infty}$ norms, and it also gives a commutator vanishing condition on their common kernel in $G^{4}$ when composed with the vertical character $\Xi=(\xi,-\xi,-\xi,\xi)$ . Now, if these horizontal characters are of the form $(\lambda_{1,j},\lambda_{2,j},\lambda_{3,j},\lambda_{4,j}),$ 
+then looking at $\lambda_{1,j}+\lambda_{2,j}$ and $\lambda_{1,j}+\lambda_{3,j}$ and applying concatenation arguments eventually transfers this information back to $G$ , and the commutator calculation isolates one coordinate to force a genuine drop in step. 
+ Ingredient (3). Using ingredient (2), we can complete the non-abelian case of step (iii) of the argument. For the abelian case, we can assume that $F(g(n)\Gamma)=b_{0}e(P(n))$ is a classical polynomial phase.
+The abelian Type II theorem of [ 10 ] reduces the phase, after splitting to progressions, to $n^{iT}$ times a factor of controlled total variation. Large $|T|$ is excluded using stronger high frequency estimates for the Type II component. For small $|T|$ , we remove the phase from the original correlation with $\Lambda-\widetilde{\Lambda}_{w}$ by splitting into slightly shorter intervals and apply estimates in arithmetic progressions and short intervals incorporating the Siegel correction. This leads to the need for some strengthenings of arguments from  [ 10 ] ; these are handled in Section  6 . 
+ Finally, by freezing the smooth and rational factors on suitable progressions, we transfer the original correlation ( 1.6 ) with $\Lambda-\widetilde{\Lambda}_{w}$ to a lower step nilsequence. We can iterate this, and at step zero the nilsequence is constant, so the estimates over short progressions give a contradiction;
+see Section  7 . 
+ 1.3. Acknowledgements 
+ The author is grateful to Florian Richter for helpful comments and for inspiring the author to work on this problem. The author was supported by funding from the European Union’s Horizon Europe research and innovation programme under ERC grant agreement no. 101162746. 
+ The author used ChatGPT to assist with the initial drafting of some statements and with polishing and proofreading. The author reviewed all such suggestions and takes full responsibility for the mathematical statements, arguments, and final wording. 
+ 2. Notation 
+ We follow the general conventions of [ 10 , Section 1.5] . We write $\mathbb{N}=\{1,2,\ldots\}$ and $[H]=\{1,\ldots,\lfloor H\rfloor\}$ for real $H\geq 1$ . We write $\mathbf{1}_{E}$ for the indicator of a set $E$ , and
+ $\mathrm{e}(t)=e^{2\pi it}$ for $t\in\mathbb{R}$ . For a nonempty finite set $S$ , we write
+ $\mathbb{E}_{n\in S}f(n)\coloneqq|S|^{-1}\sum_{n\in S}f(n)$ . If $A$ and $B$ are nonnegative quantities, then $A\ll_{\mathcal{P}}B$ means that $A\leq C_{\mathcal{P}}B$ for a constant depending only on
+the parameters in $\mathcal{P}$ . 
+ If $u<v$ , then $(u,v]$ denotes $(u,v]\cap\mathbb{Z}$ whenever it occurs as a summation set or an argument of a discrete norm. For $x\in\mathbb{R}$ , let $\|x\|_{\mathbb{R}/\mathbb{Z}}$ denote its distance from the nearest integer. For
+ $x\in\mathbb{R}/\mathbb{Z}$ , use the same notation for the distance of any representative from the nearest integer. 
+ Smoothness norms. We follow the convention in [ 9 , Section 2.2] . Let $d\geq 1$ and $t\geq 1$ be integers, let $\phi\colon\mathbb{Z}^{t}\to\mathbb{R}/\mathbb{Z}$ be a polynomial of degree at most $d$ , and let $I=I_{1}\times\cdots\times I_{t}$ be a nonempty integer box. Write $|\mathbf{j}|=\sum_{i=1}^{t}|j_{i}|$ for $\mathbf{j}\in\mathbb{Z}^{t}$ , and let
+ $\partial_{i}\phi(\mathbf{n})=\phi(\mathbf{n}+\mathbf{e}_{i})-\phi(\mathbf{n})$ . We define 
+ $\|\phi\|_{C^{\infty}(I)}\coloneqq\max_{\begin{subarray}{c}\mathbf{j}\in\mathbb{Z}_{\geq 0}^{t}\\
+|\mathbf{j}|\leq d\end{subarray}}\ \max_{\mathbf{n}\in I}\left(\prod_{i=1}^{t}|I_{i}|^{j_{i}}\right)\|\partial_{1}^{j_{1}}\cdots\partial_{t}^{j_{t}}\phi(\mathbf{n})\|_{\mathbb{R}/\mathbb{Z}}.$ 
+ It is instructive to compare this norm with the coefficient norm in [ 4 , Definition 2.7] and
+ [ 7 , Definition 2.2] . Write $I=\mathbf{a}+[N_{1}]\times\cdots\times[N_{t}]$ , where $N_{i}\geq 1$ .
+Then the binomial expansion of $\phi$ takes the form 
+ $\phi(\mathbf{a}+\mathbf{n})=\sum_{\begin{subarray}{c}\mathbf{j}\in\mathbb{Z}_{\geq 0}^{t}\\
+|\mathbf{j}|\leq d\end{subarray}}\alpha_{\mathbf{j}}\prod_{i=1}^{t}\binom{n_{i}}{j_{i}},$ 
+ and we define 
+ $\|\phi\|_{\mathrm{coef},I}\coloneqq\max_{\begin{subarray}{c}\mathbf{j}\in\mathbb{Z}_{\geq 0}^{t}\\
+0<|\mathbf{j}|\leq d\end{subarray}}\left(\prod_{i=1}^{t}N_{i}^{j_{i}}\right)\|\alpha_{\mathbf{j}}\|_{\mathbb{R}/\mathbb{Z}}.$ 
+ Applying the one-variable calculation in [ 9 , Section 2.2] 
+successively in each coordinate yields 
+ (2.1) 
+ $\|\phi\|_{\mathrm{coef},I}\ll_{d,t}1+\|\phi\|_{C^{\infty}(I)},\qquad\|\phi\|_{C^{\infty}(I)}\ll_{d,t}1+\|\phi\|_{\mathrm{coef},I}.$ 
+ Maximal sums and total variation norms. 
+If $P$ is a finite arithmetic progression and $a\colon P\to\mathbb{C}$ , define the maximal sum by 
+ $\left|\sum_{n\in P}a(n)\right|^{*}\coloneqq\sup_{P^{\prime}\subseteq P}\left|\sum_{n\in P^{\prime}}a(n)\right|,$ 
+ where $P^{\prime}$ ranges over all arithmetic subprogressions of $P$ . We define the maximal sum to be $0$ when $P=\varnothing$ . We define the total variation norms by 
+ $\displaystyle\|a\|_{\operatorname{TV}(P)}$ 
+ $\displaystyle\coloneqq\sup_{n\in P}|a(n)|+\sum_{j=1}^{m-1}|a(n_{j+1})-a(n_{j})|,$ 
+ $\displaystyle\|a\|_{\operatorname{TV}(P;q)}$ 
+ $\displaystyle\coloneqq\sum_{b\bmod q}\|a\|_{\operatorname{TV}(P\cap(b+q\mathbb{Z}))},$ 
+ where $n_{1}<\cdots<n_{m}$ are the elements of $P$ . Empty progressions are defined to have total variation zero. For $a\colon\mathbb{N}\to\mathbb{C}$ and $q\geq 1$ , set 
+ $\|a\|_{\operatorname{TV}(\mathbb{N};q)}\coloneqq\sup_{N\geq 1}\|a\|_{\operatorname{TV}([N];q)}.$ 
+ If an arithmetic progression $P$ is written in its canonical form
+ $P=\{a,a+r,\ldots,a+(N-1)r\}$ with $N\geq 2$ and $r\geq 1$ , we define 
+ (2.2) 
+ $\textnormal{mod}(P)\coloneqq r,\qquad\operatorname{span}(P)\coloneqq(N-1)r+1.$ 
+ For a singleton $P$ , define
+ $\textnormal{mod}(P)=\operatorname{span}(P)=1$ . 
+ 3. Quantitative nilsequence inputs 
+ In this section we collect various quantitative nilsequence inputs needed for the main theorem:
+the quasipolynomial inverse theorem, a vertical reduction, and Leng’s efficient equidistribution theorem with a factorisation conclusion. We explicitly control the dependence on dimension in various bounds. 
+ 3.1. Nilsequence conventions 
+ Definition 3.1 (Filtered nilmanifolds, degree, and complexity) . 
+ Let $d\geq 0$ and $m\geq 0$ be integers and let $M\geq 1$ . A filtered nilmanifold $G/\Gamma$ of degree at
+most $d$ , dimension $m$ , and complexity at most $M$ consists of the following data: 
+ • 
+ A connected, simply connected nilpotent Lie group $G$ , equipped with a filtration $G_{\bullet}=(G_{i})_{i\geq 0}$ of closed connected subgroups 
+ $G=G_{0}=G_{1}\geq G_{2}\geq\cdots\geq G_{d+1}=\{\mathbf{1}_{G}\}$ 
+ such that we have the commutator relations 
+ $[G_{i},G_{j}]\subseteq G_{i+j}\qquad\text{for all }i\geq 0\text{ and }j\geq 0.$ 
+ • 
+ A discrete cocompact subgroup $\Gamma\leq G$ such that
+ $\Gamma\cap G_{i}$ is discrete and cocompact in $G_{i}$ for every $i\geq 0$ . 
+ • 
+ A Mal’cev basis
+ $\mathcal{X}=(X_{1},\ldots,X_{m})$ of the Lie algebra $\log G$ , with 
+ $\log G_{i}=\operatorname{span}_{\mathbb{R}}(X_{m-\dim G_{i}+1},\ldots,X_{m}),$ 
+ for all $i\geq 0$ , with the empty span interpreted as $\{0\}$ . When $m=0$ , the basis is empty and $G/\Gamma$ is the one-point nilmanifold. Moreover, the basis $\mathcal{X}$ has complexity at most $M$ in the sense that 
+ $[X_{i},X_{j}]=\sum_{\ell>\max(i,j)}c_{ij\ell}X_{\ell},$ 
+ where every $c_{ij\ell}$ is rational with numerator and denominator at most $M$ in absolute value when written in lowest terms, and 
+ $\Gamma=\left\{\exp(n_{1}X_{1})\cdots\exp(n_{m}X_{m})\colon n_{1},\ldots,n_{m}\in\mathbb{Z}\right\}.$ 
+ We use the right-invariant Mal’cev metric $d_{G}$ of [ 8 , Definition 3.4] and the induced quotient metric $d_{G/\Gamma}$ on $G/\Gamma$ . For $F\colon G/\Gamma\to\mathbb{C}$ , we write 
+ $\|F\|_{\operatorname{Lip}}=\|F\|_{\infty}+\sup_{x\neq y}\frac{|F(x)-F(y)|}{d_{G/\Gamma}(x,y)}.$ 
+ We say that $F$ is $M$ -Lipschitz if $\|F\|_{\operatorname{Lip}}\leq M$ . 
+ We will also need higher order commutators $[w_{1},\ldots,w_{s}]$ for $s\geq 2$ and $w_{1},\ldots,w_{s}$ in a Lie group $G$ . These are defined as the iterated bracket $[[[w_{1},w_{2}],w_{3}],\ldots,w_{s}]$ . We also set $[w_{1}]=w_{1}$ . 
+ We then introduce several standard definitions, following conventions of  [ 7 ] unless otherwise stated. 
+ Definition 3.2 (Polynomial sequences) . 
+ Let $t\geq 1$ be an integer. For a map $g\colon\mathbb{Z}^{t}\to G$ and $\mathbf{h}\in\mathbb{Z}^{t}$ , write
+ $\partial_{\mathbf{h}}g(\mathbf{n})=g(\mathbf{n}+\mathbf{h})g(\mathbf{n})^{-1}$ .
+The map $g$ is polynomial for $G_{\bullet}$ if 
+ $\partial_{\mathbf{h}_{j}}\cdots\partial_{\mathbf{h}_{1}}g(\mathbf{n})\in G_{j}$ 
+ for every integer $j\geq 0$ , every
+ $\mathbf{n}\in\mathbb{Z}^{t}$ , and every $\mathbf{h}_{1},\ldots,\mathbf{h}_{j}\in\mathbb{Z}^{t}$ . We denote the set of such polynomials by $\operatorname{poly}(\mathbb{Z}^{t},G)$ . Whenever we refer to a polynomial sequence on a filtered Lie group, we mean a polynomial sequence for the specified filtration. 
+ We remark that our convention for rational sequences is slightly weaker than that of  [ 7 , Definition 2.6] . Namely, the exponent $r\leq Q$ may depend on the value of the sequence. Lemma 3.8 states the quantitative consequence needed below. 
+ Definition 3.3 (Rationality) . 
+ For $Q\geq 1$ , a connected closed subgroup $H\leq G$ is $Q$ -rational if $\log H$ has a basis whose coordinates in $X_{1},\ldots,X_{m}$ are rational numbers of height at most $Q$ . An element $\gamma\in G$ is $Q$ -rational if $\gamma^{r}\in\Gamma$ for an integer $r$ satisfying $1\leq r\leq Q$ . A sequence is $Q$ -rational if all
+of its values are $Q$ -rational. 
+ A surjective Lie group homomorphism $\pi\colon G\to G^{\prime}$ is a rational quotient map if its kernel is a connected rational normal subgroup of $G$ . We equip the quotient nilmanifold with lattice $\pi(\Gamma)$ and filtration $(\pi(G_{i}))_{i\geq 0}$ . 
+ Definition 3.4 (Step) . 
+ We write 
+ $G^{(1)}=G,\qquad G^{(i+1)}=[G,G^{(i)}]\quad\text{for }i\geq 1$ 
+ for the lower central series of $G$ . The step is the largest $s$ for which $G^{(s)}$ is nontrivial, and if $G$ is the one point group, we define it as zero. Thus a nontrivial abelian group has step one. When the step is $s\geq 1$ , $G^{(s)}$ is connected and central. 
+ Definition 3.5 (Characters) . 
+ Let $G/\Gamma$ be a nilmanifold. A horizontal character is a continuous homomorphism $\eta\colon G\to\mathbb{R}$ satisfying $\eta(\Gamma)\subseteq\mathbb{Z}$ . The height $|\eta|$ is the maximum absolute value of its coordinates in the dual Mal’cev basis. 
+ Suppose that $G$ has step $s\geq 1$ . A vertical character is a continuous homomorphism $\xi\colon G^{(s)}\to\mathbb{R}$ such that $\xi(\Gamma\cap G^{(s)})\subseteq\mathbb{Z}$ . Since $\xi(\Gamma\cap G^{(s)})\subseteq\mathbb{Z}$ , the map $h\mapsto\mathrm{e}(\xi(h))$ descends to a character of $G^{(s)}/(\Gamma\cap G^{(s)})$ . We define the size $|\xi|$ of $\xi$ by 
+ $\displaystyle|\xi|=\sup_{\begin{subarray}{c}h,h^{\prime}\in G^{(s)}\\
+h\Gamma\neq h^{\prime}\Gamma\end{subarray}}\frac{|\mathrm{e}(\xi(h))-\mathrm{e}(\xi(h^{\prime}))|}{d_{G/\Gamma}(h\Gamma,h^{\prime}\Gamma)}.$ 
+ Definition 3.6 (Nilcharacters) . 
+ Let $G/\Gamma$ be a nilmanifold of step $s\geq 1$ , and let $\xi\colon G^{(s)}\to\mathbb{R}$ be a vertical character. A function $F\colon G/\Gamma\to\mathbb{C}$ is a vertical nilcharacter of frequency $\xi$ if 
+ (3.1) 
+ $F(hx)=\mathrm{e}(\xi(h))F(x)\qquad\text{for }h\in G^{(s)},\ x\in G/\Gamma.$ 
+ Definition 3.7 (Smooth sequences) . 
+ For an integer $t\geq 1$ and a box $\mathbf{I}=\prod_{i=1}^{t}(x_{i}+[N_{i}])\subset\mathbb{Z}^{t}$ with $N_{i}\geq 1$ ,
+a sequence $\varepsilon\colon\mathbb{Z}^{t}\to G$ is $(Q,\mathbf{I})$ -smooth if 
+ (3.2) 
+ $d_{G}(\varepsilon(\mathbf{n}),1_{G})\leq Q,\qquad d_{G}(\varepsilon(\mathbf{n}),\varepsilon(\mathbf{n}-\mathbf{e}_{i}))\leq Q/N_{i}\quad\text{for every }\mathbf{n}\in\mathbf{I}\text{ and }1\leq i\leq t.$ 
+ It is instructive to compare this notion of smoothness with  [ 7 , Definition 2.6] .
+For $t=1$ , Definition 3.7 agrees up to a factor $2$ with [ 7 , Definition 2.6] . To see this, write $I=a+[N]$ and note that the convention of  [ 7 ] requires 
+ $\displaystyle d_{G}(\varepsilon(a),1_{G})\leq Q,\qquad d_{G}(\varepsilon(a+n),\varepsilon(a+n-1))\leq Q/N\quad\text{for }n\in[N].$ 
+ Summing these bounds implies $d_{G}(\varepsilon(a+n),1_{G})\leq 2Q$ on $I$ . Conversely, Definition 3.7 gives 
+ $\displaystyle d_{G}(\varepsilon(a),1_{G})\leq d_{G}(\varepsilon(a),\varepsilon(a+1))+d_{G}(\varepsilon(a+1),1_{G})\leq 2Q,$ 
+ so a sequence that is $(Q,I)$ -smooth in our convention is $(2Q,I)$ -smooth in the convention of  [ 7 ] . 
+ We also have the following simple lemma that connects rationality and periodicity. 
+ Lemma 3.8 (Periodicity of rational polynomial sequences) . 
+ Let $G/\Gamma$ be a nilmanifold of degree $k\geq 1$ , dimension $D\geq 1$ and complexity $M\geq 1$ , and let $Q\geq 1$ . If $\gamma\colon\mathbb{Z}\to G$ is a $Q$ -rational polynomial sequence, then it is periodic modulo $\Gamma$ with period of size at most $\max(M,Q)^{(D+1)^{C_{k}}}$ for some $C_{k}>0$ . 
+ Proof. 
+ Let $\psi\colon G\to\mathbb{R}^{D}$ be the coordinate map associated with the fixed Mal’cev basis. If $Q<2$ , then
+ $\gamma(n)\in\Gamma$ for every $n$ , so period $1$ suffices. Otherwise, applying the proof of [ 7 , Lemma B.13(i)] separately to $\gamma(0),\ldots,\gamma(k)$ and taking the
+product of the resulting denominators yields an integer 
+ $\displaystyle Q_{1}\leq\max(M,Q)^{(D+1)^{O_{k}(1)}}$ 
+ such that 
+ $\displaystyle\psi(\gamma(n))\in Q_{1}^{-1}\mathbb{Z}^{D}\qquad\text{for }0\leq n\leq k.$ 
+ We write the binomial basis expansion of $\psi\circ\gamma$ as 
+ $\displaystyle\psi(\gamma(n))=\sum_{j=0}^{k}\alpha_{j}\binom{n}{j},\qquad\alpha_{j}=\Delta^{j}(\psi\circ\gamma)(0),$ 
+ where $\Delta f(n)\coloneqq f(n+1)-f(n)$ . Taking discrete differences in this expansion of the polynomial $\psi\circ\gamma$ therefore produces the same denominator bound for its coefficients. The proof of
+ [ 7 , Lemma B.14] then gives the stated period bound after increasing $C_{k}$ .
+∎ 
+ We use the quasipolynomial inverse theorem of Leng–Sah–Sawhney [ 8 , Theorem 1.2] in the following normalised form. 
+ Lemma 3.9 (Quasipolynomial inverse theorem) . 
+ For every integer $k\geq 2$ there is $A_{k}\geq 1$ with the following property. Let $0<\delta\leq 1/2$ , let $I\subset\mathbb{Z}$ be a nonempty finite interval, and let $f\colon I\to\mathbb{C}$ be $1$ -bounded with 
+ $\|f\|_{U^{k}(I)}\geq\delta.$ 
+ Then there exist a filtered nilmanifold $G/\Gamma$ , a polynomial sequence $g\colon\mathbb{Z}\to G$ , a function
+ $F\colon G/\Gamma\to\mathbb{C}$ , an integer $D\geq 2$ , and real parameters $M\geq 2$ and $0<\rho\leq 1$ with the following properties. 
+ • 
+ The nilmanifold $G/\Gamma$ has degree and step at most $k-1$ , dimension at most $D$ and complexity at most $M$ . 
+ • 
+ The parameters satisfy 
+ (3.3) 
+ $D\leq\bigl(\log(2/\delta)\bigr)^{A_{k}},\qquad M\leq\exp\!\left(\bigl(\log(2/\delta)\bigr)^{A_{k}}\right),\qquad\rho^{-1}\leq\exp\!\left(\bigl(\log(2/\delta)\bigr)^{A_{k}}\right).$ 
+ • 
+ The function $F$ is $1$ -bounded and $M$ -Lipschitz, and 
+ (3.4) 
+ $\left|\mathbb{E}_{n\in I}f(n)F(g(n)\Gamma)\right|\geq\rho.$ 
+ Proof. 
+ We translate $I$ to $[|I|]$ and apply [ 8 , Theorem 1.2] with $s=k-1$ . That theorem produces a $K$ -Lipschitz function $F^{\prime}$ such that ( 3.4 ) holds with $\overline{F^{\prime}}$ in place of $F$ . We then set $F=\overline{F^{\prime}}/\max(1,\|\overline{F^{\prime}}\|_{\infty})$ and enlarge $M$ to $\max(M,K)$ to obtain ( 3.4 ) with $\rho$ replaced by $\rho/K$ . Since $\max(1,\|\overline{F^{\prime}}\|_{\infty})\leq\max(1,K)$ , the
+bounds in ( 3.3 ) follow after increasing $A_{k}$ .
+∎ 
+ The next lemma either transfers large correlation with a nilsequence over an interval to a quotient nilmanifold of smaller step, or replaces $F$ by a vertical nilcharacter of nonzero frequency on a quotient whose last nontrivial lower central subgroup is one-dimensional, with quantitative bounds. 
+ Lemma 3.10 (Efficient vertical reduction) . 
+ Let $k\geq 2$ and $1\leq s\leq k-1$ be integers. There is $C_{k}\geq 1$ such that the following holds. Let
+ $0<\rho\leq 1/2$ , let $I\subset\mathbb{Z}$ be a nonempty finite interval, and let $f\colon I\to\mathbb{C}$ be $1$ -bounded.
+Let $D\geq 2$ be an integer and $M\geq 2$ , and let $G/\Gamma$ be an $s$ -step filtered
+nilmanifold of degree at most $k-1$ , dimension at most $D$ , and complexity at most $M$ . Suppose that
+ $g\colon\mathbb{Z}\to G$ is a polynomial, $F\colon G/\Gamma\to\mathbb{C}$ is $1$ -bounded and $M$ -Lipschitz, and 
+ $\left|\mathbb{E}_{n\in I}f(n)F(g(n)\Gamma)\right|\geq\rho.$ 
+ Then there is $Q$ satisfying 
+ (3.5) 
+ $2\leq Q\leq(M/\rho)^{D^{C_{k}}}$ 
+ such that one of the following cases holds. 
+ (i) 
+ Zero frequency case. Let $\pi_{0}\colon G\to G/G^{(s)}$ be the quotient map $g\mapsto gG^{(s)}$ , and set $G_{0}=G/G^{(s)}$ , $\Gamma_{0}=\pi_{0}(\Gamma)$ , and $g_{0}=\pi_{0}\circ g$ . Define 
+ (3.6) 
+ $F_{0}(\pi_{0}(x)\Gamma_{0})=\int_{G^{(s)}/(G^{(s)}\cap\Gamma)}F(hx\Gamma)\,\mathrm{d}h,$ 
+ where $\mathrm{d}h$ is normalised Haar probability measure. The quotient nilmanifold $G_{0}/\Gamma_{0}$ (with filtration $(G_{0,i})_{i\geq 0}=(\pi_{0}(G_{i}))_{i\geq 0}$ ) has degree at most $k-1$ , step at most
+ $s-1$ , dimension at most $D$ , and complexity at most $Q$ , while $F_{0}$ is $1$ -bounded with Lipschitz norm at most $Q$ . Moreover, we have 
+ $\left|\mathbb{E}_{n\in I}f(n)F_{0}(g_{0}(n)\Gamma_{0})\right|\geq\rho/Q.$ 
+ (ii) 
+ Nonzero frequency case. There exist a rational quotient map $\pi\colon G\to G^{\prime}$ and a quotient
+nilmanifold $G^{\prime}/\Gamma^{\prime}$ , where $\Gamma^{\prime}=\pi(\Gamma)$ and $G^{\prime}_{i}=\pi(G_{i})$ , of degree at most $k-1$ , step
+ $s$ , dimension at most $D$ , and complexity at most $Q$ , whose $s$ th lower central subgroup $(G^{\prime})^{(s)}$ is one-dimensional, such that for some $1$ -bounded $Q$ -Lipschitz vertical nilcharacter $F^{\prime}\colon G^{\prime}/\Gamma^{\prime}\to\mathbb{C}$ with a nonzero frequency $\xi$ we have 
+ $|\xi|\leq Q,\qquad\left|\mathbb{E}_{n\in I}f(n)F^{\prime}(g^{\prime}(n)\Gamma^{\prime})\right|\geq\rho/Q,$ 
+ where $g^{\prime}=\pi\circ g$ . 
+ Proof. 
+ The subgroup $G^{(s)}$ is $M^{D^{O_{k}(1)}}$ -rational by the remark following [ 7 , Lemma A.6] . By [ 8 , Lemma 3.10] , quotienting by $G^{(s)}$ gives complexity bounds of the same form, and the corresponding Lipschitz bound for functions invariant under $G^{(s)}$ . 
+ We define $F^{(0)}(x\Gamma)=F_{0}(\pi_{0}(x)\Gamma_{0})$ using the vertical average in ( 3.6 ). This average is invariant under left translation by $G^{(s)}$ by the invariance of the Haar measure, so it defines a function on $G/G^{(s)}$ . The function $F^{(0)}$ is $1$ -bounded, and has Lipschitz norm at
+most $M$ . If the normalised correlation of $f$ with $F^{(0)}$ is at least $\rho/2$ , [ 8 , Lemma 3.10] gives case (i), after enlarging $Q$ to satisfy ( 3.5 ). 
+ Otherwise, the normalised correlation of $f$ with $(F-F^{(0)})/2$ is at least $\rho/4$ . This function is $1$ -bounded, and it has Lipschitz norm at most $M$ and zero average on every
+ $G^{(s)}$ -orbit. We apply the vertical Fourier expansion of [ 7 , Lemma A.6] to the action of
+ $G^{(s)}$ with uniform approximation error $\rho/100$ . The zero Fourier coefficient vanishes, so the approximation has the form 
+ $\frac{F-F^{(0)}}{2}=E+\sum_{\xi\in\Xi}F_{\xi},\qquad\|E\|_{\infty}\leq\rho/100,\qquad F_{\xi}(hx)=\mathrm{e}(\xi(h))F_{\xi}(x),$ 
+ where every $\xi$ is nonzero, and the number and sizes of the frequencies, the Lipschitz norms of the $F_{\xi}$ , and
+ $\sum_{\xi\in\Xi}\|F_{\xi}\|_{\infty}$ are all at most $(M/\rho)^{D^{C_{k}}}$ after increasing $C_{k}$ .
+By the triangle inequality, 
+ $\sum_{\xi\in\Xi}\left|\mathbb{E}_{n\in I}f(n)F_{\xi}(g(n)\Gamma)\right|\geq\rho/4-\rho/100\geq\rho/5.$ 
+ Hence, for some $\xi\in\Xi$ , the function
+ $\widetilde{F}=F_{\xi}/\max(1,\|F_{\xi}\|_{\infty})$ satisfies 
+ $\left|\mathbb{E}_{n\in I}f(n)\widetilde{F}(g(n)\Gamma)\right|\geq\rho/(5W),$ 
+ where 
+ $W=\sum_{\xi\in\Xi}\max(1,\|F_{\xi}\|_{\infty})\ll(M/\rho)^{D^{C_{k}}}.$ 
+ To apply [ 7 , Lemma 2.2] , set 
+ $K=\ker\xi\leq G^{(s)},\qquad G^{\prime}=G/K,\qquad\Gamma^{\prime}=\pi(\Gamma),$ 
+ where $\pi\colon G\to G/K$ is the quotient map $g\mapsto gK$ . Since $G^{(s)}$ is connected and $\xi$ is integer-valued on $G^{(s)}\cap\Gamma$ , its kernel $K$ is a connected rational subgroup. Since $K\subseteq G^{(s)}$ and $G^{(s)}$ is central, $K$ is a normal subgroup of $G$ . Moreover, $\widetilde{F}(kx)=\widetilde{F}(x)$ for $k\in K$ , since $\xi(k)=0$ . Hence $\widetilde{F}$ descends to $G/K$ , while $\xi$ descends to a nonzero character $\xi^{\prime}$ on $G^{(s)}/K$ . As $K=\ker\xi$ , the quotient $G^{(s)}/K$ is one-dimensional. Finally, 
+ $(G/K)^{(s)}=G^{(s)}/K,$ 
+ so this is precisely the last nontrivial lower central subgroup of $G^{\prime}$ . 
+ Now, the formulas 
+ $\begin{gathered}F^{\prime}(\pi(x)\Gamma^{\prime})=\widetilde{F}(x\Gamma),\qquad g^{\prime}=\pi\circ g,\\
+\xi^{\prime}(\pi(h))=\xi(h)\quad\text{for all }h\in G^{(s)}\end{gathered}$ 
+ define a function, a polynomial sequence, and a nonzero vertical frequency on the quotient $G^{\prime}/\Gamma^{\prime}$ . Taking $Q\geq 5W$ and applying the cited lemma gives the bounds in case (ii), after increasing $C_{k}$ in ( 3.5 ).
+∎ 
+ The following definition relating to factorisations of polynomial sequences will appear in several key statements later on. 
+ Definition 3.11 (Factorisation on an interval) . 
+ Let $G/\Gamma$ be a filtered nilmanifold, let $I=u+[N]$ with $N\geq 1$ , and let $g\in\operatorname{poly}(\mathbb{Z},G)$ . For $Q\geq 2$ , a
+ $Q$ -factorisation of $g$ on $I$ through $H\leq G$ consists of polynomial sequences $\varepsilon,h,\gamma\colon\mathbb{Z}\to G$ satisfying 
+ $g(n)=\varepsilon(n)h(n)\gamma(n)\quad\text{for every }n\in I,\qquad h\in\operatorname{poly}(\mathbb{Z},H),$ 
+ where $H$ is connected and $Q$ -rational, $\varepsilon$ is $(Q,I)$ -smooth, and $\gamma$ is $Q$ -rational. 
+ Lemma 3.12 (Factorisation through a common kernel) . 
+ Let $d\geq 1$ and $t\geq 1$ be integers. There is $C=C(d,t)\geq 1$ with the following property. Let $D\geq 2$ be an integer, let $M\geq 2$ and $Q\geq 2$ , and let $G/\Gamma$ be a filtered nilmanifold of degree at most $d$ , dimension at most $D$ , and complexity at most $M$ . Let $g\colon\mathbb{Z}^{t}\to G$ be polynomial, and let 
+ $\displaystyle\mathbf{I}=\prod_{i=1}^{t}(x_{i}+[N_{i}]),\qquad\mathbf{x}\in\mathbb{Z}^{t},\qquad N_{i}\in\mathbb{N}\quad\text{for every }1\leq i\leq t.$ 
+ Let $r\geq 1$ be an integer, and suppose that $\eta_{1},\ldots,\eta_{r}$ are linearly independent nonzero horizontal characters satisfying 
+ $\displaystyle|\eta_{j}|\leq Q,\qquad\|\eta_{j}\circ g\|_{C^{\infty}(\mathbf{I})}\leq Q\quad\text{for every }1\leq j\leq r.$ 
+ Set 
+ $\displaystyle R=(MQ)^{D^{C}},\qquad H=\bigcap_{j=1}^{r}\ker\eta_{j}.$ 
+ Then $H$ is connected and $R$ -rational, and there are polynomial sequences $\varepsilon,\gamma\colon\mathbb{Z}^{t}\to G$ and $h\in\operatorname{poly}(\mathbb{Z}^{t},H)$ such that 
+ $\displaystyle g(\mathbf{n})=\varepsilon(\mathbf{n})h(\mathbf{n})\gamma(\mathbf{n})\quad\text{for every }\mathbf{n}\in\mathbf{I},$ 
+ where $H$ carries the induced filtration $(H\cap G_{i})_{i\geq 0}$ , $\varepsilon$ is $(R,\mathbf{I})$ -smooth, and $\gamma$ is $R$ -rational. The nilmanifold $H/(H\cap\Gamma)$ has degree at most $d$ , dimension at most $D$ , and complexity at most $R$ in an induced rational basis. When $t=1$ , this is an $R$ -factorisation of $g$ on $\mathbf{I}$ , and $\gamma(\cdot)\Gamma$ has period at most $R$ . 
+ Proof. 
+ The exponential map $\exp\colon\log G\to G$ is a diffeomorphism since $G$ is connected, simply connected and nilpotent. We have $\eta(\exp X)=\mathrm{d}\eta(X)$ for $X\in\log G$ , so $\exp X\in\ker\eta$ if and only if $X\in\ker\mathrm{d}\eta$ . Hence 
+ $\bigcap_{j=1}^{r}\ker\eta_{j}=\exp\left(\bigcap_{j=1}^{r}\ker\mathrm{d}\eta_{j}\right).$ 
+ The intersection on the right is a vector subspace of $\log G$ , and hence is connected. Hence, the common kernel is connected as an exponential of a connected set. 
+ We set $g_{\mathbf{x}}(\mathbf{m})=g(\mathbf{x}+\mathbf{m})$ . Set $T=C_{d,t}(1+Q)$ , where $C_{d,t}$ is
+large enough for ( 2.1 ). We apply the factorisation theorem of [ 7 , Lemma A.1] to $g_{\mathbf{x}}$ and the independent characters with size bound $Q$ and inverse smoothness parameter
+ $\delta_{A}^{-1}=T$ . That lemma furnishes polynomial sequences $\varepsilon_{\mathbf{x}},h_{\mathbf{x}},\gamma_{\mathbf{x}}$ , where $h_{\mathbf{x}}\in\operatorname{poly}(\mathbb{Z}^{t},H)$ and 
+ $g_{\mathbf{x}}(\mathbf{m})=\varepsilon_{\mathbf{x}}(\mathbf{m})h_{\mathbf{x}}(\mathbf{m})\gamma_{\mathbf{x}}(\mathbf{m})\quad\text{for every }\mathbf{m}\in\prod_{i=1}^{t}[N_{i}].$ 
+ By [ 7 , Lemma A.1] , $\gamma_{\mathbf{x}}$ is $R_{0}$ -rational, $\varepsilon_{\mathbf{x}}$ is $(R_{0},(N_{1},\ldots,N_{t}))$ -smooth in Leng’s convention, and the induced nilmanifold has complexity at most 
+ $R_{0}=(C_{d,t}MQT)^{D^{c^{\prime}_{d,t}}}$ 
+ for a suitable $c^{\prime}_{d,t}>0$ . Since
+ $\log H=\bigcap_{j=1}^{r}\ker\mathrm{d}\eta_{j}$ and the independent integer forms $\mathrm{d}\eta_{j}$ have coefficients bounded by $Q$ , Cramer’s rule gives a basis of $\log H$ with rational coordinate heights at most $(DQ)^{O(D)}\leq R_{0}$ . Thus $H$ is $R_{0}$ -rational. We translate the three polynomial sequences by $\mathbf{x}$ to obtain
+the stated factorisation. 
+ To verify ( 3.2 ), we use the coefficient bounds in the construction of $\varepsilon_{\mathbf{x}}$ in [ 7 , Lemma A.1] . These bounds and the metric comparison in [ 7 , Lemma B.3] give, after increasing $c^{\prime}_{d,t}$ in the definition of $R_{0}$ , 
+ (3.7) 
+ $\displaystyle d_{G}(\varepsilon_{\mathbf{x}}(\mathbf{0}),1_{G})\leq R_{0},\qquad d_{G}(\varepsilon_{\mathbf{x}}(\mathbf{m}),\varepsilon_{\mathbf{x}}(\mathbf{m}-\mathbf{e}_{i}))\leq R_{0}/N_{i}$ 
+ whenever $1\leq m_{i}\leq N_{i}$ and $0\leq m_{j}\leq N_{j}$ for $j\neq i$ . We can take a coordinate path from $\mathbf{0}$ to any $\mathbf{m}\in\prod_{i}[N_{i}]$ , and summing ( 3.7 ) along this path implies 
+ $\displaystyle d_{G}(\varepsilon_{\mathbf{x}}(\mathbf{m}),1_{G})\leq R_{0}+\sum_{i=1}^{t}m_{i}R_{0}/N_{i}\leq(t+1)R_{0}.$ 
+ Translating by $\mathbf{x}$ gives $(R,\mathbf{I})$ -smoothness after enlarging $R$ . 
+ When $t=1$ , Lemma 3.8 bounds the period of $\gamma(\cdot)\Gamma$ by $(MR_{0})^{D^{c_{d}}}$ . Increasing $C=C(d,t)$ so that 
+ $Q\leq R,\qquad(t+1)R_{0}\leq R,\qquad(MR_{0})^{D^{c_{d}}}\leq R,$ 
+ we obtain all the asserted bounds.
+∎ 
+ After applying Lemma  3.9 , an important input for obtaining quantitative Gowers norm bounds is Leng’s efficient equidistribution theorem. We state it in a form that additionally gives a factorisation of the relevant polynomial sequence. 
+ Theorem 3.13 (Leng’s efficient equidistribution with factorisation) . 
+ Let $d\geq 1$ and $t\geq 1$ be integers. There is $C=C(d,t)\geq 1$ with the following property. Let $D\geq 2$ be an integer and let $M\geq 2$ . Let $G/\Gamma$ have degree at most $d$ , step $s\geq 1$ , dimension at most
+ $D$ , and complexity at most $M$ . Let $g\colon\mathbb{Z}^{t}\to G$ be polynomial. Write 
+ $\mathbf{I}=\prod_{i=1}^{t}(x_{i}+[N_{i}]),\qquad\mathbf{x}=(x_{1},\ldots,x_{t})\in\mathbb{Z}^{t},\qquad N_{i}\geq 2\quad\text{for every }1\leq i\leq t.$ 
+ Let $0<\delta<1/10$ , and let $F\colon G/\Gamma\to\mathbb{C}$ be a $1$ -bounded, $M$ -Lipschitz vertical nilcharacter with nonzero frequency $\xi$ satisfying $|\xi|\leq M/\delta$ . Suppose that 
+ (3.8) 
+ $\left|\mathbb{E}_{\mathbf{n}\in\mathbf{I}}F(g(\mathbf{n})\Gamma)\right|\geq\delta.$ 
+ Set $Q=(M/\delta)^{D^{C}}$ . Then one of the following holds: 
+ (i) 
+ We have 
+ $\min_{i}N_{i}\leq Q.$ 
+ (ii) 
+ There
+are a connected $Q$ -rational subgroup $G_{*}\leq G$ and polynomial sequences $\varepsilon,\gamma\colon\mathbb{Z}^{t}\to G$ and
+ $g_{*}\in\operatorname{poly}(\mathbb{Z}^{t},G_{*})$ such that 
+ (3.9) 
+ $g(\mathbf{n})=\varepsilon(\mathbf{n})g_{*}(\mathbf{n})\gamma(\mathbf{n})\quad\text{for every }\mathbf{n}\in\mathbf{I}.$ 
+ The nilmanifold $G_{*}/(G_{*}\cap\Gamma)$ , with the induced filtration $(G_{*,i})_{i\geq 0}=(G_{*}\cap G_{i})_{i\geq 0}$ , has degree at most $d$ , dimension at most $D$ , and complexity at most $Q$ in an induced rational basis. The sequence $\gamma$ is $Q$ -rational, $\varepsilon$ is $(Q,\mathbf{I})$ -smooth in Definition 3.7 , and when $t=1$ , $\gamma(\cdot)\Gamma$ is periodic with
+period at most $Q$ . When $t=1$ , ( 3.9 ) is a $Q$ -factorisation of $g$ on $\mathbf{I}$ through $G_{*}$ . Moreover, for every $s$ -tuple of elements $w_{1},\ldots,w_{s}$ of $G_{*}$ , we have 
+ (3.10) 
+ $\xi([w_{1},\ldots,w_{s}])=0.$ 
+ If $G^{(s)}$ is one-dimensional, then $G_{*}$ has step at most $s-1$ . 
+ Proof. 
+ We apply [ 7 , Theorem 4] to $g_{\mathbf{x}}(\mathbf{m})=g(\mathbf{x}+\mathbf{m})$ and $F$ on
+ $[N_{1}]\times\cdots\times[N_{t}]$ . Let $Q_{0}=(M/\delta)^{D^{c_{d,t}}}$ dominate the interval length and
+horizontal character bounds of that theorem. That result either gives 
+ $\min_{i}N_{i}\leq Q_{0}\leq Q,$ 
+ which suffices, or it produces nonzero horizontal characters $\eta_{1},\ldots,\eta_{r}$ with $1\leq r\leq D$ such that 
+ $|\eta_{j}|\leq Q_{0},\qquad\|\eta_{j}\circ g\|_{C^{\infty}(\mathbf{I})}\leq Q_{0}\quad\text{for }1\leq j\leq r,$ 
+ using ( 2.1 ). We take a maximal linearly independent
+sublist of $\eta_{1},\ldots,\eta_{r}$ and continue to denote this list by the same notation. Since horizontal characters are real-valued homomorphisms, the common kernel 
+ $G_{*}=\bigcap_{j=1}^{r}\ker\eta_{j}$ 
+ is unchanged by the operation of taking this sublist. The same theorem gives
+( 3.10 ) for $G_{*}$ . 
+ We apply Lemma 3.12 to $g$ on $\mathbf{I}$ with character bound $Q_{0}$ . That lemma gives ( 3.9 ), with $G_{*}$ connected and all rationality, complexity and smoothness parameters and period bounded by 
+ $\displaystyle(MQ_{0})^{D^{C_{d,t}}}\leq Q,$ 
+ after increasing $C=C(d,t)$ in the definition of $Q$ . When $t=1$ , the same applies to the rational coset period. 
+ Finally, when $G^{(s)}$ is one-dimensional, the nonzero homomorphism $\xi$ is injective on $G^{(s)}$ . Every $s$ -fold commutator in $G_{*}$ belongs to $G^{(s)}$ , so ( 3.10 ) implies that it is
+trivial.
+∎ 
+ 4. Type I and Type $I_{2}$ estimates in short intervals 
+ In this section we establish versions of the Type I and Type $I_{2}$ arguments in [ 10 , Sections 5 and 8] that have an explicit dependence on dimension. We first formulate the precise convolution classes used in the decomposition of the von Mangoldt function. 
+ Definition 4.1 (Type I, Type II, and Type $I_{2}$ sums) . 
+ Let $0<\delta<1$ , let $A_{I}\geq 1$ and $A_{I_{2}}\geq 1$ , and let $1\leq A_{II}^{-}\leq A_{II}^{+}$ . For arithmetic functions $a,b\colon\mathbb{N}\to\mathbb{C}$ , write 
+ $(a*b)(n)=\sum_{d\mid n}a(d)b(n/d).$ 
+ (i) 
+ A $(\delta,A_{I})$ Type I sum is an arithmetic function $f=\alpha*\beta$ such that $\alpha$ is supported on $[1,A_{I}]$ and satisfies 
+ (4.1) 
+ $\sum_{n\leq Y}|\alpha(n)|^{2}\leq\delta^{-1}Y\qquad\text{for }Y\geq 1,$ 
+ and for some integer $1\leq q\leq\delta^{-1}$ , we have the total variation bound 
+ (4.2) 
+ $\|\beta\|_{\operatorname{TV}(\mathbb{N};q)}\leq\delta^{-1}.$ 
+ (ii) 
+ A $(\delta,A_{II}^{-},A_{II}^{+})$ Type II sum is an arithmetic function $f=\alpha*\beta$ such that $\alpha$ is supported on $[A_{II}^{-},A_{II}^{+}]$ , satisfies ( 4.1 ), and 
+ (4.3) 
+ $\sum_{n\leq Y}|\beta(n)|^{4}\leq\delta^{-2}Y\qquad\text{for }Y\geq 1.$ 
+ (iii) 
+ A $(\delta,A_{I_{2}})$ Type $I_{2}$ sum is an arithmetic function $f=\alpha*\beta_{1}*\beta_{2}$ such that $\alpha$ is supported on $[1,A_{I_{2}}]$ and satisfies ( 4.1 ),
+and for some integer $1\leq q\leq\delta^{-1}$ , we have the total variation bounds 
+ (4.4) 
+ $\|\beta_{1}\|_{\operatorname{TV}(\mathbb{N};q)}\leq\delta^{-1},\qquad\|\beta_{2}\|_{\operatorname{TV}(\mathbb{N};q)}\leq\delta^{-1}.$ 
+ We note for later use that ( 4.3 ) and Cauchy–Schwarz immediately give 
+ $\displaystyle\sum_{n\leq Y}|\beta(n)|^{2}\leq\delta^{-1}Y.$ 
+ 4.1. The Type I case 
+ We first isolate the key nilsequence input in the proof, which is concatenation of local factorisations on dilated
+progressions. 
+ Lemma 4.2 (Concatenation of dilated factorisations) . 
+ Let $d\geq 1$ be an integer. There is $C_{d}\geq 1$ with the following property. Let $D\geq 2$ , $Q\geq M\geq 2$ , and $1\leq s\leq d$ , and let $G/\Gamma$ be an $s$ -step filtered nilmanifold of degree at most $d$ ,
+dimension at most $D$ , and complexity at most $M$ . Let $g\colon\mathbb{Z}\to G$ be polynomial, $X\geq 2$ , $2\leq H\leq X$ , and $A\geq 1/2$ . Suppose that $\mathcal{A}\subset(A,2A]\cap\mathbb{N}$ satisfies $|\mathcal{A}|\geq A/Q$ . For every $a\in\mathcal{A}$ , let $r_{a}\in\mathbb{Z}$ and $q_{a},N_{a}\in\mathbb{N}$ satisfy 
+ (4.5) 
+ $B_{a}=r_{a}+q_{a}[N_{a}]\subset(X/a,(X+H)/a],\qquad 1\leq q_{a}\leq Q,\qquad N_{a}\geq H/(AQ),$ 
+ and suppose that $n\mapsto g(a(r_{a}+q_{a}n))$ has a $Q$ -factorisation on $[N_{a}]$ through a subgroup $G_{a}$ of step at most $s-1$ , written 
+ (4.6) 
+ $g(a(r_{a}+q_{a}n))=\varepsilon_{a}(n)g_{a}(n)\gamma_{a}(n).$ 
+ Set $R=Q^{D^{C_{d}}}$ . Then either $H\leq RA$ , or $g$ has an $R$ -factorisation on $(X,X+H]$ through a subgroup $G_{*}$ of step at most $s-1$ , written 
+ (4.7) 
+ $g=\varepsilon g_{*}\gamma.$ 
+ The sequence $\gamma(\cdot)\Gamma$ has period at most $R$ , and $G_{*}/(G_{*}\cap\Gamma)$ , with the induced filtration, has degree at most $d$ , dimension at most $D$ , and complexity at most $R$ in an
+induced rational basis. 
+ Proof. 
+ We allow all implicit constants in this proof depend to depend on $d$ but on no other parameters. If $N_{a}<2d+2$ for some $a$ , then from ( 4.5 ) we have 
+ $H\leq AQN_{a}<(2d+2)AQ\leq RA$ 
+ after enlarging $C_{d}$ . Hence we may assume $N_{a}\geq 2d+2$ for every
+ $a\in\mathcal{A}$ . 
+ Recovering characters. We first show that $G_{a}$ is contained in the common kernel of some horizontal characters.
+To this end, we apply [ 7 , Lemma A.9] to the $Q$ -rational subgroup $G_{a}$ . This gives us linearly independent horizontal characters $\eta_{a,1},\ldots,\eta_{a,t_{a}}$ with $1\leq t_{a}\leq D$ such that 
+ (4.8) 
+ $|\eta_{a,j}|\leq Q_{0}\coloneqq Q^{D^{c_{0}}},\qquad\eta_{a,j}(G_{a})=0,\qquad K_{a}\coloneqq\bigcap_{j=1}^{t_{a}}\ker\eta_{a,j}\text{ has step at most }s-1,$ 
+ where $c_{0}=c_{0}(d)$ is sufficiently large. The list is nonempty since $G$ has step $s$ . 
+ For each $0\leq i\leq d$ , we choose $1\leq m_{a,i}\leq Q$ with $\gamma_{a}(i)^{m_{a,i}}\in\Gamma$ , and set 
+ $\ell_{a}=\operatorname{lcm}(m_{a,0},\ldots,m_{a,d})\leq Q^{d+1}.$ 
+ For any horizontal character $\eta$ the real polynomial $v(n)=\eta(\gamma_{a}(n))$ has degree at most $d$ , and
+ $\ell_{a}v(i)\in\mathbb{Z}$ for $0\leq i\leq d$ . Thus 
+ (4.9) 
+ $\ell_{a}v(n)=\sum_{j=0}^{d}\binom{n}{j}\,\ell_{a}\partial^{j}v(0)\in\mathbb{Z}\qquad\text{for every }n\in\mathbb{Z},$ 
+ since $\ell_{a}\partial^{j}v(0)$ is an integer linear combination of $\ell_{a}v(0),\ldots,\ell_{a}v(j)$ . 
+ We set $u_{a,j}=\eta_{a,j}\circ\varepsilon_{a}$ , which is a real polynomial of degree at most $d$ . A horizontal character $\eta$ of height $|\eta|$ is $D|\eta|$ -Lipschitz for the Mal’cev metric. Hence the smoothness of $\varepsilon_{a}$ implies 
+ $\displaystyle|\partial u_{a,j}(n)|\leq D|\eta_{a,j}|d_{G}(\varepsilon_{a}(n+1),\varepsilon_{a}(n))\leq DQ_{0}Q/N_{a}\qquad\text{for }0\leq n<N_{a}.$ 
+ Since $\partial u_{a,j}$ has degree at most $d-1$ and $N_{a}\geq 2d+2$ , interpolation bounds the coefficient of $n^{r}$ in $\partial u_{a,j}(n)$ by $\ll_{d}DQ_{0}QN_{a}^{-r-1}$ for every $0\leq r\leq d-1$ , so we have 
+ $\displaystyle\max_{1\leq r\leq d}N_{a}^{r}\max_{n\in[N_{a}]}|\partial^{r}u_{a,j}(n)|\ll_{d}DQ_{0}Q.$ 
+ Now, applying $\ell_{a}\eta_{a,j}$ to ( 4.6 ), the $g_{a}$ term vanishes by ( 4.8 ) and the $\gamma_{a}$ term is integer-valued by ( 4.9 ). Hence 
+ (4.10) 
+ $\left|\ell_{a}\eta_{a,j}\right|\leq Q_{1},\qquad\left\|\ell_{a}\eta_{a,j}\circ g(a(r_{a}+q_{a}\cdot))\right\|_{C^{\infty}([N_{a}])}\leq Q_{1},\qquad Q_{1}=Q^{D^{c_{1}}},$ 
+ where $c_{1}=c_{1}(d)>c_{0}$ is large enough. 
+ Affine extrapolation. 
+Write $x_{a}=\lfloor X/a\rfloor$ and 
+ $(X/a,(X+H)/a]\cap\mathbb{Z}=x_{a}+[L_{a}]$ 
+ for some $L_{a}\geq 1$ .
+Since $B_{a}\subseteq x_{a}+[L_{a}]$ and $a>A$ , we have 
+ (4.11) 
+ $N_{a}\leq L_{a}\leq H/a+1\leq QN_{a}+1\leq 2QN_{a},\qquad|r_{a}-x_{a}|\leq L_{a}+q_{a}\leq 3QN_{a}.$ 
+ Let
+ $P_{a,j}(n)=\ell_{a}\eta_{a,j}(g(a(x_{a}+n)))$ . Then the polynomial $P_{a,j}(r_{a}-x_{a}+q_{a}n)$ has $C^{\infty}([N_{a}])$ norm at most $Q_{1}$ . By the multiparameter extrapolation result of [ 7 , Lemma A.12] and ( 4.11 ), there is a nonzero integer $v_{a,j}$ such that 
+ (4.12) 
+ $|v_{a,j}|\leq Q^{O_{d}(1)},\qquad\|v_{a,j}P_{a,j}\|_{C^{\infty}([N_{a}])}\leq Q_{1}Q^{O_{d}(1)}$ 
+ for some $c_{2}=c_{2}(d)>0$ . Since $N_{a}\leq L_{a}\leq 2QN_{a}$ , [ 9 , (2.3)] and ( 4.12 ) give 
+ $\|v_{a,j}P_{a,j}\|_{C^{\infty}([L_{a}])}\ll_{d}(L_{a}/N_{a})^{d}Q_{1}Q^{O_{d}(1)}\leq Q^{D^{c_{2}}}.$ 
+ This can be rewritten as 
+ (4.13) 
+ $\begin{gathered}|\eta^{\prime}_{a,j}|\leq Q_{2},\qquad\|\eta^{\prime}_{a,j}\circ g(a\cdot)\|_{C^{\infty}((X/a,(X+H)/a])}\leq Q_{2},\\
+Q_{2}=Q^{D^{c_{2}}},\qquad\eta^{\prime}_{a,j}=v_{a,j}\ell_{a}\eta_{a,j}.\end{gathered}$ 
+ Since multiplication by nonzero integers preserves linear independence and kernels, the common kernel of the list
+ $\mathcal{L}^{\prime}_{a}=(\eta^{\prime}_{a,1},\ldots,\eta^{\prime}_{a,t_{a}})$ is $K_{a}$ . 
+ A common list and scalar concatenation. 
+Each list $\mathcal{L}_{a}^{\prime}$ has at most $D$ characters, with integer coordinates bounded by $Q_{2}$ in the fixed Mal’cev basis. There are at most $(2Q_{2}+2)^{D^{2}}$ such ordered lists. Pigeonholing produces a list
+ $\mathcal{L}$ and a subset $\mathcal{A}^{\prime}\subseteq\mathcal{A}$ such that 
+ (4.14) 
+ $|\mathcal{A}^{\prime}|\geq\frac{A}{Q(2Q_{2}+2)^{D^{2}}}\geq A/Q_{3},\qquad Q_{3}=Q^{D^{c_{3}}},$ 
+ where $c_{3}=c_{3}(d)>c_{2}$ is large enough. Since the common kernel of $\mathcal{L}$ equals $K_{a}$ for every $a\in\mathcal{A}^{\prime}$ , it has step at most $s-1$ . 
+ Let $I=(X,X+H]\cap\mathbb{Z}$ and $N=|I|$ , and set $Q_{4}=Q^{D^{c_{4}}}$ , where $c_{4}=c_{4}(d)>c_{3}$ is sufficiently large.
+If $A<1$ , then $\mathcal{A}^{\prime}=\{1\}$ , so the interval in ( 4.13 ) is $I$ . Thus
+( 4.13 ) yields the required bound
+for each $\eta\in\mathcal{L}$ with $v_{\eta}=1$ .
+Suppose now that $A\geq 1$ . If $N<2A$ , then
+ $H<N+1<2A+1\leq Q_{4}A$ , giving one of the desired alternatives. If $N\geq 2A$ , we apply the concatenation result of [ 10 , Corollary 2.4] to each degree $d$ scalar polynomial $\eta\circ g$ on $I$ , with density
+ $\delta_{2}=1/Q_{3}$ . Equations ( 4.13 ) and ( 4.14 ) verify the hypotheses of that lemma. We conclude that either $H\leq Q_{4}A$ , which is a desired alternative, or that for each $\eta\in\mathcal{L}$ there is a nonzero
+integer $v_{\eta}$ with 
+ (4.15) 
+ $|v_{\eta}\eta|\leq Q_{4},\qquad\|v_{\eta}\eta\circ g\|_{C^{\infty}(I)}\leq Q_{4}.$ 
+ For $A<1$ , the same bound holds with $v_{\eta}=1$ . The characters
+ $v_{\eta}\eta$ remain independent, and since $\ker(q\eta)=\ker(\eta)$ for any nonzero integer $q$ , from ( 4.8 ) we know that the common kernel $G_{*}$ is of step at most $s-1$ . 
+ We apply Lemma 3.12 to $g$ on $I$ with $t=1$ and the independent characters in ( 4.15 ), taking $Q_{4}$ as the character bound. It gives a factorisation through $G_{*}$ , with all rationality, complexity and smoothness parameters bounded by 
+ $(MQ_{4})^{D^{C(d,1)}}\leq Q^{D^{C_{d}}},$ 
+ after increasing $C_{d}$ in the statement.
+∎ 
+ We now prove the Type I proposition, which is also used in the Type
+ $I_{2}$ argument. 
+ Proposition 4.3 (Efficient Type I sums in short intervals) . 
+ Let $k\geq 2$ be an integer. There is $C_{0}=C_{0}(k)\geq 1$ with the following property. Let $X\geq 2$ , $2\leq H\leq X$ , $0<\delta\leq 1/10$ , and let $D\geq 2$ and $1\leq s\leq k-1$ be integers. Let $M\geq 2$ and let $G/\Gamma$ be an $s$ -step filtered nilmanifold of degree at most $k-1$ , dimension at most $D$ , and complexity at most $M$ , with $G^{(s)}$ one-dimensional. Let $g\colon\mathbb{Z}\to G$ be polynomial and let $F\colon G/\Gamma\to\mathbb{C}$ be a $1$ -bounded, $M$ -Lipschitz vertical nilcharacter of nonzero frequency $\xi$ satisfying $|\xi|\leq M/\delta$ . Suppose that $f$ is a $(\delta,A_{I})$ Type I sum, where $A_{I}\geq 1$ ,
+and that 
+ (4.16) 
+ $\left|\sum_{X<n\leq X+H}f(n)F(g(n)\Gamma)\right|^{*}\geq\delta H.$ 
+ Set 
+ (4.17) 
+ $\mathcal{R}=\left(\frac{M\log X}{\delta}\right)^{D^{C_{0}}}.$ 
+ Then at least one of the following cases holds. 
+ • 
+ Type I range. We have 
+ (4.18) 
+ $H\leq\mathcal{R}A_{I}.$ 
+ • 
+ Step descent. The sequence $g$ has an $\mathcal{R}$ -factorisation on $(X,X+H]$ through a subgroup $G_{*}\leq G$ of step at most $s-1$ , written 
+ (4.19) 
+ $g=\varepsilon g_{*}\gamma.$ 
+ The sequence $\gamma(\cdot)\Gamma$ has period at most $\mathcal{R}$ . The nilmanifold $G_{*}/(G_{*}\cap\Gamma)$ , with the induced filtration $(G_{*,i})_{i\geq 0}=(G_{*}\cap G_{i})_{i\geq 0}$ , has degree at most $k-1$ , dimension at most $D$ , and complexity at most $\mathcal{R}$ in an induced rational basis. 
+ Proof. 
+ We set 
+ $f=\alpha*\beta,\qquad Z=M(\log X)/\delta.$ 
+ All constants introduced in this proof depend only on $k$ . 
+ Dyadic reduction. 
+Let $P_{0}\subset(X,X+H]$ attain the maximal sum in ( 4.16 ), and define 
+ (4.20) 
+ $S_{a}=\sum_{\begin{subarray}{c}b\geq 1\\
+ab\in P_{0}\end{subarray}}\beta(b)F(g(ab)\Gamma).$ 
+ We partition the positive integers into dyadic blocks $(A,2A]$ , where $A=2^{j}$ and $j\geq-1$ . There are $O(\log X)$ nonempty blocks meeting the support of $\alpha$ in this sum. At least one block, with
+ $A\leq A_{I}$ , satisfies 
+ $\sum_{A<a\leq 2A}|\alpha(a)S_{a}|\gg\delta H/\log X.$ 
+ Cauchy–Schwarz and ( 4.1 ) give 
+ (4.21) 
+ $\sum_{A<a\leq 2A}|S_{a}|^{2}\gg\frac{\delta^{3}H^{2}}{A\log^{2}X}.$ 
+ If $H<2A$ , then $H\leq 2A_{I}$ and the length conclusion follows. Otherwise, $|S_{a}|\leq 2\delta^{-1}H/A$ . Comparing this upper bound with ( 4.21 ), we obtain, for a sufficiently large constant $C_{1}$ , a set $\mathcal{A}\subset(A,2A]$ such that 
+ $|\mathcal{A}|\geq Z^{-C_{1}}A,\qquad|S_{a}|\geq Z^{-C_{1}}H/A\quad\text{for all }a\in\mathcal{A}.$ 
+ Removing the bounded variation factor. 
+Let $q_{\beta}\leq\delta^{-1}$ satisfy ( 4.2 ). For each fixed $a\in\mathcal{A}$ , consider the progression 
+ $P_{a}\coloneqq\{b\in\mathbb{N}\colon ab\in P_{0}\}.$ 
+ By [ 10 , Lemma 2.2(iii)] and monotonicity of total variation, we have 
+ $\displaystyle|S_{a}|$ 
+ $\displaystyle\leq\|\beta\|_{\operatorname{TV}(P_{a};q_{\beta})}\left|\sum_{b\in P_{a}}F(g(ab)\Gamma)\right|^{*}$ 
+ $\displaystyle\leq\delta^{-1}\left|\sum_{b\in P_{a}}F(g(ab)\Gamma)\right|^{*}.$ 
+ We choose a subprogression $B_{a}\subseteq P_{a}$ attaining the maximal sum, so that 
+ (4.22) 
+ $\left|\sum_{b\in B_{a}}F(g(ab)\Gamma)\right|\geq\delta|S_{a}|\geq\delta Z^{-C_{1}}H/A.$ 
+ In particular, $|B_{a}|\geq\delta Z^{-C_{1}}H/A$ , since $F$ is $1$ -bounded. We now conclude that 
+ (4.23) 
+ $|B_{a}|\geq Z^{-C_{2}^{\prime}}H/A,\qquad\left|\sum_{b\in B_{a}}F(g(ab)\Gamma)\right|\geq Z^{-C_{2}^{\prime}}|B_{a}|.$ 
+ If $|B_{a}|=1$ for some $a$ , this already implies $H\leq Z^{C_{2}^{\prime}}A_{I}$ . We may therefore write 
+ $B_{a}=\{r_{a}+q_{a}n\colon 1\leq n\leq|B_{a}|\},\qquad|B_{a}|\geq 2,$ 
+ where $q_{a}$ is the common difference of $B_{a}$ . From the containment in $(X/a,(X+H)/a]$ and ( 4.23 ) we have $q_{a}\leq 2Z^{C_{2}^{\prime}}$ . 
+ Local factorisations and concatenation. 
+For each $a\in\mathcal{A}$ , we apply Theorem 3.13 to $n\mapsto g(a(r_{a}+q_{a}n))$ on $[|B_{a}|]$ with $\delta_{1}=Z^{-C_{2}^{\prime}}/2$ . The hypothesis on $|\xi|$ holds since $\delta_{1}\leq\delta$ , and ( 4.23 ) gives the required correlation ( 3.8 ). We choose $Q=Z^{D^{C_{3}}}$ with $C_{3}=C_{3}(k)$ sufficiently large for the theorem’s output and for 
+ (4.24) 
+ $Q\geq M,\qquad Q\geq 2Z^{C_{2}^{\prime}},\qquad Q\geq Z^{C_{1}}.$ 
+ If conclusion (i) of the theorem holds for any $a\in\mathcal{A}$ , then 
+ $H/A\leq Z^{C_{2}^{\prime}}|B_{a}|\leq Z^{C_{2}^{\prime}}Q,$ 
+ so $H\leq Z^{C_{2}^{\prime}}QA_{I}$ and the Type I range follows after increasing $C_{0}$ . 
+ Otherwise, for every $a\in\mathcal{A}$ , the same theorem provides a $Q$ -factorisation on $[|B_{a}|]$ through a subgroup $G_{a}$ , with $G_{a}$ having step at most $s-1$ by the assumption that $G^{(s)}$ is one-dimensional. We write this conclusion as 
+ (4.25) 
+ $g(a(r_{a}+q_{a}n))=\varepsilon_{a}(n)g_{a}(n)\gamma_{a}(n).$ 
+ Moreover,
+( 4.23 ), ( 4.24 ) and the bound for $q_{a}$ above give 
+ $|\mathcal{A}|\geq A/Q,\qquad|B_{a}|\geq H/(AQ),\qquad 1\leq q_{a}\leq Q.$ 
+ Thus the hypotheses of Lemma 4.2 hold with $d=k-1$ . That lemma gives either 
+ $H\leq Q^{D^{C_{k-1}}}A\leq\mathcal{R}A_{I}$ 
+ or the desired global lower step factorisation with all bounds at most $\mathcal{R}$ , after taking $C_{0}$ sufficiently large in ( 4.17 ).
+∎ 
+ 4.2. The Type $I_{2}$ case 
+ Lemma 4.4 (Concatenation along quadratic paths) . 
+ Fix integers $d\geq 1$ and $1\leq s\leq d$ . There is $C=C(d,s)\geq 1$ with the following property. 
+ Let $J=(x,x+L]\cap\mathbb{Z}$ , where $L\geq 2$ , and let $G/\Gamma$ be an $s$ -step filtered nilmanifold of degree at most $d$ , dimension at most $D$ , and complexity at most $W$ , where $D\geq 2$ and $W\geq 16$ . Let $h\colon\mathbb{Z}\to G$ be polynomial. Suppose that 
+ $K>W^{D^{C}},\qquad B>W^{D^{C}},\qquad Q>W^{D^{C}},\qquad L\leq 16K^{2}BQ.$ 
+ Suppose that at least $BQ/W^{2}$ pairs of integers $(b,q)$ with $0\leq b\leq WB$ and $1\leq q\leq Q$ have the following property. For each such pair, choose integers $m_{b,q},n_{b,q}$ and set 
+ $z_{b,q}(t)=(m_{b,q}+tq)(n_{b,q}-tb).$ 
+ Suppose that there is an arithmetic progression $P_{b,q}\subseteq[K]$ of at least $K/W$ terms such that 
+ $z_{b,q}(t)\in J\qquad\textnormal{for all}\,\,t\in P_{b,q},$ 
+ and $h\circ z_{b,q}$ , after affine parametrisation of $P_{b,q}$ , has a $W$ -factorisation through a subgroup of step at most $s-1$ , with respect to the doubled filtration 
+ $G^{[2]}_{r}=G_{\lceil r/2\rceil}.$ 
+ Then $h$ has a $W^{D^{C}}$ -factorisation on $J$ through a subgroup $G_{*}\leq G$ of step at most $s-1$ , written 
+ $h=\varepsilon h_{*}\gamma\qquad\text{on }J.$ 
+ Moreover, $G_{*}/(G_{*}\cap\Gamma)$ has complexity at most $W^{D^{C}}$ in an induced rational basis, and $\gamma(\cdot)\Gamma$ has period at most $W^{D^{C}}$ . 
+ Proof. 
+ If $G$ has step at most $s-1$ , take $G_{*}=G$ , $h_{*}=h$ , and $\varepsilon=\gamma=1_{G}$ . Thus we may assume that $G$ has step $s$ . 
+ For each pair $(b,q)$ in the hypothesis, write $P_{b,q}=t_{b,q}+a_{b,q}[N_{b,q}]$ with $a_{b,q}\geq 1$ . Since $P_{b,q}\subseteq[K]$ and $N_{b,q}\geq K/W$ , we have 
+ $N_{b,q}\geq K/W\geq 2d+1,\qquad a_{b,q}(N_{b,q}-1)\leq K-1,\qquad a_{b,q}\leq 2W.$ 
+ We abbreviate $t=t_{b,q}$ , $a=a_{b,q}$ , and $N=N_{b,q}$ . The local factorisation gives, for $n\in[N]$ , 
+ $h(z_{b,q}(t+an))=\varepsilon_{b,q}(n)h_{b,q}(n)\gamma_{b,q}(n),$ 
+ where $h_{b,q}$ takes values in a connected $W$ -rational subgroup $H_{b,q}$ of step at most $s-1$ . By [ 7 , Lemma A.9] , there are linearly independent horizontal characters $\eta_{1},\ldots,\eta_{r}$ , $1\leq r\leq D$ , which annihilate $H_{b,q}$ , have heights at most $W^{D^{c}}$ for a constant $c=c(d,s)$ , and whose common kernel has step at most $s-1$ . 
+ For $1\leq n\leq 2d+1$ , choose $1\leq r_{n}\leq W$ such that
+ $\gamma_{b,q}(n)^{r_{n}}\in\Gamma$ , and set $r_{0}=\prod_{n=1}^{2d+1}r_{n}\leq W^{2d+1}$ . Then the polynomial
+ $r_{0}\eta_{i}(\gamma_{b,q}(n))$ is an integer at these $2d+1$ points, for every $i$ . Since this polynomial has degree at most $2d$ and is integer-valued at $2d+1$ consecutive integers, all of its finite differences at the first of these integers are integers. Therefore, the binomial expansion of this polynomial shows that it is integer-valued on $\mathbb{Z}$ . 
+ Moreover,
+ $u_{i}(n)=\eta_{i}(\varepsilon_{b,q}(n))$ is a real polynomial of degree
+at most $2d$ , and smoothness of $\varepsilon_{b,q}$ and the $D|\eta_{i}|$ -Lipschitz property of $\eta_{i}$ give 
+ $|u_{i}(n)-u_{i}(n-1)|\leq D|\eta_{i}|W/N\qquad\textnormal{for}\,\,1\leq n\leq N.$ 
+ As in the proof of Lemma  4.2 , interpolating this difference polynomial at spaced points of $[N]$ yields 
+ $\|r_{0}u_{i}\|_{C^{\infty}([N])}\ll_{d}r_{0}D|\eta_{i}|W.$ 
+ As $\eta_{i}(H_{b,q})=0$ , the characters $r_{0}\eta_{i}$ satisfy 
+ (4.26) 
+ $|r_{0}\eta_{i}|\leq W^{D^{c_{0}}},\qquad\|r_{0}\eta_{i}\circ h(z_{b,q}(t+a\cdot))\|_{C^{\infty}([N])}\leq W^{D^{c_{0}}}$ 
+ for some $c_{0}=c_{0}(d,s)$ . 
+ There are at most
+ $(2W^{D^{c_{0}}}+1)^{D^{2}}$ choices of these lists of multiplied characters, and there are at most $2W$ possible coefficients $a_{b,q}$ . Pigeonholing these lists and coefficients gives a fixed $a\leq 2W$ , a nonempty independent list $\mathcal{L}$ , and a set 
+ $\mathcal{S}\subseteq([0,WB]\cap\mathbb{Z})\times([1,Q]\cap\mathbb{Z})$ 
+ such that 
+ (4.27) 
+ $\begin{gathered}|\mathcal{S}|\geq BQ/R,\\
+|\eta|+\|\eta\circ h(z_{b,q}(t_{b,q}+a\cdot))\|_{C^{\infty}([N_{b,q}])}\leq R\end{gathered}$ 
+ for every $\eta\in\mathcal{L}$ and $(b,q)\in\mathcal{S}$ ,
+where $R=W^{D^{c_{1}}}$ for a constant $c_{1}=c_{1}(d,s)$ . Moreover, the common kernel of $\mathcal{L}$ has step at most
+ $s-1$ . 
+ Write $J=y_{0}+[N_{0}]$ , where $y_{0}=\min J-1$ and $N_{0}=|J|\asymp L$ .
+Fix $\eta\in\mathcal{L}$ and write 
+ $P_{\eta}(z)=\eta(h(z))=\sum_{\ell=0}^{d}\alpha_{\ell}(z-y_{0})^{\ell}.$ 
+ We recover the nonconstant coefficients of this polynomial by descending through
+ $j=d,\ldots,1$ . At the beginning of the step for $j$ , let $r\geq 1$ 
+and $T\geq R$ satisfy 
+ (4.28) 
+ $r\leq T,\qquad\|r\alpha_{\ell}\|_{\mathbb{R}/\mathbb{Z}}\leq TL^{-\ell}\quad\textnormal{for all}\,\,j<\ell\leq d.$ 
+ For $j=d$ take $r=1$ and $T=R$ . Set $F_{j}(z)=r\sum_{\ell\leq j}\alpha_{\ell}(z-y_{0})^{\ell}$ . For each $\ell>j$ , choose an integer $m_{\ell}$ such that 
+ $\left|r\alpha_{\ell}-m_{\ell}\right|\leq TL^{-\ell}.$ 
+ Since $z_{b,q}(t_{b,q}+an)-y_{0}\in\mathbb{Z}$ for every $n\in\mathbb{Z}$ , the polynomial 
+ $\sum_{\ell=j+1}^{d}m_{\ell}\bigl(z_{b,q}(t_{b,q}+an)-y_{0}\bigr)^{\ell}$ 
+ is integer-valued and therefore does not affect the $C^{\infty}$ -norm. The remaining error is 
+ $\displaystyle E(n)=\sum_{\ell=j+1}^{d}(r\alpha_{\ell}-m_{\ell})\bigl(z_{b,q}(t_{b,q}+an)-y_{0}\bigr)^{\ell}.$ 
+ For $n\in[N_{b,q}]$ , we have $z_{b,q}(t_{b,q}+an)\in J$ , so $|E(n)|\ll_{d}T$ by ( 4.28 ). The polynomial $E$ has degree at most $2d$ . Since $N_{b,q}\geq 2d+1$ , interpolation yields 
+ $\displaystyle\max_{0\leq v\leq 2d}N_{b,q}^{v}\max_{n\in[N_{b,q}]}|\partial^{v}E(n)|\ll_{d}T.$ 
+ We combine this estimate with ( 4.27 ) and $r\leq T$ to obtain 
+ $\displaystyle\|F_{j}(z_{b,q}(t_{b,q}+a\cdot))\|_{C^{\infty}([N_{b,q}])}\ll_{d}TR.$ 
+ We have 
+ $z_{b,q}(t_{b,q}+an)=c_{0}+c_{1}n-bqa^{2}n^{2}$ 
+ for suitable real numbers $c_{0},c_{1}$ . Since the coefficient of $z^{j}$ in $F_{j}(z)$ is $r\alpha_{j}$ ,
+the coefficient of $n^{2j}$ in
+ $F_{j}(z_{b,q}(t_{b,q}+an))$ is 
+ $r\alpha_{j}(-bqa^{2})^{j}.$ 
+ Therefore its $2j$ -th finite difference is the constant 
+ $(2j)!r\alpha_{j}(-bqa^{2})^{j}\qquad\pmod{1}.$ 
+ By the definition of the $C^{\infty}([N_{b,q}])$ -norm, 
+ $N_{b,q}^{2j}\bigl\|(2j)!a^{2j}r\alpha_{j}b^{j}q^{j}\bigr\|_{\mathbb{R}/\mathbb{Z}}\ll_{d}TR.$ 
+ Since $N_{b,q}\geq K/W$ , we conclude that 
+ (4.29) 
+ $\bigl\|(2j)!a^{2j}r\alpha_{j}b^{j}q^{j}\bigr\|_{\mathbb{R}/\mathbb{Z}}\ll_{d}TR(W/K)^{2j}\leq(WRT)^{O_{d}(1)}K^{-2j}.$ 
+ Set $B_{0}=\lfloor WB\rfloor+1$ and $Q_{0}=\lfloor Q\rfloor$ . The pairs $(b+1,q)$ with $(b,q)\in\mathcal{S}$ have density at least $\delta_{0}=(2WR)^{-1}$ in $[B_{0}]\times[Q_{0}]$ . We apply the two-variable Vinogradov lemma [ 7 , Lemma A.11] to 
+ $\displaystyle(u,v)\mapsto(2j)!a^{2j}r\alpha_{j}(u-1)^{j}v^{j},$ 
+ using ( 4.29 ). By ( 4.29 ), for each such pair, 
+ $\displaystyle\left\|(2j)!a^{2j}r\alpha_{j}b^{j}q^{j}\right\|_{\mathbb{R}/\mathbb{Z}}\leq(WRT)^{O_{d}(1)}K^{-2j}.$ 
+ After increasing $C=C(d,s)$ , the right-hand side is less than $\delta_{0}/10$ . We may therefore apply
+ [ 7 , Lemma A.11] to 
+ $\displaystyle(u,v)\mapsto(2j)!a^{2j}r\alpha_{j}(u-1)^{j}v^{j}.$ 
+ The lemma gives an integer $w\geq 1$ with $w\leq(WRT)^{O_{d}(1)}$ , and the coefficient of $\binom{u}{j}\binom{v}{j}$ in the resulting polynomial is 
+ $\displaystyle w(2j)!(j!)^{2}a^{2j}r\alpha_{j}.$ 
+ The coefficient bound in the lemma therefore gives 
+ $\displaystyle\|w(2j)!(j!)^{2}a^{2j}r\alpha_{j}\|_{\mathbb{R}/\mathbb{Z}}\leq(WRT)^{O_{d}(1)}K^{-2j}B^{-j}Q^{-j}.$ 
+ With $r^{\prime}=w(2j)!(j!)^{2}a^{2j}r$ , we obtain 
+ (4.30) 
+ $r^{\prime}/r\leq(WRT)^{O_{d}(1)},\qquad\|r^{\prime}\alpha_{j}\|_{\mathbb{R}/\mathbb{Z}}\leq(WRT)^{O_{d}(1)}(K^{2}BQ)^{-j}\leq(WRT)^{O_{d}(1)}L^{-j},$ 
+ where the last inequality uses $L\leq 16K^{2}BQ$ . Choosing $T^{\prime}=(WRT)^{c_{d}}$ with $c_{d}$ sufficiently large, we may
+replace $(r,T)$ by $(r^{\prime},T^{\prime})$ in ( 4.28 ) at degree $j-1$ . We use the original set $\mathcal{S}$ at each step. After at most $d$ steps, we obtain an integer $r_{\eta}\geq 1$ and a bound
+ $T_{0}\leq W^{D^{c_{2}}}$ , where $c_{2}=c_{2}(d,s)$ , such that 
+ $\displaystyle r_{\eta}\leq T_{0},\qquad\|r_{\eta}\alpha_{\ell}\|_{\mathbb{R}/\mathbb{Z}}\leq T_{0}L^{-\ell}\quad\textnormal{for all}\,\,1\leq\ell\leq d,$ 
+ with $T_{0}$ independent of $\eta\in\mathcal{L}$ . The assumed lower bounds for $K,B,Q$ , with $C=C(d,s)$ sufficiently large, justify the application of the two-variable Vinogradov lemma at every step. 
+ We then replace each $\eta\in\mathcal{L}$ by $r_{\eta}\eta$ . As $N_{0}\asymp L$ , the coefficient estimates and integer approximations give 
+ $\displaystyle|\eta|+\|\eta\circ h\|_{C^{\infty}(J)}\leq R_{0},\qquad R_{0}=W^{D^{c_{3}}},$ 
+ for a constant $c_{3}=c_{3}(d,s)$ . The list remains independent after multiplication and
+its common kernel is unchanged. Denoting
+ $G_{*}=\bigcap_{\eta\in\mathcal{L}}\ker\eta$ , we apply Lemma 3.12 to $h$ on $J$ , with complexity bound $W$ and character and smoothness bound $R_{0}$ . The step bound for $G_{*}$ follows from the construction of $\mathcal{L}$ and the fact that multiplying its characters by nonzero integers does not change their common kernel.
+We obtain $h=\varepsilon h_{*}\gamma$ through $G_{*}$ , with all rationality, complexity and smoothness parameters and period at most $(WR_{0})^{D^{O_{d}(1)}}$ .
+Increasing $C(d,s)$ absorbs all these bounds
+into $W^{D^{C}}$ .
+∎ 
+ We are now ready to prove the efficient Type $I_{2}$ result. 
+ Proposition 4.5 (Efficient Type $I_{2}$ sums in short intervals) . 
+ Let $k\geq 2$ be an integer and let $1\leq s\leq k-1$ . There is $C_{*}=C_{*}(k)\geq 1$ with the following property. Let
+ $X,H$ satisfy $X\geq 2$ and $2\leq H\leq X$ , and let $0<\delta\leq 1/10$ . Let $D\geq 2$ be an
+integer, let $M\geq 2$ , and let $G/\Gamma$ be an $s$ -step filtered nilmanifold of degree at most $k-1$ , dimension
+at most $D$ , and complexity at most $M$ , with $G^{(s)}$ one-dimensional. Let $g\colon\mathbb{Z}\to G$ be polynomial, and let $F\colon G/\Gamma\to\mathbb{C}$ be a $1$ -bounded $M$ -Lipschitz vertical
+nilcharacter with nonzero frequency $\xi$ satisfying $|\xi|\leq M/\delta$ . Suppose that $f$ is a
+ $(\delta,A_{I_{2}})$ Type $I_{2}$ sum with $A_{I_{2}}\geq 1$ , and that 
+ (4.31) 
+ $\left|\sum_{X<n\leq X+H}f(n)F(g(n)\Gamma)\right|^{*}\geq\delta H.$ 
+ Define $\mathcal{R}$ by 
+ (4.32) 
+ $\mathcal{R}=\left(\frac{M\log X}{\delta}\right)^{D^{C_{*}}}.$ 
+ Then at least one of the following cases holds. 
+ • 
+ Type $I_{2}$ range. We have 
+ (4.33) 
+ $H\leq\mathcal{R}X^{1/3}A_{I_{2}}^{2/3}.$ 
+ • 
+ Step descent. The sequence $g$ has an $\mathcal{R}$ -factorisation on $(X,X+H]$ through a subgroup $G_{*}\leq G$ of step at most $s-1$ , written 
+ (4.34) 
+ $g=\varepsilon g_{*}\gamma.$ 
+ The nilmanifold $G_{*}/(G_{*}\cap\Gamma)$ , with induced filtration $G_{*,i}=G_{*}\cap G_{i}$ , has degree at most $k-1$ , dimension at most $D$ , step at most $s-1$ , and complexity at most $\mathcal{R}$ in an induced rational basis. The sequence $\gamma(\cdot)\Gamma$ has period at most $\mathcal{R}$ . 
+ Proof. 
+ We may assume that $X$ is sufficiently large in terms of $k$ , since otherwise the claim is immediate by taking $C_{*}$ large. 
+ We write $f=\alpha*\beta_{1}*\beta_{2}$ and set
+ $Z=M(\log X)/\delta$ . We assume that the Type $I_{2}$ range case fails, so 
+ (4.35) 
+ $H>\mathcal{R}X^{1/3}A_{I_{2}}^{2/3},$ 
+ and prove the step descent conclusion. Since $H\leq X$ , we have 
+ (4.36) 
+ $A_{I_{2}}<X\mathcal{R}^{-3/2}<X.$ 
+ All constants in this proof depend only on $k$ . 
+ Reduction to two-variable sums. 
+We choose an arithmetic progression $P_{0}\subset(X,X+H]$ attaining ( 4.31 ). By the pigeonhole principle, there exist dyadic numbers $M_{0}\geq 1/2$ and $N_{0}\geq 1/2$ such that 
+ $\sum_{a\leq A_{I_{2}}}|\alpha(a)||S_{a}|\gg\frac{\delta H}{\log^{2}X},$ 
+ where 
+ $S_{a}=\sum_{M_{0}<m\leq 2M_{0}}\sum_{\begin{subarray}{c}N_{0}<n\leq 2N_{0}\\
+X/a<mn\leq(X+H)/a\end{subarray}}\beta_{1}(m)\beta_{2}(n)\mathbf{1}_{P_{0}}(amn)F(g(amn)\Gamma).$ 
+ Pigeonholing again in $a$ and applying Cauchy–Schwarz and ( 4.1 ) give 
+ (4.37) 
+ $\sum_{\begin{subarray}{c}A<a\leq 2A\\
+a\leq A_{I_{2}}\end{subarray}}|S_{a}|^{2}\gg\frac{\delta^{3}H^{2}}{A\log^{6}X},$ 
+ for some dyadic $1/2\leq A\leq A_{I_{2}}$ . We necessarily have $AM_{0}N_{0}\asymp X$ . Interchanging the last two variables if necessary, we may assume that
+ $M_{0}\leq N_{0}$ . Then 
+ (4.38) 
+ $M_{0}\leq(2X/A)^{1/2}.$ 
+ We replace $\beta_{1}$ by $\beta_{1}\mathbf{1}_{(M_{0},2M_{0}]}$ and $\beta_{2}$ by $\beta_{2}\mathbf{1}_{(N_{0},2N_{0}]}$ , and retain the notation $\beta_{1},\beta_{2}$ for these restricted sequences. If $q_{0}\leq\delta^{-1}$ is the common modulus in ( 4.4 ), these restrictions satisfy 
+ (4.39) 
+ $\|\beta_{i}\|_{\operatorname{TV}(\mathbb{N};q_{0})}\leq 3\delta^{-1}\qquad\text{for }i=1,2,$ 
+ since restriction to an interval adds at most two endpoint jumps on each residue class: 
+ $\displaystyle\|\beta_{i}\mathbf{1}_{(V,2V]}\|_{\operatorname{TV}(\mathbb{N};q_{0})}$ 
+ $\displaystyle\leq\|\beta_{i}\|_{\operatorname{TV}(\mathbb{N};q_{0})}+2\sum_{c\bmod q_{0}}\sup_{n\equiv c\ (q_{0})}|\beta_{i}(n)|$ 
+ $\displaystyle\leq 3\|\beta_{i}\|_{\operatorname{TV}(\mathbb{N};q_{0})}\leq 3\delta^{-1}\qquad\text{for }V\in\{M_{0},N_{0}\}.$ 
+ Since ( 4.35 ) holds and $a\leq A_{I_{2}}$ , we have $H/a>\mathcal{R}(X/a)^{1/3}\geq 4(X/a)^{1/3}$ . Since $|\beta_{i}|\leq\delta^{-1}$ , Shiu’s bound
+ [ 10 , Lemma 2.17] gives 
+ (4.40) 
+ $|S_{a}|\leq\delta^{-2}\sum_{X/a<v\leq(X+H)/a}d_{2}(v)\ll\delta^{-2}\frac{H}{a}\log(X/a).$ 
+ Comparing ( 4.37 ) and
+( 4.40 ), we can choose a constant $C_{1}$ sufficiently large such that there is a set $\mathcal{A}\subseteq(A,2A]\cap[1,A_{I_{2}}]\cap\mathbb{N}$ of at least $Z^{-C_{1}}A$ values of $a$ , each satisfying 
+ (4.41) 
+ $|S_{a}|\geq Z^{-C_{1}}H/A.$ 
+ We choose $C_{2}^{\prime}$ sufficiently large in terms of $C_{1}$ and set $\rho_{0}=Z^{-C_{2}^{\prime}}$ . This choice ensures 
+ (4.42) 
+ $\begin{gathered}0<\rho_{0}<\min(1/10,1/\log(X/a)),\qquad q_{0}\leq\rho_{0}^{-1},\\
+\|\beta_{i}\|_{\operatorname{TV}(\mathbb{N};q_{0})}\leq\rho_{0}^{-1},\qquad|S_{a}|\geq\rho_{0}H/a,\end{gathered}$ 
+ and $\rho_{0}\leq\delta$ , so $|\xi|\leq M/\rho_{0}$ . 
+ For each $a\in\mathcal{A}$ , write 
+ (4.43) 
+ $Y=X/a,\qquad L=H/a,\qquad h(n)=g(an),\qquad P=\{v\in(Y,Y+L]\colon av\in P_{0}\}.$ 
+ Since $a\leq A_{I_{2}}$ , $a\in(A,2A]$ , and $H\leq X$ , ( 4.36 ) and ( 4.38 ) give 
+ (4.44) 
+ $Y>\mathcal{R}^{3/2}\geq 3,\qquad L\leq Y,\qquad M_{0}\leq 2Y^{1/2}.$ 
+ With $J=(M_{0},2M_{0}]\cap\mathbb{Z}$ ,
+( 4.41 ) and ( 4.42 ) yield 
+ (4.45) 
+ $\left|\sum_{m\in J}\sum_{Y<mn\leq Y+L}\beta_{1}(m)\beta_{2}(n)\mathbf{1}_{P}(mn)F(h(mn)\Gamma)\right|\geq\rho_{0}L.$ 
+ Let $C=C(k)$ be sufficiently large, and set 
+ (4.46) 
+ $Z_{0}=M/\rho_{0},\qquad T=Z_{0}^{D^{C}}\geq\max(32,M,2Z^{C_{1}}).$ 
+ Since $Z_{0}\leq Z^{C_{2}^{\prime}+1}$ , we can choose $C_{*}$ large enough so that 
+ (4.47) 
+ $T^{4}\leq\mathcal{R}.$ 
+ The failure of the Type $I_{2}$ range case gives the stronger lower bound 
+ (4.48) 
+ $L>\mathcal{R}Y^{1/3}(A_{I_{2}}/a)^{2/3}\geq T^{4}Y^{1/3}.$ 
+ Thus $L>Y^{1/3}$ and $L\geq 2$ . 
+ If $M_{0}\leq 16T(LY)^{1/4}$ , set $f_{0}=(\beta_{1}\mathbf{1}_{J})*\beta_{2}$ . The total variation hypotheses give
+ $|\beta_{1}(m)|\leq\rho_{0}^{-1}$ , so 
+ $\sum_{m\leq U}|\beta_{1}(m)\mathbf{1}_{J}(m)|^{2}\leq\rho_{0}^{-2}U\quad\text{for every }U\geq 1.$ 
+ Thus $f_{0}$ is a $(\rho_{0}^{2},2M_{0})$ Type I sum in the sense of
+Definition 4.1 (i). We apply Proposition 4.3 with $X=Y$ , $H=L$ , $\delta=\rho_{0}^{2}$ , and $A_{I}=2M_{0}$ .
+The correlation in ( 4.45 ) is at least
+ $\rho_{0}^{2}L$ , and $|\xi|\leq M/\rho_{0}^{2}$ . Let $\mathcal{R}_{0}$ be the parameter in ( 4.17 ) for these data. Since $\log Y\leq 2\rho_{0}^{-1}$ , choosing $C$ sufficiently large gives 
+ $\mathcal{R}_{0}=\left(\frac{M\log Y}{\rho_{0}^{2}}\right)^{D^{C_{0}(k)}}\leq T.$ 
+ The Type I range case of 4.3 gives 
+ $L\leq 2\mathcal{R}_{0}M_{0}\leq 2TM_{0}\leq 32T^{2}(LY)^{1/4}.$ 
+ Dividing by $L^{1/4}$ and raising to the power $4/3$ gives 
+ $L\leq 32^{4/3}T^{8/3}Y^{1/3}\leq T^{4}Y^{1/3},$ 
+ since $T\geq 32$ . Equation ( 4.48 ) excludes this length
+case, so the step descent case gives the factorisation 
+ (4.49) 
+ $h=\varepsilon_{a}h_{a}\gamma_{a}\quad\text{on }(Y,Y+L]$ 
+ through a subgroup of step at most $s-1$ , with induced complexity and rational-coset period at most $T$ . 
+ Hyperbola decomposition and path correlations. 
+From now on, let $M_{0}>16T(LY)^{1/4}$ , and fix $a\in\mathcal{A}$ . Set 
+ (4.50) 
+ $Q=\left\lfloor\frac{M_{0}}{(LY)^{1/4}}\right\rfloor,\qquad K=\frac{LQ}{M_{0}},\qquad B=\frac{YQ}{M_{0}^{2}}.$ 
+ Since $M_{0}/(LY)^{1/4}>16T\geq 512$ , we have 
+ (4.51) 
+ $\begin{gathered}\frac{M_{0}}{2(LY)^{1/4}}\leq Q\leq\frac{M_{0}}{(LY)^{1/4}},\\
+Q>T,\qquad K>T,\qquad B>T,\\
+\frac{L}{16}\leq K^{2}BQ=\frac{L^{2}YQ^{4}}{M_{0}^{4}}\leq L,\end{gathered}$ 
+ where the lower bound for $K$ follows from ( 4.48 ), which gives $K\geq\tfrac{1}{2}L^{3/4}Y^{-1/4}>\tfrac{1}{2}T^{3}>T$ . The assumption $M_{0}>16T(LY)^{1/4}$ and ( 4.44 ) give 
+ $16T(LY)^{1/4}<M_{0}\leq 2Y^{1/2},\qquad B\geq\tfrac{1}{4}(Y/L)^{1/4}>2T.$ 
+ The bounds for $K^{2}BQ$ follow from the two bounds for $Q$ .
+In particular, $K>1$ and $Q>M_{0}/L$ . 
+ A hyperbola path is a finite progression of pairs $(m+tq,n-tb)$ with fixed integers $m,n,b,q$ ; along it the
+product $(m+tq)(n-tb)$ is quadratic in $t$ . We obtain paths inside $Y<mn\leq Y+L$ from the following input. 
+ We apply [ 10 , Corollary 8.2] with its parameters $(X,H,M,\delta)=(Y,L,M_{0},\rho_{0})$ , progression $P$ , and function $(n,m)\mapsto F(h(mn)\Gamma)$ . The required parameter range is
+verified by ( 4.44 ), ( 4.48 ), and ( 4.51 ): in particular, 
+ $Y^{1/3}<L\leq Y,\qquad M_{0}/L<Q\leq M_{0}/(LY)^{1/4},\qquad J\subset[M_{0},2M_{0}].$ 
+ The modulus and total variation bounds, including $\rho_{0}<1/\log Y$ , are ( 4.42 ), and its correlation hypothesis is ( 4.45 ). The number of pairs in that corollary is expressed here using 
+ $YQ^{2}/M_{0}^{2}=BQ.$ 
+ It gives at least $\rho_{0}^{C_{3}}BQ$ coprime pairs $(b,q)$ satisfying 
+ (4.52) 
+ $\rho_{0}^{C_{3}}Q\leq q\leq Q,\qquad b\asymp Yq/M_{0}^{2},$ 
+ where $C_{3}$ is a sufficiently large absolute constant. For every such pair there are integers $m_{b,q},n_{b,q}$ and $K_{b,q}\geq 1$ such that the progression 
+ (4.53) 
+ $\mathfrak{p}_{b,q}=\{(m_{b,q}+tq,n_{b,q}-tb)\colon 1\leq t\leq K_{b,q}\}\subset\{(m,n)\in\mathbb{Z}^{2}\colon m\in J,\ Y<mn\leq Y+L\}$ 
+ has $K_{b,q}\leq K$ . Write 
+ $I_{b,q}=[K_{b,q}],\qquad z_{b,q}(t)=(m_{b,q}+tq)(n_{b,q}-tb).$ 
+ The correlation lower bound provided by the hyperbola decomposition result of [ 10 , Corollary 8.2] is 
+ (4.54) 
+ $\left|\sum_{t\in I_{b,q}}F(h(z_{b,q}(t))\Gamma)\right|^{*}\geq\rho_{0}^{C_{3}}K.$ 
+ Let $\mathcal{S}$ be the set of these pairs and set $\delta_{1}=\rho_{0}^{C_{3}}$ . By ( 4.52 ), there is an absolute constant $C_{\mathrm{h}}\geq 1$ such that 
+ (4.55) 
+ $|\mathcal{S}|\geq\delta_{1}BQ,\qquad 0\leq b\leq C_{\mathrm{h}}B,\qquad\delta_{1}Q\leq q\leq Q\quad\text{for every }(b,q)\in\mathcal{S}.$ 
+ Factorisations on quadratic path progressions. 
+For each retained pair, choose a progression $t_{b,q}+d_{b,q}[N_{b,q}]\subset I_{b,q}$ attaining the maximal sum in ( 4.54 ). Since $F$ is
+ $1$ -bounded, 
+ (4.56) 
+ $\delta_{1}K\leq N_{b,q}\leq K_{b,q}\leq K.$ 
+ Write $d=k-1$ . We choose $C$ in ( 4.46 ) large enough that $\delta_{1}T\geq 2d+2$ . Then
+ $N_{b,q}\geq 2d+2$ by ( 4.51 ).
+We can expand 
+ $z_{b,q}(t)=m_{b,q}n_{b,q}+(qn_{b,q}-bm_{b,q})t-bqt^{2}.$ 
+ Write $h(z)=\prod_{i=0}^{d}h_{i}^{\binom{z}{i}}$ with $h_{i}\in G_{i}$ , using the Taylor representation in [ 7 , Definition 2.5] . Each $\binom{z_{b,q}(t)}{i}$ is integer-valued of degree at most $2i$ . Thus $t\mapsto h(z_{b,q}(t))$ , and its affine restriction $n\mapsto h(z_{b,q}(t_{b,q}+d_{b,q}n))$ , are polynomial for the doubled filtration $G^{[2]}_{r}=G_{\lceil r/2\rceil}$ , of degree at most $2d$ . This filtration has the same nilpotency step and Mal’cev basis. 
+ We apply Theorem 3.13 with degree $2d$ , one variable, and correlation parameter $\delta_{1}/2$ to $n\mapsto h(z_{b,q}(t_{b,q}+d_{b,q}n))$ on $[N_{b,q}]$ .
+The frequency condition follows from $|\xi|\leq M/\rho_{0}$ and $\delta_{1}/2\leq\rho_{0}$ . The short case of Theorem 3.13 would imply 
+ $K\leq\delta_{1}^{-1}N_{b,q}\leq\delta_{1}^{-1}Z_{0}^{D^{C_{5}}}\leq T,$ 
+ contrary to ( 4.51 ), after increasing $C$ . The factorisation conclusion in the other case of Theorem 3.13 gives a
+ $Z_{0}^{D^{C_{5}}}$ -factorisation of
+ $n\mapsto h(z_{b,q}(t_{b,q}+d_{b,q}n))$ on $[N_{b,q}]$ through a connected subgroup of step at most $s-1$ . The induced nilmanifold complexity and the period of the rational coset sequence are at most $Z_{0}^{D^{C_{5}}}$ as well,
+after increasing $C_{5}$ .
+Choose a constant $C_{6}$ large enough that, with 
+ (4.57) 
+ $W=Z_{0}^{D^{C_{6}}},$ 
+ the subgroup rationality and induced complexity, smoothness, pointwise rationality, and period are all at most $W$ ,
+and $W\geq\max(16,M,C_{\mathrm{h}},4\delta_{1}^{-1})$ . 
+ We now apply Lemma
+ 4.4 .
+The pair count and coordinate hypotheses of that lemma follow from ( 4.55 ), since 
+ $|\mathcal{S}|\geq\delta_{1}BQ\geq BQ/W^{2},\qquad b\leq C_{\mathrm{h}}B\leq WB\quad\text{for every }(b,q)\in\mathcal{S}.$ 
+ We take the interval in that lemma to be $(Y,Y+L]\cap\mathbb{Z}$ . The path and subprogression hypotheses of that lemma follow from ( 4.53 ) and ( 4.56 ). The scale conditions are ( 4.51 ). If $\widetilde{C}$ denotes the fixed exponent in Lemma  4.4 , we choose the exponent $C$ in
+( 4.46 ) sufficiently large that
+ $T\geq W^{D^{\widetilde{C}}}$ .
+Equation ( 4.51 ) then gives
+ $K>W^{D^{\widetilde{C}}}$ ,
+ $B>W^{D^{\widetilde{C}}}$ , and
+ $Q>W^{D^{\widetilde{C}}}$ .
+Thus the path lemma provides a connected lower-step subgroup $G_{a}\leq G$ and a factorisation 
+ (4.58) 
+ $h=\varepsilon_{a}h_{a}\gamma_{a}\quad\text{on }(Y,Y+L]$ 
+ with subgroup rationality, induced complexity, smoothness, rationality, and rational coset period all at most $T$ . 
+ Concatenation in the outer variable. 
+The short case gives ( 4.49 ), while the long case gives ( 4.58 ). Therefore, for every $a\in\mathcal{A}$ the sequence $h(n)=g(an)$ admits a factorisation 
+ (4.59) 
+ $g(an)=\varepsilon_{a}(n)h_{a}(n)\gamma_{a}(n)\quad\text{for every }n\in(X/a,(X+H)/a],$ 
+ where $h_{a}$ takes values in a connected $T$ -rational subgroup $G_{a}$ of step at most $s-1$ , $\varepsilon_{a}$ is $(T,(X/a,(X+H)/a])$ -smooth, and $\gamma_{a}$ is $T$ -rational. 
+ For each $a\in\mathcal{A}$ , set 
+ $B_{a}=(X/a,(X+H)/a]\cap\mathbb{Z}=\lfloor X/a\rfloor+[N_{a}].$ 
+ Since $a\leq 2A$ and $H>4A$ by ( 4.35 ), we have $N_{a}\geq 2$ and
+ $N_{a}\geq H/(2A)-1\geq H/(AT)$ . Also $|\mathcal{A}|\geq Z^{-C_{1}}A\geq A/T$ by
+( 4.46 ).
+We apply Lemma 4.2 with $q_{a}=1$ , $r_{a}=\lfloor X/a\rfloor$ and
+ $Q=T$ , with its local factorisation input given by ( 4.59 ), translated to $[N_{a}]$ .
+The lemma gives either 
+ $H\leq T^{D^{C_{\mathrm{dil}}}}A\leq\mathcal{R}X^{1/3}A_{I_{2}}^{2/3},$ 
+ after increasing $C_{*}$ , or a global lower-step factorisation ( 4.34 ). The first alternative contradicts ( 4.35 ), while the second has the subgroup, induced complexity, smoothness, rationality and period bounded by $\mathcal{R}$ , again after increasing $C_{*}$ .
+This proves the proposition.
+∎ 
+ 5. An efficient non-abelian Type II inverse theorem 
+ In this section we prove the non-abelian Type II estimate with growing dimension needed for Theorem 1.1 . 
+ For $X,H,A\in\mathbb{N}$ with $2\leq H\leq X$ , $AH/X\geq 4$ and $H/A\geq 4$ , we cover $(A,2A]$ by $O(X/H)$ subintervals 
+ (5.1) 
+ $\displaystyle I_{A^{\prime}}$ 
+ $\displaystyle=\left(A^{\prime},\left(1+\frac{H}{X}\right)A^{\prime}\right],$ 
+ with each point belonging to at most $O(1)$ such intervals. We also
+define the corresponding intervals 
+ (5.2) 
+ $\displaystyle J_{A^{\prime}}$ 
+ $\displaystyle=\left(\left(1+\frac{H}{X}\right)^{-1}\frac{X}{A^{\prime}},\left(1+\frac{H}{X}\right)\frac{X}{A^{\prime}}\right].$ 
+ The intervals have cardinalities $|I_{A^{\prime}}|\asymp AH/X$ and $|J_{A^{\prime}}|\asymp H/A$ , and 
+ (5.3) 
+ $(X/a,(X+H)/a]\subset J_{A^{\prime}}\subset(X/(2A),2X/A]\qquad\text{for every }a\in I_{A^{\prime}}.$ 
+ Note that for a given $b$ , the condition $b\in J_{A^{\prime}}$ restricts $A^{\prime}$ to an interval of length $O(AH/X)$ , which contains only $O(1)$ left endpoints of the $I_{A^{\prime}}$ , so every point belongs to at most $O(1)$ intervals $J_{A^{\prime}}$ . 
+ We first prove a bilinear concatenation result which will be a key step in the proof of the Type II estimate. 
+ Lemma 5.1 (Bilinear concatenation and step reduction) . 
+ Let $d,s$ be integers with $2\leq s\leq d$ . There is $C=C(d,s)\geq 1$ with the following property. Let $D,X,H,A\in\mathbb{N}$ and $M\geq 2$ , where $D\geq 2$ and 
+ $M^{D^{C}}\max\{A,X/A\}<H\leq X.$ 
+ Let $G/\Gamma$ be an $s$ -step filtered nilmanifold of degree at most $d$ , dimension at most $D$ and complexity at most $M$ , with $G^{(s)}$ one-dimensional, and let $g\in\operatorname{poly}(\mathbb{Z},G)$ . Let $\xi$ be a nonzero vertical character on $G^{(s)}$ , write $\Xi=(\xi,-\xi,-\xi,\xi)$ , and define 
+ (5.4) 
+ $\mathbf{g}(a,a^{\prime},b,b^{\prime})=(g(ab),g(a^{\prime}b),g(ab^{\prime}),g(a^{\prime}b^{\prime})).$ 
+ Suppose that for at least $X/(MH)$ of the intervals $I_{A^{\prime}}$ in ( 5.1 ) there are horizontal characters $\lambda_{1},\ldots,\lambda_{t}$ on $G^{4}$ , with $1\leq t\leq 4D$ , satisfying 
+ (5.5) 
+ $|\lambda_{j}|\leq M,\qquad\|\lambda_{j}\circ\mathbf{g}\|_{C^{\infty}(I_{A^{\prime}}^{2}\times J_{A^{\prime}}^{2})}\leq M\qquad\text{for every }1\leq j\leq t,$ 
+ and 
+ (5.6) 
+ $\Xi([h_{1},\ldots,h_{s}])=0\qquad\text{whenever }h_{1},\ldots,h_{s}\in\bigcap_{j=1}^{t}\ker\lambda_{j}.$ 
+ Then $g$ has an $M^{D^{C}}$ -factorisation on $(X,X+H]$ through a subgroup $G_{*}\leq G$ of step at most $s-1$ . The nilmanifold $G_{*}/(G_{*}\cap\Gamma)$ , with the induced filtration, has complexity at most $M^{D^{C}}$ in an induced rational basis, and the rational factor in the factorisation is periodic modulo $\Gamma$ with period at most $M^{D^{C}}$ . 
+ Proof. 
+ A common list of characters. 
+For each interval $I_{A^{\prime}}$ satisfying the hypotheses, let the characters in the statement be $\lambda_{A^{\prime},1},\ldots,\lambda_{A^{\prime},t_{A^{\prime}}}$ . Each of these characters on $G^{4}$ has at most $4D$ integer coordinates, all of absolute value at most $2M$ . Since $t_{A^{\prime}}\leq 4D$ , there are at most $M^{O(D^{2})}$ choices of the character list. 
+ We write $\lambda_{A^{\prime},j}=(\lambda_{A^{\prime},j,1},\ldots,\lambda_{A^{\prime},j,4})$ , where the components $\lambda_{A^{\prime},j,i}$ are horizontal characters on $G$ . By the pigeonhole principle, there is a family $\mathcal{I}_{1}$ of intervals $I_{A^{\prime}}$ on which the character lists and their length $t$ are independent of $A^{\prime}$ , and 
+ (5.7) 
+ $|\mathcal{I}_{1}|\geq X/(RH),\qquad R=M^{D^{C_{0}}},$ 
+ where $C_{0}=C_{0}(d,s)$ is sufficiently large. Let the common list of characters for $I_{A^{\prime}}\in\mathcal{I}_{1}$ be $\lambda_{1},\ldots,\lambda_{t}$ . We write $\lambda_{j}=(\lambda_{j,1},\ldots,\lambda_{j,4})$ , where the components $\lambda_{j,i}$ are horizontal characters on $G$ , and define the row and column characters 
+ (5.8) 
+ $\theta_{j}^{\textnormal{row}}=\lambda_{j,1}+\lambda_{j,3},\qquad\theta_{j}^{\textnormal{col}}=\lambda_{j,1}+\lambda_{j,2}.$ 
+ Smoothness and concatenation. 
+For $I_{A^{\prime}}\in\mathcal{I}_{1}$ , we consider two diagonal restrictions $\mathbf{g}(a,a^{\prime},b,b)$ and $\mathbf{g}(a,a,b,b^{\prime})$ of $\mathbf{g}$ . Their character compositions can be written as 
+ $\displaystyle\lambda_{j}(\mathbf{g}(a,a^{\prime},b,b))$ 
+ $\displaystyle=\theta_{j}^{\textnormal{row}}(g(ab))+(\lambda_{j,2}+\lambda_{j,4})(g(a^{\prime}b)),$ 
+ $\displaystyle\lambda_{j}(\mathbf{g}(a,a,b,b^{\prime}))$ 
+ $\displaystyle=\theta_{j}^{\textnormal{col}}(g(ab))+(\lambda_{j,3}+\lambda_{j,4})(g(ab^{\prime})).$ 
+ Taking differences in the $a$ variable in the first identity or in the $b$ variable in the second identity makes the second term on the right vanish. We use ( 5.5 ) and bound the zeroth difference by $1/2$ to obtain 
+ $\|\theta_{j}^{\textnormal{row}}\circ g(b\,\cdot)\|_{C^{\infty}(I_{A^{\prime}})}\leq M,\qquad\|\theta_{j}^{\textnormal{col}}\circ g(a\,\cdot)\|_{C^{\infty}(J_{A^{\prime}})}\leq M$ 
+ for every $a\in I_{A^{\prime}}$ , every $b\in J_{A^{\prime}}$ and every $1\leq j\leq t$ . 
+ For $b\in J_{A^{\prime}}$ , the interval $(X/b,(X+H)/b]$ has length $\asymp|I_{A^{\prime}}|$ and lies in the tenfold enlargement of $I_{A^{\prime}}$ . By  [ 9 , (2.3)] , we can transfer the smoothness bound to the enlarged interval to conclude that 
+ (5.9) 
+ $\displaystyle\|\theta_{j}^{\textnormal{row}}\circ g(b\,\cdot)\|_{C^{\infty}(X/b,(X+H)/b]}$ 
+ $\displaystyle\ll_{d}M,$ 
+ $\displaystyle\|\theta_{j}^{\textnormal{col}}\circ g(a\,\cdot)\|_{C^{\infty}(X/a,(X+H)/a]}$ 
+ $\displaystyle\leq M$ 
+ for the same $a,b,j$ . 
+ Since the intervals $I_{A^{\prime}}$ have bounded overlap, from ( 5.7 ) we conclude that 
+ $\left|\bigcup_{I_{A^{\prime}}\in\mathcal{I}_{1}}I_{A^{\prime}}\right|\gg A/R,\qquad\left|\bigcup_{I_{A^{\prime}}\in\mathcal{I}_{1}}J_{A^{\prime}}\right|\gg X/(AR).$ 
+ The second union lies in $(X/(2A),2X/A]$ , so one of the dyadic intervals $(B_{0},2B_{0}]$ , with either $B_{0}=X/(2A)$ or $B_{0}=X/A$ , contains $\gg B_{0}/R$ of its elements. The length hypothesis gives $B_{0}\geq 1$ and $H\geq 2\max\{A,B_{0}\}$ . We apply the concatenation result of [ 10 , Corollary 2.4] to $\theta_{j}^{\textnormal{col}}\circ g$ at scale $A$ and to $\theta_{j}^{\textnormal{row}}\circ g$ at scale $B_{0}$ , using density parameter $c_{d}/R$ for a sufficiently small $c_{d}>0$ . Equation ( 5.9 ) verifies the local hypotheses. The length alternative of that corollary would give 
+ $H\leq M^{D^{O_{d,s}(1)}}\max\{A,X/A\},$ 
+ contradicting our hypothesis when $C$ is sufficiently large. Therefore, each $\theta_{j}^{\textnormal{row}}$ and $\theta_{j}^{\textnormal{col}}$ has a positive integer multiple $\widehat{\theta}_{j}^{\textnormal{row}}$ or $\widehat{\theta}_{j}^{\textnormal{col}}$ , respectively, such that 
+ (5.10) 
+ $\displaystyle|\widehat{\theta}_{j}^{\textnormal{row}}|$ 
+ $\displaystyle\leq R^{C_{1}},$ 
+ $\displaystyle\qquad|\widehat{\theta}_{j}^{\textnormal{col}}|$ 
+ $\displaystyle\leq R^{C_{1}},$ 
+ $\displaystyle\|\widehat{\theta}_{j}^{\textnormal{row}}\circ g\|_{C^{\infty}(X,X+H]}$ 
+ $\displaystyle\leq R^{C_{1}},$ 
+ $\displaystyle\|\widehat{\theta}_{j}^{\textnormal{col}}\circ g\|_{C^{\infty}(X,X+H]}$ 
+ $\displaystyle\leq R^{C_{1}},$ 
+ for every $1\leq j\leq t$ , where $C_{1}=C_{1}(d,s)$ is sufficiently large. Note that the multiplication of the characters preserves their kernels. 
+ Step decrease and factorisation. 
+We set 
+ $G_{*}=\bigcap_{j=1}^{t}(\ker\theta_{j}^{\textnormal{row}}\cap\ker\theta_{j}^{\textnormal{col}}),$ 
+ and choose one interval $I_{A^{\prime}}\in\mathcal{I}_{1}$ . For $z_{1},\ldots,z_{s}\in G_{*}$ , the elements 
+ $w_{1}=(z_{1},z_{1},1,1),\qquad w_{2}=(z_{2},1,z_{2},1),\qquad w_{i}=(z_{i},z_{i},1,1)\quad\text{for }3\leq i\leq s$ 
+ belong to $\bigcap_{1\leq j\leq t}\ker\lambda_{j}$ , since 
+ $\displaystyle\lambda_{j}((z_{1},z_{1},1,1))$ 
+ $\displaystyle=\lambda_{j,1}(z_{1})+\lambda_{j,2}(z_{1})=\theta_{j}^{\textnormal{col}}(z_{1})=0,$ 
+ $\displaystyle\lambda_{j}((z_{2},1,z_{2},1))$ 
+ $\displaystyle=\lambda_{j,1}(z_{2})+\lambda_{j,3}(z_{2})=\theta_{j}^{\textnormal{row}}(z_{2})=0$ 
+ by ( 5.8 ). In $G^{4}$ , commutators are taken coordinatewise, so 
+ $[w_{1},w_{2}]=([z_{1},z_{2}],[z_{1},1],[1,z_{2}],1)=([z_{1},z_{2}],1,1,1).$ 
+ Applying commutators iteratively to this shows that $[w_{1},\ldots,w_{s}]=([z_{1},\ldots,z_{s}],1,1,1)$ , so ( 5.6 ) gives 
+ (5.11) 
+ $0=\Xi([w_{1},\ldots,w_{s}])=\xi([z_{1},\ldots,z_{s}]).$ 
+ The homomorphism $\xi$ is not identically zero, and hence is injective on the one-dimensional group $G^{(s)}$ . Hence $G_{*}$ has step at most $s-1$ . 
+ We choose a maximal linearly independent sublist of the nonzero characters $\widehat{\theta}_{j}^{\textnormal{row}},\widehat{\theta}_{j}^{\textnormal{col}}$ in ( 5.10 ). The sublist is nonempty, since otherwise $G_{*}=G$ , which contradicts $G_{*}$ having step at most $s-1$ . The common kernel of the sublist is $G_{*}$ . We apply Lemma 3.12 to $g$ on $(X,X+H]$ and this sublist, with character bound $R^{C_{1}}$ . This gives a factorisation through $G_{*}$ with smoothness, rationality and induced complexity bounded by $M^{D^{O_{d,s}(1)}}$ . Lemma 3.12 gives a bound of the same shape for the period of the rational factor modulo $\Gamma$ . Choosing $C=C(d,s)$ sufficiently large proves the lemma.
+∎ 
+ We now prove the non-abelian Type II estimate. 
+ Proposition 5.2 (Efficient non-abelian Type II inverse theorem) . 
+ Let $d,s$ be integers with $2\leq s\leq d$ . There is $C_{d,s}\geq 1$ with the following property. Let $D,X,H,A\in\mathbb{N}$ and $M\geq 2$ satisfy $D\geq 2$ , $2\leq H\leq X$ and $1\leq A\leq X$ , and let $0<\delta\leq 1/10$ . Let $G/\Gamma$ be an $s$ -step filtered nilmanifold of degree at most $d$ , dimension at most $D$ and complexity at most $M$ , with $G^{(s)}$ one-dimensional. Let $g\in\operatorname{poly}(\mathbb{Z},G)$ , and let $F\colon G/\Gamma\to\mathbb{C}$ be a $1$ -bounded $M$ -Lipschitz vertical nilcharacter with nonzero frequency $\xi$ satisfying $|\xi|\leq M/\delta$ . Suppose that $f=\alpha*\beta$ is a $(\delta,A,2A)$ Type II sum, with $\alpha$ supported on $(A,2A]$ , and 
+ (5.12) 
+ $\left|\sum_{X<n\leq X+H}f(n)F(g(n)\Gamma)\right|^{*}\geq\delta H.$ 
+ Set $Q=(M/\delta)^{D^{C_{d,s}}}$ . Then either 
+ (5.13) 
+ $H\leq Q\max\{A,X/A\},$ 
+ or $g$ has a $Q$ -factorisation on $(X,X+H]$ through a subgroup $G_{*}\leq G$ of step at most $s-1$ . In the latter case, $G_{*}/(G_{*}\cap\Gamma)$ , with the induced filtration, has complexity at most $Q$ in an induced rational basis, and the rational factor has period at most $Q$ modulo $\Gamma$ . 
+ Proof. 
+ Reduction to single-variable sums. 
+We assume that ( 5.13 ) fails, so $AH/X>Q$ and $H/A>Q$ . Choose a progression $P\subset(X,X+H]$ attaining ( 5.12 ), so 
+ (5.14) 
+ $\left|\sum_{A<a\leq 2A}\alpha(a)S_{a}\right|\geq\delta H,\qquad S_{a}=\sum_{b:\,ab\in P}\beta(b)F(g(ab)\Gamma).$ 
+ For each $a$ , the inner range is a progression in $(X/a,(X+H)/a]$ . 
+ We truncate $\beta$ at $\delta^{-4}$ , writing $\beta_{\leq}=\beta\mathbf{1}_{|\beta|\leq\delta^{-4}}$ and $\beta_{>}=\beta-\beta_{\leq}$ . Each $S_{a}$ has at most $2H/A$ terms, and each $b$ in the definition of $S_{a}$ lies in $(X/(2A),2X/A]$ and appears for at most $3AH/X$ values of $a$ . Since $|\beta_{>}(b)|^{2}\leq\delta^{8}|\beta(b)|^{4}$ , Cauchy–Schwarz and ( 4.3 ) give 
+ (5.15) 
+ $\displaystyle\sum_{A<a\leq 2A}\left|\sum_{b:\,ab\in P}\beta_{>}(b)F(g(ab)\Gamma)\right|^{2}$ 
+ $\displaystyle\leq\delta^{8}\cdot(2H/A)\cdot(3AH/X)\sum_{b\leq 2X/A}|\beta(b)|^{4}$ 
+ $\displaystyle\leq 12\delta^{6}H^{2}/A.$ 
+ Also, ( 4.1 ) gives $\sum_{A<a\leq 2A}|\alpha(a)|^{2}\leq 2\delta^{-1}A$ . We set 
+ $\displaystyle S_{a,\leq}=\sum_{b:\,ab\in P}\beta_{\leq}(b)F(g(ab)\Gamma).$ 
+ Recalling ( 5.14 ), a second application of Cauchy–Schwarz yields 
+ (5.16) 
+ $\left|\sum_{A<a\leq 2A}\alpha(a)S_{a,\leq}\right|\geq\delta H-\sqrt{24/\delta}\,\delta^{3}H\geq\delta H/2,$ 
+ where we used $\delta\leq 1/10$ . 
+ Let $\mathcal{A}$ be the set of $a\in(A,2A]$ for which $|S_{a,\leq}|\geq\delta^{4}\cdot(2H/A)$ . The values $a\notin\mathcal{A}$ contribute at most 
+ $\displaystyle\delta^{4}(2H/A)\sum_{A<a\leq 2A}|\alpha(a)|\leq 2\sqrt{2/\delta}\,\delta^{4}H\leq\delta H/4.$ 
+ Since $|S_{a,\leq}|\leq\delta^{-4}(2H/A)$ , Cauchy–Schwarz applied to $|\sum_{a\in\mathcal{A}}\alpha(a)S_{a,\leq}|$ gives 
+ (5.17) 
+ $\frac{\delta H}{4}\leq\delta^{-4}(2H/A)\sqrt{\frac{2A}{\delta}|\mathcal{A}|},\qquad|\mathcal{A}|\geq\frac{\delta^{11}}{128}A\geq\delta^{14}A.$ 
+ Denoting $\rho^{\prime}=\delta^{14}$ , we conclude that at least $\rho^{\prime}A$ integers $a\in(A,2A]$ satisfy 
+ (5.18) 
+ $\left|\sum_{X/a<b\leq(X+H)/a}\beta_{\leq}(b)F(g(ab)\Gamma)\right|^{*}\geq\rho^{\prime}H/A.$ 
+ Removing the coefficient. We use the cover of $(A,2A]$ by intervals $I_{A^{\prime}}$ from ( 5.1 ), ( 5.2 ). For a small absolute constant $c>0$ , the intervals $I_{A^{\prime}}$ containing fewer than $c\rho^{\prime}AH/X$ elements of $\mathcal{A}$ contain at most $\rho^{\prime}A/2$ such elements in total. Since each interval has $O(AH/X)$ elements, at least $\gg\rho^{\prime}X/H$ intervals $I_{A^{\prime}}$ contain at least $c\rho^{\prime}AH/X$ elements of $\mathcal{A}$ . We call these intervals good. 
+ We fix a good interval and write $I=I_{A^{\prime}}$ , $J=J_{A^{\prime}}$ and $z_{a}(b)=F(g(ab)\Gamma)$ . For each $a\in I\cap\mathcal{A}$ , we choose a progression $R_{a}\subset(X/a,(X+H)/a]\subset J$ on which the sum in ( 5.18 ) has absolute value at least $\rho^{\prime}H/A$ . Since $|\beta_{\leq}(b)z_{a}(b)|\leq\delta^{-4}\leq(\rho^{\prime})^{-1}$ , we have $|R_{a}|\geq(\rho^{\prime})^{2}H/A$ . Let $q_{a}$ be the common difference of $R_{a}$ . The bound $|J|\ll H/A$ gives $q_{a}\ll(\rho^{\prime})^{-2}$ . 
+ We increase $C_{d,s}$ so that $(\rho^{\prime})^{2}H/A\geq 16$ and set $\ell=\lfloor(\rho^{\prime})^{2}H/(8A)\rfloor$ . We round the endpoints of the integer interval determined by each $R_{a}$ inwards to the grid $(\min J)+\ell\mathbb{Z}$ . This removes at most $2\ell$ terms and changes the sum by at most $2\ell(\rho^{\prime})^{-1}\leq\rho^{\prime}H/(4A)$ . Let $r_{a}\bmod q_{a}$ be the residue class containing $R_{a}$ . There are $O((\rho^{\prime})^{-4})$ choices for $(q_{a},r_{a}\bmod q_{a})$ and $O((\rho^{\prime})^{-4})$ pairs of grid endpoints. By the pigeonhole principle, some rounded progression $R\subset J$ satisfies 
+ $\displaystyle\left|\sum_{b\in R}\beta_{\leq}(b)z_{a}(b)\right|\geq\rho^{\prime}H/(2A)$ 
+ for $\gg(\rho^{\prime})^{9}|I|$ values of $a\in I$ . 
+ We set $c(b)=\beta_{\leq}(b)\mathbf{1}_{R}(b)$ . Since $|I|\asymp AH/X$ and $|J|\asymp H/A$ , we have 
+ $\displaystyle(\rho^{\prime})^{11}$ 
+ $\displaystyle\ll\mathbb{E}_{a\in I}\left|\mathbb{E}_{b\in J}c(b)z_{a}(b)\right|^{2}.$ 
+ We expand the square and apply Cauchy–Schwarz in $(b,b^{\prime})$ to obtain 
+ $\displaystyle\left(\mathbb{E}_{a\in I}\left|\mathbb{E}_{b\in J}c(b)z_{a}(b)\right|^{2}\right)^{2}$ 
+ $\displaystyle\leq\left(\mathbb{E}_{b\in J}|c(b)|^{2}\right)^{2}\mathbb{E}_{b,b^{\prime}\in J}\left|\mathbb{E}_{a\in I}z_{a}(b)\overline{z_{a}(b^{\prime})}\right|^{2}$ 
+ $\displaystyle=\left(\mathbb{E}_{b\in J}|c(b)|^{2}\right)^{2}\mathbb{E}_{a,a^{\prime}\in I}\left|\mathbb{E}_{b\in J}z_{a}(b)\overline{z_{a^{\prime}}(b)}\right|^{2}.$ 
+ Consequently, using $\mathbb{E}_{b\in J}|c(b)|^{2}\leq(\rho^{\prime})^{-2}$ , every good interval satisfies 
+ (5.19) 
+ $\mathbb{E}_{a,a^{\prime}\in I_{A^{\prime}}}\left|\mathbb{E}_{b\in J_{A^{\prime}}}F(g(ab)\Gamma)\overline{F(g(a^{\prime}b)\Gamma)}\right|^{2}\gg(\rho^{\prime})^{26}.$ 
+ Horizontal characters and factorisation. 
+Let $\mathbf{g}$ be the polynomial sequence in ( 5.4 ). Define 
+ (5.20) 
+ $\mathbf{F}(x_{1},x_{2},x_{3},x_{4})=F(x_{1})\overline{F(x_{2})F(x_{3})}F(x_{4}).$ 
+ Note that the function $\mathbf{F}$ is a $1$ -bounded vertical nilcharacter on $G^{4}/\Gamma^{4}$ with nonzero frequency $\Xi=(\xi,-\xi,-\xi,\xi)$ . Expanding ( 5.19 ) gives 
+ (5.21) 
+ $\mathbb{E}_{a,a^{\prime}\in I_{A^{\prime}}}\mathbb{E}_{b,b^{\prime}\in J_{A^{\prime}}}\mathbf{F}(\mathbf{g}(a,a^{\prime},b,b^{\prime})\Gamma^{4})\gg(\rho^{\prime})^{26}.$ 
+ We equip $G^{4}$ with the doubled product filtration $((G_{\lceil j/2\rceil})^{4})_{j\geq 0}$ and write the Taylor expansion 
+ $\displaystyle g(n)=\prod_{i=0}^{d}g_{i}^{\binom{n}{i}},\qquad g_{i}\in G_{i}.$ 
+ For each $i$ , the function $(a,b)\mapsto\binom{ab}{i}$ is an integer-valued polynomial of total degree at most $2i$ . Thus the map $(a,b)\mapsto g_{i}^{\binom{ab}{i}}$ is polynomial for the doubled filtration 
+ $\displaystyle G^{[2]}_{r}=G_{\lceil r/2\rceil},$ 
+ since a derivative of total order $r$ of this map can be nontrivial only when $r\leq 2i$ , in which case 
+ $\displaystyle G_{i}\subseteq G_{\lceil r/2\rceil}=G^{[2]}_{r}.$ 
+ Polynomial maps for a filtration are closed under pointwise multiplication, so $(a,b)\mapsto g(ab)$ is polynomial for $G^{[2]}_{\bullet}$ . The same argument applies to $g(a^{\prime}b)$ , $g(ab^{\prime})$ and $g(a^{\prime}b^{\prime})$ . Therefore 
+ $\displaystyle\mathbf{g}(a,a^{\prime},b,b^{\prime})=(g(ab),g(a^{\prime}b),g(ab^{\prime}),g(a^{\prime}b^{\prime}))$ 
+ is polynomial of degree at most $2d$ for the doubled product filtration. 
+ Note that the product nilmanifold has step $s$ , dimension at most $4D$ and complexity at most $M^{D^{O_{d}(1)}}$ . The product basis and [ 7 , Lemma B.3] give $\|\mathbf{F}\|_{\operatorname{Lip}}\leq M^{D^{O_{d}(1)}}$ , while 
+ $|\Xi|\leq|\xi|+|\xi|+|\xi|+|\xi|\leq 4M/\rho^{\prime}.$ 
+ We apply the quantitative equidistribution result of [ 7 , Theorem 4] on each good rectangle $I_{A^{\prime}}^{2}\times J_{A^{\prime}}^{2}$ , after translating its intervals to start at $1$ , with correlation parameter $c(\rho^{\prime})^{26}$ for a sufficiently small absolute $c>0$ . The side lengths are $\gg H/\max\{A,X/A\}$ , so the assumption $H>Q\max\{A,X/A\}$ excludes the short length alternative of that theorem after increasing $C_{d,s}$ . The other alternative gives ( 5.5 ) and ( 5.6 ) with $(M/\rho^{\prime})^{D^{C_{1}}}$ in place of $M$ for some $C_{1}=C_{1}(d,s)$ , using ( 2.1 ). There are $\gg\rho^{\prime}X/H\geq X/((M/\rho^{\prime})^{D^{C_{1}}}H)$ good intervals, after increasing $C_{1}$ . If $C_{2}=C_{2}(d,s)$ is the constant in Lemma 5.1 , we take $C_{d,s}$ sufficiently large that $((M/\rho^{\prime})^{D^{C_{1}}})^{D^{C_{2}}}\leq Q$ . That lemma then applies with parameter $(M/\rho^{\prime})^{D^{C_{1}}}$ and gives the desired factorisation and all its bounds.
+∎ 
+ 6. Model functions and decomposition in short intervals 
+ In this section, we first approximate the Cramér and Siegel models by Type I sums and compare their short interval Gowers norms; this is done in Subsection  6.1 . We then decompose in Lemma  6.6 the functions $\Lambda-\Lambda_{w}$ and $\Lambda-\widetilde{\Lambda}_{w}$ into Type I, Type $I_{2}$ , and Type II sums, with an an estimate twisted by $n^{iT}$ for the Type II components of high frequency, with quasipolynomial bounds. Finally, in Lemma  6.7 we reduce abelian type II sums to the sums twisted by $n^{iT}$ and in Proposition  6.8 we handle sums of the von Mangoldt function minus the Siegel correction over arithmetic progressions. 
+ 6.1. Models functions over short intervals 
+ The following lemma shows that the Cramér model and its twists are close to Type I sums in $\ell^{1}$ norm. This has been proved in many settings (see e.g.  [ 9 , Lemma 2.19] ), but we have been unable to find a reference that fully captures both the short interval and error term aspects below. 
+ Lemma 6.1 (Type I truncation of the Cramér model and its exceptional twist) . 
+ There is some $X_{0}\geq 3$ such that the following holds. Let $X\geq X_{0}$ , let $2\leq w\leq\exp((\log X)^{1/10})$ , and let $I\subset[X,3X]\cap\mathbb{Z}$ be an interval of cardinality $H\geq X^{1/2}$ . Then there is a sequence $a(\cdot)$ , depending only on $X,w$ and supported on $[1,X^{1/3}]$ , such that, for every $Y\geq 1$ , 
+ $\displaystyle\sum_{d\leq Y}|a(d)|^{2}\ll Y(\log(2w))^{2}$ 
+ and 
+ (6.1) 
+ $\sum_{n\in I}|\Lambda_{w}(n)-(a*1)(n)|\leq CH\exp(-(\log X)^{4/5}).$ 
+ If the level $w$ exceptional pair $(\beta,\chi)$ exists and has exceptional conductor $q$ , then there exist a sequence $a_{\chi}(\cdot)$ supported on $[1,X^{1/3}]$ and a sequence $b_{\chi}(\cdot)$ , such that for every $Y\geq 1$ , 
+ (6.2) 
+ $\|b_{\chi}\|_{\operatorname{TV}(\mathbb{N};q)}\leq 2q,\qquad\sum_{d\leq Y}|a_{\chi}(d)|^{2}\ll Y(\log(2w))^{2},$ 
+ we have 
+ (6.3) 
+ $\displaystyle\sum_{n\in I}|\Lambda_{w}(n)\chi(n)n^{\beta-1}-(a_{\chi}*b_{\chi})(n)|\leq H\exp(-c(\log X)^{4/5}).$ 
+ Proof. 
+ Let $D_{0}=\lfloor X^{1/3}\rfloor$ , and let $\lambda_{d}^{-}$ and $\lambda_{d}^{+}$ be the lower and upper bound linear sieve weights of level $D_{0}$ . We set 
+ $\displaystyle a(d)=\frac{P(w)}{\varphi(P(w))}\lambda_{d}^{-}.$ 
+ Then $\textnormal{supp}(a)\subset[1,D_{0}]$ and 
+ (6.4) 
+ $0\leq\Lambda_{w}(n)-(a*1)(n)\leq\frac{P(w)}{\varphi(P(w))}\sum_{d\mid n}(\lambda_{d}^{+}-\lambda_{d}^{-}).$ 
+ Summing ( 6.4 ) over $I$ , using the fact that $\sum_{n\in I}\mathbf{1}_{d\mid n}=H/d+O(1)$ and applying the fundamental lemma of sieve theory [ 6 , Lemma 6.3] and the Mertens bound 
+ (6.5) 
+ $\displaystyle\frac{P(w)}{\varphi(P(w))}\ll\log w,$ 
+ we obtain, for some constant $c>0$ , 
+ $\displaystyle\sum_{n\in I}|\Lambda_{w}(n)-(a*1)(n)|$ 
+ $\displaystyle\ll H(\log(2w))\exp(-\log D_{0}/\log w)+D_{0}\log(2w)$ 
+ $\displaystyle\ll H\exp(-(\log X)^{9/10}/10),$ 
+ which implies the claimed bound.
+Also, 
+ $\displaystyle\sum_{d\leq Y}|a(d)|^{2}\leq Y\left(\frac{P(w)}{\varphi(P(w))}\right)^{2}\ll Y(\log(2w))^{2}.$ 
+ For the exceptional case, define 
+ (6.6) 
+ $b_{\chi}(n)=\chi(n)n^{\beta-1},\qquad a_{\chi}(d)=a(d)b_{\chi}(d).$ 
+ The function $b_{\chi}$ is completely multiplicative and satisfies $|b_{\chi}|\leq 1$ . Thus 
+ $\displaystyle(a_{\chi}*b_{\chi})(n)=\sum_{d\mid n}a(d)b_{\chi}(d)b_{\chi}(n/d)=b_{\chi}(n)(a*1)(n),\qquad|a_{\chi}(d)|\leq|a(d)|,$ 
+ which proves ( 6.3 ) and the second moment bound. On each residue class modulo $q$ , $b_{\chi}$ is monotone with absolute value at most one. Summing the variation bounds over the residue classes, we obtain 
+ $\displaystyle\|b_{\chi}\|_{\operatorname{TV}(\mathbb{N};q)}\leq\sum_{a\bmod q}2=2q.$ 
+ ∎ 
+ We next establish a mixed model asymptotic for Cramér models of different levels that we will use in Lemmas 6.3 and 6.4 . This is a variant of  [ 15 , Proposition 5.2] . 
+ Lemma 6.2 (Mixed model asymptotic) . 
+ Let $k\geq 2$ be an integer and let $\varepsilon>0$ . Let
+ $I=x+[H]\subset[X,3X]\cap\mathbb{Z}$ , where $x,H\in\mathbb{Z}$ and 
+ $X^{1/2+\varepsilon}\leq H\leq X^{1-\varepsilon}.$ 
+ For $\omega\in\{0,1\}^{k}$ , write 
+ $\psi_{\omega}(n,\mathbf{h})=n+\omega\cdot\mathbf{h},$ 
+ and let $\mathcal{C}_{I}=\{(n,\mathbf{h})\in\mathbb{Z}^{k+1}\colon\psi_{\omega}(n,\mathbf{h})\in I\,\,\textnormal{for all}\,\,\omega\in\{0,1\}^{k}\}$ . 
+ Let 
+ $2\leq w\leq z\leq\exp((\log X)^{1/10}),$ 
+ and let $\chi$ be a primitive real character of conductor $q\leq w$ . There is a quantity $B_{\chi,w}\geq 0$ 
+such that 
+ $B_{\chi,w}\ll_{k}\left(\frac{q}{\varphi(q)}\|\chi\|_{U^{k}(\mathbb{Z}/q\mathbb{Z})}\right)^{2^{k}}$ 
+ and, uniformly for every choice $v_{\omega}\in\{w,z\}$ , 
+ (6.7) 
+ $\displaystyle\mathbb{E}_{(n,\mathbf{h})\in\mathcal{C}_{I}}\prod_{\omega\in\{0,1\}^{k}}\chi(\psi_{\omega}(n,\mathbf{h}))\Lambda_{v_{\omega}}(\psi_{\omega}(n,\mathbf{h}))=B_{\chi,w}+O_{k,\varepsilon}\left(\frac{B_{\chi,w}}{w}+\exp(-c(\log X)^{4/5})\right)$ 
+ for some $c=c(k,\varepsilon)>0$ . If $v_{\omega}=w$ for every $\omega$ , the
+term $B_{\chi,w}/w$ may be omitted. 
+ Proof. 
+ Write 
+ $\displaystyle\Omega_{I}=\{(y,\mathbf{t})\in\mathbb{R}^{k+1}:y+\omega\cdot\mathbf{t}\in(x,x+H]\text{ for every }\omega\in\{0,1\}^{k}\}.$ 
+ We split the left-hand side of ( 6.7 ), up to a small error of $O(X^{-1/2})$ , say, into residue classes as 
+ (6.8) 
+ $\displaystyle\mathbb{E}_{(a,\mathbf{b})\in(\mathbb{Z}/q\mathbb{Z})^{k+1}}\mathbb{E}_{(m,\mathbf{u})\in\mathbb{Z}^{k+1}\cap\frac{1}{q}(\Omega_{I}-(a,\mathbf{b}))}\prod_{\omega\in\{0,1\}^{k}}\chi(\psi_{\omega}(a,\mathbf{b}))\Lambda_{v_{\omega}}(q\psi_{\omega}(m,\mathbf{u})+a+\omega\cdot\mathbf{b})\eqqcolon\Sigma.$ 
+ The set $\frac{1}{q}(\Omega_{I}-(a,\mathbf{b}))$ in the $(m,\mathbf{u})$ summation has volume 
+ $\displaystyle q^{-k-1}\operatorname{vol}(\Omega_{I})$ 
+ and diameter $O_{k}(H/q)$ . Set 
+ $\displaystyle N=\frac{H}{q}\gg X^{1/2+\varepsilon/2}.$ 
+ We may then apply the sieve calculation in [ 15 , proof of Proposition 5.2] , using the residue decomposition in
+ [ 15 , proof of Theorem 2.5, equation (5.15) and below] . Note that this calculation is uniform in the constant coefficients $a+\omega\cdot\mathbf{b}$ . Now we obtain 
+ (6.9) 
+ $\displaystyle\begin{aligned} \Sigma&=\left(\frac{q}{\varphi(q)}\right)^{2^{k}}\mathbb{E}_{(a,\mathbf{b})\in(\mathbb{Z}/q\mathbb{Z})^{k+1}}\prod_{\omega\in\{0,1\}^{k}}\chi(a+\omega\cdot\mathbf{b})\prod_{\begin{subarray}{c}p\leq w\\
+p\nmid q\end{subarray}}\beta_{p}(\{0,1\}^{k})\prod_{\begin{subarray}{c}w<p\leq z\\
+p\nmid q\end{subarray}}\beta_{p}(S_{p})\\
+&\qquad+O(\exp(-c(\log X)^{4/5})),\end{aligned}$ 
+ where 
+ $\displaystyle\beta_{p}(S)=\mathbb{E}_{\mathbf{r}\in(\mathbb{Z}/p\mathbb{Z})^{k+1}}\prod_{\omega\in S}\frac{p}{p-1}\mathbf{1}_{\psi_{\omega}(\mathbf{r})\neq 0\pmod{p}},\qquad S_{p}=\{\omega\in\{0,1\}^{k}\colon v_{\omega}\geq p\}.$ 
+ For distinct $\omega,\omega^{\prime}$ , the forms $\psi_{\omega},\psi_{\omega^{\prime}}$ are linearly independent modulo every
+prime. Hence 
+ $\displaystyle\beta_{p}(S)=1+O_{k}(p^{-2})$ 
+ for all $S\subset\{0,1\}^{k}$ . Hence, 
+ $\displaystyle\prod_{\begin{subarray}{c}p\leq w\\
+p\nmid q\end{subarray}}\beta_{p}(\{0,1\}^{k})\prod_{\begin{subarray}{c}w<p\leq z\\
+p\nmid q\end{subarray}}\beta_{p}(S_{p})\ll_{k}1.$ 
+ Now the claim follows from 
+ $\displaystyle\mathbb{E}_{(a,\mathbf{b})\in(\mathbb{Z}/q\mathbb{Z})^{k+1}}\prod_{\omega}\chi(a+\omega\cdot\mathbf{b})=\|\chi\|_{U^{k}(\mathbb{Z}/q\mathbb{Z})}^{2^{k}}.$ 
+ ∎ 
+ Lemma 6.3 (Gowers norm bound for character-twisted models) . 
+ Let $k\geq 2$ be an integer and let $\varepsilon>0$ . There are constants $c=c(k,\varepsilon)>0$ , $C=C(k,\varepsilon)\geq 1$ , and $X_{0}=X_{0}(k,\varepsilon)\geq 3$ such that the following holds. 
+ Let $X\geq X_{0}$ and let $I=x+[H]\subset[X,3X]\cap\mathbb{Z}$ , where $x,H\in\mathbb{Z}$ and 
+ $\displaystyle X^{1/2+\varepsilon}\leq H\leq X^{1-\varepsilon},\qquad 3\leq q\leq w\leq\exp((\log X)^{1/10}).$ 
+ Let $\chi$ be a primitive real Dirichlet character of conductor $q$ , and let $1/2<\beta<1$ . Then 
+ (6.10) 
+ $\|\Lambda_{w}\chi(\cdot)(\cdot)^{\beta-1}\|_{U^{k}(I)}\leq CX^{\beta-1}q^{-2^{-k-2}}+C\exp(-c(\log X)^{4/5}).$ 
+ Proof. 
+ We take $z=w$ in Lemma  6.2 and use the definition of Gowers norms to obtain 
+ $\displaystyle\|\Lambda_{w}\chi\|_{U^{k}(I)}\ll_{k}\frac{q}{\varphi(q)}\|\chi\|_{U^{k}(\mathbb{Z}/q\mathbb{Z})}+\exp(-c(\log X)^{4/5}/2^{k}).$ 
+ By [ 15 , proof of Lemma 5.6] (which on inspection does not require the character there to be exceptional) and the crude bound $q/\varphi(q)\ll_{k}q^{2^{-k-3}}$ , we have 
+ (6.11) 
+ $\frac{q}{\varphi(q)}\|\chi\|_{U^{k}(\mathbb{Z}/q\mathbb{Z})}\ll_{k}q^{2^{-k-3}}q^{-2^{-k-1}+2^{-k-3}}=q^{-2^{-k-2}}.$ 
+ Hence, 
+ (6.12) 
+ $\|\Lambda_{w}\chi\|_{U^{k}(I)}\ll_{k,\varepsilon}q^{-2^{-k-2}}+\exp(-c(\log X)^{4/5}).$ 
+ Since $x\asymp X$ , the mean value theorem gives 
+ $\displaystyle\sup_{n\in I}|n^{\beta-1}-x^{\beta-1}|\ll X^{\beta-1}H/X.$ 
+ The triangle inequality and $\|f\|_{U^{k}(I)}\leq\|f\|_{\infty}$ therefore give 
+ (6.13) 
+ $\|\Lambda_{w}\chi(\cdot)(\cdot)^{\beta-1}\|_{U^{k}(I)}\leq x^{\beta-1}\|\Lambda_{w}\chi\|_{U^{k}(I)}+O\bigl(X^{\beta-1}(H/X)\log(2w)\bigr).$ 
+ The error in ( 6.13 ) is $O(X^{-\varepsilon/2})$ since $H\leq X^{1-\varepsilon}$ . Combining ( 6.12 ) and ( 6.13 ) proves ( 6.10 ).
+∎ 
+ Lemma 6.4 (Comparison of models) . 
+ Let $k\geq 2$ be an integer and let $\varepsilon>0$ . There are constants $c=c(k,\varepsilon)>0$ and $X_{0}=X_{0}(k,\varepsilon)\geq 3$ such that the following holds. 
+ Let $X\geq X_{0}$ and let $I=x+[H]\subset[X,3X]\cap\mathbb{Z}$ , where $x,H\in\mathbb{Z}$ and 
+ $\displaystyle X^{1/2+\varepsilon}\leq H\leq X^{1-\varepsilon},\qquad 2\leq w\leq z\leq\exp((\log X)^{1/10}).$ 
+ Then 
+ (6.14) 
+ $\|\widetilde{\Lambda}_{z}-\widetilde{\Lambda}_{w}\|_{U^{k}(I)}\ll_{k,\varepsilon}w^{-2^{-k-2}}+\exp(-c(\log X)^{4/5}).$ 
+ Proof. 
+ We first consider 
+ $\displaystyle\|\chi(\widetilde{\Lambda}_{z}-\widetilde{\Lambda}_{w})\|_{U^{k}(I)},$ 
+ where $\chi$ is a primitive real character $\chi$ of conductor $q\leq w$ , with $\chi=q=1$ allowed. We apply the definition of Gowers norms and Lemma  6.2 to obtain, for some nonnegative quantities 
+ $\displaystyle B_{\chi,w}\ll_{k}\left(\frac{q}{\varphi(q)}\|\chi\|_{U^{k}(\mathbb{Z}/q\mathbb{Z})}\right)^{2^{k}}$ 
+ the estimate 
+ $\displaystyle\|\chi(\widetilde{\Lambda}_{z}-\widetilde{\Lambda}_{w})\|_{U^{k}(I)}^{2^{k}}=\sum_{\mathbf{j}\in\{0,1\}^{\{0,1\}^{k}}}(-1)^{\sum_{\omega}(1-j_{\omega})}B_{\chi,w}+O_{k,\varepsilon}(B_{k,\omega}/w+w^{-1}).$ 
+ The main term simplifies to $(1-1)^{2^{k}}=0$ , and by ( 6.11 ) we have $B_{k,w}\ll q^{-2^{k-2}}$ . 
+ We therefore obtain 
+ (6.15) 
+ $\|\chi(\Lambda_{z}-\Lambda_{w})\|_{U^{k}(I)}\ll_{k,\varepsilon}w^{-2^{-k}}.$ 
+ If the same exceptional pair $(\beta,\chi)$ occurs at both levels, then 
+ $\displaystyle\widetilde{\Lambda}_{z}(n)-\widetilde{\Lambda}_{w}(n)$ 
+ $\displaystyle=(\Lambda_{z}(n)-\Lambda_{w}(n))(1-\chi(n)n^{\beta-1}).$ 
+ We freeze $n^{\beta-1}$ at $x^{\beta-1}$ as in ( 6.13 ). Since $|\Lambda_{z}-\Lambda_{w}|\ll\log(2z)$ , this gives 
+ $\displaystyle\|\widetilde{\Lambda}_{z}-\widetilde{\Lambda}_{w}\|_{U^{k}(I)}$ 
+ $\displaystyle\leq\|\Lambda_{z}-\Lambda_{w}\|_{U^{k}(I)}+x^{\beta-1}\|\chi(\Lambda_{z}-\Lambda_{w})\|_{U^{k}(I)}$ 
+ $\displaystyle\quad+O((H/X)\log(2z)).$ 
+ Applying ( 6.15 ) with $\chi=1$ and with $\chi$ being the exceptional character proves ( 6.14 ) in the case of a common exceptional pair. If neither pair exists, we use ( 6.15 ) with $\chi=1$ directly. 
+ Lastly, suppose that an exceptional pair $(\beta_{z},\chi_{z})$ exists at level $z$ but not at level $w$ . Then the conductor $q_{z}$ satisfies $q_{z}>w$ . Lemma 6.3 gives 
+ (6.16) 
+ $\|\Lambda_{z}\chi_{z}(\cdot)(\cdot)^{\beta_{z}-1}\|_{U^{k}(I)}\ll_{k,\varepsilon}w^{-2^{-k-2}}+\exp(-c(\log X)^{4/5}).$ 
+ If an exceptional pair $(\beta_{w},\chi_{w})$ exists at level $w$ but not at level $z$ , then $1-\beta_{w}>c_{0}/\log z$ . Thus 
+ (6.17) 
+ $\sup_{n\in I}|\Lambda_{w}(n)\chi_{w}(n)n^{\beta_{w}-1}|\ll\log(2w)X^{-c_{0}/\log z}\ll\exp(-c_{0}(\log X)^{9/10}/2).$ 
+ The two estimates ( 6.16 ) and ( 6.17 ) also apply when different pairs $(\beta_{w},\chi_{w})$ and $(\beta_{z},\chi_{z})$ occur at levels $w$ and $z$ . Combining them with ( 6.16 ) and the $\chi=1$ case of ( 6.15 ) and the triangle inequality, we obtain 
+ $\displaystyle\|\widetilde{\Lambda}_{z}-\widetilde{\Lambda}_{w}\|_{U^{k}(I)}\ll_{k,\varepsilon}w^{-2^{-k-2}}+\exp(-c(\log X)^{4/5}).$ 
+ for some $c>0$ .
+∎ 
+ 6.2. Arithmetic decomposition 
+ We will need the following Dirichlet polynomial estimate for the sequences $\mu,1,\log$ arising from Heath-Brown’s identity. While this is standard, we were unable to locate a reference with the desired level of uniformity. 
+ Lemma 6.5 (Dirichlet polynomials at high frequency) . 
+ Fix $0<\alpha\leq 1$ , $B\geq 1$ , and $0<\vartheta\leq B$ . There is $X_{0}=X_{0}(\alpha,\vartheta,B)\geq 3$ with the following property. 
+ Let $X\geq X_{0}$ , let $L>0$ and $u\in\mathbb{R}$ , and let $r,q\in\mathbb{N}$ satisfy 
+ (6.18) 
+ $\displaystyle\begin{aligned} 1\leq r\leq\exp((\log X)^{1/10}),\qquad 1\leq q\leq\exp((\log X)^{1/10}),\\
+X^{\alpha}\leq L\leq X,\qquad X^{\vartheta}\leq|u|\leq X^{B}.\end{aligned}$ 
+ Let $\psi$ be a Dirichlet character modulo $q$ and let $a_{0}$ be one of the arithmetic functions $\mu$ , $1$ , or $\log$ . Then, for every integer interval $J\subset[L,2L]$ , 
+ (6.19) 
+ $\left|\sum_{\ell\in J}\frac{a_{0}(r\ell)\psi(\ell)}{\ell^{1/2+iu}}\right|\leq L^{1/2}\exp(-(\log X)^{1/10}).$ 
+ Proof. 
+ For $a_{0}=1$ , we apply [ 10 , Lemma 3.9(i)] with scales $X_{*}=X^{B}$ and length $L\geq X_{*}^{\alpha/B}$ . The modulus condition there holds for large $X$ , since $q\leq X^{\alpha/2}$ . Hence, for some $\delta=\delta(\alpha/B)>0$ , we obtain 
+ $\displaystyle\left|\sum_{\ell\in J}\frac{\psi(\ell)}{\ell^{1/2+iu}}\right|\ll_{\alpha,B}L^{1/2}\left(X^{-B\delta}+\frac{\log X}{(|u|+1)^{1/2}}\right),$ 
+ which in light of ( 6.18 ) proves ( 6.19 ) for $a_{0}=1$ . 
+ For $a_{0}=\log$ , we can apply partial summation, gaining an extra factor of $O(\log X)$ , since $\log(r\ell)$ has supremum and total variation $O(\log X)$ on $[L,2L]$ . The power saving for $a_{0}=1$ absorbs this factor and yields ( 6.19 ). 
+ We now assume that $a_{0}=\mu$ . We may assume that $r$ is squarefree. Let $\psi^{*}$ be the primitive character inducing $\psi$ , of conductor $q^{*}$ . For
+ $\operatorname{Re}s>1$ , 
+ $\sum_{\ell\geq 1}\frac{\mu(r\ell)\psi(\ell)}{\ell^{s}}=\frac{\mu(r)E_{r,q}(s)}{L(s,\psi^{*})},\qquad E_{r,q}(s)=\prod_{\begin{subarray}{c}p\mid rq\\
+p\nmid q^{*}\end{subarray}}(1-\psi^{*}(p)p^{-s})^{-1}.$ 
+ Set 
+ $\displaystyle\eta=c(\log X)^{-2/3}(\log\log X)^{-1/3},$ 
+ where $c=c(B)>0$ is sufficiently small. Since
+ $|u|\geq X^{\vartheta}$ and $q^{*}\leq\exp((\log X)^{1/10})$ , the Vinogradov–Korobov zero-free region gives 
+ $\displaystyle L(\sigma+i\tau,\psi^{*})\neq 0$ 
+ whenever 
+ $\displaystyle\sigma\geq 1-2\eta,\qquad|u|/2\leq|\tau|\leq 3|u|/2.$ 
+ The standard bound for $|L(s,\psi^{*})|^{-1}$ in a slightly smaller zero-free region gives 
+ $\displaystyle|L(\sigma+i\tau,\psi^{*})|^{-1}\ll(\log X)^{O_{B}(1)}$ 
+ for $\sigma\geq 1-\eta$ in the same range of $\tau$ . Also, 
+ $\displaystyle|E_{r,q}(\sigma+i\tau)|\ll(\log X)^{O_{(}1)}$ 
+ there, since $\eta\log(rq)\ll(\log X)^{-1/2}$ . 
+ We apply Perron’s formula to $\mu(r\ell)\psi(\ell)$ , truncated at height $|u|/2$ , and shift the contour from
+ $\operatorname{Re}s=1+1/\log(2L)$ to $\operatorname{Re}s=1-\eta$ . Throughout the shifted contour the
+imaginary part of the $L$ -function argument lies between $|u|/2$ and $3|u|/2$ . Hence 
+ $\displaystyle\left|\sum_{\ell\in J}\frac{\mu(r\ell)\psi(\ell)}{\ell^{1/2+iu}}\right|\ll_{L}^{1/2}(\log X)^{O_{(}1)}\left(L^{-\eta}+|u|^{-1}+L^{-1}\right).$ 
+ Since $L\geq X^{1/\alpha}$ and $|u|\geq X^{\vartheta}$ , we see that the left-hand side is at most 
+ $\displaystyle L^{1/2}\exp(-(\log X)^{1/10})$ 
+ for sufficiently large $X$ .
+∎ 
+ We are now ready to state and prove a quantitative combinatorial decomposition, modelled on  [ 10 , Lemma 4.3] , but with savings of up to quasipolynomial size in the Type II Archimedean conclusion. 
+ Lemma 6.6 (Combinatorial decomposition with a growing parameter) . 
+ Fix $0<\varepsilon<3/16$ . There is a constant $\mathbf{C}_{1}\geq 1$ , depending only on $\varepsilon$ , with the following property. 
+ For every $A\geq 1$ there are $K\geq 1$ , $c>0$ , and $X_{0}\geq 3$ , depending only on $\varepsilon,A$ , such that the following holds. Let $X\geq X_{0}$ and let $I\subset[X,3X]\cap\mathbb{Z}$ be an interval of cardinality $H$ satisfying 
+ (6.20) 
+ $X^{5/8+\varepsilon}\leq H\leq X^{1-\varepsilon}.$ 
+ Let $w,R$ satisfy 
+ (6.21) 
+ $\displaystyle 2\leq w\leq\exp((\log X)^{1/10}),\qquad(\log X)^{K}\leq R,\qquad R^{K}\leq\exp((\log X)^{1/10}).$ 
+ Assume one of the following two cases. 
+ (a) 
+ Define $\Lambda_{w}^{\dagger}=\Lambda_{w}$ . 
+ (b) 
+ Define $\Lambda_{w}^{\dagger}=\widetilde{\Lambda}_{w}$ , and suppose that no level $w$ exceptional pair exists or that the exceptional conductor is at most $R$ . 
+ Then there are an integer $1\leq N\leq R^{\mathbf{C}_{1}}$ , coefficients $c_{1},\ldots,c_{N}\in\mathbb{C}$ with $\sum_{\nu=1}^{N}|c_{\nu}|\leq R^{\mathbf{C}_{1}}$ , arithmetic functions $f_{1},\ldots,f_{N}$ , and an error $E_{I}\colon I\to\mathbb{C}$ such that 
+ (6.22) 
+ $\Lambda(n)-\Lambda_{w}^{\dagger}(n)=\sum_{\nu=1}^{N}c_{\nu}f_{\nu}(n)+E_{I}(n)$ 
+ for every $n\in I$ , with 
+ (6.23) 
+ $\|E_{I}\|_{\ell^{1}(I)}\leq H\exp(-(\log X)^{1/10}),$ 
+ and for each $\nu$ , at least one of the following alternatives holds. 
+ (i) 
+ The function $f_{\nu}$ is a $(R^{-\mathbf{C}_{1}},\mathbf{C}_{1}X^{5/8})$ Type I sum. 
+ (ii) 
+ The function $f_{\nu}$ is a $(R^{-\mathbf{C}_{1}},\mathbf{C}_{1}X^{7/16})$ Type $I_{2}$ sum. 
+ (iii) 
+ The function $f_{\nu}$ is a $(R^{-\mathbf{C}_{1}},\mathbf{C}_{1}^{-1}X^{3/8},\mathbf{C}_{1}X^{5/8})$ Type II sum and satisfies 
+ (6.24) 
+ $\sum_{n\in I}|f_{\nu}(n)|^{2}\leq HR^{\mathbf{C}_{1}}.$ 
+ Moreover, for every interval $I_{1}\subset I$ of cardinality $H_{1}\geq HR^{-A}$ , every integer $1\leq q_{0}\leq R^{A}$ , every residue class $a\pmod{q_{0}}$ , and every real $T$ satisfying 
+ (6.25) 
+ $R^{K}X/H\leq|T|\leq X^{A},$ 
+ we have 
+ (6.26) 
+ $\left|\sum_{\begin{subarray}{c}n\in I_{1}\\
+n\equiv a\pmod{q_{0}}\end{subarray}}f_{\nu}(n)n^{iT}\right|\leq H_{1}R^{-A}.$ 
+ Proof. 
+ Decomposition and coefficient bounds. It suffices to prove this decomposition separately for $\Lambda$ and $\Lambda_{w}^{\dagger}$ . We first deal with $\Lambda$ . We apply Heath-Brown’s identity in the form of [ 10 , Lemma 2.16, with $L=10$ ] to $\Lambda$ , divide the variables dyadically, and discard components whose support does not meet $I$ . After removing zero components and factors supported on $\{1\}$ , each remaining convolution has the form 
+ (6.27) 
+ $\displaystyle f_{\nu}$ 
+ $\displaystyle=a^{(1)}*\cdots*a^{(m)},\qquad m\leq 20,$ 
+ $\displaystyle\operatorname{supp}(a^{(i)})$ 
+ $\displaystyle\subset(N_{i},2N_{i}],\qquad X_{f}=\prod_{i=1}^{m}N_{i},$ 
+ $\displaystyle N_{i}$ 
+ $\displaystyle\geq 1,\qquad 2^{-20}X\leq X_{f}\leq 3X,$ 
+ $\displaystyle\alpha_{i}$ 
+ $\displaystyle=\frac{\log N_{i}}{\log X_{f}},\qquad\alpha_{S}=\sum_{i\in S}\alpha_{i},$ 
+ where each factor is the restriction of $1$ , $\log$ , or $\mu$ to its dyadic interval, at most one factor is logarithmic, and $N_{i}\ll X^{1/10}$ whenever $a^{(i)}$ is a restriction of $\mu$ .
+Thus $\alpha_{i}\geq 0$ and $\sum_{i}\alpha_{i}=1$ . Applying [ 10 , Lemma 2.20(i),(ii)] with $\theta=5/8$ as in [ 10 , proof of Lemma 4.3] , each component $f_{\nu}$ is of one of the stated type I, Type $I_{2}$ , and Type II forms. 
+ By [ 10 , Lemma 4.3(i)–(iii) and its proof] , the number of components, their coefficient mass, and the moment and total variation estimates for the coefficients are $(\log X)^{O_{\varepsilon}(1)}$ . Moreover, $|f_{\nu}(n)|\leq\log(3X)d_{20}(n)$ for $n\in I$ . Applying Shiu’s bound ( [ 10 , Lemma 2.17] ) to $d_{20}^{2}$ with modulus $1$ gives 
+ $\displaystyle\sum_{n\in I}|f_{\nu}(n)|^{2}\ll_{\varepsilon}H(\log X)^{O_{\varepsilon}(1)}.$ 
+ We will choose $\mathbf{C}_{1}$ after adding the model components at the end of the proof. 
+ High frequency estimate. We fix a Type II component $f_{\nu}$ of the form ( 6.27 ). By [ 10 , Lemma 2.20(ii)] , as used in [ 10 , proof of Lemma 4.3] ,
+we may choose a partition 
+ $\displaystyle\{1,\ldots,m\}=I_{0}\sqcup J\sqcup J^{\prime}$ 
+ such that 
+ $\displaystyle 1/4\leq\alpha_{I_{0}}\leq 1/2,\qquad|\alpha_{J}-\alpha_{J^{\prime}}|\leq 1/4.$ 
+ We divide any logarithmic convolution factor by $\log(3X)$ and denote the resulting factors by $\widetilde{a}^{(i)}$ . For each subset $S\subset\{1,\ldots,m\}$ , we write $b_{S}$ for the convolution of the factors $\widetilde{a}^{(i)}$ with $i\in S$ . After dividing the supports of $b_{I_{0}},b_{J},b_{J^{\prime}}$ into $O(1)$ dyadic intervals, we need to bound sums of the form 
+ (6.28) 
+ $\sum_{\begin{subarray}{c}m_{1}m_{2}\ell\in I_{1}\\
+m_{1}\sim M_{1},\ m_{2}\sim M_{2},\ \ell\sim L\\
+m_{1}m_{2}\ell\equiv a\pmod{q_{0}}\end{subarray}}b_{J}(m_{1})m_{1}^{iT}b_{J^{\prime}}(m_{2})m_{2}^{iT}b_{I_{0}}(\ell)\ell^{iT},$ 
+ where 
+ $\displaystyle M_{1}\asymp X_{f}^{\alpha_{J}},\qquad M_{2}\asymp X_{f}^{\alpha_{J^{\prime}}},\qquad L\asymp X_{f}^{\alpha_{I_{0}}},\qquad LM_{1}M_{2}\asymp X.$ 
+ Since $X_{f}\asymp X\asymp y$ , the conditions 
+ $\displaystyle|\alpha_{J}-\alpha_{J^{\prime}}|\leq 1/4,\qquad\alpha_{I_{0}}\leq 1/2$ 
+ verify the corresponding scale hypotheses of the Baker–Harman–Pintz type estimate of [ 10 , Lemma 3.5(ii)] . Choose $K$ sufficiently large in terms of $\varepsilon,A$ and set $W_{*}=R^{K/10}$ . Then 
+ $\displaystyle H_{1}\geq y^{5/8+\varepsilon/2},\qquad H_{1}W_{*}^{4}\leq y,\qquad W_{*}\leq X^{\varepsilon/1000}.$ 
+ We now verify the Dirichlet polynomial hypothesis of [ 10 , Lemma 3.5(ii), equation (3.8)] . With 
+ $\displaystyle v_{\ell}=b_{I_{0}}(\ell)\ell^{iT},$ 
+ we must prove 
+ (6.29) 
+ $\left|\sum_{\ell\sim L/r}\frac{v_{r\ell}\chi(\ell)}{\ell^{1/2+it}}\right|\ll(L/r)^{1/2}W_{*}^{-1/3}$ 
+ for every $r\mid(a,q_{0})$ , every character $\chi$ modulo
+ $q_{0}/(a,q_{0})$ , and every $|t|\leq yW_{*}^{4}/H_{1}$ . 
+ Since $|I_{0}|\leq 20$ and $\alpha_{I_{0}}\geq 1/4$ , there is $i_{0}\in I_{0}$ with $\alpha_{i_{0}}\geq 1/80$ . Expanding the convolution gives 
+ $\displaystyle b_{I_{0}}(r\ell)=\sum_{\begin{subarray}{c}\prod_{i\in I_{0}}n_{i}=r\ell\end{subarray}}\,\prod_{i\in I_{0}}\widetilde{a}^{(i)}(n_{i}).$ 
+ We enumerate $I_{0}=\{i_{1},\ldots,i_{m}\}$ , where $m\leq 20$ . For each tuple $(n_{i})$ in this sum, we allocate the factor $r$ as in [ 10 , proof of Proposition 3.4(ii), equations (3.23)–(3.24)] :
+set 
+ $R_{0}=r,\qquad r_{i_{j}}=(n_{i_{j}},R_{j-1}),\qquad R_{j}=R_{j-1}/r_{i_{j}}.$ 
+ Then 
+ $\prod_{i\in I_{0}}r_{i}=r,\qquad n_{i}=r_{i}u_{i},\qquad(u_{i_{j}},R_{j})=1.$ 
+ We group the sum according to the allocation $(r_{i})_{i\in I_{0}}$ . There are at most $r^{m}\leq r^{20}$ such allocations. The coprimality conditions are detected by principal characters; combined with the
+original character modulo $q_{0}/(a,q_{0})$ , these give characters of modulus dividing 
+ $\frac{rq_{0}}{(a,q_{0})}\leq q_{0}.$ 
+ Write $s=r_{i_{0}}$ . Since $s\leq r\leq R^{A}=X^{o(1)}$ , 
+ $N_{i_{0}}/s\geq X^{1/80-o(1)}\geq X^{1/100}.$ 
+ Moreover, 
+ $\displaystyle|t|\ll(X/H)R^{A}W_{*}^{4},$ 
+ whereas ( 6.25 ) gives $|T|\geq R^{K}X/H$ . Thus, after choosing $K$ sufficiently large in
+terms of $A$ , 
+ (6.30) 
+ $|T|/2\leq|T-t|\leq 3|T|/2,\qquad X^{\varepsilon/2}\leq|T-t|\leq X^{A+1}.$ 
+ Fixing the variables other than $u_{i_{0}}$ leaves an interval $J_{0}\subset(N_{i_{0}}/s,2N_{i_{0}}/s]$ and a sum 
+ $\displaystyle\sum_{u\in J_{0}}\frac{a_{0}(su)\psi(u)}{u^{1/2+i(t-T)}},$ 
+ up to a scalar of absolute value at most one, where $a_{0}\in\{1,\log,\mu\}$ and $\psi$ has modulus at most $q_{0}$ .
+We apply
+Lemma 6.5 . In each case, 
+ (6.31) 
+ $\left|\sum_{u\in J_{0}}\frac{a_{0}(su)\psi(u)}{u^{1/2+i(t-T)}}\right|\leq(N_{i_{0}}/s)^{1/2}W_{*}^{-1}.$ 
+ Every remaining normalised factor satisfies 
+ $\displaystyle\sum_{u\in(N_{i}/r_{i},2N_{i}/r_{i}]}\frac{|\widetilde{a}^{(i)}(r_{i}u)|}{u^{1/2}}\leq 3(N_{i}/r_{i})^{1/2}.$ 
+ Since $L\asymp\prod_{i\in I_{0}}N_{i}$ , summing over the remaining variables and the at most $r^{20}$ factor extractions gives 
+ $\displaystyle\left|\sum_{\ell\sim L/r}\frac{v_{r\ell}\chi(\ell)}{\ell^{1/2+it}}\right|\ll r^{20}(L/r)^{1/2}W_{*}^{-1}.$ 
+ As $r\leq R^{A}$ and $W_{*}=R^{K/10}$ , choosing $K$ sufficiently large in terms of $A$ makes the last expression at most 
+ $(L/r)^{1/2}W_{*}^{-1/3}.$ 
+ This proves ( 6.29 ). 
+ We can therefore apply [ 10 , Lemma 3.5(ii)] to ( 6.28 ). This gives 
+ $\displaystyle\left|\sum_{\begin{subarray}{c}n\in I_{1}\\
+n\equiv a\pmod{q_{0}}\end{subarray}}f_{\nu}(n)n^{iT}\right|\ll_{\varepsilon}H_{1}R^{2A-K/30}(\log X)^{O_{\varepsilon}(1)}.$ 
+ For $K$ sufficiently large, $\log X\leq R^{1/K}$ bounds this by $O_{\varepsilon}(H_{1}R^{-A-1})$ . Increasing $X_{0}$ then gives ( 6.26 ). 
+ Handling the model. By Lemma 6.1 , we can approximate $\Lambda_{w}$ by $a*1$ , with $a$ supported on $[1,X^{1/3}]$ . In case (b), 
+ $\displaystyle\widetilde{\Lambda}_{w}=a*1-a_{\chi}*b_{\chi}+E,\qquad\|E\|_{\ell^{1}(I)}\leq H\exp(-(\log X)^{4/5}).$ 
+ The $\ell^{1}$ approximation errors are absorbed by ( 6.23 ) after increasing $X_{0}$ . Equation ( 6.2 ) and $q\leq R$ give 
+ $\displaystyle\|b_{\chi}\|_{\operatorname{TV}(\mathbb{N};q)}\leq 2R,\qquad\sum_{d\leq Y}|a_{\chi}(d)|^{2}\ll Y(\log(2w))^{2}\leq 2RY$ 
+ for every $Y\geq 1$ and sufficiently large $X$ . The coefficient $a$ satisfies the same second moment bound, so both model components are $((2R)^{-1},X^{1/3})$ Type I sums. We choose $\mathbf{C}_{1}=\mathbf{C}_{1}(\varepsilon)$ sufficiently large to absorb the absolute constants in the three support ranges. Since $R\geq(\log X)^{K}$ , increasing $K$ if necessary also gives 
+ $\displaystyle(\log X)^{O_{\varepsilon}(1)}\leq R^{\mathbf{C}_{1}},\qquad(\log(2w))^{2}\leq R,$ 
+ so the bounds for the number of components, coefficient mass, coefficient norms, and Type II second moment have the required form. The at most two model components are then Type I sums with parameter at least $R^{-\mathbf{C}_{1}}$ . This proves ( 6.22 )–( 6.24 ).
+∎ 
+ 6.3. Abelian correlations and major arcs 
+ The next lemma shows that a Type II correlation with a polynomial phase implies that the phase resembles $n^{iT}$ on residue classes. For large $|T|$ , we use the high frequency estimate from Lemma  6.6 . For small $|T|$ , we remove the $n^{iT}$ factor to obtain the correlation of the original arithmetic function. 
+ Lemma 6.7 (Abelian Type II reduction) . 
+ Let $d\geq 1$ be an integer. There is $C_{d}\geq 1$ with the following property. 
+ Let $X,H\in\mathbb{N}$ satisfy $3\leq X$ and $2\leq H\leq X$ , let $0<\delta<1/\log X$ , and let $A_{II}^{+}\geq A_{II}^{-}\geq 1$ . Let $f$ be a $(\delta,A_{II}^{-},A_{II}^{+})$ Type II sum, let $P_{0}\colon\mathbb{Z}\to\mathbb{R}$ be a polynomial of degree at most $d$ , let $\mathcal{A}\colon\mathbb{N}\to\mathbb{C}$ be an arithmetic function, let $P\subset(X,X+H]$ be a nonempty arithmetic progression, and let $T_{0}\geq 1$ . Suppose that 
+ (6.32) 
+ $\displaystyle H>C_{d}\delta^{-C_{d}}\max(A_{II}^{+},X/A_{II}^{-})$ 
+ and 
+ (6.33) 
+ $\displaystyle\left|\sum_{X<n\leq X+H}f(n)\mathrm{e}(P_{0}(n))\right|^{*}$ 
+ $\displaystyle\geq\delta H,$ 
+ (6.34) 
+ $\displaystyle\left|\sum_{n\in P}\mathcal{A}(n)\mathrm{e}(P_{0}(n))\right|$ 
+ $\displaystyle\geq\delta H.$ 
+ Assume moreover that 
+ (6.35) 
+ $\left|\sum_{X<n\leq X+H}f(n)n^{iT}\right|^{*}<\delta^{C_{d}}H$ 
+ whenever 
+ $\displaystyle T_{0}X/H\leq|T|\leq C_{d}\delta^{-C_{d}}(X/H)^{d+1}.$ 
+ Then there is an arithmetic progression $P^{\prime}\subset P$ such that 
+ (6.36) 
+ $\textnormal{mod}(P^{\prime})\leq C_{d}\delta^{-C_{d}}\textnormal{mod}(P),\qquad\left|\sum_{n\in P^{\prime}}\mathcal{A}(n)\right|\geq\frac{\delta^{C_{d}}}{1+T_{0}}H.$ 
+ Proof. 
+ We write $I=(X,X+H]\cap\mathbb{Z}$ . We apply the abelian Type II inverse theorem of [ 10 , Theorem 4.2(iii)] to the polynomial phase $\mathrm{e}(P_{0}(n))$ , viewed as a nilsequence on $\mathbb{R}/\mathbb{Z}$ . After increasing $C_{d}$ , condition ( 6.32 ) excludes the length alternative in the theorem. Thus there exist an integer $q$ and a real number $T$ such that 
+ $\displaystyle 1\leq q\leq C_{d}\delta^{-C_{d}},\qquad|T|$ 
+ $\displaystyle\leq C_{d}\delta^{-C_{d}}(X/H)^{d+1},$ 
+ (6.37) 
+ $\displaystyle\|e(P_{0}(\cdot))(\cdot)^{-iT}\|_{\operatorname{TV}(I;q)}$ 
+ $\displaystyle\leq C_{d}\delta^{-C_{d}}.$ 
+ We denote $v(n)=e(P_{0}(n))n^{-iT}$ . Then the partial summation bound of [ 10 , Lemma 2.2(iii), equation (2.5)] gives 
+ (6.38) 
+ $\displaystyle\delta H$ 
+ $\displaystyle\leq\left|\sum_{n\in I}f(n)n^{iT}v(n)\right|^{*}\leq\|v\|_{\operatorname{TV}(I;q)}\left|\sum_{n\in I}f(n)n^{iT}\right|^{*}.$ 
+ Combining ( 6.37 ) and ( 6.38 ), and increasing $C_{d}$ , we obtain 
+ (6.39) 
+ $\displaystyle\left|\sum_{n\in I}f(n)n^{iT}\right|^{*}\geq\delta^{C_{d}}H.$ 
+ Now, by ( 6.35 ), we must have 
+ $\displaystyle|T|<T_{0}X/H.$ 
+ Write $u(n)=\mathrm{e}(P_{0}(n))=v(n)n^{iT}$ . For each $b\pmod{q}$ , set 
+ $\displaystyle P_{b}=P\cap(b+q\mathbb{Z}).$ 
+ Applying summation by parts on each nonempty $P_{b}$ , as in
+ [ 10 , proof of Lemma 2.2(iii)] , gives 
+ $\displaystyle\left|\sum_{n\in P_{b}}\mathcal{A}(n)u(n)\right|\leq\|u\|_{\operatorname{TV}(P_{b})}\max_{y\geq 1}\left|\sum_{n\in P_{b}\cap[1,y]}\mathcal{A}(n)\right|.$ 
+ Summing over $b\pmod{q}$ then yields 
+ $\displaystyle\left|\sum_{n\in P}\mathcal{A}(n)u(n)\right|$ 
+ $\displaystyle\leq\sum_{b\pmod{q}}\|u\|_{\operatorname{TV}(P_{b})}\max_{y\geq 1}\left|\sum_{n\in P_{b}\cap[1,y]}\mathcal{A}(n)\right|$ 
+ (6.40) 
+ $\displaystyle\leq\|u\|_{\operatorname{TV}(P;q)}\max_{y\geq 1}\max_{b\pmod{q}}\left|\sum_{n\in P_{b}\cap[1,y]}\mathcal{A}(n)\right|.$ 
+ Note that by the mean value theorem and the definition of total variation norm, for any $b\pmod{q}$ we have 
+ (6.41) 
+ $\displaystyle\begin{aligned} \|u\|_{\operatorname{TV}(P_{b})}&\leq\|v\|_{\operatorname{TV}(P_{b})}+\sum_{n,n^{\prime}\in P_{b}\,\,\textnormal{consecutive}}|(n^{\prime})^{iT}-n^{iT}|\\
+&\leq\|v\|_{\operatorname{TV}(P_{b})}+|T|\log(1+H/X).\end{aligned}$ 
+ Recalling that $P_{b}$ for $b\pmod{q}$ form a partition of $P$ and summing over $b\pmod{q}$ , we obtain 
+ (6.42) 
+ $\displaystyle\|u\|_{\operatorname{TV}(P;q)}$ 
+ $\displaystyle\leq\|v\|_{\operatorname{TV}(P;q)}+q|T|\log(1+H/X)\ll C_{d}\delta^{-C_{d}}(1+T_{0}),$ 
+ where we used $q\leq C_{d}\delta^{-C_{d}}$ , $|T|<T_{0}X/H$ , and $\log(1+H/X)\leq H/X$ . 
+ Now, combining ( 6.34 ),
+( 6.40 ) and ( 6.41 ), and increasing $C_{d}$ , we obtain a
+nonempty initial segment $P^{\prime}$ of some $P_{b}$ such that 
+ $\displaystyle\left|\sum_{n\in P^{\prime}}\mathcal{A}(n)\right|\geq\frac{\delta^{C_{d}}}{1+T_{0}}H.$ 
+ If $P^{\prime}$ contains at least two elements, then $P_{b}$ , and hence $P^{\prime}$ , has
+modulus 
+ $\operatorname{lcm}(q,\textnormal{mod}(P))\leq q\,\textnormal{mod}(P)\leq C_{d}\delta^{-C_{d}}\textnormal{mod}(P).$ 
+ If $P^{\prime}$ is a singleton we take the modulus to be $1$ . This proves
+( 6.36 ).
+∎ 
+ We finally give an estimate for sums of $\Lambda-\widetilde{\Lambda}_{w}$ on short progressions that we will use in the next section to rule out the conclusion ( 6.36 ) of Lemma  6.7 . The argument is related to Huxley’s proof of the prime number theorem in short intervals, but the uniformity required here in both the saving and the progression modulus requires a modification of that proof. 
+ Proposition 6.8 (Short major arcs with the Siegel correction) . 
+ Let $\varepsilon>0$ . There is $X_{0}=X_{0}(\varepsilon)\geq 3$ such that the following holds. 
+ Let $X\geq X_{0}$ , let $I\subset[X,3X]\cap\mathbb{Z}$ be an interval of cardinality $H\geq X^{7/12+\varepsilon}$ , and let $2\leq w\leq\exp((\log X)^{1/10})$ . Let $P\subset I$ be a nonempty arithmetic progression of modulus $r\leq w$ . Then 
+ (6.43) 
+ $\left|\sum_{n\in P}(\Lambda(n)-\widetilde{\Lambda}_{w}(n))\right|\leq H\exp(-(\log X)^{1/10}).$ 
+ If no level $w$ exceptional pair exists, or if its conductor $q_{\beta}$ does not divide $r$ , then 
+ (6.44) 
+ $\left|\sum_{n\in P}(\Lambda(n)-\Lambda_{w}(n))\right|\leq H\exp(-(\log X)^{1/10}).$ 
+ Proof. 
+ It suffices to consider $0<\varepsilon\leq 1/12$ . We set 
+ $\displaystyle y=\min P-1,\qquad Y=\operatorname{span}(P),\qquad J=y+[Y].$ 
+ Then $J\subset I$ , $Y\leq H$ , and $P=J\cap(a+r\mathbb{Z})$ for some $a$ . If $Y<X^{7/12+\varepsilon/2}$ , the pointwise bounds $\Lambda(n)\leq\log(3X)$ , $\Lambda_{w}(n)\ll\log(2w)$ and $|\widetilde{\Lambda}_{w}(n)|\ll\log(2w)$ give 
+ (6.45) 
+ $\displaystyle\sum_{n\in P}\bigl(\Lambda(n)+\Lambda_{w}(n)+|\widetilde{\Lambda}_{w}(n)|\bigr)\ll Y\log X\leq HX^{-\varepsilon/2}\log X\ll_{\varepsilon}H\exp(-2(\log X)^{1/10}).$ 
+ This proves ( 6.43 ) and ( 6.44 ) in that case. We may henceforth assume $Y\geq X^{7/12+\varepsilon/2}$ . 
+ If $(a,r)>1$ , there is a prime $p\mid(a,r)$ , and since $p\leq r\leq w$ , both models vanish on $P$ , and only powers of $p$ can contribute to the von Mangoldt sum. Their total contribution is $O((\log X)^{2})$ , which is certainly $O_{\varepsilon}(Y\exp(-2(\log X)^{1/10}))$ . We may therefore also assume $(a,r)=1$ . If the level $w$ exceptional pair $(\beta,\chi)$ exists and $q_{\beta}$ is the exceptional conductor, we write $d=q_{\beta}$ ; otherwise we set $d=1$ and remove all terms involving $\chi$ and $\beta$ . We will snow estimate the sums of $\Lambda$ and the model functions separately and show that the exceptional term in the von Mangoldt sum agrees with the correction in $\widetilde{\Lambda}_{w}$ , and that this correction term vanishes when $d\nmid r$ . 
+ The von Mangoldt sum. We set 
+ $\displaystyle T=X^{5/12-\varepsilon/4},\qquad r_{*}=\max\{r,2\}.$ 
+ Since $r_{*}=X^{o(1)}$ , for all sufficiently large $X$ , we have 
+ (6.46) 
+ $(2r_{*}T)^{12/5+\varepsilon/2}\leq X^{1-\varepsilon/4},\qquad X/T\leq YX^{-\varepsilon/4}.$ 
+ For each character $\psi\pmod{r}$ , we write $\psi^{*}$ for the primitive character inducing it. Let $N_{r}(\sigma,V)$ be the number of nontrivial zeros of 
+ $\prod_{q\mid r}\,\,\,\prod_{\psi^{*}\pmod{q}\,\,\textnormal{primitive}}L(s,\psi^{*}),$ 
+ with multiplicity, having real part at least $\sigma$ and imaginary part of absolute value at most $V$ . The log-free zero density estimate (see e.g. [ 16 , Theorem 2.1, equation (2.1)] ) gives 
+ (6.47) 
+ $N_{r}(\sigma,V)\ll_{\varepsilon}(r_{*}V)^{(12/5+\varepsilon/2)(1-\sigma)}\quad\text{for }0\leq\sigma\leq 1\text{ and }V\geq 1.$ 
+ Since $\log r\leq\log w\leq(\log X)^{1/10}$ , the Vinogradov–Korobov zero-free region gives for any zero $\rho$ of height at mist $2T$ the bound 
+ (6.48) 
+ $\displaystyle\operatorname{Re}\rho\leq 1-\eta,\qquad\eta\asymp(\log X)^{-2/3}(\log\log X)^{-1/3},$ 
+ apart from a possible exceptional real zero. Every primitive conductor in the family divides $r$ and is at most $w$ . A real zero not selected by the level $w$ convention satisfies $1-\operatorname{Re}\rho>c_{0}/\log w>\eta$ for sufficiently large $X$ . Thus we need to remove only the selected exceptional zero. When the exceptional pair exists, the selected zero occurs in the family exactly when $d\mid r$ . 
+ We will use an asterisk on a sum over zeros to mean that the exceptional zero is omitted. By partial summation, with ( 6.46 )–( 6.48 ), we have 
+ $\displaystyle\sum_{\psi\bmod r}\ \sideset{}{{}^{\ast}}{\sum}_{\begin{subarray}{c}\rho\colon L(\rho,\psi^{*})=0\\
+|\operatorname{Im}\rho|\leq 2T\end{subarray}}X^{\operatorname{Re}\rho-1}$ 
+ $\displaystyle\ll_{\varepsilon}X^{-\varepsilon/4}+(\log X)\int_{0}^{1-\eta}X^{-\varepsilon(1-\sigma)/4}\,\mathrm{d}\sigma$ 
+ (6.49) 
+ $\displaystyle\ll_{\varepsilon}X^{-\varepsilon\eta/4}\ll_{\varepsilon}\exp(-2(\log X)^{1/10}),$ 
+ where we used $\eta\log X\gg_{\varepsilon}(\log X)^{1/3}(\log\log X)^{-1/3}$ for the last inequality. 
+ We now apply character orthogonality in the form 
+ (6.50) 
+ $\displaystyle\sum_{n\in P}\Lambda(n)=\frac{1}{\varphi(r)}\sum_{\psi\bmod r}\overline{\psi(a)}\sum_{n\in J}\Lambda(n)\psi(n).$ 
+ We evaluate each inner sum using the truncated explicit formula [ 1 , Chapter 17, (9)–(11), and Chapter 19, (7)–(8)] . For each primitive character, we choose a height $T_{\psi^{*}}$ in $[T,2T]$ separated from its zero ordinates by at least $1/(\log T)^{2}$ and subtract the explicit formulas at $y+Y$ and $y$ . Thus, writing $\psi^{*}$ for the primitive character inducing $\psi$ , we have 
+ (6.51) 
+ $\displaystyle\sum_{y<n\leq y+Y}\Lambda(n)\psi^{*}(n)=\mathbf{1}_{\psi^{*}=1}Y-\sum_{\begin{subarray}{c}\rho\colon L(\rho,\psi^{*})=0\\
+|\operatorname{Im}\rho|\leq 2T_{\psi^{*}}\end{subarray}}\frac{(y+Y)^{\rho}-y^{\rho}}{\rho}+O\bigl((X/T+X^{1/2})(\log X)^{2}\bigr).$ 
+ Each nonexceptional zero $\rho$ contributes a term bounded by 
+ (6.52) 
+ $\displaystyle\left|\frac{(y+Y)^{\rho}-y^{\rho}}{\rho}\right|=\left|\int_{y}^{y+Y}t^{\rho-1}\,\mathrm{d}t\right|\ll YX^{\operatorname{Re}\rho-1}.$ 
+ Passing from a primitive character to the induced character changes only prime powers with prime divisor of $r$ , of total weight $O((\log X)^{2})$ for each character. After averaging over the characters modulo $r$ , the total contribution of the error term in ( 6.51 ), the nonexceptional zeros, and these prime powers is contribute at most 
+ (6.53) 
+ $\displaystyle\frac{Y}{\varphi(r)}\sum_{\psi\bmod r}\,\,\sideset{}{{}^{\ast}}{\sum}_{\begin{subarray}{c}\rho\colon L(\rho,\psi^{*})=0\\
+|\operatorname{Im}\rho|\leq 2T\end{subarray}}X^{\operatorname{Re}\rho-1}+(X/T+X^{1/2})(\log X)^{2}\ll_{\varepsilon}Y\exp(-2(\log X)^{1/10}),$ 
+ by ( 6.46 ) and ( 6.49 ). The principal character gives the main term $Y/\varphi(r)$ to ( 6.50 ). When the exceptional pair exists and $d\mid r$ , the character induced by $\chi$ gives to ( 6.50 ) the exceptional term 
+ $\displaystyle-\frac{\chi(a)}{\varphi(r)}\frac{(y+Y)^{\beta}-y^{\beta}}{\beta}=-\frac{\chi(a)}{\varphi(r)}\int_{y}^{y+Y}t^{\beta-1}\,\mathrm{d}t.$ 
+ Hence 
+ (6.54) 
+ $\sum_{n\in P}\Lambda(n)=\frac{Y}{\varphi(r)}-\frac{\mathbf{1}_{d\mid r}\chi(a)}{\varphi(r)}\int_{y}^{y+Y}t^{\beta-1}\,\mathrm{d}t+O_{\varepsilon}(Y\exp(-2(\log X)^{1/10})).$ 
+ The model sums. Recall that $P=J\cap(a+r\mathbb{Z})$ . For estimating the sums of the model functions, we split into residue classes modulo $\ell=\operatorname{lcm}(r,d)$ so that, when the exceptional pair exists, $\chi$ is constant on each residue class being sieved. We set the sifting level to be $D=\lfloor X^{1/4}\rfloor$ . Every prime factor of $\ell$ is at most $w$ , and $\ell\leq rw\leq w^{2}$ . For any $u$ corpime to $\ell$ , any positive integer $k$ coprime to $\ell$ , and $0\leq t\leq Y$ , the Chinese remainder theorem gives 
+ (6.55) 
+ $\displaystyle\#\{y<n\leq y+t:n\equiv u\pmod{\ell},\ k\mid n\}=\frac{t}{\ell k}+O(1).$ 
+ We apply the fundamental lemma of sieve theory [ 6 , Lemma 6.3] to the primes $p\leq w$ not dividing $\ell$ , with level $D$ , as in [ 11 , proof of Proposition 4.5] . Since $\log D/\log w\gg(\log X)^{9/10}$ , equation ( 6.55 ) gives, for $0\leq t\leq Y$ , 
+ (6.56) 
+ $\displaystyle\sum_{\begin{subarray}{c}y<n\leq y+t\\
+n\equiv u\pmod{\ell}\end{subarray}}\Lambda_{w}(n)=\frac{P(w)}{\varphi(P(w))}\prod_{\begin{subarray}{c}p\leq w\\
+p\nmid\ell\end{subarray}}\left(1-\frac{1}{p}\right)\frac{t}{\ell}+O\left(\frac{t\exp(-2(\log X)^{1/10})}{\varphi(\ell)}+D\log(2w)\right).$ 
+ The main term simplifies to $t/\varphi(\ell)$ .
+Summing the error terms over all coprime residue classes $u\pmod{\ell}$ , with coefficients of absolute value at most one, gives a contribution of $O(Y\exp(-2(\log X)^{1/10})+D\ell\log(2w))=O_{\varepsilon}(Y\exp(-2(\log X)^{1/10}))$ , since $D\ell=X^{1/4+o(1)}$ . 
+ Since $r\mid\ell$ and $(a,r)=1$ , we can write the residue class $a\pmod{r}$ defining $P$ as a union of $\varphi(\ell)/\varphi(r)$ reduced residue classes modulo $\ell$ . When the exceptional pair exists, primitivity of $\chi$ and character orthogonality imply 
+ (6.57) 
+ $\displaystyle\sum_{\begin{subarray}{c}u\pmod{\ell}\\
+u\equiv a\pmod{r}\\
+(u,\ell)=1\end{subarray}}\chi(u)=\mathbf{1}_{d\mid r}\chi(a)\frac{\varphi(\ell)}{\varphi(r)}.$ 
+ We sum ( 6.56 ) over the residue classes $u\pmod{\ell}$ corresponding to $a\pmod{r}$ , first with coefficient $1$ and then, when the exceptional pair exists, with coefficient $\chi(u)$ . This gives 
+ $\displaystyle\sum_{\begin{subarray}{c}y<n\leq y+t\\
+n\equiv a\pmod{r}\end{subarray}}\Lambda_{w}(n)$ 
+ $\displaystyle=\frac{t}{\varphi(r)}+O_{\varepsilon}(Y\exp(-2(\log X)^{1/10})),$ 
+ (6.58) 
+ $\displaystyle\sum_{\begin{subarray}{c}y<n\leq y+t\\
+n\equiv a\pmod{r}\end{subarray}}\Lambda_{w}(n)\chi(n)$ 
+ $\displaystyle=\frac{\mathbf{1}_{d\mid r}\chi(a)t}{\varphi(r)}+O_{\varepsilon}(Y\exp(-2(\log X)^{1/10})),$ 
+ for $0\leq t\leq Y$ . Using partial summation, we can add the weight $n^{\beta-1}$ in the second sum, while keeping the same error term.
+Thus, taking $t=Y$ , we obtain 
+ $\displaystyle\sum_{n\in P}\Lambda_{w}(n)$ 
+ $\displaystyle=\frac{Y}{\varphi(r)}+O_{\varepsilon}(Y\exp(-2(\log X)^{1/10})),$ 
+ (6.59) 
+ $\displaystyle\sum_{n\in P}\Lambda_{w}(n)\chi(n)n^{\beta-1}$ 
+ $\displaystyle=\frac{\mathbf{1}_{d\mid r}\chi(a)}{\varphi(r)}\int_{y}^{y+Y}t^{\beta-1}\,\mathrm{d}t+O_{\varepsilon}(Y\exp(-2(\log X)^{1/10})).$ 
+ Comparing ( 6.59 ) with ( 6.54 ), and using the definition of $\widetilde{\Lambda}_{w}$ , we conclude that 
+ (6.60) 
+ $\displaystyle\sum_{n\in P}\bigl(\Lambda(n)-\widetilde{\Lambda}_{w}(n)\bigr)=O_{\varepsilon}(Y\exp(-2(\log X)^{1/10})).$ 
+ If no exceptional pair exists, or if $d\nmid r$ , the exceptional main term in ( 6.59 ) vanishes, so the same estimate holds with $\widetilde{\Lambda}_{w}$ replaced by $\Lambda_{w}$ . 
+ We have now shown in any case that the sums ( 6.43 ) and ( 6.44 ) are $O_{\varepsilon}(H\exp(-2(\log X)^{1/10}))$ . Enlarging $X_{0}(\varepsilon)$ makes this bound $\leq H\exp(-(\log X)^{1/10})$ , proving ( 6.43 ) and ( 6.44 ).
+∎ 
+ 7. Step descent and proofs of the main results 
+ We first show in Proposition  7.1 that if the von Mangoldt minus its model correlates with a nilsequence with suitable quantitative bounds, then we can obtain a similar correlation bound on a nilmanifold of smaller step. We then use induction on this conclusion in Proposition  7.2 . 
+ Proposition 7.1 (Step descent from nilsequence correlation) . 
+ Let $k\geq 2$ be an integer and let $0<\varepsilon<3/16$ . There are constants $C\geq 1$ and $X_{0}\geq 3$ , depending only on $k,\varepsilon$ , with the following property. 
+ Let $X\geq X_{0}$ , let $I=x+[H]\subset[X,3X]\cap\mathbb{Z}$ , where $x,H\in\mathbb{Z}$ and 
+ $X^{5/8+\varepsilon}\leq H\leq X^{1-\varepsilon},$ 
+ and let $2\leq w\leq\exp((\log X)^{1/10})$ . Let $D\geq 2$ be an integer and 
+ $R\geq\max\{D,2,(\log X)^{C}\},\qquad Q=R^{(D+2)^{C}},\qquad Q^{C}\leq w.$ 
+ Let $G/\Gamma$ be an $s$ -step filtered nilmanifold of degree at most $k-1$ , dimension at most $D$ and complexity at most $R$ , where $1\leq s\leq k-1$ . Let $g\colon\mathbb{Z}\to G$ be polynomial and let $F\colon G/\Gamma\to\mathbb{C}$ be $1$ -bounded and $R$ -Lipschitz. 
+ Choose $\Lambda_{w}^{\dagger}$ in one of the following two ways: 
+ (a) 
+ $\Lambda_{w}^{\dagger}=\widetilde{\Lambda}_{w}$ , and the level $w$ exceptional conductor, if it exists, is at most $R$ ; 
+ (b) 
+ $\Lambda_{w}^{\dagger}=\Lambda_{w}$ , and the level $w$ exceptional conductor, if it exists, is larger than $Q$ . 
+ If 
+ (7.1) 
+ $\displaystyle\left|\sum_{n\in I}(\Lambda-\Lambda_{w}^{\dagger})(n)F(g(n)\Gamma)\right|^{*}\geq H/R,$ 
+ then there are a filtered nilmanifold $G^{\prime}/\Gamma^{\prime}$ of degree at most $k-1$ , dimension at most $D$ , complexity at most $Q$ and step at most $s-1$ , a polynomial sequence $g^{\prime}\colon\mathbb{Z}\to G^{\prime}$ , and a $1$ -bounded $Q$ -Lipschitz function $F^{\prime}\colon G^{\prime}/\Gamma^{\prime}\to\mathbb{C}$ such that 
+ $\left|\sum_{n\in I}(\Lambda-\Lambda_{w}^{\dagger})(n)F^{\prime}(g^{\prime}(n)\Gamma^{\prime})\right|^{*}\geq H/Q.$ 
+ Proof. 
+ All constants in this proof depend only on $k,\varepsilon$ . We choose $C$ sufficiently large in terms of these constants and increase $X_{0}$ when needed. 
+ Vertical reduction. Choose a progression $P\subset I$ attaining the maximum norm in ( 7.1 ). The estimate ( 6.5 ) gives, for some absolute constant $C_{0}$ , the bound 
+ (7.2) 
+ $\displaystyle|(\Lambda-\Lambda_{w}^{\dagger})(n)|\leq C_{0}\log X\leq R\qquad\text{for every }n\in I.$ 
+ We apply Lemma 3.10 on $I$ to $(\Lambda-\Lambda_{w}^{\dagger})\mathbf{1}_{P}/(C_{0}\log X)$ , with correlation parameter $1/(RC_{0}\log X)\geq 1/R^{2}$ . In the zero frequency case, we obtain a nilsequence of step at most $s-1$ , complexity and Lipschitz norm at most $S$ , and correlation at least $H/S$ on $P$ , where 
+ $S=R^{(D+2)^{c_{1}}},$ 
+ where $c_{1}=c_{1}(k)$ is sufficiently large. Since $S\leq Q$ , this proves the proposition in that case. 
+ In the nonzero frequency case, we obtain a quotient nilmanifold $\widehat{G}/\widehat{\Gamma}$ of step $s$ , degree at most $k-1$ and dimension at most $D$ , with $(\widehat{G})^{(s)}$ one-dimensional. We also obtain
+a polynomial $\widehat{g}$ and a $1$ -bounded vertical nilcharacter $\widehat{F}$ with nonzero frequency $\xi$ , with all complexity, Lipschitz and frequency bounds at most $S$ , and 
+ (7.3) 
+ $\left|\sum_{n\in P}(\Lambda-\Lambda_{w}^{\dagger})(n)\widehat{F}(\widehat{g}(n)\widehat{\Gamma})\right|\geq H/S.$ 
+ Arithmetic decomposition. 
+Let $\tilde{c}$ be the exponent $\mathbf{C}_{1}$ in Lemma 6.6 . We choose $a=a(k,\varepsilon)$ sufficiently large (depending on $\tilde{c}$ in particular) and set $\delta=S^{-a}$ . We then choose $A_{0}=A_{0}(k,\varepsilon,a)$ sufficiently large. Since 
+ $\displaystyle R\geq(\log X)^{C},\qquad\log S\leq\frac{(\log X)^{1/10}}{C},$ 
+ choosing $C$ sufficiently large makes the Lemma 6.6 applicable with $A=A_{0}$ and growing parameter $S$ .
+In case (a) of the current statement, we use Lemma 6.6 to decompose $\Lambda-\widetilde{\Lambda}_{w}$ , and the exceptional conductor, if it exists, is at most $R\leq S$ . In case (b), we use the lemma to decompose $\Lambda-\Lambda_{w}$ , for which the lemma requires no condition on the exceptional conductor. In either case we obtain a decomposition 
+ $\displaystyle(\Lambda-\Lambda_{w}^{\dagger})(n)=\sum_{\nu}c_{\nu}f_{\nu}(n)+E_{I}(n)\qquad\text{for every }n\in I,$ 
+ with 
+ (7.4) 
+ $\displaystyle\sum_{\nu}|c_{\nu}|\leq S^{\tilde{c}},\qquad\|E_{I}\|_{\ell^{1}(I)}\leq H\exp\bigl(-c(\log X)^{1/10}\bigr)\leq\frac{H}{2S},$ 
+ where the last inequality follows after increasing $C$ . Moreover, $f_{\nu}$ is either a $(S^{-\tilde{c}},\tilde{c}X^{5/8})$ Type $I$ sum or a $(S^{-\tilde{c}},\tilde{c}X^{7/16})$ Type $I_{2}$ sum or a $(S^{-\tilde{c}},\tilde{c}^{-1}X^{3/8},\tilde{c}X^{5/8})$ Type $II$ sum, and for the Type II components we also have 
+ (7.5) 
+ $\displaystyle\sup_{\nu}\sum_{n\in I}|f_{\nu}(n)|^{2}\leq HS^{\tilde{c}}.$ 
+ Using the triangle inequality and the bound ( 7.4 ), applied to ( 7.3 ), we produce a component $f_{\nu}$ satisfying 
+ (7.6) 
+ $\left|\sum_{n\in I}f_{\nu}(n)\widehat{F}(\widehat{g}(n)\widehat{\Gamma})\right|^{*}\geq\frac{H}{2S^{\tilde{c}+1}}.$ 
+ Factorisation in the Type I, Type $I_{2}$ and non-abelian Type II cases. Note that by assumption we have 
+ (7.7) 
+ $X/2\leq x\leq 3X,\qquad H\leq x^{1-\varepsilon/2},$ 
+ Set $B=S^{(D+2)^{c_{2}}}$ , where $c_{2}=c_{2}(k,\varepsilon)$ is to be chosen sufficiently large. Then we have $B\leq Q\leq x^{\varepsilon/4000}$ for sufficiently large $X$ . 
+ Since $\delta=S^{-a}\leq 1/(2S^{\tilde{c}+1})$ by the assumption that $a$ is large in terms of $\tilde{c}$ , the right-hand side of ( 7.6 ) is at least $\delta H$ , and since $\delta\leq S^{-\tilde{c}}$ , the component $f_{\nu}$ is of Type I, Type $I_{2}$ or Type II with parameter $\delta$ in Definition  4.1 . 
+ If $f_{\nu}$ is Type I, we apply Proposition 4.3 to $f_{\nu}$ and $\widehat{F}(\widehat{g}(\cdot)\widehat{\Gamma})$ , with parameters $\delta,S$ . If $f_{\nu}$ is Type $I_{2}$ , we apply Proposition 4.5 with the same parameters. If $f_{\nu}$ is Type II and $\widehat{G}$ is non-abelian, we restrict the first convolution factor in $f_{\nu}$ to a dyadic interval $(V,2V]\subset[\frac{1}{2}\tilde{c}^{-1}X^{3/8},2\tilde{c}X^{5/8}]$ while retaining a correlation of size at least $\delta H/(2\log X)\geq\delta^{2}H$ , and then apply Proposition 5.2 with correlation parameter $\delta^{2}$ , with the frequency hypothesis for the vertical character following from $|\xi|\leq S$ . In all three cases, the inverse parameter given by these propositions is at most 
+ $S^{(D+2)^{O_{k,\varepsilon}(1)}}\leq B$ 
+ after choosing $c_{2}$ sufficiently large. In each of the three cases, the length alternative 
+ $H\ll_{k,\varepsilon}BX^{5/8}$ 
+ is excluded since $H\geq X^{5/8+\varepsilon}$ .
+ $B\leq Q\leq X^{\varepsilon/10}$ for sufficiently large $X$ . Thus each of these cases gives a $B$ -factorisation 
+ (7.8) 
+ $\widehat{g}=\varepsilon g_{*}\gamma$ 
+ on $I$ through a connected $B$ -rational subgroup $G_{*}\leq\widehat{G}$ of step at most $s-1$ , with induced nilmanifold complexity and period of $\gamma(\cdot)\widehat{\Gamma}$ at most $B$ . 
+ Excluding the abelian Type II case. Suppose instead that $f_{\nu}$ is a $(S^{-\tilde{c}},\tilde{c}^{-1}X^{3/8},\tilde{c}X^{5/8})$ Type II sum and that $\widehat{G}$ is abelian. Then $s=1$ and $\widehat{G}/\widehat{\Gamma}$ is a one-dimensional torus, so 
+ $\displaystyle\widehat{F}(\widehat{g}(n)\widehat{\Gamma})=b_{0}\mathrm{e}(P_{0}(n)),$ 
+ where $P_{0}$ is a real polynomial of degree at most $k-1$ and $0<|b_{0}|\leq 1$ . Dividing by $b_{0}$ preserves the lower bounds in ( 7.3 ) and ( 7.6 ). Since $|\Lambda-\Lambda_{w}^{\dagger}|\leq R\leq S$ , we have $|P|\geq H/S^{2}\geq 2$ and, in the notation ( 2.2 ) we have 
+ $\displaystyle\textnormal{mod}(P)\leq\frac{H-1}{|P|-1}\leq 2S^{2}.$ 
+ We will apply the abelian Type II reduction of Lemma 6.7 at scale $x$ , with parameter $\delta$ , function $f_{\nu}$ , progression $P$ and $T_{0}=2S^{K}$ , with $K$ sufficiently large. Then both hypotheses ( 6.33 ) and ( 6.34 ) hold. Let $b=C_{k-1}$ be the constant in
+Lemma 6.7 .
+The parameter and length hypotheses follow from $\delta=S^{-a}<1/\log x$ and 
+ $\displaystyle b\delta^{-b}\max\{\tilde{c}X^{5/8},\tilde{c}xX^{-3/8}\}\ll_{k,\varepsilon}S^{ab}X^{5/8}\ll HX^{-\varepsilon/10},$ 
+ say. 
+ To verify ( 6.35 ), suppose that there are a progression $P^{\prime}\subset I$ and a real $T$ with 
+ (7.9) 
+ $\displaystyle T_{0}x/H\leq|T|\leq b\delta^{-b}(x/H)^{k},$ 
+ such that 
+ (7.10) 
+ $\left|\sum_{n\in P^{\prime}}f_{\nu}(n)n^{iT}\right|\geq HS^{-ab}.$ 
+ Recalling the notation ( 2.2 ), if $\operatorname{span}(P^{\prime})<H/S^{A_{0}}$ or $\textnormal{mod}(P^{\prime})>S^{A_{0}}$ , then $|P^{\prime}|\leq 2H/S^{A_{0}}$ . The second moment bound ( 7.5 ) and Cauchy–Schwarz give 
+ $\displaystyle\sum_{n\in P^{\prime}}|f_{\nu}(n)|\leq\sqrt{2}HS^{(\tilde{c}-A_{0})/2}<HS^{-ab},$ 
+ contradicting ( 7.10 ). Otherwise, the final claim of Lemma  6.6 is applicable to the progression $P^{\prime}$ , noting that by ( 7.9 ) we have 
+ $\displaystyle|T|\geq 2S^{K}x/H\geq S^{K}X/H,\qquad|T|\leq X^{A_{0}}.$ 
+ Thus ( 6.26 ) bounds ( 7.10 ) by $HS^{-A_{0}}<HS^{-ab}$ , a contradiction. 
+ We have now verified ( 6.35 ). Lemma  6.7 now produces a progression $P_{1}\subset P$ such that 
+ (7.11) 
+ $\textnormal{mod}(P_{1})\leq b\delta^{-b}\textnormal{mod}(P)\leq Q,\qquad\left|\sum_{n\in P_{1}}(\Lambda-\Lambda_{w}^{\dagger})(n)\right|\geq\frac{HS^{-ab}}{1+2S^{K}}\geq HS^{-ab-K-2}.$ 
+ We have 
+ $\textnormal{mod}(P_{1})\leq Q,\qquad Q\leq w^{1/C}\leq\exp((\log X)^{1/10}/C),\qquad S^{ab+K+3}\leq Q,$ 
+ on choosing $C$ large enough.
+We may therefore apply the major arc Proposition 6.8 on $I$ . In case (a), we use ( 6.43 ). In case (b), the exceptional conductor, if it exists, is larger than $Q\geq\textnormal{mod}(P_{1})$ , so it cannot divide $\textnormal{mod}(P_{1})$ , and we use ( 6.44 ). In either case, we obtain 
+ $\displaystyle\left|\sum_{n\in P_{1}}(\Lambda-\Lambda_{w}^{\dagger})(n)\right|\leq H\exp(-(\log X)^{1/10})\ll_{k,\varepsilon}HS^{-ab-K-3},$ 
+ which contradicts ( 7.11 ) for sufficiently large $X$ . Hence the abelian Type II case cannot occur, so the factorisation conclusion ( 7.8 ) always holds. 
+ A lower-step nilsequence. Now we have the factorisation ( 7.8 ) and the correlation ( 7.3 ) on the original progression $P$ . Since $B\geq S$ , we can replace the lower bound in ( 7.3 ) by $H/B$ . From $B\leq Q\leq X^{\varepsilon/10}$ we have $H\geq 100B^{4}$ for sufficiently large $X$ . We partition $I$ into $O(B^{4})$ consecutive intervals of cardinality at most $H/(100B^{4})$ , and intersect them with $P$ and the residue classes modulo the period $t\leq B$ of $\gamma(\cdot)\widehat{\Gamma}$ . This partitions $P$ into $O(B^{5})$ progressions, on each of which $\gamma(n)\widehat{\Gamma}$ is constant. 
+ For each such progression $\tilde{P}$ , we choose $n_{\tilde{P}}\in\tilde{P}$ . By smoothness of $\varepsilon$ , we have 
+ $\displaystyle d_{\widehat{G}}(\varepsilon(n),\varepsilon(n_{\tilde{P}}))\leq\frac{B|n-n_{\tilde{P}}|}{H}\leq\frac{1}{100B^{3}}\qquad\text{for every }n\in\tilde{P}.$ 
+ Since $\gamma(n)\widehat{\Gamma}=\gamma(n_{\tilde{P}})\widehat{\Gamma}$ on $\tilde{P}$ , right invariance of the group metric and the Lipschitz bound for $\widehat{F}$ give 
+ $\displaystyle\Bigl|\widehat{F}(\varepsilon(n)g_{*}(n)\gamma(n)\widehat{\Gamma})-\widehat{F}(\varepsilon(n_{\tilde{P}})g_{*}(n)\gamma(n_{\tilde{P}})\widehat{\Gamma})\Bigr|\leq B\,d_{\widehat{G}}(\varepsilon(n),\varepsilon(n_{\tilde{P}}))\leq\frac{1}{100B^{2}}$ 
+ for every $n\in\tilde{P}$ .
+Using $|\Lambda-\Lambda_{w}^{\dagger}|\leq B$ , we bound the total change in the weighted correlation by 
+ $\displaystyle\frac{1}{100B^{2}}\sum_{n\in P}|(\Lambda-\Lambda_{w}^{\dagger})(n)|\leq\frac{H}{100B}.$ 
+ The original correlation in ( 7.3 ) is at least $H/B$ , so the triangle inequality and the bound $O(B^{5})$ for the number of progressions give a progression $\tilde{P}^{\prime}\subset P$ such that 
+ (7.12) 
+ $\left|\sum_{n\in\tilde{P}^{\prime}}(\Lambda-\Lambda_{w}^{\dagger})(n)\widehat{F}(\varepsilon(n_{0})g_{*}(n)\gamma_{0}\widehat{\Gamma})\right|\gg B^{-5}\frac{H}{B}=\frac{H}{B^{6}},$ 
+ where $n_{0}\in\tilde{P}^{\prime}$ and 
+ $\displaystyle\gamma(n)\widehat{\Gamma}=\gamma_{0}\widehat{\Gamma}\qquad\text{for every }n\in\tilde{P}^{\prime}.$ 
+ By [ 7 , Lemma B.6] , we can choose $\gamma_{0}$ in this coset with Mal’cev coordinates bounded in absolute value by $1$ . The element $\gamma(n_{0})$ is $B$ -rational, and $\gamma_{0}$ differs from $\gamma(n_{0})$ by right multiplication by an element of $\widehat{\Gamma}$ . Thus [ 7 , Lemma B.13(iii)] gives rationality at most $B^{(D+2)^{O_{k}(1)}}$ for $\gamma_{0}$ . 
+ Define 
+ $\displaystyle G^{\prime}=G_{*},\qquad\Gamma^{\prime}=G_{*}\cap\gamma_{0}\widehat{\Gamma}\gamma_{0}^{-1},\qquad g^{\prime}=g_{*},\qquad F^{\prime}(h\Gamma^{\prime})=\widehat{F}(\varepsilon(n_{0})h\gamma_{0}\widehat{\Gamma}).$ 
+ For $\gamma^{\prime}\in\Gamma^{\prime}$ , we have 
+ $\displaystyle h\gamma^{\prime}\gamma_{0}\widehat{\Gamma}=h\gamma_{0}\widehat{\Gamma},$ 
+ so $F^{\prime}$ is well defined. 
+ We first bound the complexity of $G^{\prime}/\Gamma^{\prime}$ . The rational conjugation result [ 7 , Lemma B.15] shows that 
+ $\displaystyle\gamma_{0}^{-1}G_{*}\gamma_{0}$ 
+ is $B^{(D+2)^{O_{k}(1)}}$ -rational. We apply [ 7 , Lemma B.12] to obtain an adapted Mal’cev basis for 
+ (7.13) 
+ $\displaystyle(\gamma_{0}^{-1}G_{*}\gamma_{0})/((\gamma_{0}^{-1}G_{*}\gamma_{0})\cap\widehat{\Gamma}).$ 
+ Conjugating this basis by $\gamma_{0}$ gives a basis for $G^{\prime}/\Gamma^{\prime}$ . Since each $\widehat{G}_{i}$ is normal in $\widehat{G}$ , the basis is adapted to the filtration $(G^{\prime}_{i})_{i\geq 0}=(G_{*}\cap\widehat{G}_{i})_{i\geq 0}$ . This implies that $G^{\prime}/\Gamma^{\prime}$ has complexity $\leq B^{(D+2)^{c_{3}}}$ 
+for a sufficiently large constant $c_{3}=c_{3}(k)$ . 
+ To bound the Lipschitz norm, we write 
+ $\displaystyle F^{\prime}(h\Gamma^{\prime})=\widehat{F}\bigl(\varepsilon(n_{0})\gamma_{0}(\gamma_{0}^{-1}h\gamma_{0})\widehat{\Gamma}\bigr).$ 
+ By the bound $d_{\widehat{G}}(\varepsilon(n_{0}),1_{\widehat{G}})\leq B$ , the bounded coordinates of $\gamma_{0}$ , and [ 7 , Lemma B.3] , we see that the Mal’cev coordinates of $\varepsilon(n_{0})\gamma_{0}$ are bounded by $B^{(D+2)^{O_{k}(1)}}$ . The left-translation estimate of [ 7 , Lemma B.4] therefore bounds the Lipschitz norm of 
+ $\displaystyle z\widehat{\Gamma}\longmapsto\widehat{F}(\varepsilon(n_{0})\gamma_{0}z\widehat{\Gamma})$ 
+ by $B^{(D+2)^{O_{k}(1)}}$ . The metric comparison [ 7 , Lemma B.9] gives the same Lipschitz bound on the conjugate subnilmanifold ( 7.13 ). Conjugating back by $\gamma_{0}$ , with the corresponding adapted Mal’cev basis on $G^{\prime}/\Gamma^{\prime}$ , therefore gives 
+ $\|F^{\prime}\|_{\operatorname{Lip}}\leq B^{(D+2)^{c_{3}}},$ 
+ after increasing $c_{3}$ . 
+ The induced filtration has degree at most $k-1$ , the group $G^{\prime}$ has dimension at most $D$ and step at most $s-1$ , and $F^{\prime}$ is $1$ -bounded. Since $B=R^{(D+2)^{c_{1}+c_{2}}}$ , choosing $C$ sufficiently large absorbs these bounds and the loss $O(B^{6})$ into $Q$ . Equation ( 7.12 ), with $\tilde{P}^{\prime}\subset I$ , therefore gives 
+ $\displaystyle\left|\sum_{n\in I}(\Lambda-\Lambda_{w}^{\dagger})(n)F^{\prime}(g^{\prime}(n)\Gamma^{\prime})\right|^{*}\geq H/Q.$ 
+ ∎ 
+ We are now in a position to prove Theorem  1.1 with two additional restrictions, namely $w=\exp((\log X)^{1/10})$ and an upper bound for $H$ . 
+ Proposition 7.2 (Uniformity for the maximal cutoff) . 
+ Fix an integer $k\geq 2$ and $0<\varepsilon<3/16$ . There is a constant $c=c(k,\varepsilon)>0$ with the following property. Let $X\geq 3$ , let $H\geq 1$ , and let $w\geq 2$ . Suppose that 
+ (7.14) 
+ $X^{5/8+\varepsilon}\leq H\leq X^{1-\varepsilon}$ 
+ and 
+ (7.15) 
+ $w=\exp\bigl((\log X)^{1/10}\bigr).$ 
+ Then 
+ (7.16) 
+ $\|\Lambda-\widetilde{\Lambda}_{w}\|_{U^{k}(X,X+H]}\ll_{k,\varepsilon}\exp\bigl(-(\log X)^{c}\bigr).$ 
+ Proof. 
+ We may assume that $X$ is sufficiently large in terms of $k,\varepsilon$ by adjusting the implicit constant. Let $I=(X,X+H]\cap\mathbb{Z}=\lfloor X\rfloor+[N]$ , where $N=|I|$ . Since $|N-H|<1$ , we have 
+ (7.17) 
+ $X^{5/8+\varepsilon/2}\leq N\leq X^{1-\varepsilon/2}.$ 
+ Reduction to nilsequence correlation. Set 
+ $q_{0}=\exp((\log w)^{1/2}).$ 
+ If a level $w$ exceptional conductor $q$ exists and $q\leq q_{0}$ , take 
+ (7.18) 
+ $\displaystyle\Lambda_{w}^{\dagger}=\widetilde{\Lambda}_{w}\qquad\textnormal{and}\qquad R_{0}=q_{0}.$ 
+ Otherwise take 
+ (7.19) 
+ $\displaystyle\Lambda_{w}^{\dagger}=\Lambda_{w}\qquad\textnormal{and}\qquad R_{0}=\exp((\log w)^{1/4}).$ 
+ Observe that the difference $\widetilde{\Lambda}_{w}-\Lambda_{w}^{\dagger}$ 
+vanishes unless the level $w$ exceptional conductor exceeds
+ $q_{0}$ . Thus Lemma 6.3 produces,
+for some $c_{0}=c_{0}(k,\varepsilon)>0$ , the bound 
+ (7.20) 
+ $\|\widetilde{\Lambda}_{w}-\Lambda_{w}^{\dagger}\|_{U^{k}(I)}\ll_{k,\varepsilon}q_{0}^{-2^{-k-2}}+\exp\bigl(-c_{0}(\log X)^{4/5}\bigr)\ll\exp(-2(\log X)^{c}),$ 
+ if $c>0$ is chosen small enough. 
+ Suppose for the sake of contradiction that 
+ (7.21) 
+ $\|\Lambda-\widetilde{\Lambda}_{w}\|_{U^{k}(I)}>\exp(-(\log X)^{c}).$ 
+ From ( 6.5 ) we have $|(\Lambda-\Lambda_{w}^{\dagger})(n)|\ll\log X$ for $n\in I$ . Thus 
+ $f=2\exp(-(\log X)^{c})(\Lambda-\Lambda_{w}^{\dagger})$ 
+ is $1$ -bounded, and ( 7.21 ) and ( 7.20 ) give 
+ $\|f\|_{U^{k}(I)}>\exp(-2(\log X)^{c}).$ 
+ We apply the quasipolynomial inverse theorem (Lemma 3.9 ) with $\delta=\exp(-2(\log X)^{c})$ to obtain a nilmanifold $G/\Gamma$ of degree and step at most $k-1$ , of dimension at most $D\geq 2$ , and of complexity at most $M$ , and a $1$ -bounded nilsequence $F(g(\cdot)\Gamma)$ of Lipschitz norm at most $M$ , such that 
+ (7.22) 
+ $\left|\sum_{n\in I}f(n)F(g(n)\Gamma)\right|\geq\rho N$ 
+ where 
+ (7.23) 
+ $\max\{M,\rho^{-1}\}\leq\exp((\log w)^{1/4}),\qquad(D+2)^{kC}\leq(\log w)^{1/4},$ 
+ with $C$ the constant in Proposition 7.1 .
+Hence, by the choice of $R_{0}$ in ( 7.18 ) or ( 7.19 ), we have 
+ (7.24) 
+ $\left|\sum_{n\in I}(\Lambda-\Lambda_{w}^{\dagger})(n)F(g(n)\Gamma)\right|\geq\rho N\geq N/R_{0}.$ 
+ Step descent. Define 
+ (7.25) 
+ $R_{j}=R_{0}^{(D+2)^{jC}}\qquad\text{for }0\leq j\leq k.$ 
+ Equation ( 7.23 ) gives $\log R_{k}\leq(\log w)^{3/4}$ in both cases ( 7.18 ) and ( 7.19 ), and $R_{k}\leq q_{0}$ when $\Lambda_{w}^{\dagger}=\Lambda_{w}$ . Since $\log w\leq(\log X)^{1/10}$ , we have 
+ (7.26) 
+ $\displaystyle R_{0}\geq\max\{D,2,(\log X)^{C}\},\log R_{k}\leq(\log X)^{3/40},\qquad R_{k}^{C}\leq w.$ 
+ In case ( 7.18 ) the exceptional conductor is at most $R_{0}$ . In case ( 7.19 ) no exceptional pair exists, or its conductor exceeds $q_{0}\geq R_{k}$ . 
+ Write $s$ for the step of $G$ and set $F_{0}=F$ . Starting from ( 7.24 ), we repeatedly apply Proposition 7.1 on $I$ , with dimension bound $D$ and input bound $R_{j}$ . The output bound is $R_{j+1}$ , and the estimates ( 7.26 ) and ( 7.25 ) provide the size and conductor hypotheses of that proposition. Each application of the proposition keeps the degree and dimension bounds the same, lowers the step, and gives on some nilmanifold $G_{j+1}/\Gamma_{j+1}$ of step $\leq s-j-1$ of complexity at most $R_{j+1}$ a $1$ -bounded Lipschitz function $F_{j+1}$ for which 
+ (7.27) 
+ $\left|\sum_{n\in I}(\Lambda-\Lambda_{w}^{\dagger})(n)F_{j+1}(g_{j+1}(n)\Gamma_{j+1})\right|^{*}\geq N/R_{j+1},\qquad\|F_{j+1}\|_{\operatorname{Lip}}\leq R_{j+1}.$ 
+ After at most $k-1$ applications we reach step zero. We write $R_{*}=R_{j_{*}}$ for the bound at that stage, where $j_{*}\leq k-1$ . 
+ The final contradiction. The final nilsequence $F_{j_{*}}$ is constant of modulus at most one, so some progression $P\subset I$ satisfies 
+ (7.28) 
+ $\left|\sum_{n\in P}(\Lambda-\Lambda_{w}^{\dagger})(n)\right|\geq N/R_{*}.$ 
+ Since $|\Lambda-\Lambda_{w}^{\dagger}|\leq R_{0}\leq R_{*}$ and $R_{k}\leq X^{\varepsilon/100}$ , we have $|P|\geq N/R_{*}^{2}\geq 2$ . Therefore 
+ $\displaystyle\textnormal{mod}(P)\leq\frac{N-1}{|P|-1}\leq 2R_{*}^{2}\leq R_{k},$ 
+ where the last inequality follows from $R_{*}\leq R_{k-1}$ and $(D+2)^{C}\geq 4$ . 
+ Finally, we apply the major arc result of Proposition 6.8 on $I$ . The required length condition follows from ( 7.17 ), and the modulus is admissible as $R_{k}^{C}\leq w$ and $\log R_{k}\leq(\log X)^{3/40}$ . In case ( 7.19 ) the exceptional conductor, if it exists, exceeds $R_{k}$ and hence does not divide the modulus of $P$ . Hence, in any case, for some $c^{\prime}=c^{\prime}(k,\varepsilon)>0$ we have 
+ $\displaystyle\left|\sum_{n\in P}(\Lambda-\Lambda_{w}^{\dagger})(n)\right|\ll_{k,\varepsilon}N\exp\bigl(-c^{\prime}(\log X)^{1/10}\bigr)\ll N/R_{k}^{2},$ 
+ say. This contradicts ( 7.28 ), since $R_{*}\leq R_{k}$ . Thus ( 7.21 ) cannot hold, proving the claimed bound ( 7.16 ) for sufficiently large $X$ , as desired.
+∎ 
+ Finally, we now prove the full Theorem  1.1 by comparing model functions. 
+ Proof of Theorem 1.1 . 
+ We may assume that $X$ is sufficiently large in terms of $\varepsilon$ and $k$ by adjusting implicit constants. 
+ We first prove the bound when $0<\varepsilon<3/16$ and 
+ (7.29) 
+ $\displaystyle X^{5/8+\varepsilon}\leq H\leq X^{1-\varepsilon}.$ 
+ For sufficiently large $X$ , we set $z=\exp((\log X)^{1/10})$ . This cutoff satisfies ( 7.15 ), so Proposition 7.2 gives, for some $c_{1}=c_{1}(k,\varepsilon)>0$ , 
+ $\displaystyle\|\Lambda-\widetilde{\Lambda}_{z}\|_{U^{k}(X,X+H]}\ll_{k,\varepsilon}\exp\bigl(-(\log X)^{c_{1}}\bigr).$ 
+ Then the model comparison of Lemma 6.4 applies with $\varepsilon/2$ in place of $\varepsilon$ for large $X$ 
+and gives 
+ $\displaystyle\|\widetilde{\Lambda}_{z}-\widetilde{\Lambda}_{w}\|_{U^{k}(X,X+H]}\ll_{k,\varepsilon}w^{-a_{k}}+\exp(-c(\log X)^{4/5}).$ 
+ Applying the triangle inequality gives ( 1.5 ) after decreasing $c$ . Now the result follows in the range ( 7.29 ). 
+ Now let $0<\varepsilon<5/8$ and let $H$ satisfy ( 1.3 ). We set 
+ $\eta=\varepsilon/100,\qquad I=(X,X+H]\cap\mathbb{Z},\qquad N=|I|,\qquad L=\lfloor X^{5/8+\varepsilon/2}\rfloor.$ 
+ We partition $I$ 
+into the consecutive integer intervals 
+ $\displaystyle J_{j}=(X+jL,X+(j+1)L]\cap\mathbb{Z}\quad\text{for }0\leq j<B\coloneqq\lfloor N/L\rfloor$ 
+ and a final interval $R$ of fewer than $L$ integers. Then $|J_{j}|=L$ for all $j$ , and the left endpoint $Y_{j}=X+jL$ of $J_{j}$ belongs to $[X,3X]$ . Moreover, for large $X$ , we have 
+ $\displaystyle Y_{j}^{5/8+\eta}\leq L\leq Y_{j}^{1-\eta},\qquad w\leq\exp\bigl((\log Y_{j})^{1/10}\bigr).$ 
+ The result in the shorter range ( 7.29 ) with parameter $\eta$ applies to every $J_{j}$ . We write 
+ $f=\Lambda-\widetilde{\Lambda}_{w},\qquad\alpha_{k}=(k+1)/2^{k},\qquad\rho=w^{-a_{k}}+\exp(-(\log X)^{c_{\eta}}),$ 
+ where $c_{\eta}>0$ is the exponent in that result. Since $\|\mathbf{1}_{J_{j}}\|_{U^{k}(\mathbb{Z})}\asymp_{k}L^{\alpha_{k}}$ , we have 
+ (7.30) 
+ $\|f\mathbf{1}_{J_{j}}\|_{U^{k}(\mathbb{Z})}\ll_{k,\varepsilon}\rho L^{\alpha_{k}}\qquad\text{for }0\leq j<B.$ 
+ By the triangle inequality and the bound $|f\mathbf{1}_{I}|\ll\log X$ , we also have 
+ (7.31) 
+ $\displaystyle\|f\mathbf{1}_{I}\|_{U^{k}(\mathbb{Z})}=\|\sum_{0\leq j<B}f\mathbf{1}_{J_{j}}\|_{U^{k}(\mathbb{Z})}+O(L^{\alpha_{k}}(\log X)).$ 
+ We expand out 
+ $\displaystyle\left\|\sum_{0\leq j<B}f\mathbf{1}_{J_{j}}\right\|_{U^{k}(\mathbb{Z})}^{2^{k}}=\sum_{\mathbf{j}\in([0,B)\cap\mathbb{Z})^{2^{k}}}\,\sum_{x,h_{1},\ldots,h_{k}\in\mathbb{Z}}\,\prod_{\omega\in\{0,1\}^{k}}(f\mathbf{1}_{J_{\mathbf{j}(\omega)}})(x+\omega\cdot\mathbf{h}).$ 
+ Note that the number of tuples $\mathbf{j}$ that have a nonzero contribution is $O(B^{k+1})$ , since if $x\in J_{\mathbf{j}(\mathbf{0})}$ and $x+\mathbf{e}_{\ell}\cdot\mathbf{h}\in J_{\mathbf{j}(\mathbf{e}_{\ell})}$ for all $1\leq\ell\leq k$ , then for any $\omega\in\{0,1\}^{k}$ we have 
+ $\displaystyle x+\omega\cdot\mathbf{h}\in(1-|\omega|)J_{\mathbf{j}(\mathbf{0})}+\sum_{\ell:\,\omega_{\ell}\neq 0}J_{\mathbf{j}(\mathbf{e}_{\ell})},$ 
+ where $|\omega|=\omega_{1}+\cdots+\omega_{k}$ . The set on the right-hand side is contained in an interval of length at most $(2k-1)L$ . 
+ Now, from the Gowers Cauchy–Schwarz inequality, ( 7.30 ) and ( 7.31 ) we see that 
+ $\displaystyle\|f\mathbf{1}_{I}\|_{U^{k}(\mathbb{Z})}\ll_{k,\varepsilon}B^{(k+1)/2^{k}}\cdot\rho L^{\alpha_{k}}+O(L^{\alpha_{k}}(\log X))\ll\rho N^{(k+1)/2^{k}}.$ 
+ Decreasing the exponent $c$ if necessary, the claimed bound ( 1.5 ) follows.
+∎ 
+ References 
+ [1] 
+H. Davenport.
+Multiplicative number theory.
+Second edition, revised by H. L. Montgomery,
+Graduate Texts in Mathematics, vol. 74,
+Springer-Verlag, New York, 1980.
+ [2] 
+B. Green and T. Tao.
+Linear equations in primes.
+ Ann. of Math. (2) , 171(3):1753–1850, 2010.
+ [3] 
+B. Green and T. Tao.
+The Möbius function is strongly orthogonal to nilsequences.
+ Ann. of Math. (2) , 175(2):541–566, 2012.
+ [4] 
+B. Green and T. Tao.
+The quantitative behaviour of polynomial orbits on nilmanifolds.
+ Ann. of Math. (2) , 175(2):465–540, 2012. arXiv:0709.3562v6, 2015.
+ [5] 
+B. Green, T. Tao, and T. Ziegler.
+An inverse theorem for the Gowers $U^{s+1}[N]$ -norm.
+ Ann. of Math. (2) , 176(2):1231–1372, 2012.
+ [6] 
+H. Iwaniec and E. Kowalski.
+Analytic number theory.
+American Mathematical Society Colloquium Publications, vol. 53,
+American Mathematical Society, Providence, RI, 2004.
+ [7] 
+J. Leng.
+Efficient equidistribution of nilsequences.
+arXiv:2312.10772v5, 2024.
+ [8] 
+J. Leng, A. Sah, and M. Sawhney.
+Quasipolynomial bounds on the inverse theorem for the Gowers $U^{s+1}[N]$ -norm.
+arXiv:2402.17994v3, 2024.
+ [9] 
+K. Matomäki, M. Radziwiłł, X. Shao, T. Tao, and J. Teräväinen.
+Higher uniformity of arithmetic functions in short intervals II. Almost all intervals.
+ Invent. Math. , 244:967–1091, 2026.
+ [10] 
+K. Matomäki, X. Shao, T. Tao, and J. Teräväinen.
+Higher uniformity of arithmetic functions in short intervals I. All intervals.
+ Forum Math. Pi , 11:e29, 2023.
+arXiv:2204.03754v4, 2024.
+ [11] 
+L. Matthiesen, J. Teräväinen, and M. Wang.
+Quantitative asymptotics for polynomial patterns in the primes.
+ Mathematika , 72(3):e70103, 2026.
+ [12] 
+H. L. Montgomery and R. C. Vaughan.
+Multiplicative number theory I: Classical theory.
+Cambridge Studies in Advanced Mathematics, vol. 97,
+Cambridge University Press, Cambridge, 2006.
+ [13] 
+K. Ramachandra.
+Some problems of analytic number theory.
+ Acta Arith. , 31(4):313–324, 1976.
+ [14] 
+F. K. Richter and J. Teräväinen.
+Sum-product patterns in the shifted primes. arXiv:2610.03417v1, 2026.
+ [15] 
+T. Tao and J. Teräväinen.
+Quantitative bounds for Gowers uniformity of the Möbius and von Mangoldt functions.
+ J. Eur. Math. Soc. , 27(4):1321–1384, 2025.
+ [16] 
+J. Thorner and A. Zaman.
+Refinements to the prime number theorem for arithmetic progressions.
+ Math. Z. , 306, article 54, 2024.
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ L
+ A 
+ T
+ E 
+ xml 
+ .
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ Click the "Report Issue" ( 
+ ) button, located in the page header. 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 

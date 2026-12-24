@@ -1,0 +1,124 @@
+{
+  "chain_sha256": "98587e908051eb44787c8abe552a4166ffbcdb8fc950edc5db2c47c792e803a6",
+  "coverings": [],
+  "first_witnesses": [
+    {
+      "first_uncovered_odd_n": 47,
+      "mask": 1,
+      "moduli": [
+        3
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 47,
+      "mask": 2,
+      "moduli": [
+        5
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 47,
+      "mask": 3,
+      "moduli": [
+        3,
+        5
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 45,
+      "mask": 4,
+      "moduli": [
+        7
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 53,
+      "mask": 5,
+      "moduli": [
+        3,
+        7
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 51,
+      "mask": 6,
+      "moduli": [
+        5,
+        7
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 59,
+      "mask": 7,
+      "moduli": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 47,
+      "mask": 8,
+      "moduli": [
+        9
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 47,
+      "mask": 9,
+      "moduli": [
+        3,
+        9
+      ]
+    },
+    {
+      "first_uncovered_odd_n": 47,
+      "mask": 10,
+      "moduli": [
+        5,
+        9
+      ]
+    }
+  ],
+  "params": {
+    "l_max": 1000000,
+    "m_max": 43,
+    "n0": 45,
+    "prefix": 500000
+  },
+  "pool": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43
+  ],
+  "schema": "twin-cover-search/1",
+  "space": {
+    "checked": 65409,
+    "completeness_ok": true,
+    "enumerated": 2097151,
+    "lcm_pruned": 2031742,
+    "subsets_total": 2097151
+  },
+  "verdicts": {
+    "COVERING": 0,
+    "WITNESS": 65409
+  }
+}
