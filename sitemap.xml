@@ -2,36 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maochen1980.github.io/twinsieve/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.md</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/Verification Discipline.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.md</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/archimedean-gate-and-reciprocity.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/uniformity-gate-bridge-audits.md</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/constructive-archimedean-bridges.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.md</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/REPORT.md</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/operator-cluster-boundary-audit.html</loc>
     <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND45-bridge-audits.md</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/sieve-trap-antihallucination-benchmark.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/singular-series-calculus.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/uniformity-gate-bridge-audits.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/REPORT.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
@@ -44,5 +69,50 @@
     <loc>https://maochen1980.github.io/twinsieve/CITATION.cff</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND45-bridge-audits.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND46-archimedean-bridges.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND47-constructive-bridges.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND48-singular-series-calculus.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND49-insertion-range.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND50-insertion-floor.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND51-channel-reaudit.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND52-exchange-necessity.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND53-shift2-transplant.md</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The uniformity gate: adversarial audits of three cross-domain bridges to the twin-prime sieve — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/uniformity-gate-bridge-audits.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="The uniformity gate: adversarial audits of three cross-domain bridges to the twin-prime sieve">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_abstract" content="&gt; **Positioning note (added after author review, 2026-12-24):** This document is a *systematization and engineering audit* — a faithful organisation of classical analytic number-theoretic principles and of this project's own prior results, with adversarial verification of external anchors. It is int">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/uniformity-gate-bridge-audits.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The uniformity gate: adversarial audits of three cross-domain bridges to the twin-prime sieve",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-24",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/uniformity-gate-bridge-audits.html",
+  "description": "> **Positioning note (added after author review, 2026-12-24):** This document is a *systematization and engineering audit* — a faithful organisation of classical analytic number-theoretic principles and of this project's own prior results, with adversarial verification of external anchors. It is int",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>The uniformity gate: adversarial audits of three cross-domain bridges to the twin-prime sieve</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>The uniformity gate: adversarial audits of three cross-domain bridges to the twin-prime sieve</h1>
+<p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p><em>Unreviewed preprint (round #45 of the twinsieve ledger; standalone Chinese round report: docs/ROUND45-bridge-audits.md), submitted to an analytic-number-theory / experimental-mathematics venue. No DOI, no peer review, no release tag. The software archive referenced here is a Git repository; GitHub does not mint DOIs, and none is claimed.</em></p>
+<blockquote>
+<p><strong>Positioning note (added after author review, 2026-12-24):</strong> This document is a <em>systematization and engineering audit</em> — a faithful organisation of classical analytic number-theoretic principles and of this project's own prior results, with adversarial verification of external anchors. It is intended as an AI-assisted research-workflow and pitfall-avoidance reference; the authors do <strong>not</strong> claim it as original pure-number-theory research. The genuinely new mathematical content of this program is concentrated in the companion paper <em>A perturbation calculus for the singular series of admissible tuples</em> (docs/papers/singular-series-calculus.md), which contains the perturbation ratio formula, the dilation law, and the non-monotonicity theorem for admissible superset extension.</p>
+</blockquote>
+<hr />
+<h2>Abstract</h2>
+<p>Round #45 of the twinsieve project (the mode-switch round instructed as starting at user-round #43) switches the working mode by explicit instruction: <strong>all numerical computation lines are terminated</strong>, and the project becomes a pure-theory deduction engine plus an adversarial referee. The target is the step that the project's own methodology audit (report §11.6.5) had identified as <em>completely vacant</em>: the third step of the Alpöge-style procedure — <strong>building the structural bridge</strong> from an outer-domain theorem into the sieve. We audit three candidate bridges, each through the mandatory four-step cycle (feature extraction; theorem matching with explicit hypotheses and error exponents; transmission-map construction; adversarial exponent audit). The results:</p>
+<ul>
+<li><strong>Bridge P188 (arithmetic geometry): FALSIFIED as a workable path.</strong> Prismatic cohomology (Bhatt–Scholze) cannot transmit Deligne-grade square-root cancellation from the Artin–Schreier side of <code>F_p[T]</code> into mixed-characteristic sieve error terms. Three <em>independent</em> mechanisms kill it: (T1) the sieve input family is a growing sequence of zero-dimensional families and affords no stable finite-type geometric input; (T2) a theorem-level dead cause — by local class field theory <code>H¹(G_{Q_p}, Q_p) = 0</code>, the additive (AS) side has <strong>no</strong> algebraic avatar in characteristic 0, and the only admissible deformation route swaps the AS side for the Kummer side, which is exactly the multiplicative side where the carry-decoherence (feature B) lives; (T3) an archimedean blind spot — the bridge's strongest conceivable output (perfect complete-sum cancellation) is already classical, and the project's own quantified obstacle table (C4/C5) shows that <em>perfect equidistribution</em> still leaves the linear-sieve depth at <code>x^{0.2344} &lt; x^{0.5}</code>. A by-product: executed correctly, the deformation-theoretic route yields a structural <em>explanation</em> of the project's additive-mirror impossibility result (W10) rather than a bypass.</li>
+<li><strong>Bridge P189 (additive combinatorics): BLOCKED, with the block narrowed by a live-verified external update.</strong> The MRT averaged Chowla theorem plus the Green–Tao–Ziegler nilsequence inverse theorem do not yet reach the fixed-shift target <code>Σ_{n≤x} μ(n)μ(n+2) = o(x)</code>. The verification pass found that the <em>loss end</em> of the block has moved: Leng–Sah–Sawhney (2024, preprint) prove quasipolynomial bounds for the <code>U^{s+1}[N]</code> inverse theorem. The remaining block points are (B1) complexity-uniform, effective Möbius–nilsequence orthogonality, and (B2) a fixed-scale entropy decrement argument — the published entropy-decrement machinery is intrinsically log-weighted and scale-mixing.</li>
+<li><strong>Bridge P190 (automorphic forms): BLOCKED, with a corrected external anchor.</strong> Miller–Schmid GL(3) Voronoi summation together with the delta method and current toward-Ramanujan bounds do not deliver an unconditional sub-power error in the balanced ternary region (<code>p_i ≈ x^{1/3}</code>) in the <em>sieve-usable</em> sense. The verification pass corrected our own recollection: the published exponent of distribution of <code>d₃</code> is <code>1/2 + 1/46</code> at prime moduli (<code>1/2 + 1/34</code> averaged over a fixed class) — Fouvry–Kowalski–Michel — which <strong>already crosses</strong> the parity threshold <code>1/2</code>, but only for unweighted, prime-modulus, unshifted statements. The sieve's third-order inclusion–exclusion needs well-factorable weights, composite moduli, and the shift <code>u ↔ u+g</code>; extrapolating the machinery there re-inflates the error, and the binding constraint is the GL(3) Ramanujan gap entering the Fourier-coefficient moments <em>linearly</em>. The audit also relocates the failure: <strong>hyper-Kloosterman dimension loss is not the killer</strong> (<code>Kl₂</code> cancellation is Deligne-unconditional); the coefficient moments are.</li>
+</ul>
+<p>The three outcomes are instances of one acceptance structure, which we formulate as the <strong>Uniformity Gate U0–U3</strong> (channel existence; complexity uniformity; effectivity; exponent budget). The gate is a <em>generator</em> (ruler ③ of the project): it produced the next batch of propositions — P191 (deformation-theoretic formalisation of the additive-side impossibility behind W10), P192 (the entropy-decrement budget theorem), P193 (the <code>θ_req</code> vs <code>θ_avail</code> vs Ramanujan-gap budget table) — specified precisely and <strong>awaiting human confirmation</strong> per the project's circuit-breaker discipline.</p>
+<p>Two memory-driven errors in our own first draft were caught and corrected by the live verification pass (arXiv API / abstract-page fetches, 2026-12-24); we record them explicitly in §8 as a method lesson: <em>outer-domain anchors used in exponent-level claims must be fetched, never recalled</em>.</p>
+<p>Nothing in this paper improves any classical upper-bound constant, and nothing here constitutes a proof or disproof of the twin prime conjecture.</p>
+<hr />
+<h2>1. Mode switch, ruler, and the four-step cycle</h2>
+<p><strong>Instruction (2026-12-24).</strong> From round #44 on, every numerical route of the twinsieve project is terminated: no <code>run_*.py</code> scans, no higher <code>x</code>, no finite-grid fits. The sole role is a cross-domain pure-theory deduction engine and an adversarial referee, imitating the Alpöge-style four-step procedure on the map of blockages accumulated in rounds #1–#43 (201 ledger propositions, 679 passing tests at snapshot; the ledger reaches 204 entries upon merging this round per the merge guide).</p>
+<p><strong>The ruler is unchanged:</strong> progress = change the set of provable propositions — (1) prove a new lemma; (2) falsify a seemingly workable path; (3) deliver a structure that generates new propositions. This round hits (2) once and (3) once; adding ledger rows is not progress by itself.</p>
+<p><strong>The cycle is mandatory and unshortenable.</strong> For every new proposition:</p>
+<ol>
+<li><strong>Feature extraction</strong> — which micro-arithmetic feature is the blockage made of;</li>
+<li><strong>Theorem matching</strong> — find the mature outer-domain theorem that treats <em>the same feature</em>, with its precise hypotheses and error exponents written out (no black-box citations; primary sources fetched live for this round and registered in the round report §7, to be merged into report §4.2 rows 40–46);</li>
+<li><strong>Bridge construction</strong> — write the transmission map and derive the target lemma;</li>
+<li><strong>Adversarial audit</strong> — exponent ledger (if the error exponent ≥ the main-term increment, the path fails <em>on the spot</em>); hidden-assumption sweep (GRH-type, Selberg-eigenvalue-type, Ramanujan-type inputs must be named; dependent claims are <em>blocked</em>, never <em>proved</em>); counterexample impact (Maier matrix, Liouville signatures, carry pathologies).</li>
+</ol>
+<p><strong>Numbering note.</strong> The instruction phrased the batch as "from ledger entry 188 (P188)"; it was written before the #43 device round was committed (the ledger then had 187 entries). The physical entries are #195–#197; we keep the instructed IDs P188–P190 and the next batch P191–P193.</p>
+<h2>2. The lock features</h2>
+<p>The two blockages named by the instruction decompose into four micro-features; the three bridges are matched against them. Prior in-project results are <em>not</em> re-derived.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Micro-feature</th>
+<th>Locked already in-project</th>
+<th>Audited bridge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-B1</td>
+<td>Under the shift <code>n ↦ n+2</code>, the multiplicative parity feature <code>Ω mod 2</code> is not a function of residue data; it decoheres globally</td>
+<td>W10 (no additive-mirror isomorphism; proved via the minimal counterexample pair (5, 23)); X10 (joint observation ≈ 0.5047, no systematic skew)</td>
+<td>P188, P189</td>
+</tr>
+<tr>
+<td>F-B2</td>
+<td>Carry chains couple <strong>all</strong> prime moduli <code>p ≤ z</code> simultaneously; <code>Ω mod 2</code> depends on the global factorisation, unrecoverable from any fixed-<code>p</code> local observation</td>
+<td>J1 / R1 (zero theorem for sieve data); C4–C5 (quantified falsification of the distribution-level route)</td>
+<td>P188</td>
+</tr>
+<tr>
+<td>F-A1</td>
+<td>The <code>Ω = 3</code> balanced manifold <code>p_i ≈ x^{1/3}</code>: aspect ratio 1, no rectangle projection for bilinear methods; analytic avatar = GL(3) shifted convolution</td>
+<td>X6 / X7 (<code>ν_B ≥ 2 ⇒ Ω = 3</code>, one-sided lock); X12.2 (third-order inclusion–exclusion terminates)</td>
+<td>P190</td>
+</tr>
+<tr>
+<td>F-A2</td>
+<td>Third-order coverage requires balanced Type-III control past the parity threshold <code>θ &gt; 1/2</code></td>
+<td>X12.2 / Y1 (conditional <code>1 − α</code>)</td>
+<td>P190</td>
+</tr>
+</tbody>
+</table>
+<h2>3. P188, the prismatic bridge — falsified</h2>
+<p><strong>Matching (step 2).</strong> Prismatic cohomology (Bhatt–Scholze, arXiv:1905.08229; Ann. of Math. 196 (2022)) takes as input a prism <code>(A, I)</code> — <code>A</code> a δ-ring, <code>I</code> invertible, <code>(p, I)</code>-adic completeness — and a <em>fixed</em> formal scheme <code>X</code> over <code>Spf(A)</code>, with quasi-syntomic/smooth-type conditions for purity and descent (the instruction's question about "ramification and purity at the divisor <code>(p)</code>" corresponds to the Breuil–Kisin twist <code>q_{n/d}(−n/d)</code> completeness and Nygaard-completion conditions). Its output type is <strong>comparison isomorphisms and splittings</strong>: crystalline/de Rham on the <code>A/I</code> side, étale after inverting <code>I</code>. It contains <strong>no counting error term</strong>. Square-root cancellation lives one layer lower — Deligne's Weil II for sheaf cohomology over finite fields — which resides entirely on the char-p side, works on fixed objects, and needs no prismatic input. This mismatch of output types is the first failure signal, found at the <em>matching</em> step.</p>
+<p><strong>Transmission map (step 3) and its three independent deaths.</strong> The intended map is <code>H*_AS(A¹_{F_p} \ exc, L_ψ) ⇒ H*_pris ⇒ Q_p-side cancellation ⇒ ℤ-side sieve error</code>.</p>
+<ul>
+<li><strong>T1 — sieve-object mismatch (admission gate ① fails).</strong> The sieve input <code>x ↦ {n ≤ x : conditions}</code> is a growing sequence of zero-dimensional families whose defining complexity (sieve dimension, number and order of exclusion conditions) grows with <code>x</code>; there is no stable finite-type limit object. Truncating to a fixed object discards the counting information itself.</li>
+<li><strong>T2 — the Artin–Schreier / Kummer dichotomy (theorem-level dead cause).</strong> On the char-p side the additive structure is carried by the AS sequence <code>0 → F_p → O →^{F−1} O → 0</code>; its <code>H¹</code> classes give the additive-character sheaves <code>L_ψ</code>, and Frobenius traces give the complete-sum cancellation. On <code>Q_p</code> there is <strong>no</strong> additive-side algebraic layer: local class field theory gives <code>H¹(G_{Q_p}, Q_p) = 0</code>, and p-adic Hodge theory (Fontaine-type constraints) places all admissible rank-1 objects on the Kummer = multiplicative side. The only deformation channel that the theory admits swaps the additive side for the multiplicative side — which is precisely the side where feature B locates the carry-decoherence. Executed correctly, the bridge therefore proves an <em>explanation</em>:</li>
+<li><strong>By-product (deformation-theoretic reading of W10).</strong> W10 — "no additive-mirror isomorphism exists" (proved by the minimal counterexample pair (5, 23) at <code>z = 3, gap = 2</code>) — reads, on the cohomological layer, as "the additive-side algebraic structure is absent on <code>Q</code>/<code>Q_p</code>". W10 is upgraded from <em>observed non-existence</em> to <em>explained non-existence</em> (ledger change C-34 on merge, taking the next free C-number).</li>
+<li><strong>T3 — archimedean blind spot (the strongest output is still insufficient).</strong> Grant the bridge its best reading: every complete sum mod p cancels with square-root quality. That output is classical (Weil/Deligne at fixed <code>p</code>, ℓ-adic methods, no prism needed), and the project's own quantified obstacle table proves that it is not enough: <strong>even with perfect equidistribution (<code>D = x</code>), the linear-sieve depth stops at <code>x^{0.2344} &lt; x^{0.5}</code></strong> (<code>results/sifting.json</code>, row "perfect equidistribution": <code>sufficient = false</code>; proposition C5 falsified "perfect distribution level ⇒ twin primes"). The parity barrier lives in the cone of sieve weights (Selberg–Bombieri layer) and is invariant under complete-sum quality. Moreover carries are a <em>global, all-moduli</em> phenomenon (F-B2): the chain of <code>n ↦ n+2</code> couples every <code>p ≤ z</code> at once, while prismatic theory works prime by prime.</li>
+</ul>
+<p><strong>Audit (step 4).</strong> Ledger: main term <code>π₂(x) ~ 2C₂·x/log²x</code>; the channel's strongest output equals the classical input, so the sieve error is unchanged — Δ = 0, the audit criterion (error exponent ≥ main-term increment) fires. Hidden assumptions: the falsification is unconditional; the only revival exit is an "arithmetic fixed-point theorem / trace formula for <code>Spec Z</code> with a real-place Frobenius" — Deninger-program speculation, which would have to be registered as <em>blocked</em>, never as proved. Counterexample strikes: the Maier matrix coexists with perfect complete-sum cancellation (zero discriminative power — the negative control holds); on the family <code>(n, n+2) = (2^k, 2^k+2)</code> the parity flip is decided by full-width carry chains, a function of no fixed-<code>p</code> residue data; the Liouville sequence is unconstrained by the channel's output space. <strong>Verdict: falsified as a workable path</strong>, with falsifiability of the falsification itself pinned to the re-runnable C4 table.</p>
+<h2>4. P189, the MRT + GTZ nilsequence bridge — blocked</h2>
+<p><strong>Target (step 1).</strong> Lemma L<em>: <code>Σ_{n≤x} μ(n)μ(n+2) = o(x)</code> — the fixed-shift, unweighted two-point Chowla cancellation, i.e. the </em>sign half* of feature B.</p>
+<p><strong>Matching (step 2).</strong> (a) MRT averaged Chowla (arXiv:1503.05121; ANT 9 (2015)): cancellation after <em>averaging over a box of shifts</em>; no fixed shift included. (b) Tao's logarithmically averaged two-point Chowla (arXiv:1509.05422; Forum Pi 4 (2016)): <code>Σ_{n≤x} λ(a₁n+b₁)λ(a₂n+b₂)/n = o(log x)</code> for the Liouville function and general bounded multiplicative functions; the entropy-decrement proof is intrinsically log-weighted and scale-mixing (the abstract does not name μ explicitly — we record the μ coverage as <em>by the same method</em>, honestly marked). (c) The GTZ inverse theorem (arXiv:1009.3998; Ann. of Math. 176 (2012)): large <code>U^{s+1}[N]</code> norm ⇒ correlation with an <code>(s+1)</code>-step nilsequence; the full proof is non-effective (ergodic/ultrafilter). Quantitative status, live-verified: Manners' polynomial-type quantitative bounds (arXiv:1811.00718), and — <strong>updating our first draft</strong> — Leng–Sah–Sawhney's quasipolynomial bounds (arXiv:2402.17994, preprint, 2024): <em>the loss end of the block has been fixed</em>. (d) Matomäki–Tao Möbius–nilsequence orthogonality holds for <strong>fixed</strong> complexity <code>M</code>, with implicit constants non-uniform (ineffective) in <code>M</code>. (e) External frontier, preprint-graded: Lichtman (arXiv:2611.28392, report §4.2 row 37) claims <code>Σ_{n≤x} μ(n)μ(n+1) ≪_ε x/(log x)^{1−ε}</code> by a <strong>non-nilsequence</strong> route — the nilsequence route audited here aims at the stronger goal (any power of log, or power saving); no conflict.</p>
+<p><strong>Transmission map (step 3).</strong> Disperse the fixed shift <code>+2</code> through the modulation family <code>μ(n)μ(n+2+d)</code>; MRT gives most-shift cancellation; a stubborn fixed shift forces a nilsequence correlation (GTZ); orthogonality kills it; the entropy decrement iterates across scales. Complexity dynamics: each doubling step inflates the nilsequence complexity by <code>C_{k+1} = C_k^{O_s(1)}</code> (tower over <code>k ≈ log₂ x</code> steps). Budget computation: with per-step loss <code>ℓ(C) = C^{−c_s}</code> the accumulated loss <code>∏_{k≤K} ℓ(C_k) = exp(−c_s Σ_k log C_k)</code> swallows the signal — error exponent ≥ main term. For quasipolynomial loss (LSS-grade, effective), whether the budget balances across <code>K ≈ log₂ x</code> steps is <em>not yet accounted</em> — that computation is exactly next-batch proposition P192. What no inverse-theorem improvement touches: (B1-remainder) complexity-uniform, effective orthogonality constants; (B2) fixed-scale entropy decrement.</p>
+<p><strong>Audit (step 4).</strong> Ledger: published reach = log-weighted <code>o(log x)</code> (Tao); preprint-grade = log-power unweighted (Lichtman, non-nilsequence route); nilsequence route with all published inputs = no improvement over trivial <code>O(x)</code> ⇒ audit fails <em>on this route with present inputs</em>. Because the gaps are theorem-shaped — nameable, provable, and ledger-flipping when proved — the verdict is <strong>blocked</strong>, not falsified. Hidden assumptions: B1 + B2; no GRH / Selberg-eigenvalue input (clean on that front). Counterexample strikes: the Maier matrix is precisely the witness that almost-everywhere short-interval cancellation cannot be upgraded pointwise — the dispersion step must import the inverse theorem, so the complexity growth is load-bearing, not decorative; the W-trick modulation families need the full complexity spectrum, so B1 cannot be bypassed. <strong>Verdict: blocked.</strong> Scope: even unblocked, L* is only the sign half; the count main term still needs the sieve device (X-line / Y1 conditional accounting).</p>
+<h2>5. P190, the GL(3) Voronoi bridge — blocked</h2>
+<p><strong>Target (step 1).</strong> The X-line's third-order inclusion–exclusion (X12.2) needs balanced Type-III sums <code>Σ_{m₁m₂m₃ ≡ b (q)} β₁β₂β₃ f</code> (<code>m_i ≍ x^{1/3}</code>) controlled past the parity threshold <code>θ &gt; 1/2</code> — in <strong>sieve-usable form</strong>: well-factorable weights, composite moduli chains, and the <em>shifted</em> pairing (<code>u</code> vs <code>u+g</code>; X6/X7 lock only the <code>u</code> side).</p>
+<p><strong>Matching (step 2).</strong> (a) Miller–Schmid GL(3) Voronoi (arXiv:math/0408100; Ann. of Math. 164 (2006) 423–488; GL(n) generalisation arXiv:0912.1065): hypotheses satisfiable, weights absorbed by the delta method. (b) Delta method (DFI / FKM): congruence conditions become hyper-Kloosterman sums <code>Kl₂</code> — <strong>Deligne-unconditional square-root cancellation</strong>; this input consumes no Ramanujan. (c) Kim–Shahidi functorial products / symmetric cube (arXiv:math/0409607; Ann. of Math. 155 (2002) 837–893; symmetric-cube integrality arXiv:math/9909198; GL(2) <code>7/64</code> from the Kim–Sarnak appendix in Kim's JAMS 16 (2003) paper, cited from the journal page): the toward-Ramanujan chain for GL(3) remains far from tempered. (d) <strong>FKM (arXiv:1304.3199; Mathematika 61 (2015) 121–144) — live-verified anchor:</strong> exponent of distribution of <code>d₃</code> ≥ <code>1/2 + 1/46</code> at prime moduli, <code>1/2 + 1/34</code> averaged over a fixed class, improving Heath-Brown and Friedlander–Iwaniec — <em>unweighted, prime-modulus, unshifted</em>. (e) Guth–Maynard large-value estimates (registered in-project as T4, published Annals 203 (2026)): the improvements sit on the GL(1)/ζ side of large values and zero density; they provide <strong>no direct input</strong> for the GL(3) coefficient moments or the shifted balanced ternary correlation.</p>
+<p><strong>Transmission map (step 3), with the corrected anchor.</strong> Our first draft — written from memory — placed the machinery's reach at <code>4/9 &lt; 1/2</code>; the live fetch corrected this: <strong>the published level already crosses <code>1/2</code></strong>, but only outside the sieve-usable stratum. The ledger therefore reads: FKM's statement is unweighted / prime-modulus / unshifted; the sieve's Type III needs well-factorable weights, composite moduli chains, and the shift. Extrapolating to that stratum inflates the GL(3) Fourier-coefficient moment sums at balanced dual lengths, and the toward-Ramanujan gap enters the error exponent <strong>linearly</strong>; with present inputs the error exponent catches and swallows the main term <code>x/log x</code> in the balanced region. Under the conjectural temperedness of GL(3) local parameters (the generalised Ramanujan conjecture), the mechanism has no structural break and could plausibly cover the balanced region — the gap is <em>conditional</em>, not structural. The shifted version additionally needs a spectral theory of shifted balanced ternary convolution (block B2′), absent from the published literature.</p>
+<p><strong>Audit (step 4).</strong> Ledger: published unconditional reach = <code>1/2 + 1/46</code> (FKM stratum); sieve-usable balanced stratum with present inputs: error exponent ≥ main-term exponent ⇒ audit fails unconditionally; conjectural inputs could flip it ⇒ <strong>blocked</strong>, not falsified. Hidden assumptions: B1′ (generalised Ramanujan for GL(3)) + B2′ (shifted balanced ternary spectral theory). Relocation of the failure — a correction <em>to the instruction's own hypothesis</em>: the hyper-Kloosterman <strong>dimension loss is not the killer</strong> (d-dimensional complete Kloosterman sums cancel with square-root quality unconditionally within Deligne's RH); the <strong>coefficient moments</strong> are. Counterexample strikes: the Maier matrix coexists with balanced-region main terms (no conflict); a dimension-loss simulation is absorbed by Deligne; carry pathologies are out of scope (no additive structure here). <strong>Verdict: blocked.</strong></p>
+<h2>6. The Uniformity Gate (U0–U3)</h2>
+<p>The three outcomes are not three anecdotes; they are four gates of one acceptance structure for any bridge "outer theorem T → sieve proposition":</p>
+<ul>
+<li><strong>U0 — channel existence.</strong> T's hypothesis class must contain a fixed realisation (or realisable limit family) of the target objects. (Admission gate ①.)</li>
+<li><strong>U1 — complexity uniformity.</strong> T's quantitative loss must be uniform in the target layer's natural complexity parameter <code>C</code> (prime modulus / nilsequence complexity / spectral parameter), and must survive accumulation along the iteration law <code>C_{k+1} = G(C_k)</code>.</li>
+<li><strong>U2 — effectivity.</strong> Constants computable; non-effective (ultrafilter/ergodic) proofs do not transfer.</li>
+<li><strong>U3 — exponent budget.</strong> After transmission, error exponent &lt; main-term exponent relative to the target increment.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Bridge</th>
+<th>U0</th>
+<th>U1</th>
+<th>U2</th>
+<th>U3</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P188 prismatic</td>
+<td>✗ (T2, theorem-level)</td>
+<td>—</td>
+<td>—</td>
+<td>✗ (covered by C5 row)</td>
+<td><strong>falsified</strong></td>
+</tr>
+<tr>
+<td>P189 nilsequence</td>
+<td>✓</td>
+<td>✗ (orthogonality constants non-uniform)</td>
+<td>△ (LSS 2024 fixed the loss end; orthogonality end still ineffective)</td>
+<td>✗ (budget unbalanced)</td>
+<td><strong>blocked</strong></td>
+</tr>
+<tr>
+<td>P190 GL(3)</td>
+<td>✓</td>
+<td>✗ (Ramanujan gap = spectral non-uniformity)</td>
+<td>✓ (Kim–Shahidi effective)</td>
+<td>✗ (budget unbalanced in the balanced stratum)</td>
+<td><strong>blocked</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Generator property.</strong> The gate is a filter, not a description: any new bridge proposal fills the budget table <em>before</em> any derivation is spent. It has already generated the next batch (§7), and it applies equally to any future external borrowing by operator clusters ③/④ of report §12.1.2. Under the project's ruler this is deliverable ③: a structure that generates new propositions.</p>
+<h2>7. Circuit-breaker summary and the next batch (awaiting human confirmation)</h2>
+<p>Per the instruction's discipline (after each batch of three, stop and summarise):</p>
+<ul>
+<li><strong>Falsified (dead end sealed).</strong> P188 — prismatic/deformation channel. <em>Any</em> future proposal of an "upper-cohomology lifting / deformation-theoretic" character must first refute the P188 falsification (C-34 on merge) to be admitted.</li>
+<li><strong>Blocked (pinned to external premises).</strong> P189 on B1 (complexity-uniform effective orthogonality; loss end already fixed by LSS 2024) + B2 (fixed-scale entropy decrement). P190 on B1′ (generalised Ramanujan for GL(3)) + B2′ (shifted balanced ternary spectral theory). All four are theorem-shaped specifications, not vague "breakthroughs needed".</li>
+<li><strong>Next batch (zero CPU; pure deduction + primary-source verification), to be executed only after human confirmation:</strong></li>
+<li><strong>P191</strong> — <em>Deformation-theoretic formalisation of W10</em>: within the category of sieve objects defined by bounded-complexity polynomial closed conditions and trace-formula-preserving transmission maps, prove the non-existence of additive-side structure on <code>Q</code>/<code>Q_p</code> as a formal impossibility theorem (input: <code>H¹(G_{Q_p}, Q_p) = 0</code>, the AS/Kummer dichotomy); by-product: the structural criterion "a cross-domain bridge must contain an archimedean component".</li>
+<li><strong>P192</strong> — <em>The entropy-decrement budget theorem</em>: formalise the complexity growth law and the per-step loss budget; reconcile the strongest published inverse theorem (including LSS quasipolynomial bounds) against the budget; prove "fixing the loss end is not enough" and write out the explicit requirement (complexity-uniform orthogonality + fixed-scale decrement).</li>
+<li><strong>P193</strong> — <em>The level-of-distribution budget table</em>: derive the explicit lower bound <code>θ_req</code> for the balanced Type-III level from X12.2; tabulate it against <code>θ_avail</code> (FKM <code>1/2 + 1/46</code> at prime moduli; well-factorable/shifted levels undetermined; post-Guth–Maynard status to be fetched); write the explicit formula for the GL(3) Ramanujan gap required to close the difference.</li>
+</ul>
+<h2>8. Verification method, and two corrected memory errors</h2>
+<p>All external anchors of this round were fetched live (arXiv API and abstract pages, 2026-12-24) and are registered with first-hand pointers in the round report §7 (to be merged into report §4.2 rows 40–46): Bhatt–Scholze (arXiv:1905.08229), Miller–Schmid (arXiv:math/0408100), Tao (arXiv:1509.05422), FKM (arXiv:1304.3199), MRT (arXiv:1503.05121), GTZ (arXiv:1009.3998) with Manners (arXiv:1811.00718) and Leng–Sah–Sawhney (arXiv:2402.17994) as quantitative-status notes, Kim–Shahidi (arXiv:math/0409607). Two errors in our own first draft were caught by the fetches and corrected everywhere in the report:</p>
+<ol>
+<li><strong>FKM's level is <code>1/2 + 1/46</code> at prime moduli, not "4/9"</strong> as recalled. The correction <em>strengthens</em> the audit: the published machinery crosses the parity threshold, and the blockage is thereby relocated to the sieve-usable stratum (well-factorability + shift) and the Ramanujan gap — a sharper statement than the memory-based draft.</li>
+<li><strong>The GTZ inverse theorem is no longer simply "non-effective":</strong> Leng–Sah–Sawhney (2024, preprint) prove quasipolynomial bounds. The correction <em>narrows</em> P189's block to complexity-uniform orthogonality and the fixed-scale entropy decrement.</li>
+</ol>
+<p><strong>Method lesson (entered into the project's discipline layer):</strong> an outer-domain anchor used in an exponent-level claim must be fetched, never recalled; a memory-based exponent is a fabricated expectation value and violates the same principle as deriving expected values from one's own output.</p>
+<h2>9. Scope statement</h2>
+<p>This paper is a set of adversarial audits of <em>proof-strategy channels</em>, with three formalisable deliverables (one falsification with a re-runnable anchor; two blocked-status specifications pinned to named external premises; one acceptance structure). It contains <strong>no new sieve</strong>, improves <strong>no</strong> classical upper-bound constant (including Lichtman's 3.29956), makes <strong>no</strong> numerical claim, and <strong>constitutes neither a proof nor a disproof of the twin prime conjecture</strong>. The round that produced it also registered, per the instruction's circuit-breaker discipline, that the next batch P191–P193 is specified but <strong>not executed</strong>, pending human confirmation.</p>
+<h2>References (first-hand, as registered in report §4.2 rows 40–46 and row 37)</h2>
+<ol>
+<li>B. Bhatt, P. Scholze, <em>Prisms and prismatic cohomology</em>, arXiv:1905.08229; Ann. of Math. 196 (2022). </li>
+<li>S. D. Miller, W. Schmid, <em>Automorphic distributions, L-functions, and Voronoi summation for GL(3)</em>, arXiv:math/0408100; Ann. of Math. 164 (2006) 423–488. GL(n): arXiv:0912.1065.</li>
+<li>T. Tao, <em>The logarithmically averaged Chowla and Elliott conjectures for two-point correlations</em>, arXiv:1509.05422; Forum of Math., Pi 4 (2016) e8.</li>
+<li>É. Fouvry, E. Kowalski, P. Michel, <em>On the exponent of distribution of the ternary divisor function</em>, arXiv:1304.3199; Mathematika 61 (2015) 121–144 (level <code>1/2 + 1/46</code>; <code>1/2 + 1/34</code> averaged).</li>
+<li>K. Matomäki, M. Radziwiłł, T. Tao, <em>An averaged form of Chowla's conjecture</em>, arXiv:1503.05121; Algebra &amp; Number Theory 9 (2015) 2167–2196.</li>
+<li>B. Green, T. Tao, T. Ziegler, <em>An inverse theorem for the Gowers U^{s+1}[N]-norm</em>, arXiv:1009.3998; Ann. of Math. 176 (2012) 1231–1372. Quantitative status: J. Manners, arXiv:1811.00718; J. Leng, A. Sah, M. Sawhney, arXiv:2402.17994 (preprint).</li>
+<li>H. H. Kim, F. Shahidi (appendix by R. Bushnell, G. Henniart), <em>Functorial products for GL₂×GL₃ and the symmetric cube for GL₂</em>, arXiv:math/0409607; Ann. of Math. 155 (2002) 837–893. Symmetric-cube integrality: arXiv:math/9909198, Ann. of Math. 150 (1999) 645–662. GL(2) <code>7/64</code>: Kim–Sarnak appendix in H. H. Kim, J. Amer. Math. Soc. 16 (2003) (journal page; not on arXiv).</li>
+<li>J. D. Lichtman, <em>Bounds on the binary Chowla conjecture</em> (as registered in report §4.2 row 37), arXiv:2611.28392 — <strong>preprint</strong>, used only as a frontier pointer.</li>
+<li>L. Guth, J. Maynard, <em>New large value estimates for Dirichlet polynomials</em>, Ann. of Math. 203 (2026) 623–675; arXiv:2405.20552 — registered in-project as T4; no direct input to §5 found at audit time.</li>
+</ol>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/uniformity-gate-bridge-audits.md">docs/papers/uniformity-gate-bridge-audits.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

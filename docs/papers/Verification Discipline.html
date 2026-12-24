@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Discipline for Machine-Assisted Experimental Number Theory: A Field Report from a Twin-Prime Sieve Project — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/Verification Discipline.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="Verification Discipline for Machine-Assisted Experimental Number Theory: A Field Report from a Twin-Prime Sieve Project">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_abstract" content="savy.ch@gmail.com">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/Verification Discipline.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Verification Discipline for Machine-Assisted Experimental Number Theory: A Field Report from a Twin-Prime Sieve Project",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-24",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/Verification Discipline.html",
+  "description": "savy.ch@gmail.com",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>Verification Discipline for Machine-Assisted Experimental Number Theory: A Field Report from a Twin-Prime Sieve Project</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>Verification Discipline for Machine-Assisted Experimental Number Theory: A Field Report from a Twin-Prime Sieve Project</h1>
+<p><strong>Mao Chen</strong>
+savy.ch@gmail.com
+Independent researcher
+Repository: https://github.com/MaoChen1980/twinsieve</p>
+<hr />
+<h2>Abstract</h2>
+<p>Machine-assisted mathematical research has produced increasingly sophisticated artifacts—formal proofs, large-scale computations, statistical tests—yet the question of <em>how to verify empirical claims</em> in this setting remains underdeveloped. Formal verification (e.g., Lean) addresses the correctness of deductive proofs but says nothing about whether a statistical null distribution was appropriate, whether a numerical "law" is an artifact of finite sampling, or whether an earlier conclusion was silently discarded. We report on a twelve-line engineering project on the twin-prime problem (404 tests, 136 ledgered propositions) in which we adopted four verification disciplines: (i) expected values must come from sources independent of the implementation; (ii) new tests must be validated by mutation testing; (iii) superseded conclusions must be retained with an explicit old→new record rather than deleted; (iv) every proposition must carry one of four status words and an explicit range. We document four cases in which these disciplines caused the project to <strong>falsify its own earlier conclusions</strong>: the reversal of the "parity boundary at z" claim (J3), the retraction of the "density weight is contaminated" premise (E11), the revision of the "hard-core zero cannot explain the residual" conclusion (M1), and the voiding of the "HL 6-tuple overestimates by 2×" claim (E9). We argue that such <em>self-falsification records</em> are the missing evidence type in current discussions of machine-checked mathematics, and that they are structurally different from what formal verification can provide. We propose a lightweight, transferable framework and discuss its limits.</p>
+<p><strong>Keywords:</strong> verification discipline, experimental number theory, mutation testing, self-falsification, machine-assisted mathematics, twin primes</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>The 2024–2026 period has seen a rapid rise in machine-assisted mathematical work: large-scale computations, statistical experiments on arithmetic data, and formal proofs checked by proof assistants. A parallel discussion has emerged about <em>what counts as verification</em> in this setting. Formal proof assistants such as Lean can certify that a deductive argument is valid relative to its axioms; they cannot certify that the <em>statement being formalized</em> is the intended one, that its definitions are faithful, or—crucially for empirical work—that a statistical test was correctly specified.</p>
+<p>The gap is not hypothetical. In late 2026, discussion around machine-checked formalizations of the Riemann Hypothesis and the Generalized Riemann Hypothesis noted that a Lean certificate "passed machine checks only" and that "remaining human checks are definition faithfulness, kernel soundness of the toolchain, … and the absence of a peer-reviewed human-readable account." A concurrent essay observed that "the referee was right, and so was Lean"—meaning that formal and human verification answer different questions and neither subsumes the other.</p>
+<p>This paper addresses a related but distinct gap: <strong>verification of empirical claims in machine-assisted number theory</strong>. Empirical work produces propositions of the form "under null model M, statistic S exceeds threshold T at rate R on data D." Such propositions can be wrong in ways formal verification cannot detect:</p>
+<ul>
+<li><strong>Null-model mismatch.</strong> If M is inappropriate for the discrete structure of D, S may over-reject at rates far above nominal, but the test will still "pass" its own internal checks.</li>
+<li><strong>Numerical artifacts.</strong> A finite-range "law" may be a sampling artifact, not a stable regularity.</li>
+<li><strong>Silent supersession.</strong> An earlier, incorrect conclusion may be quietly replaced, erasing the record of how the field arrived at its current beliefs.</li>
+<li><strong>Implementation coupling.</strong> If expected values are derived from the same implementation being tested, the test cannot fail by construction.</li>
+</ul>
+<p>We report on a twelve-line project on the twin-prime problem that adopted four disciplines designed to catch exactly these failure modes. The project is not a mathematical advance—it does not prove or disprove the twin-prime conjecture. It is a <em>methodological</em> artifact: a worked example of how a small, non-specialist team can run empirical number theory in a way that leaves a falsifiable, auditable record.</p>
+<p>The paper's contribution is threefold:</p>
+<ol>
+<li>A <strong>concrete case record</strong> of four self-falsifications, each caused by a specific discipline, each with reproducible artifacts.</li>
+<li>A <strong>transferable framework</strong> of four disciplines and one ledger schema, expressed in a form that does not depend on the twin-prime context.</li>
+<li>A <strong>discussion</strong> of where this framework sits relative to formal verification and to the emerging methodology literature on machine-assisted mathematics.</li>
+</ol>
+<hr />
+<h2>2. Background and Related Work</h2>
+<h3>2.1 Empirical number theory and its verification practices</h3>
+<p>Empirical work on prime gaps, twin primes, and (k)-tuples has a long history of careful statistical analysis. Yamasaki &amp; Yamasaki (1995) noted that prime gaps are even and therefore do not follow a continuous exponential distribution on ([0,\infty)); Wolf (2014) introduced rescaling specifically to handle the discreteness. These observations establish that <em>null-model mismatch in prime-gap statistics is a known issue</em>, not a new discovery.</p>
+<p>What is less well documented is <em>what happens when the mismatch is not corrected</em>—i.e., the quantitative consequences of using a continuous null model on discrete data, and the failure of standard negative controls to detect this. Our project's contribution here is a calibration: continuous Exp(1) nulls over-reject lattice-generated "perfect" data at 90.5%, while the same test calibrated on true exponential data over-rejects at only 4%. This is a <em>measurement</em> of a known mismatch, not the discovery of the mismatch.</p>
+<h3>2.2 Formal verification and its boundary</h3>
+<p>Formal proof assistants verify deductive validity. They do not verify:</p>
+<ul>
+<li><strong>Definition faithfulness</strong>: whether the formal statement captures the intended mathematical object.</li>
+<li><strong>Axiom acceptability</strong>: whether the axioms used are those the community accepts.</li>
+<li><strong>Empirical adequacy</strong>: whether a statistical claim's null model, data range, and test statistic are appropriate.</li>
+<li><strong>Record integrity</strong>: whether superseded conclusions are retained or erased.</li>
+</ul>
+<p>The 2026 discussion around Lean-checked GRH formalizations made the first two boundaries explicit. The last two are the territory of this paper.</p>
+<h3>2.3 Methodology literature</h3>
+<p>A small but growing literature addresses <em>research methodology</em> for machine-assisted mathematics. Proposals include tiered epistemic gates, control disciplines, pre-registration, and claim ledgers. Our framework overlaps with these in spirit but differs in emphasis: we treat <em>self-falsification records</em> as the primary evidence, and the disciplines as the machinery that makes them possible.</p>
+<hr />
+<h2>3. The Project in Brief</h2>
+<p>The project (<code>twinsieve</code>) is an independent, non-commercial effort to make the twin-prime problem <em>computable, reproducible, and falsifiable</em> in its empirical aspects. It is not a proof attempt. Its scope is explicitly stated in the project report:</p>
+<blockquote>
+<p>This report covers the <strong>computational / experimental / sieve-obstruction-quantification</strong> branch of twin-prime research, <strong>not</strong> a survey of analytic number theory. Bounded gaps (GPY / Maynard–Tao), distribution levels (BV / BFI / EH), parity-breaking methods, automorphic forms, and the circle method are not systematically covered.</p>
+</blockquote>
+<p>At the time of writing, the project comprises:</p>
+<ul>
+<li><strong>404 passing tests</strong> (of which 21 are documentation-consistency guards, 383 are mathematical/engineering tests);</li>
+<li><strong>136 ledgered propositions</strong>, each with one of four status words (<code>已证</code> / <code>已证伪</code> / <code>开放</code> / <code>被阻塞</code> — proved / falsified / open / blocked), an explicit range, and a reproducible anchor (test name, JSON field path, or external source);</li>
+<li><strong>Twelve lines of work</strong> (labeled A, B, C, E, F, G, H, I, J, K, M, R), each with its own coordinate in a unified "sieve state" object;</li>
+<li><strong>Mutant testing</strong> on every new test module (typically 4–7 mutants per module, all expected to be killed by the suite; equivalent mutants are recorded as such rather than forced to RED);</li>
+<li>A <strong>repository</strong> publicly available at https://github.com/MaoChen1980/twinsieve, with no DOI and no external peer review at the time of writing.</li>
+</ul>
+<p>The project's self-description is candid about its limits: it does not prove or disprove the twin-prime conjecture; several of its "findings" are restatements or quantifications of known results; and its novelty claims are conservative.</p>
+<hr />
+<h2>4. Four Verification Disciplines</h2>
+<p>We adopted four disciplines, each targeting a specific failure mode. We state them in a form intended to be transferable to other empirical mathematical projects.</p>
+<h3>D1. Independent expected values</h3>
+<p><strong>Rule.</strong> Every expected value used in a test must come from a source independent of the implementation being tested: an external database (OEIS), a different algorithm (e.g., trial division vs. segmented sieve), a first-principles derivation (e.g., an identity proved by hand), or a published table (with a citable source).</p>
+<p><strong>Failure mode targeted.</strong> Tests that pass by construction because the expected value is derived from the same code that produces the actual value.</p>
+<p><strong>Example.</strong> The twin-prime constant (2C_2) is used in Hardy–Littlewood predictions. An early version of the project conflated (2C_2) with (C_2), producing predictions off by a factor of 2. The fix retained both constants (<code>C2_REFERENCE</code>, <code>TWO_C2_REFERENCE</code>) and cross-checked against OEIS A005597. A later defect—a truncated asymptotic branch in (li_2(x))—was caught by comparing the computed (10^7) prediction against an independent recomputation; the old table entry ("predicted 52,823, +11.66%") was voided and replaced ("predicted 58,753.817, +0.385%").</p>
+<h3>D2. Mutation testing as a gate</h3>
+<p><strong>Rule.</strong> A new test module is accepted as a verification asset only after mutation testing: deliberately injected defects must be caught (test suite goes RED), and equivalent mutants (defects indistinguishable from correct behavior on all reachable inputs) must be <em>recorded as equivalent</em> rather than forced to RED.</p>
+<p><strong>Failure mode targeted.</strong> Test suites that are green but have no discriminative power.</p>
+<p><strong>Example (J-line).</strong> A mutant <code>M5</code> hardcoded <code>parity_determined = False</code> in an audit layer. It was found to be <em>observationally equivalent</em> to the correct behavior on all reachable inputs, because the relevant data vectors are identically zero for all (d \mid P(z)). Rather than claim a false RED, the project extracted the decision into a helper <code>parity_flag(data_even, data_odd)</code> with a positive-control unit test; the hardcoded mutant was then killed at the helper layer (<code>M5b</code> RED). The equivalence of <code>M5</code> at the audit layer was recorded explicitly.</p>
+<p><strong>Example (R-line).</strong> Of 6 mutants, 4 were RED, 1 was equivalent, and <strong>1 survived</strong>—and the surviving mutant was <em>recorded as surviving</em> rather than papered over. This is the discipline in its strongest form: a test suite that reports its own gaps.</p>
+<h3>D3. Old→new retention</h3>
+<p><strong>Rule.</strong> When a conclusion is superseded, the old conclusion is retained in the record with an explicit <code>old → new</code> annotation and the evidence that caused the change. It is not deleted.</p>
+<p><strong>Failure mode targeted.</strong> Silent supersession, in which a field's current beliefs are recorded but its error history is not—making it impossible to see which disciplines caught which errors, and impossible for later workers to learn from the record.</p>
+<p><strong>Example (E11).</strong> The project's ledger entry E11 originally read: "<code>model_fractions</code>'s weight integral from (t_0 = 5) is the source of (K_n) contamination; recompute under <code>li_n_asympt</code>." A first-principles re-derivation (E17) showed that the derivative of the truncated asymptotic expansion telescopes to (1/\log^n x) minus a final term—so (K_n) lives entirely in the counting-function layer and does not enter any density weight. The premise of E11 was <strong>false</strong>. The ledger retains E11 with an explicit <code>old → new</code> annotation: the original premise is marked as superseded, and the "real gap" (that the conditional gap-factor model had never been tested) is recorded as the operative content, subsequently tested by E18.</p>
+<p><strong>Example (M1).</strong> An earlier conclusion—"the residual variance deficit cannot be explained by hard-core or quadruple singular series"—was <strong>reversed</strong> after a mean-calibration step. Uncalibrated, the null family's mean was off by 6% (1.0605); after Newton calibration on the rate parameter (<code>dE/dr = −Var(gap)</code>, residual (7.0 \times 10^{-13})), the null's pooled standard deviation was (0.94873 &lt; 0.95), and the conclusion became: "the hard-core null explains about half of the deficit relative to Exp(1); a residual of (\approx 8.3\%) variance ((\approx 4.2\%) standard deviation) remains unexplained." The record retains both the old and the new conclusion.</p>
+<h3>D4. Four status words, explicit range, reproducible anchor</h3>
+<p><strong>Rule.</strong> Every ledgered proposition carries exactly one of four status words (<code>已证</code> / <code>已证伪</code> / <code>开放</code> / <code>被阻塞</code>), an explicit range (e.g., "(x \le 10^7)", "(k = 2\ldots12)"), and at least one reproducible anchor (a test name, a JSON field path, or an external source). Propositions without an anchor are treated as undecided.</p>
+<p><strong>Failure mode targeted.</strong> Vague status claims ("looks true," "seems consistent") and range-free assertions that silently extend finite-range evidence to universal claims.</p>
+<p><strong>Example.</strong> The project's ledger includes entries like:</p>
+<ul>
+<li><code>H1</code> (identity (M_{11}(z) = A(x) - P_2(\min(z,x)))): <strong>proved</strong>, range (z \ge 3), anchor <code>tests/test_certcount.py::test_identity_holds_all_16_levels</code>.</li>
+<li><code>B9.1</code> (true twin gaps remain under-dispersed relative to the lattice null): <strong>proved</strong>, range (x \le 10^7), anchor <code>results/lattice.json → real_vs_lattice_null.variance_pvalue_lower</code>.</li>
+<li><code>E13</code> ((K_n) analytic expression): <strong>open</strong>, no range (universal), no anchor (undecided).</li>
+<li><code>C7</code> (GEH-2 implies twin prime conjecture): <strong>blocked</strong>, because the premise GEH-2 is unproved and the arXiv preprint is unreviewed.</li>
+</ul>
+<p>The four status words are fixed; introducing a fifth ("probably," "looks likely") is treated as a sign that the proposition has not been decided and must be rewritten or given an anchor.</p>
+<hr />
+<h2>5. Four Self-Falsifications</h2>
+<p>We now document the four cases in which the disciplines above caused the project to falsify its own earlier conclusions. These are the paper's central evidence.</p>
+<h3>Case 1: The parity boundary at z (J3 → R)</h3>
+<p><strong>Initial claim (J3, round #25).</strong> The project claimed that for moduli containing a prime factor (&gt; z), the parity of (\Omega) among survivors becomes <em>immediately distinguishable</em>: "10/10 extended moduli all distinguishable." This was presented as a new regularity and used to argue that "what is missing is not the distribution level but the sieve depth."</p>
+<p><strong>Falsification (R-line, round #34).</strong> The R-line introduced a finer classification of moduli: <em>trivial</em> (one survivor), <em>separating</em> (even and odd counts differ), and <em>flat</em> (even and odd counts equal with (n \ge 2) survivors). Testing the extended-modulus claim, the project found a flat witness: for (x = 10^6), (z = 30), gap 2, modulus (p = 8219), there are 6 survivors, with even = 3 and odd = 3. This is an <em>indistinguishable</em> modulus containing a prime factor (&gt; z).</p>
+<p><strong>What was retained.</strong> The J3 entry now reads: "<strong>positive half proved</strong> — moduli whose prime factors are all (\le z) satisfy (A_d \equiv 0) on survivors (Zero Theorem R1, gcd argument, does not require (d) squarefree); <strong>negative half falsified</strong> — moduli containing a (&gt;z) prime factor include indistinguishable grey zone (witness (p = 8219))."</p>
+<p><strong>Why this matters.</strong> Without D3 (old→new retention), the "10/10 distinguishable" claim would have been quietly replaced by "there exists a grey zone," and the field would have lost the record that a single-point regularity was over-generalized and then corrected. The record now shows the <em>pattern</em> of error: a 10-point check was treated as universal, then a targeted search found a counterexample, and the claim was tightened.</p>
+<h3>Case 2: The density-weight contamination premise (E11 → E17)</h3>
+<p><strong>Initial claim (E11).</strong> "The weight integral from (t_0 = 5) is the source of (K_n) contamination; recompute under the <code>li_n_asympt</code> convention."</p>
+<p><strong>Falsification (E17).</strong> A first-principles derivation showed that the truncated asymptotic expansion (F_n(x) = \sum_{j=0}^{J} (n)_j x / \log^{n+j} x) has derivative</p>
+<p>[
+F_n'(x) = \frac{1}{\log^n x} - \frac{(n)_{J+1}}{\log^{n+J+1} x},
+]</p>
+<p>because adjacent terms telescope: ((n)<em>j (n+j) = (n)</em>{j+1}). Hence (K_n), which lives in the <em>counting</em> function, has zero derivative and does not enter any <em>density</em> weight. The premise of E11 is <strong>false</strong>.</p>
+<p><strong>What was retained.</strong> E11's ledger entry now records the false premise as superseded and identifies the real gap: "the conditional gap-factor model has never been tested in this repository." That test (E18) subsequently found that the arithmetic-dependence model is compatible with the data ((\max|z| = 2.74)) while a constant-rate model is strongly rejected ((\max|z| = 10.82), 32/39 rows (|z| &gt; 2)).</p>
+<p><strong>Why this matters.</strong> The falsification was not of a numerical claim but of a <em>modeling premise</em>. D1 (independent expected values) forced the derivation to be checked against the closed form, and D3 forced the false premise to be retained. Without these, E11's "recompute under <code>li_n_asympt</code>" would have looked like a neutral methodological preference, and the <em>reason</em> for it would have been lost.</p>
+<h3>Case 3: The hard-core zero calibration (M1)</h3>
+<p><strong>Initial claim.</strong> "The residual variance deficit cannot be explained by hard-core or quadruple singular series."</p>
+<p><strong>Falsification.</strong> A calibration step showed that the null family's mean was off by 6% (1.0605) before calibration. Newton calibration on the rate parameter (<code>dE/dr = −Var(gap)</code>, residual (7.0 \times 10^{-13})) brought the pooled standard deviation to (0.94873 &lt; 0.95), and the conclusion changed to: hard-core null explains about half of the deficit, with (\approx 8.3\%) variance ((\approx 4.2\%) std) remaining unexplained.</p>
+<p><strong>What was retained.</strong> Both conclusions are recorded, with the calibration step as the cause of the change.</p>
+<p><strong>Why this matters.</strong> This is a <em>reversal</em> of a substantive conclusion, not a refinement. The discipline that caught it was, in effect, a version of D1: the null family's expected mean was checked against an independent calculation, found to be off, and recalibrated. The record makes it possible to see that the earlier conclusion was an artifact of an uncalibrated null—a failure mode that would be invisible in a silent-supersession regime.</p>
+<h3>Case 4: The HL 6-tuple "2× overestimate" (E9)</h3>
+<p><strong>Initial claim.</strong> "The HL 6-tuple formula overestimates by about 2×" (predicted 141, observed 35).</p>
+<p><strong>Falsification.</strong> The original prediction used (\int_2^x dt/\log^6 t) (raw (li_6)), which is contaminated by a constant (K_6 \approx 3.08) that is negligible for (n = 2) but dominates for (n \ge 6). Under the correct convention (S \cdot li_6^{\text{asympt}} = 34.72), the prediction matches the observed 35 and 34 almost exactly. The "2× overestimate" was a <strong>prediction-convention artifact</strong>, not a data anomaly.</p>
+<p><strong>What was retained.</strong> E9 is marked as <strong>falsified</strong> with the old conclusion preserved.</p>
+<p><strong>Why this matters.</strong> This case shows that a <em>convention error</em> can masquerade as a <em>substantive finding</em>. D1 (independent expected values) is what caught it: the same arithmetic was recomputed under an independent (asymptotic) convention and produced a different answer. The record now warns any future worker: "when (n \ge 6), replace <code>li_n</code> with <code>li_n_asympt</code> before drawing conclusions."</p>
+<hr />
+<h2>6. A Transferable Framework</h2>
+<p>The four disciplines and the ledger schema can be stated independently of the twin-prime context.</p>
+<h3>6.1 The four disciplines</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Discipline</th>
+<th>Failure mode targeted</th>
+<th>Minimal artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Independent expected values</td>
+<td>Tests that pass by construction</td>
+<td>Source-anchored expected value; cross-algorithm check where possible</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Mutation testing gate</td>
+<td>Green suites with no discriminative power</td>
+<td>Mutant list with RED/EQUIVALENT/SURVIVED labels</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Old→new retention</td>
+<td>Silent supersession</td>
+<td>Superseded entries retained with explicit old→new and cause</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Four status words + range + anchor</td>
+<td>Vague status claims; range-free universalization</td>
+<td>Ledger with fixed status vocabulary and mandatory anchors</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 The ledger schema</h3>
+<p>Each proposition is a row:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>yes</td>
+<td>Stable identifier (e.g., <code>H1</code>, <code>B9.1</code>, <code>R3</code>)</td>
+</tr>
+<tr>
+<td>Statement</td>
+<td>yes</td>
+<td>One sentence, falsifiable, no hedging words</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>yes</td>
+<td>One of four words</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>yes (unless universal)</td>
+<td>Explicit interval and convention</td>
+</tr>
+<tr>
+<td>Anchor</td>
+<td>yes (if proved/falsified)</td>
+<td>Test name, JSON field path, or external source</td>
+</tr>
+<tr>
+<td>History</td>
+<td>when superseded</td>
+<td><code>old → new</code> with cause</td>
+</tr>
+</tbody>
+</table>
+<p>A proposition without an anchor is <strong>not</strong> treated as proved or falsified, regardless of how it reads.</p>
+<h3>6.3 What the framework does not claim</h3>
+<ul>
+<li>It does not claim that disciplined empirical work is <em>sufficient</em> for mathematical advance.</li>
+<li>It does not claim that formal verification is unnecessary; it claims that formal verification addresses a <em>different</em> question.</li>
+<li>It does not claim that these four disciplines are exhaustive; they are the four we found most productive in this project, and other projects may need others (e.g., pre-registration of statistical tests).</li>
+</ul>
+<hr />
+<h2>7. Discussion</h2>
+<h3>7.1 Relationship to formal verification</h3>
+<p>Formal verification certifies <em>deductive validity relative to axioms and definitions</em>. It cannot certify:</p>
+<ul>
+<li>whether a statistical null distribution is appropriate for a discrete lattice;</li>
+<li>whether a finite-range "law" is a sampling artifact;</li>
+<li>whether an earlier conclusion was correctly superseded or silently deleted;</li>
+<li>whether a test suite has discriminative power (a Lean proof does not "run" on data).</li>
+</ul>
+<p>The four disciplines here are aimed at exactly these questions. They are complementary to formal verification, not competitive with it. A project could in principle do both: formalize the deductive core in Lean and apply D1–D4 to the empirical periphery.</p>
+<h3>7.2 The self-falsification record as evidence</h3>
+<p>The methodological literature on machine-assisted mathematics has begun to articulate frameworks (tiered epistemic gates, pre-registration, claim ledgers). What it lacks is <em>worked examples</em> of these frameworks catching specific errors in real projects. The four cases above are such examples. Their value is not that the project was "rigorous"—it is that the <em>record itself</em> shows errors being caught and retained. A project that claimed to be rigorous but had no self-falsification record would have no such evidence.</p>
+<p>We suggest that <em>self-falsification rate</em> — the number of ledgered propositions that a project has itself superseded—may be a more useful indicator of verification discipline than test count or proof length. A project with zero self-falsifications is either very small, very lucky, or not recording its history.</p>
+<h3>7.3 Limits</h3>
+<p>The project is not a mathematical advance. It does not prove or disprove the twin-prime conjecture; its own scope statement says so explicitly. Its empirical claims are mostly restricted to (x \le 10^7) or (k \le 12). Several of its "findings" are restatements or quantifications of known results (the parity barrier, the Hardy–Littlewood 6-tuple formula, the (2/\theta) linear-sieve bound). Its novelty claims should be read in that light.</p>
+<p>The disciplines are also not free: mutation testing is laborious, old→new retention requires maintaining a growing ledger, and independent expected values are sometimes unavailable (in which case the proposition must remain <em>open</em>, not "probably true").</p>
+<hr />
+<h2>8. Conclusion</h2>
+<p>We have reported on a twelve-line engineering project on the twin-prime problem that adopted four verification disciplines—independent expected values, mutation testing, old→new retention, and status-word + range + anchor ledgering—and documented four cases in which these disciplines caused the project to falsify its own earlier conclusions. The cases include a reversal of a "regularity" (J3), a retraction of a modeling premise (E11), a reversal of a substantive conclusion about variance deficits (M1), and the voiding of a "2× overestimate" claim (E9).</p>
+<p>We do not claim that this is mathematics. We claim that it is a <em>record</em> of how machine-assisted empirical mathematics can be made falsifiable and auditable, and that such records are the missing evidence type in current discussions of machine-checked mathematics. A Lean certificate can tell you that a proof is valid; it cannot tell you that a null distribution was appropriate, that a numerical law was not an artifact, or that an old conclusion was not silently deleted. Those are the questions this project's disciplines were designed to answer—and, in four recorded cases, they answered by falsifying the project's own claims.</p>
+<p>The repository, ledger, and 404 tests are publicly available. The record is open for inspection, for reuse, and—most importantly—for falsification.</p>
+<hr />
+<h2>Reproducibility</h2>
+<ul>
+<li>Repository: https://github.com/MaoChen1980/twinsieve</li>
+<li>First commit: <code>9f982c5</code></li>
+<li>Test suite: <code>python -m pytest tests/ -q</code> (404 passing at time of writing)</li>
+<li>Ledger: <code>docs/REPORT.md</code> §9 (136 propositions)</li>
+<li>Mutation scripts: <code>mutation_leftover.py</code>, and mutant lists in each test module's docstring</li>
+<li>Scope statement: <code>docs/REPORT.md</code> §0</li>
+</ul>
+<p>No DOI, no external peer review, no release tag at time of writing. The repository is public; the record is offered in that form.</p>
+<hr />
+<h2>References (selected; see repository for full ledger anchors)</h2>
+<ul>
+<li>OEIS A007508 (twin prime counting function), A005597 (twin prime constant), A065421 (Brun's constant), A036061, A007530, A005250, A000230, A008407.</li>
+<li>Franze, C. S. (2010). <em>Sifting Limits for the (\Lambda^2\Lambda^-) Sieve</em>. arXiv:1012.3809v1.</li>
+<li>Booker, A. &amp; Browning, T. D. (2016). <em>Square-free values of reducible polynomials</em>. Discrete Analysis 2016:8.</li>
+<li>Lichtman, J. D. (2025). <em>A modification of the linear sieve, and the count of twin primes</em>. Algebra &amp; Number Theory 19:1.</li>
+<li>Sawin, W. &amp; Shusterman, M. (2022). <em>Möbius function and twin primes over function fields</em> (and related).</li>
+<li>Yamasaki, Y. &amp; Yamasaki, Y. (1995). On the gap distribution of prime numbers. (Discrete-gap correction.)</li>
+<li>Wolf, M. (2014). <em>Some heuristics on the gaps between consecutive primes</em>. (Rescaling for discreteness.)</li>
+<li>Smith, T. (2025). <em>A Generalized Elliott-Halberstam Conjecture Implying the Twin Prime Hypothesis</em>. arXiv:2511.14810v1 (unreviewed preprint; recorded as "claim" only).</li>
+<li>Project report: <code>docs/REPORT.md</code>, §0–§13, especially §4.4 (verification criteria), §9 (ledger), §11.4 (discipline list).</li>
+</ul>
+<hr />
+<p><em>Correspondence: Mao Chen, savy.ch@gmail.com. The author thanks the open-source community for the tools used (Python, NumPy, SciPy, pytest) and acknowledges that this work was produced with substantial assistance from AI language models, with all empirical claims anchored in reproducible tests and JSON artifacts as described.</em></p>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/Verification Discipline.md">docs/papers/Verification Discipline.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

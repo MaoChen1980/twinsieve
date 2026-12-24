@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The reach, the blind spot and the cost of parity-sensitive bilinear-box devices — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="The reach, the blind spot and the cost of parity-sensitive bilinear-box devices">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_abstract" content="The *disjoint bilinear box* is an elementary device for reading off information about the factorisation of a sieved integer: if a box `B = (M₁, M₂, N₁, N₂)` &quot;represents&quot; a value `u`, then `u = m·k` with `m` in the first-factor range and `k` in the second, and the shape of the box certifies a great d">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The reach, the blind spot and the cost of parity-sensitive bilinear-box devices",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-24",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.html",
+  "description": "The *disjoint bilinear box* is an elementary device for reading off information about the factorisation of a sieved integer: if a box `B = (M₁, M₂, N₁, N₂)` \"represents\" a value `u`, then `u = m·k` with `m` in the first-factor range and `k` in the second, and the shape of the box certifies a great d",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>The reach, the blind spot and the cost of parity-sensitive bilinear-box devices</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>The reach, the blind spot and the cost of parity-sensitive bilinear-box devices</h1>
+<p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p><em>Unreviewed preprint, submitted to a computation-number-theory / experimental-mathematics venue. No DOI, no peer review, no release tag. The software archive referenced here is a Git repository; GitHub does not mint DOIs, and none is claimed.</em></p>
+<hr />
+<h2>Abstract</h2>
+<p>The <em>disjoint bilinear box</em> is an elementary device for reading off information about the factorisation of a sieved integer: if a box <code>B = (M₁, M₂, N₁, N₂)</code> "represents" a value <code>u</code>, then <code>u = m·k</code> with <code>m</code> in the first-factor range and <code>k</code> in the second, and the shape of the box certifies a great deal about <code>u</code> — in particular, that <code>u</code> is composite and that its number of prime factors <code>Ω(u)</code> is bounded.</p>
+<p>What has never been written down is the <em>semantics</em> of that certificate: which values can a family of admissible boxes certify at all, which values are permanently beyond reach, and what it costs to produce the certificates. This paper gives closed answers to all three, for the <strong>entire family</strong> of admissible boxes (not for any particular finite family).</p>
+<p>Four propositions do the mathematical work.</p>
+<ul>
+<li><strong>(X14.1)</strong> If a box of tier <code>t</code> represents a <code>z</code>-rough value <code>u</code>, then <code>u</code> is composite with an explicit prime factor <code>m</code>, <code>Ω(u) ≤ t+1</code>, and <code>u &lt; p₁(z)^{t+3}</code>. Equivalently, in layer notation <code>a = Ω(u)</code>, the reach bound is <code>u &lt; p₁(z)^{a+2}</code>.</li>
+<li><strong>(X14.2)</strong> For <code>z</code>-rough <code>u</code> with <code>Ω(u) = a ≥ 2</code>, <code>u</code> is representable by a box of tier <strong>exactly</strong> <code>a−1</code> if and only if <code>u</code> has a prime factor <code>m</code> with <code>u/p₁^a &lt; m &lt; p₁²</code> and <code>m &lt; √u</code>.</li>
+<li><strong>(X14.3)</strong> <em>Guarantee zone:</em> <code>u &lt; p₁^{a+1}</code> always admits a tier-<code>(a−1)</code> certificate, with the single exception of <code>a = 2</code> and <code>u</code> a prime square. <em>Reach bound:</em> <code>u ≥ p₁^{a+2}</code> never admits one. For <code>a = 2</code> the criterion is exactly <code>u = r·s</code> with <code>p₁ ≤ r &lt; s &lt; p₁²</code>.</li>
+<li><strong>(X14.4)</strong> A <code>z</code>-rough value admits <strong>no</strong> certificate at all (it is <em>undecided</em>) if and only if it is a prime, a prime square, or a composite all of whose prime factors are <code>≥ p₁²</code>. Equivalently: <code>u</code> is reachable iff it has a prime factor <code>m &lt; p₁²</code> with <code>m &lt; √u</code>.</li>
+</ul>
+<p>The certificate is therefore <strong>one-sided</strong>: the device proves compositeness and an upper bound on <code>Ω</code>, and <em>never</em> proves primality. We make this into a negative result with a precise scope (§5): a certified value and a genuine twin pair are <code>z</code>-rough in <strong>both</strong> coordinates, so every Brun/Selberg-type weight that depends on residue-class information alone assigns them the <strong>same</strong> weight — the device cannot separate them <em>inside</em> such a sieve. This is not a statement about all methods; it is a statement about weights that see only residue-class data.</p>
+<p>We also price the device. Producing a certificate means finding a prime factor below <code>p₁²</code>; the worst case costs <code>π(p₁²−1)</code> trial divisions per survivor. The resulting operation-count ratio against a direct twin sieve run, <code>survivors · π(p₁²−1) / (x log log x)</code>, is <strong>below 1 only for small <code>z</code></strong> (0.816 at <code>z = 7</code>, 0.868 at <code>z = 11</code>) and <strong>above 1 once one enters the classical sieve region</strong> (2.589 at <code>z = 31</code>, 5.329 at <code>z = 61</code>, 9.315 at <code>z = 101</code>, 26.829 at <code>z = 211</code>; <code>x = 10⁶</code>, <code>g = 2</code>). We also correct an earlier statement of our own: at fixed <code>z</code> the ratio <strong>decreases</strong> with <code>x</code>, and only along the diagonal <code>z ≈ x^{1/4}</code> does it increase. The corresponding asymptotic form <code>~ x^{1/2}/(log³x · log log x)</code> is <strong>derived but not numerically validated</strong> (it overestimates the measured value by a factor of ≈ 2.4 at <code>x = 10⁶</code>), so we register that statement as open and observation-level, not as a theorem.</p>
+<p>Nothing here improves a classical upper-bound constant (including Lichtman's 3.29956), and nothing here bears on the twin prime conjecture. What the paper delivers is a precise characterisation of what the device can and cannot do, plus a reproducible implementation and test suite.</p>
+<hr />
+<h2>1. Introduction</h2>
+<h3>1.1 The device</h3>
+<p>Fix <code>z</code> and let <code>P(z) = ∏_{q ≤ z} q</code>. A <em>twin-sifted set</em> is</p>
+<pre><code>U(x, z, g) = { n ≤ x : gcd(n, P(z)) = 1 and gcd(n + g, P(z)) = 1 },
+</code></pre>
+<p>the integers surviving the elementary sieve by all primes <code>q ≤ z</code>: <strong>both</strong> <code>n</code> and <code>n+g</code> are <code>z</code>-rough. (For <code>g</code> even this is the classical twin sifting condition; it is <em>not</em> expressible as a condition on <code>n(n+g)</code> alone, since <code>n(n+g)</code> is then always even.) The implementation is <code>twinsieve/sieve_interface.twin_sifted_set</code>.</p>
+<p>A <em>bilinear box</em> is a rectangle of factor ranges <code>(M₁, M₂) × (N₁, N₂)</code>: the box <strong>represents</strong> <code>u</code> if <code>u = m·k</code> with <code>M₁ ≤ m ≤ M₂</code> and <code>N₁ ≤ k ≤ N₂</code>.</p>
+<p>The <strong>disjoint bilinear box</strong> (our X-line, <code>twinsieve/operators.py</code>) is a box with a stronger geometry, given in terms of <code>p₁ = p₁(z)</code>, the least prime exceeding <code>z</code>:</p>
+<table>
+<thead>
+<tr>
+<th>condition</th>
+<th>statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C1</code></td>
+<td><code>M₁ ≥ 2</code></td>
+</tr>
+<tr>
+<td><code>C2</code></td>
+<td><code>M₂ &lt; N₁</code> (the factor ranges are disjoint, so the first factor of a representation is well defined)</td>
+</tr>
+<tr>
+<td><code>C3</code></td>
+<td><code>M₂ &lt; p₁²</code> (every first factor is necessarily prime)</td>
+</tr>
+<tr>
+<td><code>C4</code></td>
+<td><code>N₂ &lt; p₁^{t+1}</code>, where <code>t = tier(z, N₂) := min{ t ≥ 1 : N₂ &lt; p₁^{t+1} }</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>tier</strong> <code>t</code> is the geometric scale of the box: a box of tier <code>t</code> represents values whose second factor is below the <code>p₁^{t+1}</code> level, i.e. values with at most <code>t</code> prime factors in the second factor.</p>
+<h3>1.2 Three questions that were left open</h3>
+<p>The X-line already delivers a multiplicity-layer theorem (<code>X6</code>/<code>X7</code>: a value represented by two disjoint boxes has <code>3 ≤ Ω(u) ≤ t+1</code>). But three questions were never answered, and they are the questions a practitioner actually has:</p>
+<ol>
+<li><strong>What does a single certificate mean?</strong> Representing <code>u</code> by a box yields a <em>factorisation certificate</em> for <code>u</code>. Its semantic content — what is certified, what is not — was never written down.</li>
+<li><strong>Which values are reachable?</strong> The set of certifiable values is the union over the whole admissible family; without a closed characterisation one cannot use the device for anything.</li>
+<li><strong>What does it cost?</strong> Producing a certificate requires finding a prime factor below <code>p₁²</code>. Is that cheaper or more expensive than simply running the sieve? Unanswered.</li>
+</ol>
+<p>This paper answers all three for the entire admissible family, and adds a fourth conclusion that the earlier literature of the device (our own included) had left implicit.</p>
+<h3>1.3 The fourth question: can the device help a sieve?</h3>
+<p>A device that certifies compositeness is useful only if it separates what the sieve over-counts from what it must keep. Our own motivation was Buchstab/Chen-type bookkeeping: the <code>Ω = 3</code> products contaminate the odd layer, and a subtraction term removes them.</p>
+<p>But there is a structural obstruction, and it is worth stating precisely because it is easy to believe the opposite. A certified value <code>u</code> and a genuine twin pair <code>(p, p+2)</code> are <code>z</code>-rough <strong>in both coordinates</strong>. Any weight that depends only on residue-class information — which is what a Brun/Selberg-type upper-bound sieve uses — gives them the same weight. Hence the device cannot separate them inside such a sieve, <strong>no matter how many boxes are used and no matter how the family is optimised</strong>. This is a limitation of the <em>weight class</em>, not of the device's cleverness; it is stated with that scope in §5.</p>
+<h3>1.4 Contributions</h3>
+<ul>
+<li>Four propositions with proofs: the certificate semantics (X14.1), the exact characterisation of certifiable values (X14.2), the guarantee zone and reach bound (X14.3), and the exact characterisation of the blind spot (X14.4) — §3.</li>
+<li>A scoped negative result: no residue-class-only sieve weight can use the device to separate certified composites from twin pairs — §5.</li>
+<li>A cost model (X14.5, an operation-count estimate, explicitly <strong>not</strong> a complexity theorem) and a measured cost trend (X14.6, <strong>observation level</strong>, with its asymptotic form derived but not validated) — §6.</li>
+<li>A reproducible implementation (<code>twinsieve/leverage.py</code>, <code>run_leverage.py</code>, <code>tests/test_leverage.py</code>, 19 tests) with an independent trial-division oracle and machine-checked propositions — §7–§8.</li>
+<li>An explicit statement of what the paper does <strong>not</strong> do — §9.</li>
+</ul>
+<hr />
+<h2>2. Notation</h2>
+<ul>
+<li><code>p₁ = p₁(z)</code>: the least prime exceeding <code>z</code>.</li>
+<li><code>tier(z, N₂) = min{ t ≥ 1 : N₂ &lt; p₁^{t+1} }</code>.</li>
+<li><code>Ω(u)</code>: number of prime factors of <code>u</code>, counted with multiplicity.</li>
+<li><code>z</code>-rough: no prime <code>≤ z</code> divides <code>u</code>.</li>
+<li><strong>Admissible box</strong> <code>B = (M₁, M₂, N₁, N₂)</code>: satisfies <code>C1</code>–<code>C4</code> above.</li>
+<li><code>B</code> <strong>represents</strong> <code>u</code> if <code>u = m·k</code> with <code>m ∈ [M₁, M₂]</code>, <code>k ∈ [N₁, N₂]</code>.</li>
+<li><strong>Layer notation</strong> <code>a = Ω(u)</code>; a <em>tier-<code>(a−1)</code></em> box is one whose tier is exactly <code>a−1</code>.</li>
+<li><code>√x</code> denotes the real square root; <code>π(y)</code> the prime-counting function.</li>
+</ul>
+<p>Throughout, <code>u</code> is assumed <code>z</code>-rough and <code>Ω(u) ≥ 2</code> unless stated otherwise; a <code>z</code>-rough value with <code>Ω(u) = 1</code> is a prime and is handled separately in X14.4.</p>
+<hr />
+<h2>3. Propositions</h2>
+<h3>3.1 Certificate semantics (X14.1)</h3>
+<p><strong>Proposition X14.1.</strong> Let <code>B</code> be an admissible box of tier <code>t</code> that represents a <code>z</code>-rough value <code>u = m·k</code>, with <code>m</code> in the first-factor range and <code>k</code> in the second-factor range. Then</p>
+<ul>
+<li><strong>(i)</strong> <code>u</code> is composite and <code>m</code> is an explicit prime factor of <code>u</code>;</li>
+<li><strong>(ii)</strong> <code>Ω(u) ≤ t+1</code>;</li>
+<li><strong>(iii)</strong> <code>u &lt; p₁^{t+3}</code>; equivalently, in layer notation (<code>t = a−1</code>) the reach bound is <code>u &lt; p₁^{a+2}</code>.</li>
+</ul>
+<p><strong>Proof.</strong> (i) By <code>C3</code>, <code>m ≤ M₂ &lt; p₁²</code>. Since <code>m</code> is <code>z</code>-rough, it cannot have two distinct prime factors (the smaller would be <code>&lt; p₁</code>). Hence <code>m</code> is prime. As <code>u = m·k</code> with <code>k ≥ 2</code>, <code>u</code> is composite.</p>
+<p>(ii) By <code>C4</code>, <code>k ≤ N₂ &lt; p₁^{t+1}</code>. Every prime factor of <code>k</code> is <code>≥ p₁</code> (<code>k</code> is <code>z</code>-rough), so <code>Ω(k) ≤ t</code>. Therefore <code>Ω(u) = 1 + Ω(k) ≤ t+1</code>.</p>
+<p>(iii) <code>u = m·k ≤ M₂·N₂ &lt; p₁²·p₁^{t+1} = p₁^{t+3}</code>. Substituting <code>t = a−1</code> gives <code>u &lt; p₁^{a+2}</code>. ∎</p>
+<p><strong>The certificate is one-sided.</strong> The device proves compositeness and an <em>upper</em> bound on <code>Ω</code>; it never proves primality. This is not a defect of the proof but a structural property, and it is the source of the limitation in §5.</p>
+<h3>3.2 Which values are certifiable (X14.2)</h3>
+<p><strong>Proposition X14.2.</strong> Let <code>u</code> be <code>z</code>-rough with <code>Ω(u) = a ≥ 2</code>. Then <code>u</code> is represented by some admissible box of tier <strong>exactly</strong> <code>a−1</code> if and only if <code>u</code> has a prime factor <code>m</code> with</p>
+<pre><code>u / p₁^a  &lt;  m  &lt;  p₁²      and      m  &lt;  √u .
+</code></pre>
+<p><strong>Proof (⇐).</strong> Let <code>m</code> be such a prime factor and put <code>k = u/m</code>. Take the box <code>B = (2, m, m+1, k)</code>.</p>
+<ul>
+<li><code>C1</code>: <code>M₁ = 2 ≥ 2</code>. ✓</li>
+<li><code>C3</code>: <code>M₂ = m &lt; p₁²</code>. ✓</li>
+<li><code>C2</code>: <code>M₂ = m &lt; N₁ = m+1</code>. ✓</li>
+<li><code>C4</code>: from <code>m &gt; u/p₁^a</code> we get <code>k = u/m &lt; p₁^a = p₁^{t+1}</code> with <code>t = a−1</code>. ✓</li>
+<li><strong>Representation</strong>: <code>m ∈ [2, m]</code> ✓; and <code>k ≥ N₁ = m+1</code> follows from <code>m &lt; √u</code>, i.e. <code>m &lt; u/m = k</code>. ✓</li>
+<li><strong>Tier is exactly <code>a−1</code></strong>: <code>Ω(k) = a−1</code>, and <code>k</code> is <code>z</code>-rough so <code>k ≥ p₁^{a−1}</code>; combined with <code>k &lt; p₁^a</code> this gives <code>tier(z, k) = a−1</code>. ✓</li>
+</ul>
+<p><strong>Proof (⇒).</strong> Let an admissible box of tier <code>t = a−1</code> represent <code>u = m·k</code>.</p>
+<ul>
+<li><code>m ≤ M₂ &lt; p₁²</code> by <code>C3</code>. ✓</li>
+<li><code>C2</code> gives <code>M₂ &lt; N₁ ≤ k</code>, and <code>m ≤ M₂</code>, hence <code>m &lt; k = u/m</code>, i.e. <code>m &lt; √u</code>. ✓</li>
+<li><code>C4</code> gives <code>k ≤ N₂ &lt; p₁^{t+1} = p₁^a</code>, hence <code>u/m &lt; p₁^a</code>, i.e. <code>m &gt; u/p₁^a</code>. ✓</li>
+</ul>
+<p>∎</p>
+<h3>3.3 Guarantee zone and reach bound (X14.3)</h3>
+<p><strong>Proposition X14.3.</strong> Let <code>u</code> be <code>z</code>-rough with <code>Ω(u) = a ≥ 2</code>.</p>
+<ul>
+<li><strong>(i) Guarantee zone.</strong> If <code>u &lt; p₁^{a+1}</code>, then <code>u</code> <strong>always</strong> admits a tier-<code>(a−1)</code> certificate, with the <strong>single exception</strong> of <code>a = 2</code> and <code>u</code> a prime square.</li>
+<li><strong>(ii) Reach bound.</strong> If <code>u ≥ p₁^{a+2}</code>, then <code>u</code> <strong>never</strong> admits a tier-<code>(a−1)</code> certificate.</li>
+<li>For <code>a = 2</code> the criterion is exactly: <code>u = r·s</code> with <code>r, s</code> prime and <code>p₁ ≤ r &lt; s &lt; p₁²</code>.</li>
+</ul>
+<p><strong>Proof (i).</strong> Let <code>m</code> be the least prime factor of <code>u</code>. Since <code>Ω(u) = a</code>, we have <code>m^a ≤ u &lt; p₁^{a+1}</code>, so <code>m &lt; p₁^{(a+1)/a} ≤ p₁^{3/2} &lt; p₁²</code>. ✓ (And <code>m ≥ p₁</code> because <code>u</code> is <code>z</code>-rough.) From <code>u &lt; p₁^{a+1}</code> we get <code>u/p₁^a &lt; p₁ ≤ m</code>, so <code>m &gt; u/p₁^a</code>. ✓ Finally <code>m ≤ u^{1/a} ≤ u^{1/2}</code>, with equality only when <code>a = 2</code> and <code>u = m²</code> — <strong>exactly the exception</strong>; otherwise <code>m &lt; √u</code>. ✓ All three conditions of X14.2 hold.</p>
+<p><strong>Proof (ii).</strong> If <code>u ≥ p₁^{a+2}</code> and a tier-<code>(a−1)</code> certificate existed, then by X14.2 some prime factor <code>m</code> would satisfy <code>m &gt; u/p₁^a ≥ p₁²</code> and <code>m &lt; p₁²</code>, a contradiction. ∎</p>
+<p><strong>A remark on the <code>a = 2</code> criterion.</strong> It is <em>not</em> "<code>u &lt; p₁³</code>". By X14.2 the layer-2 condition is <code>r &gt; u/p₁² = rs/p₁²</code>, i.e. <code>s &lt; p₁²</code>: the <strong>large</strong> prime factor must itself lie below <code>p₁²</code>. This is exactly why the measured certification share in layer 2 is far below 1 (§7.3) — a property of the arithmetic, not a failure of the search.</p>
+<h3>3.4 The blind spot (X14.4)</h3>
+<p><strong>Proposition X14.4.</strong> A <code>z</code>-rough value <code>u</code> is admitted by <strong>no</strong> admissible box whatsoever (we call such a value <em>undecided</em>) if and only if</p>
+<pre><code>u is a prime   or   u is a prime square   or   every prime factor of u is ≥ p₁²
+</code></pre>
+<p>(the third alternative is only meaningful for composites; primes and prime squares are listed separately).</p>
+<p>Equivalently: <code>u</code> is reachable if and only if it has a prime factor <code>m</code> with <code>m &lt; p₁²</code> <strong>and</strong> <code>m &lt; √u</code>.</p>
+<p><strong>Proof.</strong> First, the reachability criterion. (⇒) A representing box gives <code>m ≤ M₂ &lt; p₁²</code> (<code>C3</code>) and <code>m &lt; k = u/m</code> (<code>C2</code>), i.e. <code>m &lt; √u</code>. (⇐) Given such an <code>m</code>, let <code>k = u/m</code> and take <code>B = (2, m, m+1, k)</code>. <code>C1</code>, <code>C2</code>, <code>C3</code> hold as in X14.2; <code>C4</code> holds automatically with <code>t = tier(z, k)</code> by the definition of tier; and <code>k ≥ m+1</code> follows from <code>m &lt; √u</code>. ✓</p>
+<p>Now classify <code>z</code>-rough <code>u</code>:</p>
+<ul>
+<li><code>u</code> prime: its only prime factor is <code>u</code> itself, and <code>u ≮ √u</code> ⇒ unreachable. ✓</li>
+<li><code>u = r²</code> with <code>r</code> prime: its only prime factor is <code>r = √u</code>, which fails the strict inequality ⇒ unreachable. ✓</li>
+<li><code>u</code> composite, not a prime square, every prime factor <code>≥ p₁²</code>: fails <code>m &lt; p₁²</code> ⇒ unreachable. ✓</li>
+<li>Conversely, <code>u</code> composite, not a prime square, with a prime factor <code>r &lt; p₁²</code>: take the least prime factor <code>r</code>; then <code>r ≤ u^{1/a} ≤ √u</code>, with equality only when <code>a = 2</code> and <code>u = r²</code> (excluded) ⇒ <code>r &lt; √u</code> ⇒ <strong>reachable</strong>. ✓</li>
+</ul>
+<p>∎</p>
+<p><strong>A structural simplification at <code>g = 2</code>, and why it is not universal.</strong> For <code>p &gt; 3</code> one has <code>p² + 2 ≡ 0 (mod 3)</code>, so <code>p²</code> never enters the twin-sifted set at <code>z ≥ 3</code>; it can only occur on the <code>n+2</code> side. This is an effect of the fixed gap, not a general property: at <code>g = 6</code> the numbers <code>3721 = 61²</code> and <code>3727</code> are both prime and <code>3727</code> has no prime factor <code>≤ 31</code>, so <code>3721</code> is a genuine, uncertifiable prime square sitting in a twin pair. This load-bearing negative example is machine-checked (<code>tests/test_leverage.py::test_X14_4_prime_square_is_the_load_bearing_negative_example</code>).</p>
+<h3>3.5 The blind spot is where the odd layer lives</h3>
+<p>For a twin sieve, the <em>odd</em> layer consists of values with an odd number of prime factors. By X14.4 the device certifies a value only when it is composite with a small prime factor; the values it can never certify are primes, prime squares, and composites all of whose prime factors are <code>≥ p₁²</code>. In the range relevant to a twin sieve the unreachable composite values are essentially <code>Ω = 2</code> values whose large prime factor is <code>≥ p₁²</code> — precisely the semiprimes that the Buchstab/Chen bookkeeping is about. So the device's blind spot is not an incidental gap; it coincides with the region the device was hoped to help with. §5 turns this into a precise statement.</p>
+<hr />
+<h2>4. Summary of the reach picture</h2>
+<table>
+<thead>
+<tr>
+<th>statement</th>
+<th>content</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X14.1</td>
+<td>certificate semantics: composite + explicit prime factor + <code>Ω(u) ≤ t+1</code> + <code>u &lt; p₁^{t+3}</code> (<code>u &lt; p₁^{a+2}</code>); one-sided</td>
+<td>theorem</td>
+</tr>
+<tr>
+<td>X14.2</td>
+<td>tier-<code>(a−1)</code> certificate ⟺ ∃ prime factor <code>m</code> with <code>u/p₁^a &lt; m &lt; p₁²</code> and <code>m &lt; √u</code></td>
+<td>theorem</td>
+</tr>
+<tr>
+<td>X14.3</td>
+<td>guarantee zone <code>u &lt; p₁^{a+1}</code> (except <code>a = 2</code> prime squares); reach bound <code>u ≥ p₁^{a+2}</code></td>
+<td>theorem</td>
+</tr>
+<tr>
+<td>X14.4</td>
+<td>blind spot = primes ∪ prime squares ∪ composites with all prime factors <code>≥ p₁²</code></td>
+<td>theorem</td>
+</tr>
+<tr>
+<td>X14.5</td>
+<td>cost model <code>ratio = survivors · π(p₁²−1) / (x log log x)</code>; below 1 only for small <code>z</code></td>
+<td>operation-count estimate</td>
+</tr>
+<tr>
+<td>X14.6</td>
+<td>fixed <code>z</code>: ratio decreasing in <code>x</code>; diagonal <code>z ≈ x^{1/4}</code>: increasing</td>
+<td><strong>observation level</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. A scoped negative result: the device cannot separate inside a residue-class sieve</h2>
+<p>This is the paper's central negative conclusion and the direct answer to "can this help a sieve?".</p>
+<p>Let <code>u</code> be a certified value and let <code>(p, p+2)</code> be a genuine twin pair. Then <code>u</code> and <code>p</code> are <code>z</code>-rough, and <code>u</code> and <code>p+2</code> are <code>z</code>-rough as well, because the certification is applied inside the twin-sifted set. Hence:</p>
+<blockquote>
+<p><strong>Any weight that depends only on residue-class information assigns the same weight to a certified value and to a genuine twin pair. The device cannot separate them inside such a sieve — no matter how many boxes are used, nor how the box family is optimised.</strong></p>
+</blockquote>
+<p><strong>Scope of the statement.</strong> This is a statement about the <em>weight class</em>, not about all methods. Any device that injects information beyond residue-class data — a genuine primality test, or an extra multiplicative-structural operator — falls outside it. Our own X4 operator (the representation multiplicity <code>ν_B(u)</code>) is such a device, and its theorems are likewise one-sided (they lock <code>Ω</code>, never primality).</p>
+<hr />
+<h2>6. Cost</h2>
+<h3>6.1 The model (X14.5)</h3>
+<p>Producing a certificate for one value means finding a prime factor below <code>p₁²</code>; in the worst case this costs <code>π(p₁²−1)</code> trial divisions. Classifying all survivors once therefore has the operation-count estimate</p>
+<pre><code>total   = survivors · π(p₁² − 1)
+direct  = x · log log x        (the classical order of magnitude for one twin-sieve run)
+ratio   = total / direct
+</code></pre>
+<p><strong>This is an operation count, not a complexity theorem</strong>: it counts trial divisions only, ignoring the sieve's own bookkeeping, parallelism, and segmented optimisation.</p>
+<h3>6.2 Measured ratios</h3>
+<p><code>x = 10⁶</code>, <code>g = 2</code>, single process; <code>results/leverage.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>z</th>
+<th>p₁</th>
+<th>β = log x / log p₁</th>
+<th>survivors</th>
+<th>twin pairs</th>
+<th>contamination</th>
+<th>certified</th>
+<th>cert/surv</th>
+<th>π(p₁²−1)</th>
+<th>total</th>
+<th>direct</th>
+<th><strong>ratio</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>11</td>
+<td>5.762</td>
+<td>71,427</td>
+<td>8,167</td>
+<td>63,260</td>
+<td>1,337</td>
+<td>0.018718</td>
+<td>30</td>
+<td>2,142,810</td>
+<td>2,625,792</td>
+<td><strong>0.816062</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>13</td>
+<td>5.386</td>
+<td>58,439</td>
+<td>8,166</td>
+<td>50,273</td>
+<td>1,393</td>
+<td>0.023837</td>
+<td>39</td>
+<td>2,279,121</td>
+<td>2,625,792</td>
+<td><strong>0.867975</strong></td>
+</tr>
+<tr>
+<td>31</td>
+<td>37</td>
+<td>3.826</td>
+<td>31,047</td>
+<td>8,164</td>
+<td>22,883</td>
+<td>4,932</td>
+<td>0.158856</td>
+<td>219</td>
+<td>6,799,293</td>
+<td>2,625,792</td>
+<td><strong>2.589426</strong></td>
+</tr>
+<tr>
+<td>61</td>
+<td>67</td>
+<td>3.286</td>
+<td>22,975</td>
+<td>8,162</td>
+<td>14,813</td>
+<td>7,175</td>
+<td>0.312296</td>
+<td>609</td>
+<td>13,991,775</td>
+<td>2,625,792</td>
+<td><strong>5.328592</strong></td>
+</tr>
+<tr>
+<td>101</td>
+<td>103</td>
+<td>2.981</td>
+<td>18,902</td>
+<td>8,160</td>
+<td>10,742</td>
+<td>6,549</td>
+<td>0.346471</td>
+<td>1,294</td>
+<td>24,459,188</td>
+<td>2,625,792</td>
+<td><strong>9.314976</strong></td>
+</tr>
+<tr>
+<td>211</td>
+<td>223</td>
+<td>2.555</td>
+<td>13,797</td>
+<td>8,154</td>
+<td>5,643</td>
+<td>3,229</td>
+<td>0.234036</td>
+<td>5,106</td>
+<td>70,447,482</td>
+<td>2,625,792</td>
+<td><strong>26.829042</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The ratio is <strong>below 1 only for small <code>z</code></strong> (0.816 at <code>z = 7</code>, 0.868 at <code>z = 11</code>) and <strong>above 1 once one enters the classical sieve region</strong> (2.589 at <code>z = 31</code> up to 26.829 at <code>z = 211</code>). The device is cheaper than a direct sieve run only in a regime where it certifies very little (1.9 % of survivors at <code>z = 7</code>). It is not a shortcut in any sense.</p>
+<h3>6.3 Cost trend (X14.6, observation level)</h3>
+<p>Eight-point ladder, <code>x ∈ {10⁵, 10⁶}</code> × <code>z ∈ {7, 11, 17, 31}</code>:</p>
+<table>
+<thead>
+<tr>
+<th>z</th>
+<th>p₁</th>
+<th>survivors @10⁵</th>
+<th>survivors @10⁶</th>
+<th>ratio @10⁵</th>
+<th>ratio @10⁶</th>
+<th>direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>11</td>
+<td>7,143</td>
+<td>71,427</td>
+<td>0.876990</td>
+<td>0.816062</td>
+<td>decreasing</td>
+</tr>
+<tr>
+<td>11</td>
+<td>13</td>
+<td>5,846</td>
+<td>58,439</td>
+<td>0.933075</td>
+<td>0.867975</td>
+<td>decreasing</td>
+</tr>
+<tr>
+<td>17</td>
+<td>19</td>
+<td>4,365</td>
+<td>43,627</td>
+<td>1.286203</td>
+<td>1.196265</td>
+<td>decreasing</td>
+</tr>
+<tr>
+<td>31</td>
+<td>37</td>
+<td>3,118</td>
+<td>31,047</td>
+<td>2.794558</td>
+<td>2.589426</td>
+<td>decreasing</td>
+</tr>
+</tbody>
+</table>
+<p>Along the diagonal <code>z ≈ x^{1/4}</code>: <code>(10⁵, 17) → 1.286203</code> and <code>(10⁶, 31) → 2.589426</code>, i.e. <strong>increasing</strong>.</p>
+<p><strong>Mechanism.</strong> At fixed <code>z</code> the numerator's <code>survivors</code> factor decays like <code>~ x/log²x</code> while the denominator grows like <code>~x</code>, so the ratio decreases. Along the diagonal, <code>z</code> grows with <code>x</code> and <code>π(p₁²) ~ p₁²/2 ~ x^{1/2}</code> lifts the numerator, so the ratio increases.</p>
+<p><strong>Asymptotic form and its calibration status.</strong> From that mechanism one can <em>derive</em> a diagonal order of magnitude <code>~ x^{1/2}/(log³x · log log x)</code> (with a signed constant). <strong>This asymptotic form is derived, not numerically validated</strong>: at <code>x = 10⁶</code>, <code>z ≈ x^{1/4}</code>, it overestimates the measured ratio by a factor of ≈ 2.4 (derived ≈ 6.1 vs measured 2.589). We therefore register X14.6 as <strong>open / observation level</strong> and do not state it as a proved asymptotic law.</p>
+<blockquote>
+<p><strong>Correction to an earlier statement of our own.</strong> An earlier version of our notes stated "the device is never a shortcut and its cost grows with <code>x</code>". The present measurement <strong>refutes the second half</strong>: at fixed <code>z</code> the ratio <em>decreases</em> with <code>x</code>; only along the diagonal does it increase. The corrected statement is the one recorded above (old → new is logged as C-33 in our project report).</p>
+</blockquote>
+<h3>6.4 Layer-by-layer capture</h3>
+<p><code>a</code> = layer, <code>t</code> = tier, <code>L</code> = survivors in the layer, <code>C</code> = certified in the layer, <code>share</code> = <code>C/L</code>; <code>x = 10⁶</code>:</p>
+<table>
+<thead>
+<tr>
+<th>z</th>
+<th>a = 2</th>
+<th>a = 3</th>
+<th>a = 4</th>
+<th>a = 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>L 33,938 / C 103 / 0.0030</td>
+<td>L 11,729 / C 459 / 0.0391</td>
+<td>L 1,204 / C 740 / 0.6146</td>
+<td>L 35 / C 35 / 1.0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>L 28,094 / C 162 / 0.0058</td>
+<td>L 7,799 / C 790 / 0.1013</td>
+<td>L 484 / C 437 / 0.9029</td>
+<td>L 4 / C 4 / 1.0</td>
+</tr>
+<tr>
+<td>31</td>
+<td>L 14,093 / C 3,911 / 0.2775</td>
+<td>L 1,021 / C 1,021 / 1.0</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>61</td>
+<td>L 9,241 / C 7,077 / 0.7658</td>
+<td>L 98 / C 98 / 1.0</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>101</td>
+<td>L 6,549 / C 6,549 / 1.0</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>211</td>
+<td>L 3,229 / C 3,229 / 1.0</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Reading: the larger the layer <code>a</code>, the more completely the guarantee zone of X14.3 covers it (from <code>z = 31</code> layer 3 is 100 % certified; from <code>z ≥ 101</code> layer 2 is too). The low share in layer 2 is the <code>a = 2</code> criterion of X14.3 (the large prime factor must be <code>&lt; p₁²</code>), not a failure of the search.</p>
+<h3>6.5 Blind spot, measured</h3>
+<p><code>x = 10⁶</code>; <code>coord1</code> = the <code>n</code> side, <code>coord2</code> = the <code>n+2</code> side:</p>
+<table>
+<thead>
+<tr>
+<th>z</th>
+<th>coord1 primes</th>
+<th>coord1 certified composites</th>
+<th>coord1 prime squares</th>
+<th>coord1 <code>p₁²</code>-coarse composites</th>
+<th>coord2 prime squares</th>
+<th>twin pairs</th>
+<th>pairs judged composite</th>
+<th>pairs with an undecided member</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>24,521</td>
+<td>35,474</td>
+<td>0</td>
+<td>11,432</td>
+<td>109</td>
+<td>8,167</td>
+<td>53,909</td>
+<td>9,351</td>
+</tr>
+<tr>
+<td>11</td>
+<td>22,058</td>
+<td>28,234</td>
+<td>0</td>
+<td>8,147</td>
+<td>109</td>
+<td>8,166</td>
+<td>43,162</td>
+<td>7,111</td>
+</tr>
+<tr>
+<td>31</td>
+<td>15,933</td>
+<td>15,114</td>
+<td>0</td>
+<td>0</td>
+<td>79</td>
+<td>8,164</td>
+<td>22,838</td>
+<td>45</td>
+</tr>
+<tr>
+<td>61</td>
+<td>13,636</td>
+<td>9,339</td>
+<td>0</td>
+<td>0</td>
+<td>66</td>
+<td>8,162</td>
+<td>14,772</td>
+<td>41</td>
+</tr>
+<tr>
+<td>101</td>
+<td>12,353</td>
+<td>6,549</td>
+<td>0</td>
+<td>0</td>
+<td>54</td>
+<td>8,160</td>
+<td>10,703</td>
+<td>39</td>
+</tr>
+<tr>
+<td>211</td>
+<td>10,568</td>
+<td>3,229</td>
+<td>0</td>
+<td>0</td>
+<td>38</td>
+<td>8,154</td>
+<td>5,612</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<p>Two <strong>finite-range effects</strong> that must not be extrapolated: (i) the <code>p₁²</code>-coarse composite column is non-zero only at <code>z = 7, 11</code> — for <code>z ≥ 31</code> we have <code>p₁² ≥ 1369</code>, far below <code>x</code>, so composites with <em>all</em> prime factors <code>≥ p₁²</code> are almost nonexistent; (ii) the <code>coord1</code> prime-square column is identically 0 because of the <code>mod 3</code> effect at <code>g = 2</code> (§3.4), not because prime squares are certifiable.</p>
+<hr />
+<h2>7. Implementation and machine verification</h2>
+<h3>7.1 Assets</h3>
+<table>
+<thead>
+<tr>
+<th>asset</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>twinsieve/leverage.py</code></td>
+<td>the propositions and the measurement routines (public API: <code>least_prime_above</code>, <code>twin_sifted</code>, <code>prime_divisors</code>, <code>device_certificate</code>, <code>certified_layer</code>, <code>undecided_profile</code>, <code>cost_estimate</code>, <code>cost_series</code>, <code>leverage_report</code>, <code>phase_map</code>, <code>verify_against_boxes</code>)</td>
+</tr>
+<tr>
+<td><code>run_leverage.py</code></td>
+<td>CLI entry point (<code>--out results/leverage.json</code>, <code>--quick</code>)</td>
+</tr>
+<tr>
+<td><code>tests/test_leverage.py</code></td>
+<td>19 tests; each test documents the clause it checks, the origin of its expected value, its scope, and what a failure would mean</td>
+</tr>
+<tr>
+<td><code>results/leverage.json</code></td>
+<td>machine-readable grid, cost trend, totals and per-clause claims</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 Verification discipline</h3>
+<ul>
+<li><strong>Independent oracle.</strong> The prime-factor routine used to classify coordinates is a self-contained trial-division implementation, independent of the sieve interface; the twin-sifted set is cross-checked pointwise against <code>twinsieve/sieve_interface.twin_sifted_set</code> and the leftover profile's <code>m11</code>.</li>
+<li><strong>Expectation values from outside the implementation.</strong> The propositions' expected values are the closed-form statements of §3, not the output of the code under test; the grid figures in §6 are read back from <code>results/leverage.json</code>.</li>
+<li><strong>A correction found by cross-check.</strong> An earlier draft of the twin-sifted routine omitted the sieving by 2 and 3, which inflated the reported twin count (10,745 instead of the true 8,164 at <code>x = 10⁶, z = 31</code>); the cross-check against the leftover profile exposed it. We record the failure because it is instructive: the oracle can be wrong, and a discrepancy must first be triaged as <em>product defect vs. test-oracle defect vs. environment</em>, never retried blindly.</li>
+<li><strong>Range.</strong> All measurements are on <code>x ≤ 10⁶</code>, <code>z ≤ 211</code>, <code>g</code> even, single process.</li>
+</ul>
+<h3>7.3 Reproduction</h3>
+<pre><code>cd /e/claude/twinsieve
+python run_leverage.py --out results/leverage.json
+python -m pytest tests/test_leverage.py -q        # 19 tests
+</code></pre>
+<hr />
+<h2>8. Related work and internal context</h2>
+<ul>
+<li>The disjoint bilinear box and its multiplicity theorem (<code>ν_B</code>, <code>X6</code>/<code>X7</code>) are our X-line; see our project report <code>docs/REPORT.md</code> §2.20.</li>
+<li>The Buchstab-side accounting interface (<code>Y1</code>) and the multi-box coverage optimiser (<code>X12</code>/<code>X13</code>) are our Y-line and X-multi-box side; see <code>docs/REPORT.md</code> §2.21–§2.22 and our companion note <code>docs/papers/multibox-buchstab-optimizer.md</code>.</li>
+<li>Classical upper-bound sieve constants (Brun, Selberg, Buchstab, and the modern refinement by Lichtman) are unaffected by anything in this paper.</li>
+</ul>
+<p>We deliberately do <strong>not</strong> cite literature we have not consulted in first hand; the classical sieve facts used above (the twin-sifted condition, the <code>Ω</code>-layer interpretation, the Buchstab/Chen setting) are standard and are stated here in the form we use them.</p>
+<hr />
+<h2>9. What this paper does not do</h2>
+<ul>
+<li>It does <strong>not</strong> improve any classical upper-bound constant, including Lichtman's 3.29956.</li>
+<li>It does <strong>not</strong> introduce a new sieve principle; the conditional factor <code>1 − α</code> in our Buchstab-side bookkeeping remains <strong>conditional</strong>.</li>
+<li>It does <strong>not</strong> bear on the twin prime conjecture, in either direction; it neither proves nor disproves it.</li>
+<li>It does <strong>not</strong> give an asymptotic law for the cost ratio; X14.6 is observation level and its derived asymptotic form is unvalidated (§6.3).</li>
+<li>X14.5 is an <strong>operation-count estimate</strong>, not a complexity theorem.</li>
+<li>All measurements are <strong>finite-grid</strong> (<code>x ≤ 10⁶</code>, <code>z ≤ 211</code>); we make no asymptotic claims from them.</li>
+<li>The archive is unreviewed, untagged, and carries no DOI.</li>
+</ul>
+<hr />
+<h2>10. References to our own artefacts</h2>
+<ul>
+<li><code>docs/REPORT.md</code> §2.23 — the full in-repository write-up of §3–§6, with the complete data tables and the ledger entries X14, X14.1–X14.6.</li>
+<li><code>docs/papers/multibox-buchstab-optimizer.md</code> — companion note on exact multi-box coverage accounting and the Buchstab-side optimiser.</li>
+<li><code>docs/REPRODUCE.md</code> — one-command reproduction and SHA-256 fingerprints of all <code>results/*.json</code>.</li>
+<li><a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a> — public repository (no DOI, no release tag, no peer review).</li>
+</ul>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/parity-device-reach-and-blind-spot.md">docs/papers/parity-device-reach-and-blind-spot.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

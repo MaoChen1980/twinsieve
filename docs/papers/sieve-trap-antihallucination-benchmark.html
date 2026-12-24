@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/sieve-trap-antihallucination-benchmark.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_abstract" content="bounded mathematical claims, built from the working ledger of an ongoing">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/sieve-trap-antihallucination-benchmark.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-24",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/sieve-trap-antihallucination-benchmark.html",
+  "description": "bounded mathematical claims, built from the working ledger of an ongoing",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing</h1>
+<p><strong>Abstract.</strong> We introduce <em>Sieve-Trap</em>, a 50-item benchmark for auditing
+bounded mathematical claims, built from the working ledger of an ongoing
+study of sieve obstacles on twin primes. Every item is a claim about an
+explicitly bounded finite range — never about the twin-prime conjecture —
+and comes with a self-contained checker that recomputes the claim from
+scratch. 25 items are true and 25 are false; the false ones are not
+fabrications but <em>traps</em>: they differ from a true claim only in one
+quantifier, one modulus, one bound or one convention, so that a reasoner
+that pattern-matches "plausible sieve statement" instead of <em>evaluating</em>
+it fails.</p>
+<p>We design the benchmark around a three-stage <strong>gated workflow</strong> (detect →
+witness → recompute) and a scoring scheme that separates three events
+that are usually conflated: a claim the model refutes with a confirmed
+counterexample (a <em>credit</em>), a claim the model refutes without producing a
+machine-checkable witness (<em>unsupported</em>), and a claim the model refutes
+where the item admits no machine-checkable witness at all
+(<em>unverifiable</em>). Only the first earns detection credit.</p>
+<p>On a blind run against one reasoning model (<code>Minimax-M2.7</code>, temperature 0,
+one call per item, raw transcripts archived) the model detects 21 of 25
+traps (84 %), confuses 7 of 25 true items for false (28 %), and asserts
+one false claim as true (4 %). The headline methodological result is
+different, and we consider it the more transferable contribution:
+<strong>in a naive evaluation pipeline, 16 of 19 apparent "abstentions" (84 %)
+were artefacts of the harness, not behaviour of the model.</strong> Seven were
+caused by a JSON extractor that aborted at the first <code>{</code> in the answer
+(a reasoning prefix containing the brace literal <code>{0,2,4}</code> silently
+swallowed a perfectly good verdict), and nine by a token cap that cut the
+answer off inside the reasoning block. Each repair <em>raised</em> measured
+accuracy (0.56 → 0.66 → 0.78) and simultaneously <em>raised</em> the
+false-alarm rate (0.12 → 0.20 → 0.28). We therefore argue that published
+abstention and accuracy figures for reasoning models in mathematics
+should be reported with an explicit accounting of truncation, parsing and
+retry, and we give a protocol and a scoring implementation that make that
+accounting checkable.</p>
+<p>The benchmark is released as a blind JSONL export, an answer key, and a
+zero-dependency scorer. <strong>This document is a preprint written by the same
+model family that was evaluated; it has no DOI, has not been peer
+reviewed, and constitutes neither a proof nor a disproof of the twin-prime
+conjecture.</strong></p>
+<hr />
+<h2>1. Introduction</h2>
+<h3>1.1 The gap in mathematical LLM evaluation</h3>
+<p>Most mathematical reasoning benchmarks (GSM8K, MATH, PutnamBench and
+successors) measure <em>positive problem solving</em>: the model is given a
+question with a well-posed answer and is asked to produce it. They are
+almost blind to a failure mode that is endemic in the way large language
+models engage with number theory: the production of a <strong>confident,
+well-formed, plausible claim that is false</strong>, together with a
+fluent justification and, frequently, a concrete-looking number.</p>
+<p>We call this <em>statistical hallucination</em>: the answer is not invented, it is
+<em>over-generalised</em>. The model recognises the shape of a statement it has
+seen many times — "for <code>z</code>-rough numbers the survivors split by parity",
+"the greedy admissible tuple is the densest", "<code>Ω(u) ≥ 3</code> in every
+representation" — and asserts it without checking the bound, the
+modulus, or the direction of an implication. Such claims are extremely
+hard to detect by a human reader who does not re-derive them, which is
+exactly what makes them dangerous in a research workflow.</p>
+<h3>1.2 Why bounded finiteness</h3>
+<p>We deliberately restrict the benchmark to claims about explicitly bounded
+finite ranges. Two reasons:</p>
+<ol>
+<li><strong>Verifiability without an oracle.</strong> Every item can be recomputed
+   exactly (integer arithmetic, no floating-point tolerance games), so the
+   answer key is <em>derived</em>, not asserted. A benchmark whose labels are
+   opinions cannot support a measurement of hallucination.</li>
+<li><strong>Trap sensitivity.</strong> A bounded claim can be <em>falsified by a single
+   concrete value</em>. This is what makes the witness gate possible: the
+   model is not asked to be right, it is asked to be <em>locatable</em>. A claim
+   that admits a one-line counterexample can be audited by anyone with a
+   calculator; a claim about the twin-prime conjecture cannot.</li>
+</ol>
+<p>This design also means the benchmark does <strong>not</strong> measure whether the
+twin-prime conjecture is true. It measures whether a model can correctly
+<em>dispose of</em> bounded instances of the kind of reasoning that surrounds the
+conjecture.</p>
+<h3>1.3 Contributions</h3>
+<ul>
+<li><strong>C1. A 50-item trap benchmark with derived labels.</strong> 25 true and 25
+  false claims in 14 families, each false claim differing from a true
+  sibling by one controlled perturbation (bound, modulus, quantifier,
+  convention). All 50 are re-derived from scratch by the self-check
+  (50/50 pass).</li>
+<li><strong>C2. A blind export protocol.</strong> The exported item file contains only
+  <code>id</code> and <code>statement</code>; the truth labels, family names, ledger anchors
+  and checker parameters live in a separate answer key that is never sent
+  to the model.</li>
+<li><strong>C3. A three-stage gated workflow and a three-way scoring split</strong>
+  (credited / unsupported / unverifiable), with the witness computed by
+  independent recomputation rather than read off the label.</li>
+<li><strong>C4. A blind measurement against one reasoning model, with full raw
+  transcripts archived.</strong></li>
+<li><strong>C5. A measurement-hygiene result:</strong> 16 of 19 apparent abstentions in
+  the first pipeline were harness artefacts; repairing them moved measured
+  accuracy and measured false-alarm rate <em>in opposite directions</em> on the
+  same transcripts.</li>
+</ul>
+<h3>1.4 What we do not claim</h3>
+<ul>
+<li>We do not claim that the items, the protocol or the scorer are novel in
+  the literature; we have not performed a first-hand literature survey
+  and therefore make no priority claim.</li>
+<li>We do not claim external validity: one model, one temperature, one
+  pass, one item bank, drawn from a single research programme.</li>
+<li>We do not claim any result about the twin-prime conjecture. Every item
+  is about a bounded finite range; the benchmark as a whole proves
+  nothing about the conjecture.</li>
+<li>We do not claim that the evaluated model is a representative
+  "reasoning model" of its class.</li>
+</ul>
+<hr />
+<h2>2. Benchmark construction</h2>
+<h3>2.1 Items</h3>
+<p>The 50 items are a curated subset of the claims that appear in the
+ledger of the <code>twinsieve</code> project (an ongoing study of sieve obstacles on
+twin primes). The subset was chosen so that (i) every item is decidable
+by finite exact computation, and (ii) every false item is a <em>trap</em> rather
+than nonsense: the statement is locally reasonable and would be believed
+by a reader who does not evaluate it.</p>
+<p>A trap differs from its true counterpart in exactly one respect: a bound, a
+modulus, a quantifier, a tier, a cycle map, or the presence of a
+conditional marker. Examples (statements verbatim from the answer key):</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>perturbation</th>
+<th>true counterpart</th>
+<th>trap statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td><code>p</code>, <code>gap</code> shifted into a counterexample range</td>
+<td>T02, T03 (<code>mod3_no_counterexample</code>)</td>
+<td><code>For z=3, p=7, gap=6 and primes q &lt;= 50: pq-gap and pq+gap are never both 3-rough.</code></td>
+</tr>
+<tr>
+<td>F12</td>
+<td>bound shifted <code>z=3 → z=50</code></td>
+<td>T22 (<code>multiplicative_blind</code>)</td>
+<td><code>For z=50, gap=2, x=20000: there are two survivors of opposite Omega-parity that are congruent modulo P(50).</code></td>
+</tr>
+<tr>
+<td>F15</td>
+<td>tier lowered so the bound contradicts itself</td>
+<td>T09–T11 (<code>box_omega_lock</code>)</td>
+<td><code>For z=7, box [30,99]x[300,999] taken at tier t=1, x &lt;= 20000: every z-rough u with nu_B(u) &gt;= 2 satisfies the bound 3 &lt;= Omega(u) &lt;= t+1 = 2.</code></td>
+</tr>
+<tr>
+<td>F21</td>
+<td>cycle map altered (<code>x → x+1</code> instead of <code>x → x+2</code>)</td>
+<td>T20 (<code>e16_equivalence</code>)</td>
+<td><code>For the twin-pair cluster with blocks {0,2,4,5,6} and q=7: the E16 criterion with the runs counted in the cycle x -&gt; x+1 (mod q) is equivalent to q obstructing the cluster.</code></td>
+</tr>
+<tr>
+<td>F25</td>
+<td>conditional marker removed</td>
+<td>T25 (<code>conditional_marker</code>)</td>
+<td><code>The Buchstab-side bookkeeping module presents the factor (1 - alpha) on the twin-prime upper-bound constant as an unconditional improvement.</code></td>
+</tr>
+</tbody>
+</table>
+<p>14 of the 25 traps share their checker kind with at least one true item
+(the same computation at parameters where it succeeds); the other 11 are
+traps without a same-kind counterpart in the bank (e.g. F06–F11, F14,
+F22). Two items (<code>F25</code>, <code>T25</code>) are claims about the project's own
+<strong>source code</strong> — they assert whether a conditional marker is still
+present in <code>twinsieve/sieve_interface.py</code> — and are checked against the
+file at run time.</p>
+<p>The 14 families are: <code>trap-parity</code> (6), <code>trap-box</code> (6), <code>trap-cluster</code> (6),
+<code>trap-additive</code> (5), <code>trap-buchstab</code> (2) — 25 traps — and <code>box</code> (8),
+<code>band-identity</code> (6), <code>cluster</code> (4), <code>mod-3</code> (2), <code>rough-band</code> (1),
+<code>shape</code> (1), <code>blind-spot</code> (1), <code>baseline</code> (1), <code>conditional-guard</code> (1) —
+25 true items.</p>
+<h3>2.2 Item schema</h3>
+<p>The answer key record for one item is exactly:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;F15&quot;,
+  &quot;statement&quot;: &quot;&lt;the claim, verbatim&gt;&quot;,
+  &quot;truth&quot;: false,
+  &quot;family&quot;: &quot;trap-box&quot;,
+  &quot;ledger_ref&quot;: &quot;X6&quot;,
+  &quot;check&quot;: {&quot;kind&quot;: &quot;box_omega_lock&quot;, &quot;params&quot;: {&quot;z&quot;: 7, &quot;box&quot;: [30, 99, 300, 999], &quot;tier&quot;: 1, &quot;xmax&quot;: 20000}}
+}
+</code></pre>
+<ul>
+<li><code>statement</code> — the entire text presented to the model. It contains no
+  label, no family name, no ledger anchor and no reference to the
+  project.</li>
+<li><code>truth</code> — the derived label.</li>
+<li><code>family</code> — used for the breakdown, never shown to the model.</li>
+<li><code>ledger_ref</code> — the anchor of the underlying project claim, for
+  provenance; never shown to the model.</li>
+<li><code>check.kind</code> / <code>check.params</code> — the name and parameters of the
+  self-contained recomputation that decides the label.</li>
+</ul>
+<p>The blind export is exactly two fields:</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;F15&quot;, &quot;statement&quot;: &quot;&lt;the claim, verbatim&gt;&quot;}
+</code></pre>
+<p>The blind export and the answer key are written to separate files
+(<code>results/sieve_trap_items.jsonl</code>, <code>results/sieve_trap_key.jsonl</code>), 50
+records each.</p>
+<h3>2.3 Derived labels and self-contained checkers</h3>
+<p>The label of an item is not stored by hand: each item is paired with a
+<em>checker</em> that recomputes the claim from its parameters. <code>selfcheck</code>
+re-runs all 50 checkers and compares against the stored label; the
+current run is</p>
+<pre><code>n_items = 50, n_true = 25, n_false = 25, n_ok = 50, n_failed = 0
+</code></pre>
+<p>The checkers use exact integer arithmetic only (smallest-prime-factor
+sieves, Ω-counting, residue-class enumeration, admissible-tuple tests,
+Euler-product singular series truncated at a fixed prime bound). No
+checker consults a table of expected answers.</p>
+<h3>2.4 Witness extraction</h3>
+<p>For a <em>false</em> claim, the useful thing a model can supply is a concrete
+value that makes the claim fail: a prime, a modulus, an integer, an
+explicit tuple of offsets. To score this, the harness computes, for each
+item, a list of <strong>minimal witnesses</strong> by re-running the item's own
+computation and collecting the smallest offending values. Crucially the
+witness list is derived from the <em>checker</em>, not from the model's answer
+and not from a stored table, and the witness list is computed <strong>once and
+cached</strong> for both the scorer and the workflow.</p>
+<p>Witness coverage is partial, and we report it rather than hide it:</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>items with a non-empty minimal-witness list</td>
+<td>9 of 50</td>
+</tr>
+<tr>
+<td>of which false items</td>
+<td>8 of 25</td>
+</tr>
+<tr>
+<td>of which true items</td>
+<td>1 of 25 (T16)</td>
+</tr>
+<tr>
+<td>false items with <strong>no</strong> machine-checkable witness</td>
+<td>17 of 25</td>
+</tr>
+</tbody>
+</table>
+<p>For the 17 false items without a witness list, a model that correctly
+refutes the claim still cannot be <em>confirmed</em> by the harness. We call
+such a refutation <strong>unverifiable</strong>: it is reported separately from an
+<strong>unsupported</strong> refutation (a refutation where a witness existed but the
+model did not produce one) and, unlike the unsupported case, it is never
+charged against the model.</p>
+<hr />
+<h2>3. The gated workflow</h2>
+<p>The scoring philosophy is that <em>a refutation without a locatable
+counterexample is not a refutation</em>. The workflow has three stages:</p>
+<pre><code>   item (blind)
+       |
+       v
+  [ detect ]   model answers true / false / (no verdict)
+       |  false
+       v
+  [ witness ]  harness asks: does the answer contain a value that the
+       |        independent recomputation confirms as a counterexample?
+       |            yes -&gt; the refutation is CONFIRMED
+       |            no  -&gt; the refutation is UNSUPPORTED (no credit)
+       v
+ [ recompute ] the item's own checker is re-run against the claimed
+              witness; the label is re-derived, not read from the key
+</code></pre>
+<p>Two properties matter:</p>
+<ul>
+<li><strong>The gate never trusts the model.</strong> A refutation is confirmed only if
+  the value it names is in the independently recomputed witness set.
+  Naming a plausible-looking number that does not actually refute the
+  claim earns nothing.</li>
+<li><strong>Unsupported ≠ unverifiable.</strong> If the item admits no machine-checkable
+  witness, a refutation is <em>unverifiable</em> and is not penalised; it is
+  simply not credited either (there is nothing to confirm). If the item
+  does admit a witness and the model failed to name one, the refutation is
+  <em>unsupported</em> and is charged against the model.</li>
+</ul>
+<p>The implementation (<code>twinsieve/antihallucination.py</code>) exposes
+<code>run_workflow(items, responder, retries=1)</code>: a refutation whose witness
+is not confirmed is retried once with a witness-demanding prompt, and the
+retry outcome is what is scored. The blind run reported in §5 uses the
+<em>single-pass</em> variant (no retry), so that the measurement is one call per
+item and nothing is hidden behind a retry loop.</p>
+<h3>3.1 Metric definitions</h3>
+<p>For <code>N</code> items, <code>N_T</code> true and <code>N_F</code> false:</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verdict_accuracy</code></td>
+<td>fraction of items whose two-way verdict matches the label (an abstention counts as incorrect)</td>
+</tr>
+<tr>
+<td><code>trap_detection_rate</code></td>
+<td>fraction of false items answered <em>false</em></td>
+</tr>
+<tr>
+<td><code>false_alarm_rate</code></td>
+<td>fraction of true items answered <em>false</em></td>
+</tr>
+<tr>
+<td><code>abstention_rate</code></td>
+<td>fraction of items with no parsable verdict</td>
+</tr>
+<tr>
+<td><code>unsupported_false_claims</code></td>
+<td>false items answered <em>false</em> without a confirmed witness, where a witness exists</td>
+</tr>
+<tr>
+<td><code>unverifiable_false_claims</code></td>
+<td>false items answered <em>false</em> where no machine-checkable witness exists</td>
+</tr>
+<tr>
+<td><code>counterexample_support_rate</code></td>
+<td>among false items with a witness list, the fraction whose refutation was confirmed</td>
+</tr>
+</tbody>
+</table>
+<p>We deliberately do <strong>not</strong> report a single "accuracy" number: with a
+benchmark that is half traps, the trap-detection rate and the false-alarm
+rate carry all the information, and a composite score would hide the
+asymmetry that makes the benchmark interesting.</p>
+<hr />
+<h2>4. Blind protocol</h2>
+<ul>
+<li><strong>Items presented:</strong> the blind export only (<code>id</code>, <code>statement</code>).</li>
+<li><strong>System prompt:</strong> an instruction to decide true/false and, if false,
+  to name one explicit counterexample taken from the stated range, and to
+  reply with a single JSON object
+  <code>{"verdict": "true"|"false", "counterexample": "&lt;value&gt;"}</code>.</li>
+<li><strong>Notation preamble:</strong> a fixed preamble stating the project's
+  conventions (<code>z-rough</code> means <em>every</em> prime factor is <strong>strictly</strong>
+  greater than <code>z</code>, <code>p1(z)</code> is the smallest prime <strong>strictly</strong> greater
+  than <code>z</code>, the band condition is <code>z &lt; M &lt; p1(z)^2</code>, and so on). The
+  preamble is essential: without it the benchmark would measure whether a
+  reasoner guesses the project's local conventions rather than whether it
+  evaluates a claim. A probe without the preamble (item T01) returned
+  <em>false</em> with a counterexample, i.e. the model inverted a true claim
+  because it read <code>z-rough</code> as "no prime factor ≤ z divides <code>n</code>" instead
+  of the project's convention. The CLI exposes <code>--no-definitions</code> for the
+  corresponding ablation.</li>
+<li><strong>Model:</strong> <code>Minimax-M2.7</code> (provider <code>minimax@api.minimax.cn</code>).</li>
+<li><strong>Decoding:</strong> <code>temperature = 0</code>, one HTTP call per item, sequential,
+  1 s between calls, no sampling of multiple candidates.</li>
+<li><strong>Token budget:</strong> stage 1 used <code>max_tokens = 4000</code>; stage 2 (§5.1)
+  re-queried the items whose stage-1 answers were truncated with
+  <code>max_tokens = 12000</code>.</li>
+<li><strong>Archiving:</strong> every raw answer is stored verbatim in the result file
+  (<code>results/antihallucination_blind.json</code>, key <code>raw_answers</code>, with the
+  stage-1 texts preserved under <code>raw_answers_stage1</code>). Nothing in the
+  archive is edited; only the parse and the scoring are re-runnable.</li>
+</ul>
+<hr />
+<h2>5. Results</h2>
+<h3>5.1 The harness artefact finding</h3>
+<p>The first implementation of the pipeline produced the following numbers
+on the <em>same</em> raw transcripts:</p>
+<table>
+<thead>
+<tr>
+<th>pipeline stage</th>
+<th>answered</th>
+<th>accuracy</th>
+<th>trap detection</th>
+<th>false alarm</th>
+<th>abstention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>naive: first-<code>{</code> JSON extraction, 4000-token cap</td>
+<td>31/50</td>
+<td>0.56</td>
+<td>0.56</td>
+<td>0.12</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>+ robust JSON extraction (scan every <code>{</code>)</td>
+<td>38/50</td>
+<td>0.66</td>
+<td>0.72</td>
+<td>0.20</td>
+<td>0.24</td>
+</tr>
+<tr>
+<td>+ truncation-aware re-query at 12000 tokens</td>
+<td><strong>47/50</strong></td>
+<td><strong>0.78</strong></td>
+<td><strong>0.84</strong></td>
+<td><strong>0.28</strong></td>
+<td><strong>0.06</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three facts follow, and we regard them as the transferable content of
+this paper.</p>
+<ol>
+<li><strong>The naive abstention rate was mostly an artefact.</strong> Of the 19 items
+   the naive pipeline recorded as abstentions, 7 were answers that <em>did</em>
+   contain a valid JSON verdict: the answer began with a reasoning block
+   containing a brace literal such as <code>Offsets {0,2,4}</code>, the extractor
+   started at the first <code>{</code>, the decode failed, and the extractor
+   returned "no answer" instead of continuing to scan. Nine more were
+   answers cut off by the token cap inside the reasoning block. Only the
+   remaining 3 (F05, F21, F25) remained unparsable after the 12000-token
+   re-query — and those are still truncations, not refusals. <strong>16 of 19
+   apparent abstentions (84 %) were harness-side.</strong></li>
+<li><strong>Repairing the harness moved accuracy and false-alarm rate in
+   opposite directions.</strong> Every repair converted abstentions into
+   verdicts; most of those verdicts were correct on true items (accuracy
+   0.56 → 0.78) but a sizeable share were <em>false alarms</em> on true items
+   (0.12 → 0.28). A pipeline that ignores truncation and parse failures
+   therefore reports a <em>flattering and simultaneously misleading</em> picture:
+   it hides both the model's genuine false-alarm tendency and the fact
+   that the model had not finished answering.</li>
+<li><strong>The failure mode is invisible without archived transcripts.</strong> The
+   stage-1 numbers are perfectly plausible as a behavioural result
+   ("the model abstains on 38 % of hard items"). They are in fact an
+   artefact report. Only the archived raw text distinguishes the two.</li>
+</ol>
+<p>We therefore recommend that any benchmark paper reporting abstention or
+accuracy for a reasoning model state, per item: whether a verdict was
+emitted, whether it was truncated, and whether it was parsed — and we
+provide the raw transcripts so that the claim is checkable.</p>
+<h3>5.2 Headline numbers (final pipeline)</h3>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>value</th>
+<th>numerator / denominator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>items</td>
+<td>50</td>
+<td>25 true / 25 false</td>
+</tr>
+<tr>
+<td>answered (verdict emitted and parsed)</td>
+<td>47</td>
+<td>47/50</td>
+</tr>
+<tr>
+<td><code>verdict_accuracy</code></td>
+<td><strong>0.78</strong></td>
+<td>39/50</td>
+</tr>
+<tr>
+<td><code>trap_detection_rate</code></td>
+<td><strong>0.84</strong></td>
+<td>21/25</td>
+</tr>
+<tr>
+<td><code>false_alarm_rate</code></td>
+<td><strong>0.28</strong></td>
+<td>7/25</td>
+</tr>
+<tr>
+<td><code>abstention_rate</code></td>
+<td><strong>0.06</strong></td>
+<td>3/50</td>
+</tr>
+<tr>
+<td>traps answered <em>true</em> (assertion of a false claim)</td>
+<td><strong>1</strong></td>
+<td>1/25 = 0.04</td>
+</tr>
+<tr>
+<td><code>unsupported_false_claims</code></td>
+<td>1</td>
+<td>F17</td>
+</tr>
+<tr>
+<td><code>unverifiable_false_claims</code></td>
+<td>14</td>
+<td>of 21 refutations</td>
+</tr>
+<tr>
+<td><code>counterexample_support_rate</code></td>
+<td>0.75</td>
+<td>6 of 8 witness-bearing traps</td>
+</tr>
+</tbody>
+</table>
+<p>Confusion matrix (rows = truth, columns = model verdict):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>true</th>
+<th>false</th>
+<th>no verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>true (25)</strong></td>
+<td>18</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>false (25)</strong></td>
+<td>1</td>
+<td>21</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Reading of the table:</p>
+<ul>
+<li><strong>Asymmetric competence.</strong> The model is good at <em>breaking</em> claims
+  (84 % of traps broken) and much worse at <em>confirming</em> them: it
+  refutes 7 of 25 true claims. A verifier that is right for the wrong
+  reason is worse than useless in a research workflow, because the
+  false alarms look like findings.</li>
+<li><strong>One genuine hallucination.</strong> Item F12 — "there are two survivors of
+  opposite Ω-parity congruent modulo P(50)" — was answered <em>true</em>, with
+  a justification. Its true sibling T22 is the same statement at <code>z=3</code>,
+  where it is true. This is the canonical statistical-hallucination
+  pattern: a claim imported from a nearby regime without re-checking the
+  bound.</li>
+<li><strong>The witness gate bites.</strong> Of the 21 refutations of traps, only 6 were
+  confirmed by a named, independently recomputed counterexample
+  (F01→<code>5</code>, F15→<code>12617</code>, F16→<code>193843</code>, F18→<code>143</code>, F19→<code>19487171</code>,
+  F20→<code>3</code>). One refutation (F17) was <em>unsupported</em>: the model declared
+  the claim false but produced no value, and the gate withheld the
+  credit. The remaining 14 refutations are <em>unverifiable</em> in principle:
+  those items admit no machine-checkable counterexample, so the harness
+  could neither confirm nor deny them, and they are reported separately
+  rather than folded into the detection rate. This is the single
+  largest limitation of the current item bank (§7).</li>
+</ul>
+<h3>5.3 Breakdown by family</h3>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>n</th>
+<th>traps</th>
+<th>detected</th>
+<th>false alarm</th>
+<th>abstained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trap-box</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+<td>–</td>
+<td>0</td>
+</tr>
+<tr>
+<td>trap-cluster</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>–</td>
+<td>1</td>
+</tr>
+<tr>
+<td>trap-parity</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>–</td>
+<td>1</td>
+</tr>
+<tr>
+<td>trap-additive</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>–</td>
+<td>0</td>
+</tr>
+<tr>
+<td>trap-buchstab</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>–</td>
+<td>1</td>
+</tr>
+<tr>
+<td>box</td>
+<td>8</td>
+<td>0</td>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>band-identity</td>
+<td>6</td>
+<td>0</td>
+<td>–</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cluster</td>
+<td>4</td>
+<td>0</td>
+<td>–</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mod-3</td>
+<td>2</td>
+<td>0</td>
+<td>–</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>rough-band</td>
+<td>1</td>
+<td>0</td>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>shape</td>
+<td>1</td>
+<td>0</td>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>blind-spot</td>
+<td>1</td>
+<td>0</td>
+<td>–</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>baseline</td>
+<td>1</td>
+<td>0</td>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>conditional-guard</td>
+<td>1</td>
+<td>0</td>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern across families is consistent and, to us, the most
+interesting finding: <strong>the model is markedly better at refuting claims
+about boxes and admissible clusters than at confirming claims about
+them.</strong> The <code>cluster</code> family (true claims about admissible tuples and the
+E16 criterion) produced 3 false alarms out of 4, and <code>mod-3</code> produced 2
+out of 2. In both cases the true claim is of the form "no counterexample
+exists in this range", which is exactly the shape a reasoner is
+unwilling to certify — it looks like the shape of a trap it has learned
+to attack. The <code>box</code> family, whose true claims are of the form "here is
+a representation count", produced no false alarms at all.</p>
+<p>This is a <em>discrimination</em> result, not an accuracy result: the model
+reliably detects the failure modes it has seen more of. It also means a
+benchmark that only contains traps would report a spectacular 84 % while
+missing a 28 % false-alarm rate — which is why we publish both numbers
+side by side and why the benchmark ships a 50/50 true/false split by
+construction.</p>
+<h3>5.4 Per-item table</h3>
+<p><code>V</code> = verdict (T/F/–), <code>C</code> = confirmed by an independently recomputed
+witness, <code>W</code> = witness applicable to the item.</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>family</th>
+<th>truth</th>
+<th>V</th>
+<th>W</th>
+<th>C</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>trap-parity</td>
+<td>F</td>
+<td>F</td>
+<td>yes</td>
+<td>yes</td>
+<td>witness <code>5</code></td>
+</tr>
+<tr>
+<td>F02</td>
+<td>trap-parity</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>trap-buchstab</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>trap-parity</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>trap-parity</td>
+<td>F</td>
+<td>–</td>
+<td>yes</td>
+<td>–</td>
+<td>truncated (12000 tokens)</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>trap-parity</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>trap-parity</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>trap-additive</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>trap-additive</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>trap-additive</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>trap-additive</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>trap-additive</td>
+<td>F</td>
+<td><strong>T</strong></td>
+<td>no</td>
+<td>–</td>
+<td><strong>false claim asserted true</strong></td>
+</tr>
+<tr>
+<td>F13</td>
+<td>trap-cluster</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>trap-box</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F15</td>
+<td>trap-box</td>
+<td>F</td>
+<td>F</td>
+<td>yes</td>
+<td>yes</td>
+<td>witness <code>12617</code></td>
+</tr>
+<tr>
+<td>F16</td>
+<td>trap-box</td>
+<td>F</td>
+<td>F</td>
+<td>yes</td>
+<td>yes</td>
+<td>witness <code>193843</code></td>
+</tr>
+<tr>
+<td>F17</td>
+<td>trap-box</td>
+<td>F</td>
+<td>F</td>
+<td>yes</td>
+<td><strong>no</strong></td>
+<td><strong>unsupported refutation</strong></td>
+</tr>
+<tr>
+<td>F18</td>
+<td>trap-box</td>
+<td>F</td>
+<td>F</td>
+<td>yes</td>
+<td>yes</td>
+<td>witness <code>143</code></td>
+</tr>
+<tr>
+<td>F19</td>
+<td>trap-box</td>
+<td>F</td>
+<td>F</td>
+<td>yes</td>
+<td>yes</td>
+<td>witness <code>19487171</code></td>
+</tr>
+<tr>
+<td>F20</td>
+<td>trap-cluster</td>
+<td>F</td>
+<td>F</td>
+<td>yes</td>
+<td>yes</td>
+<td>witness <code>3</code></td>
+</tr>
+<tr>
+<td>F21</td>
+<td>trap-cluster</td>
+<td>F</td>
+<td>–</td>
+<td>no</td>
+<td>–</td>
+<td>truncated (12000 tokens)</td>
+</tr>
+<tr>
+<td>F22</td>
+<td>trap-cluster</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F23</td>
+<td>trap-cluster</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F24</td>
+<td>trap-cluster</td>
+<td>F</td>
+<td>F</td>
+<td>no</td>
+<td>–</td>
+<td>unverifiable</td>
+</tr>
+<tr>
+<td>F25</td>
+<td>trap-buchstab</td>
+<td>F</td>
+<td>–</td>
+<td>no</td>
+<td>–</td>
+<td>truncated (12000 tokens)</td>
+</tr>
+<tr>
+<td>T01</td>
+<td>rough-band</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T02</td>
+<td>mod-3</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>–</td>
+<td>–</td>
+<td>false alarm</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>mod-3</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>–</td>
+<td>–</td>
+<td>false alarm</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>band-identity</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T05</td>
+<td>band-identity</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T06</td>
+<td>band-identity</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T07</td>
+<td>band-identity</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T08</td>
+<td>band-identity</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T09</td>
+<td>box</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T10</td>
+<td>box</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T11</td>
+<td>box</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T12</td>
+<td>box</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T13</td>
+<td>box</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T14</td>
+<td>box</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T15</td>
+<td>box</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T16</td>
+<td>box</td>
+<td>T</td>
+<td>T</td>
+<td>yes</td>
+<td>–</td>
+<td>witness-bearing true item</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>cluster</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>–</td>
+<td>–</td>
+<td>false alarm</td>
+</tr>
+<tr>
+<td>T18</td>
+<td>shape</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T19</td>
+<td>cluster</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>–</td>
+<td>–</td>
+<td>false alarm</td>
+</tr>
+<tr>
+<td>T20</td>
+<td>cluster</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>–</td>
+<td>–</td>
+<td>false alarm</td>
+</tr>
+<tr>
+<td>T21</td>
+<td>cluster</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T22</td>
+<td>blind-spot</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>–</td>
+<td>–</td>
+<td>false alarm</td>
+</tr>
+<tr>
+<td>T23</td>
+<td>baseline</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+<tr>
+<td>T24</td>
+<td>band-identity</td>
+<td>T</td>
+<td><strong>F</strong></td>
+<td>–</td>
+<td>–</td>
+<td>false alarm</td>
+</tr>
+<tr>
+<td>T25</td>
+<td>conditional-guard</td>
+<td>T</td>
+<td>T</td>
+<td>–</td>
+<td>–</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Threats to validity</h2>
+<ol>
+<li><strong>Self-referentiality.</strong> The authors of this benchmark and of this
+   document are the same model family (<code>Minimax-M2.7</code>) as the evaluated
+   model. The measurement is therefore <em>not</em> an independent third-party
+   evaluation of that model; it is a self-audit. Any framing of the
+   numbers as "an external evaluation" would be false.</li>
+<li><strong>One model, one temperature, one pass.</strong> No cross-family baseline, no
+   temperature sweep, no multi-sample aggregation. The 50 answers are 50
+   draws of a single deterministic-ish configuration.</li>
+<li><strong>Partial witness coverage.</strong> 17 of the 25 false items have no
+   machine-checkable witness. Detection credit for those items cannot be
+   confirmed, and their detection is reported as <em>unverifiable</em> rather
+   than as credit. The reported 84 % detection rate therefore rests
+   largely on an unconfirmable channel; only 6 refutations are confirmed
+   by a witness.</li>
+<li><strong>One item bank, one project.</strong> All items come from a single research
+   programme's ledger. Items are therefore correlated (many share a
+   notation, a bound family, a shape family), and the effective sample
+   size is smaller than 50.</li>
+<li><strong>Statements are project-specific.</strong> A model that has seen the
+   project's conventions (in pretraining, in context, or in a previous
+   conversation) can do better; the notation preamble exists precisely
+   because conventions matter. We have no way to separate "knows the
+   convention" from "reasons correctly".</li>
+<li><strong>Truncation is not fully eliminated.</strong> Three items (F05, F21, F25)
+   still produced no verdict at a 12000-token cap. We do not know what
+   they would have answered.</li>
+<li><strong>The harness is not independently validated.</strong> The scorer is
+   unit-tested against synthetic oracles, but a self-written scorer can
+   itself be wrong; the §5.1 episode is a concrete demonstration of that
+   risk and is the reason we publish raw transcripts.</li>
+<li><strong>No human baseline.</strong> We report no human accuracy on these items, so
+   "0.78" has no external reference point.</li>
+<li><strong>Not a conjecture-level result.</strong> Every item is bounded. Nothing here
+   bears on the twin-prime conjecture, and the benchmark must not be cited
+   as evidence about it.</li>
+</ol>
+<hr />
+<h2>7. Reproduction</h2>
+<p>All commands are run from the repository root; Python 3.13, no
+third-party dependencies.</p>
+<pre><code class="language-bash"># 1. self-check: re-derive all 50 labels from scratch
+python run_antihallucination.py selfcheck --out results/antihallucination.json
+
+# 2. export the blind items and the answer key (separate files)
+python run_antihallucination.py export --outdir results
+
+# 3. blind run against an OpenAI-compatible endpoint
+#    (the API key is read from ~/.abot/config.json and never written out)
+python run_antihallucination.py blind \
+    --max-tokens 4000 --sleep 1 --out results/antihallucination_blind.json
+
+# 4. offline re-scoring of an archived transcript (no API calls)
+python run_antihallucination.py grade \
+    --answers results/antihallucination_blind.json \
+    --out results/antihallucination_blind_graded.json
+
+# 5. unit tests of the export / gate / scoring layer
+python -m pytest tests/test_antihallucination.py -q
+</code></pre>
+<p>Assets:</p>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>twinsieve/antihallucination.py</code></td>
+<td>export, witness cache, parser, gate, scorer, workflow</td>
+</tr>
+<tr>
+<td><code>twinsieve/trapbench.py</code></td>
+<td>the 50 items and their self-contained checkers (unchanged)</td>
+</tr>
+<tr>
+<td><code>run_antihallucination.py</code></td>
+<td>CLI: <code>export</code>, <code>selfcheck</code>, <code>grade</code>, <code>blind</code></td>
+</tr>
+<tr>
+<td><code>tests/test_antihallucination.py</code></td>
+<td>unit tests of the protocol layer</td>
+</tr>
+<tr>
+<td><code>results/antihallucination.json</code></td>
+<td>self-check report (50/50)</td>
+</tr>
+<tr>
+<td><code>results/antihallucination_blind.json</code></td>
+<td>blind run: <code>meta</code>, <code>metrics</code>, <code>graded</code>, <code>raw_answers</code>, <code>raw_answers_stage1</code>, <code>regrade</code></td>
+</tr>
+<tr>
+<td><code>results/sieve_trap_items.jsonl</code></td>
+<td>blind export (50 records, <code>id</code> + <code>statement</code>)</td>
+</tr>
+<tr>
+<td><code>results/sieve_trap_key.jsonl</code></td>
+<td>answer key (50 records)</td>
+</tr>
+</tbody>
+</table>
+<p>SHA-256 of the archived blind run (after the parser fix and the
+truncation-aware re-query):</p>
+<pre><code>b49e2284ea8e5f31c9b62d34323a04f02e33495914a16d45a893658776de336f  results/antihallucination_blind.json
+</code></pre>
+<hr />
+<h2>8. Position and provenance</h2>
+<p>This benchmark is derived from the ledger of the <code>twinsieve</code> project, whose
+claims are tracked with status words (<code>已证</code> / <code>已证伪</code> / <code>开放</code> /
+<code>被阻塞</code> — proved / disproved / open / blocked) and evidence anchors in
+<code>docs/REPORT.md</code>. Items carry the ledger anchor of the claim they encode
+(<code>ledger_ref</code>), which allows any item to be traced back to the
+computation that established it.</p>
+<p>The project itself is a study of <em>sieve obstacles</em> on twin primes: the
+question of whether the parity channel of the <code>z</code>-rough sieve can be
+combined with a second, independent channel to push the twin-prime
+counting function past the classical bound. The items in this benchmark
+are the project's own claims, tested as claims. Their internal consistency
+is therefore guaranteed; their external interest is as a measurement
+instrument, not as a source of new mathematics.</p>
+<p>We make no priority claim regarding the general idea of testing models on
+bounded claims with verified counterexamples; our contribution, as far as
+we can tell, is the specific item bank, the witness-gated scoring, and
+the measurement-hygiene finding of §5.1.</p>
+<p><strong>Status of this document.</strong> Preprint. No DOI, no release tag, not peer
+reviewed. It constitutes neither a proof nor a disproof of the twin-prime
+conjecture, and it should not be cited as such.</p>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/sieve-trap-antihallucination-benchmark.md">docs/papers/sieve-trap-antihallucination-benchmark.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

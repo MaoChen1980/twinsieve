@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Width, tight primes and the arithmetic budget of admissible k-tuples — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="Width, tight primes and the arithmetic budget of admissible k-tuples">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_abstract" content="Classical practice in sieve-theoretic shape selection asks for the **smallest diameter** that carries an admissible `k`-tuple, and treats the diameter as a cost. This paper studies the opposite question: what is *bought* by paying diameter?">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Width, tight primes and the arithmetic budget of admissible k-tuples",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-24",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.html",
+  "description": "Classical practice in sieve-theoretic shape selection asks for the **smallest diameter** that carries an admissible `k`-tuple, and treats the diameter as a cost. This paper studies the opposite question: what is *bought* by paying diameter?",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>Width, tight primes and the arithmetic budget of admissible k-tuples</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>Width, tight primes and the arithmetic budget of admissible k-tuples</h1>
+<p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p><em>Unreviewed preprint, submitted to a computational-number-theory / experimental-mathematics venue. No DOI, no peer review, no release tag. The software archive referenced here is a Git repository; GitHub does not mint DOIs, and none is claimed.</em></p>
+<hr />
+<h2>Abstract</h2>
+<p>Classical practice in sieve-theoretic shape selection asks for the <strong>smallest diameter</strong> that carries an admissible <code>k</code>-tuple, and treats the diameter as a cost. This paper studies the opposite question: what is <em>bought</em> by paying diameter?</p>
+<p>Fix an admissible <code>k</code>-tuple <code>H</code> (a set of <code>k</code> even offsets) and let</p>
+<pre><code>rho_q(H) = 1 - nu_q(H)/q,      nu_q(H) = #{ H mod q },
+rho_min(H) = min_q rho_q(H),
+</code></pre>
+<p>be the normalised margin. Admissibility says <code>nu_q(H) &lt;= q - 1</code> for every prime <code>q</code>, so <code>rho_min(H) &gt;= 1/P(k)</code> where <code>P(k)</code> is the largest prime <code>&lt;= k</code>; this is the <em>floor margin</em>. The classical greedy construction attains a small diameter but is <strong>pinned</strong> at several small primes (<code>nu_q = q - 1</code>), i.e. its margin is decided by a single prime. Our measurements show that widening the diameter lets the same <code>k</code> offsets escape that pinning: the tight prime is pushed <strong>down</strong> from <code>P(k)</code> to a much smaller prime, the margin widens (<code>1/p &gt; 1/P(k)</code>), and the singular series of the wide shape exceeds the narrow one by up to <code>8.76e7</code>.</p>
+<p>The paper gives the arithmetic account of that gain.</p>
+<ul>
+<li><strong>(M2c.1)</strong> The singular-series ratio of two shapes of equal size splits <em>exactly</em> into a <strong>core</strong> part (<code>q &lt;= D(H0)</code>) and a <strong>tail</strong> part, and every tail factor is <code>&gt;= 1</code>: <strong>the tail never costs</strong>. The tail is a product over <em>collision primes</em> — primes at which two offsets of the wide shape become congruent.</li>
+<li><strong>(M2c.2)</strong> <code>nu_q(H) = 1</code> if and only if <code>q</code> divides the offset gcd <code>g(H)</code>. Since the offsets are even, <code>g(H) &gt;= 2</code>, so the "one free class" phenomenon is invisible for odd-prime-only shapes and the maximal tail factor <code>(q-1)/(q-k)</code> is never attained in the shapes we measure.</li>
+<li><strong>(M2c.3)</strong> A computable <strong>collision budget</strong>: <code>|Q(H)| &lt;= sum_{i&lt;j} omega_odd(|o_i - o_j|) &lt;= C(k,2) ceil(log_3(D/2))</code>; a one-class factor can only occur at <code>q &lt;= D/(2(k-1))</code>; and the <strong>diameter-pigeonhole lemma</strong> <code>nu_q(H) &gt;= k q/(D+q)</code> says a wide shape cannot collapse into few classes at a large prime. The core part is <em>computed, not bounded</em>: for a pair of known shapes it is an exact rational, and any uniform bound on it is vacuous (measured slack <code>~1e22</code>).</li>
+<li><strong>(M2c.4)</strong> <strong>Tight-prime compression.</strong> If the tight prime <code>p</code> of <code>H</code> satisfies <code>p &lt;= k</code>, then <code>rho_min = 1/p</code> forces <code>nu_p = p - 1</code> and <code>D(H) &gt;= p</code>. Measured at four sizes, the widest shape compresses the tight prime to <code>7 / 13 / 17 / 61</code> for <code>k = 20 / 50 / 100 / 200</code>, against <code>P(k) = 19 / 47 / 97 / 199</code>; its margin is therefore strictly wider than the floor margin.</li>
+<li><strong>(M2c.5)</strong> The gain is a <strong>width effect</strong>, not a search artefact. The span-matched control (search restricted to the greedy diameter) gains exactly <code>1.0x</code> at <code>k = 50, 100, 200</code> and <code>1.1x</code> at <code>k = 20</code>; randomised narrow shapes produce an admissible candidate in <code>0</code> of <code>60</code> trials per size; the unrestricted wide search gains <code>1.3e3 / 5.6e5 / 3.6e7 / 8.8e7</code>. The <code>k = 20</code> outlier is a <strong>genuine small-<code>k</code> search effect</strong> and is reported, not smoothed away.</li>
+<li><strong>(M2c.6)</strong> <strong>Extension-density theorem.</strong> For an <em>admissible</em> shape <code>H</code>, an even offset <code>t</code> extends <code>H</code> admissibly if and only if <code>t mod q != c_q</code> for every <strong>tight</strong> prime <code>q</code> (<code>nu_q = q - 1</code>, free class <code>c_q</code>). The Chinese remainder theorem then gives extension density <code>prod_{q in T}(1 - 1/q)</code> with counting error <code>O(prod_{q in T} q)</code>. The theorem is refused for obstructed shapes rather than answered with a meaningless density.</li>
+<li><strong>(M2c.7)</strong> <strong>Where the gain sits.</strong> The <strong>core</strong> region carries <code>95.0% - 100%</code> of the gain; the tail ratio stays at <code>1</code> or close to it. The mechanism is <strong>near-obstruction pinning</strong> of the narrow shape at small primes, <em>not</em> a tail phenomenon — this reverses an earlier hypothesis of ours, which is corrected here (§6).</li>
+</ul>
+<p>The paper is explicit about what it does <strong>not</strong> show: local search returns lower bounds, the budget bound is not claimed to be sharp, no asymptotic statement is made, no classical sieve constant is improved, and nothing here bears on the twin prime conjecture.</p>
+<hr />
+<h2>1. Introduction</h2>
+<h3>1.1 The setting</h3>
+<p>Let <code>H</code> be a <em>shape</em>: a finite set of <code>k</code> distinct integer offsets, all even, with <code>0 in H</code>. Write</p>
+<ul>
+<li><code>nu_q(H)</code> — the number of residue classes occupied by <code>H</code> modulo the prime <code>q</code>;</li>
+<li><code>D(H) = max(H) - min(H)</code> — the <strong>diameter</strong>;</li>
+<li><code>g(H) = gcd{ o - o_0 : o in H, o != o_0 }</code> — the <strong>offset gcd</strong>;</li>
+<li><code>rho_q(H) = 1 - nu_q(H)/q</code> — the normalised margin at <code>q</code>;</li>
+<li><code>rho_min(H) = min_q rho_q(H)</code>.</li>
+</ul>
+<p><code>H</code> is <strong>admissible</strong> if <code>nu_q(H) &lt; q</code> for every prime <code>q</code>. The singular series at a truncation <code>Q</code> is</p>
+<pre><code>S(H) = prod_{q &lt;= Q} (1 - nu_q(H)/q) (1 - 1/q)^{-k}
+     * prod_{Q &lt; q &lt;= Q_tail} (1 - k/q) (1 - 1/q)^{-k}.
+</code></pre>
+<p>For two shapes <code>H</code>, <code>H0</code> of the <strong>same size</strong> <code>k</code>, the second line and the factor <code>prod_{q&lt;=Q}(1-1/q)^{-k}</code> are shape-independent, so</p>
+<pre><code>S(H) / S(H0) = prod_{q &lt;= Q} (1 - nu_q(H)/q) / (1 - nu_q(H0)/q).      (*)
+</code></pre>
+<p>This is the whole reason a shape can be "better" than another: not through the prime distribution but through the <em>occupancy pattern</em> of the offsets modulo small primes.</p>
+<h3>1.2 What the literature-style practice optimises, and what it ignores</h3>
+<p>The classical recipe (greedy, or the "minimum diameter" heuristics) asks for the smallest <code>D</code> that supports <code>k</code> admissible offsets. The diameter is treated as a cost: smaller is better, because the shape must be realised inside an interval.</p>
+<p>This paper treats the diameter as a <strong>purchase</strong>. Concretely:</p>
+<ul>
+<li>A <strong>narrow</strong> shape (the greedy one) is <em>pinned</em>: at several small primes it occupies <code>q - 1</code> of the <code>q</code> classes, i.e. one more offset would make it inadmissible. Its margin <code>rho_min</code> is decided by one prime, and the shape has very little room to move.</li>
+<li>A <strong>wide</strong> shape, obtained by relaxing the diameter, is <em>not</em> pinned at those primes. Its tight prime is pushed down to a smaller prime, its margin widens, and its singular series jumps by five to eight orders of magnitude.</li>
+</ul>
+<p>The question this paper answers is: <strong>what exactly is the arithmetic content of that purchase, and what does it cost?</strong></p>
+<h3>1.3 The three questions, and how they map to the propositions</h3>
+<ol>
+<li><em>Where does the gain come from?</em> -&gt; <strong>M2c.1</strong>, <strong>M2c.7</strong>. The gain is an exact rational identity; the measurement localises it in the <strong>core</strong> region.</li>
+<li><em>What bounds the gain, and can the bound be computed?</em> -&gt; <strong>M2c.2</strong>, <strong>M2c.3</strong>. A collision budget plus an exact core.</li>
+<li><em>Is the mechanism really the width, and what does the wider shape buy in terms of extendability?</em> -&gt; <strong>M2c.4</strong>, <strong>M2c.5</strong>, <strong>M2c.6</strong>. A control experiment rules out the search artefact; the CRT theorem gives the price of the wide shape in terms of admissible extensions.</li>
+</ol>
+<h3>1.4 Relation to our earlier work</h3>
+<p>The M2b line (<code>twinsieve/floorattain.py</code>) gives the floor-attainment condition and the density optimum at a given diameter; the M2/Y2 line (<code>twinsieve/tuplegen.py</code>) compares narrow and wide shapes empirically. This paper adds the <em>arithmetic</em> layer: an exact decomposition of the gain, a computable bound, an extension theorem, and the control experiment that separates "width" from "search".</p>
+<hr />
+<h2>2. Notation and conventions</h2>
+<ul>
+<li><code>P(k)</code> — the largest prime <code>&lt;= k</code>.</li>
+<li><code>omega_odd(n)</code> — the number of <strong>distinct odd</strong> prime divisors of <code>n</code>.</li>
+<li><code>Q = 2000</code> (<code>Q_SERIES</code>), <code>Q_tail = 200000</code> (<code>Q_TAIL</code>).</li>
+<li>A <strong>collision prime</strong> of <code>H</code> relative to <code>H0</code> is a prime <code>q</code> with <code>s0 &lt; q &lt;= D(H)</code>, where <code>s0 = D(H0)</code>, at which <code>nu_q(H) &lt; k</code>.</li>
+<li>A prime <code>q</code> is <strong>tight</strong> for <code>H</code> (in the sense of M2c.6) when <code>nu_q(H) = q - 1</code>; the single unoccupied class <code>c_q</code> is its <strong>free class</strong>. We write <code>T(H)</code> for the set of tight primes.</li>
+<li>A prime <code>p</code> is the <strong>tight prime of the margin</strong> when <code>rho_min(H) = 1/p</code>. (Distinct from <code>T(H)</code>: the margin is decided by the <em>largest</em> tight prime, since <code>1/q</code> decreases with <code>q</code>.)</li>
+</ul>
+<hr />
+<h2>3. The propositions</h2>
+<h3>3.1 (M2c.1) Exact gain decomposition; the tail never costs</h3>
+<p><strong>Proposition M2c.1.</strong> Let <code>H0</code> be a shape of size <code>k</code> with diameter <code>s0</code>, let <code>H</code> be a shape of the same size, and let <code>Q &gt;= D(H0)</code>. Then</p>
+<pre><code>S(H)/S(H0) = C * T,
+C = prod_{q &lt;= s0} (q - nu_q(H)) / (q - nu_q(H0)),
+T = prod_{s0 &lt; q &lt;= Q} (q - nu_q(H)) / (q - k),
+</code></pre>
+<p>and every factor of <code>T</code> is <code>&gt;= 1</code>. Writing <code>delta_q(H) = k - nu_q(H)</code> and</p>
+<pre><code>mathcal{Q}(H) = { q prime : s0 &lt; q &lt;= D(H), delta_q(H) &gt;= 1 },
+</code></pre>
+<p>one has <code>T = prod_{q in mathcal{Q}(H)} (q - nu_q(H))/(q - k)</code>, and <code>T = 1</code> iff <code>mathcal{Q}(H)</code> is empty.</p>
+<p>Moreover, every <code>q in mathcal{Q}(H)</code> is paid for by an actual collision: <code>q</code> divides a nonzero difference <code>o_i - o_j</code> with <code>|o_i - o_j| &lt;= D(H)</code>.</p>
+<p><strong>Proof.</strong> For <code>q &gt; s0 = D(H0)</code>, two offsets of <code>H0</code> differ by at most <code>s0 &lt; q</code>, so they are distinct modulo <code>q</code> and <code>nu_q(H0) = k</code>; substituting <code>nu_q(H0) = k</code> in (*) gives the displayed split. Since <code>nu_q(H) &lt;= k</code>, each factor of <code>T</code> is <code>(q - nu_q(H))/(q - k) &gt;= 1</code>.</p>
+<p>A factor differs from <code>1</code> exactly when <code>delta_q(H) &gt;= 1</code>, i.e. when <code>nu_q(H) &lt;= k - 1</code>. By the pigeonhole principle <code>nu_q(H) &lt;= k - 1</code> holds exactly when two offsets of <code>H</code> are congruent modulo <code>q</code>; that congruence says <code>q</code> divides <code>o_i - o_j</code> for some pair, and <code>|o_i - o_j| &lt;= D(H)</code>. Conversely, if <code>q</code> divides such a difference then <code>nu_q(H) &lt;= k - 1</code>. ∎</p>
+<p><strong>Consequence.</strong> The tail is a <em>product of gains</em>, never a penalty: a wide shape can only lose in the <strong>core</strong> (<code>q &lt;= s0</code>), where the narrow shape is pinned.</p>
+<h3>3.2 (M2c.2) One-class residues</h3>
+<p><strong>Proposition M2c.2.</strong> For a prime <code>q</code>, <code>nu_q(H) = 1</code> if and only if <code>q</code> divides <code>g(H)</code>.</p>
+<p><strong>Proof.</strong> <code>nu_q(H) = 1</code> means all offsets lie in one residue class modulo <code>q</code>, i.e. <code>q</code> divides every difference <code>o - o_0</code>, i.e. <code>q | g(H)</code>. The converse is immediate. ∎</p>
+<p><strong>Consequence.</strong> The maximal possible tail factor <code>(q - 1)/(q - k)</code> is attained only at a prime divisor of <code>g(H)</code>. Since all our offsets are even, <code>g(H) &gt;= 2</code>; for <code>g(H) = 2</code> no odd prime divides <code>g(H)</code>, so the one-class phenomenon never occurs and the maximal tail factor is never reached. Measured on the four greedy shapes (<code>k = 20, 50, 100, 200</code>): <code>offset_gcd = 2</code>, and the set of primes <code>q &lt;= Q</code> with <code>nu_q(H) = 1</code> is <strong>empty</strong> in all four cases (verified independently and by the module, §4.3).</p>
+<h3>3.3 (M2c.3) The collision budget</h3>
+<p><strong>Proposition M2c.3.</strong> Let <code>D = D(H)</code> and <code>g = g(H)</code>.</p>
+<p><em>(a) Counting.</em> <code>|mathcal{Q}(H)| &lt;= sum_{i&lt;j} omega_odd(|o_i - o_j|) &lt;= C(k,2) ceil(log_3(D/2))</code>.</p>
+<p><em>(b) Localisation of the one-class part.</em> If an odd prime <code>q</code> divides <code>g(H)</code>, then <code>q &lt;= D / (2(k - 1))</code>.</p>
+<p><em>(c) Diameter-pigeonhole lemma.</em> <code>nu_q(H) &gt;= k q / (D + q)</code> for every prime <code>q</code>.</p>
+<p><strong>Proof.</strong></p>
+<p><em>(a)</em> Every collision prime divides some difference <code>|o_i - o_j|</code>, which is a positive even integer <code>&lt;= D</code>. Write <code>|o_i - o_j| = 2^a u</code> with <code>u</code> odd; then <code>u | (|o_i - o_j|/2)</code>, hence <code>u &lt;= D/2</code>, and <code>u</code> is the product of the distinct odd prime divisors of the difference. If it has <code>r</code> of them then <code>3^r &lt;= u &lt;= D/2</code>, so <code>r &lt;= log_3(D/2)</code>. Summing over the <code>C(k,2)</code> pairs gives the bound.</p>
+<p><em>(b)</em> If <code>q | g(H)</code> then all offsets are congruent modulo <code>q</code>, and all differences are multiples of <code>g</code>. The <code>k</code> offsets are distinct multiples of <code>g</code> relative to <code>o_0</code>, so <code>D &gt;= (k-1) g</code>. All offsets are even, so <code>g</code> is even; if an odd prime <code>q</code> divides <code>g</code> then <code>g &gt;= 2q</code>. Hence <code>D &gt;= 2q(k-1)</code>, i.e. <code>q &lt;= D/(2(k-1))</code>.</p>
+<p><em>(c)</em> A single residue class modulo <code>q</code> contains at most <code>floor(D/q) + 1</code> of the offsets (they differ by multiples of <code>q</code>, and the whole set has diameter <code>D</code>). Distributing <code>k</code> offsets over <code>nu_q</code> classes gives <code>k &lt;= nu_q (floor(D/q) + 1) &lt;= nu_q (D+q)/q</code>, hence <code>nu_q &gt;= k q/(D+q)</code>. ∎</p>
+<p><strong>The computable bound.</strong> Combining (a), (b), (c) with the factor-wise estimate of M2c.1 gives an explicit upper bound for the tail. For each candidate prime <code>q</code> with <code>s0 &lt; q &lt;= min(D, Q)</code>, the factor is at most</p>
+<pre><code>(q - nu_lo(q)) / (q - k),     nu_lo(q) = 1                    if q | g(H),
+                                          max(2, ceil(k q/(D+q)))  otherwise,
+</code></pre>
+<p>and at most <code>m = min(#candidates, C(k,2) ceil(log_3(D/2)))</code> primes can contribute at all. Since every factor is <code>&gt;= 1</code>, the largest admissible product uses the <code>m</code> largest factors. The <strong>core</strong> <code>C</code> is <em>not</em> bounded: for a pair of known shapes it is an exact rational number, and any uniform bound on it is vacuous (at a prime where the narrow shape is one class short the denominator <code>q - nu_q(H0)</code> equals <code>1</code>, so the product over small primes is astronomically large — the measured slack of such a uniform bound is <code>~1e22</code>). The composite bound used in the code is therefore</p>
+<pre><code>total_bound = (exact core ratio) * (tail bound),      slack = total_bound / total_ratio.
+</code></pre>
+<p>The tail bound is <strong>valid</strong>; it is <strong>not claimed to be sharp</strong> (measured slacks range from <code>1</code> to <code>1.8e3</code>, §4.2).</p>
+<h3>3.4 (M2c.4) Tight-prime compression</h3>
+<p><strong>Proposition M2c.4.</strong> Suppose <code>rho_min(H) = 1/p</code> for a prime <code>p &lt;= k</code>. Then <code>nu_p = p - 1</code> and <code>D(H) &gt;= p</code>.</p>
+<p><strong>Proof.</strong> <code>rho_min(H) = 1/p</code> means <code>rho_p = 1/p</code> for some prime <code>p</code>, i.e. <code>1 - nu_p/p = 1/p</code>, i.e. <code>nu_p = p - 1</code>. (The identity <code>rho_q = 1/p</code> for a prime <code>q != p</code> would force <code>p | q</code>, hence <code>q = p</code>.) Since <code>p &lt;= k</code> we have <code>p - 1 &lt;= k - 1 &lt; k</code>, so two of the <code>k</code> offsets are congruent modulo <code>p</code>; that congruence gives <code>p | o_i - o_j</code> with <code>o_i != o_j</code>, hence <code>D(H) &gt;= |o_i - o_j| &gt;= p</code>. ∎</p>
+<p><strong>Reading.</strong> Admissibility alone gives <code>rho_q &gt;= 1/q &gt;= 1/P(k)</code> for <code>q &lt;= k</code>, so <code>rho_min &gt;= 1/P(k)</code> for every admissible shape — the <strong>floor margin</strong>. A shape whose tight prime is <code>p &lt; P(k)</code> has <code>rho_min = 1/p &gt; 1/P(k)</code>: its margin is <em>strictly wider</em> than the floor, and Proposition M2c.4 says the price is span: <code>D &gt;= p</code>.</p>
+<p><strong>Measurement (finite range, not a theorem).</strong> At the four scanned sizes the widest shape compresses the tight prime of the margin strictly below <code>P(k)</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>k</code></th>
+<th><code>P(k)</code></th>
+<th>tight prime of the widest shape</th>
+<th><code>rho_min</code> of the widest shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>19</td>
+<td>7</td>
+<td><code>1/7</code></td>
+</tr>
+<tr>
+<td>50</td>
+<td>47</td>
+<td>13</td>
+<td><code>1/13</code></td>
+</tr>
+<tr>
+<td>100</td>
+<td>97</td>
+<td>17</td>
+<td><code>1/17</code></td>
+</tr>
+<tr>
+<td>200</td>
+<td>199</td>
+<td>61</td>
+<td><code>1/61</code></td>
+</tr>
+</tbody>
+</table>
+<p>Whether such compression <em>always</em> exists at every <code>k</code>, and with what span, is <strong>not</strong> proved here; this is a measurement on four sizes and is registered as such.</p>
+<h3>3.5 (M2c.5) The gain is a width effect (with a small-<code>k</code> caveat)</h3>
+<p><strong>Measurement.</strong> Three shapes of the same size are compared:</p>
+<ul>
+<li>the <strong>greedy</strong> narrow shape (the reference);</li>
+<li>the local search <strong>restricted to the greedy diameter</strong> (span-matched);</li>
+<li>randomised narrow shapes at the same diameter budget.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><code>k</code></th>
+<th>span-matched ratio</th>
+<th>unrestricted wide ratio</th>
+<th>randomised narrow successes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td><code>1.100000</code></td>
+<td><code>1.314e3</code></td>
+<td><code>0 / 60</code></td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>1.000000</code></td>
+<td><code>5.628e5</code></td>
+<td><code>0 / 60</code></td>
+</tr>
+<tr>
+<td>100</td>
+<td><code>1.000000</code></td>
+<td><code>3.566e7</code></td>
+<td><code>0 / 60</code></td>
+</tr>
+<tr>
+<td>200</td>
+<td><code>1.000000</code></td>
+<td><code>8.765e7</code></td>
+<td><code>0 / 60</code></td>
+</tr>
+</tbody>
+</table>
+<p>(The randomised ratio is <em>undefined</em>, not zero: the randomised search never produced an admissible candidate, so there is no ratio to form.)</p>
+<p><strong>Reading.</strong> At <code>k &gt;= 50</code> the span-matched search gains <strong>nothing</strong> (ratio exactly <code>1.0</code>) while the unrestricted search gains five to eight orders of magnitude; the width effect therefore cannot be a search artefact. At <code>k = 20</code> the span-matched search gains <code>1.1x</code> — a <strong>real</strong> small-<code>k</code> search effect, i.e. the greedy construction is not optimal even at its own diameter. We report this rather than smoothing it away: the width effect at <code>k = 20</code> is <code>1.3e3</code>, three orders of magnitude larger than the <code>1.1x</code> search effect, but the two are not the same phenomenon and the <code>k = 20</code> case should not be quoted as "pure width".</p>
+<h3>3.6 (M2c.6) Extension-density theorem</h3>
+<p><strong>Proposition M2c.6.</strong> Let <code>H</code> be an <strong>admissible</strong> shape of size <code>k</code>, and let <code>T(H) = { q prime : nu_q(H) = q - 1 }</code> be its tight primes, with free class <code>c_q</code> for <code>q in T(H)</code> (for <code>q = 2</code> this is the odd class, since all offsets are even). An even integer <code>t</code> with <code>t not in H</code> extends <code>H</code> to an admissible shape <code>H ∪ {t}</code> <strong>if and only if</strong></p>
+<pre><code>t mod q != c_q        for every q in T(H).
+</code></pre>
+<p>Consequently the admissible even extensions of <code>H</code> have density <code>prod_{q in T(H)} (1 - 1/q)</code>, with counting error <code>O(prod_{q in T(H)} q)</code>; more precisely, in any interval of length <code>L</code> the number of admissible even extensions is <code>L * prod_{q in T(H)} (1 - 1/q) + O(prod_{q in T(H)} q)</code>.</p>
+<p><strong>Proof.</strong> <code>H ∪ {t}</code> is admissible iff <code>nu_q(H ∪ {t}) &lt;= q - 1</code> for every prime <code>q</code>. Adding one offset increases <code>nu_q</code> by at most <code>1</code>. If <code>nu_q(H) &lt;= q - 2</code>, the constraint remains satisfied whatever <code>t</code> is. If <code>nu_q(H) = q - 1</code> (tight), the constraint is violated exactly when <code>t</code> falls into the single free class <code>c_q</code>. Hence admissibility of the extension is equivalent to the displayed conditions, and the tight primes are the only constraints. The admissible residue classes modulo <code>M = prod_{q in T(H)} q</code> are, by the Chinese remainder theorem, exactly the <code>prod_{q in T(H)} (q - 1)</code> classes with <code>t mod q != c_q</code> for all <code>q</code>; their density is <code>prod (q-1)/q</code>. Counting residues in an interval of length <code>L</code> differs from <code>L * density</code> by at most one period, i.e. <code>O(M)</code>. ∎</p>
+<p><strong>Scope.</strong> The hypothesis "<code>H</code> admissible" is essential: it is what guarantees <code>nu_q &lt;= q - 1</code> and hence the dichotomy above. The implementation therefore <strong>refuses</strong> obstructed shapes with a <code>ValueError</code> instead of returning a density that would be meaningless. Measured counter-example: the shape <code>(0, 2, 4, 6)</code> has <code>nu_3 = 3</code> (fully obstructed at <code>q = 3</code>) and <code>nu_5 = 4</code>; applying the formula to the tight primes <code>{5}</code> alone predicts density <code>1 - 1/5 = 4/5</code>, whereas the true number of admissible extensions is <code>0</code> — an extension of an obstructed shape stays obstructed.</p>
+<p><strong>Scan completeness.</strong> To enumerate the tight primes of an extended shape one only needs primes <code>q &lt;= max(D, k+1)</code>: an extended shape of diameter <code>D' &gt;= D</code> and size <code>k+1</code> occupies at most <code>k+1</code> classes, so for <code>q &gt; k+1</code> it occupies at most <code>k+1 &lt; q</code> classes and cannot be tight.</p>
+<h3>3.7 (M2c.7) Where the gain sits: near-obstruction pinning</h3>
+<p><strong>Measurement (occupancy profile).</strong> For each pair (narrow <code>H0</code>, wide <code>H</code>) the module reports the <strong>core share</strong> <code>C / (C*T)</code> of the gain and the per-prime occupancy comparison. Over all scanned pairs with a gain:</p>
+<pre><code>min core share  = 0.9503621786689935
+max core share  = 1.000000
+</code></pre>
+<p>The tail ratio stays at <code>1</code> or close to it. The mechanism is visible in the occupancy comparison: the <strong>narrow</strong> shape is pinned at <code>nu_q = q - 1</code> (tight) at several small primes and at <code>nu_q = q - 2, q - 3</code> (near obstruction) at others, while the wide shape has strictly smaller <code>nu_q</code> at the same primes. For instance at <code>k = 20</code> the narrow shape has <code>6</code> tight primes and <code>6</code> near-obstruction primes, the wide shape has <code>3</code>; at <code>k = 200</code> the narrow has <code>19</code> tight primes and the wide has <code>15</code>, and the wide shape's bottleneck prime is <code>61</code> against the narrow shape's <code>83</code>.</p>
+<p><strong>Reading.</strong> The width gain is produced by <em>near-obstruction pinning of the narrow shape in the core region</em>, i.e. by the small primes, not by the tail. This <strong>corrects</strong> an earlier hypothesis of ours, which located the width effect in the tail; the correction is stated explicitly in §6.</p>
+<hr />
+<h2>4. Machine verification</h2>
+<p>Everything below is reproduced by</p>
+<pre><code>python run_widthgain.py --out results/widthgain.json
+</code></pre>
+<p>(single process, foreground; wall time <code>124.4 s</code> on the machine described in §7; <code>Q = 2000</code>, <code>Q_tail = 200000</code>, <code>iterations = 800</code>, <code>seed = 20261223</code>).</p>
+<p>The output file <code>results/widthgain.json</code> has SHA-256</p>
+<pre><code>eadd6d3bf361298a4b175bf2c645ba1fabd99a163637fe42df505e993b5ac315
+</code></pre>
+<p>and carries seven claim flags, all <code>true</code> on the run above:</p>
+<table>
+<thead>
+<tr>
+<th>claim</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M2c.1_gain_decomposition_exact_and_tail_never_costs</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>M2c.2_one_class_residues_iff_gcd</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>M2c.3_arithmetic_budget_bound_holds</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>M2c.4_tight_prime_compression</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>M2c.5_gain_is_a_width_effect</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>M2c.6_extension_density_matches_brute_force</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>M2c.7_gain_sits_in_the_core_region</code></td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<h3>4.1 The width scan</h3>
+<p><code>ratio</code> is <code>S(wide) / S(greedy)</code>; <code>core share</code> is the fraction of that ratio carried by <code>q &lt;= D(greedy)</code>; <code>tight</code> is the margin-tightening prime of the wide shape; <code>slack</code> is <code>total_bound / total_ratio</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>k</code></th>
+<th>width cap</th>
+<th>span</th>
+<th>ratio vs greedy</th>
+<th>core share</th>
+<th>tight</th>
+<th><code>rho_min</code></th>
+<th>slack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>86</td>
+<td>86</td>
+<td>1.100</td>
+<td>1.000000</td>
+<td>17</td>
+<td><code>1/17</code></td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>20</td>
+<td>107</td>
+<td>102</td>
+<td>19.195</td>
+<td>1.000000</td>
+<td>7</td>
+<td><code>1/7</code></td>
+<td>1.45</td>
+</tr>
+<tr>
+<td>20</td>
+<td>129</td>
+<td>128</td>
+<td>63.877</td>
+<td>1.000000</td>
+<td>7</td>
+<td><code>1/7</code></td>
+<td>2.56</td>
+</tr>
+<tr>
+<td>20</td>
+<td>160</td>
+<td>158</td>
+<td>177.09</td>
+<td>1.000000</td>
+<td>7</td>
+<td><code>1/7</code></td>
+<td>4.44</td>
+</tr>
+<tr>
+<td>20</td>
+<td>172</td>
+<td>168</td>
+<td>401.54</td>
+<td>1.000000</td>
+<td>5</td>
+<td><code>1/5</code></td>
+<td>5.33</td>
+</tr>
+<tr>
+<td>20</td>
+<td>258</td>
+<td>252</td>
+<td>898.57</td>
+<td>0.976678</td>
+<td>7</td>
+<td><code>1/7</code></td>
+<td>15.11</td>
+</tr>
+<tr>
+<td>50</td>
+<td>246</td>
+<td>246</td>
+<td>1.000</td>
+<td>1.000000</td>
+<td>31</td>
+<td><code>1/31</code></td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>50</td>
+<td>307</td>
+<td>278</td>
+<td>31.478</td>
+<td>1.000000</td>
+<td>23</td>
+<td><code>1/23</code></td>
+<td>1.95</td>
+</tr>
+<tr>
+<td>50</td>
+<td>340</td>
+<td>336</td>
+<td>120.20</td>
+<td>1.000000</td>
+<td>23</td>
+<td><code>1/23</code></td>
+<td>4.48</td>
+</tr>
+<tr>
+<td>50</td>
+<td>369</td>
+<td>364</td>
+<td>537.66</td>
+<td>1.000000</td>
+<td>17</td>
+<td><code>1/17</code></td>
+<td>7.06</td>
+</tr>
+<tr>
+<td>50</td>
+<td>492</td>
+<td>490</td>
+<td>30010.4</td>
+<td>1.000000</td>
+<td>13</td>
+<td><code>1/13</code></td>
+<td>37.87</td>
+</tr>
+<tr>
+<td>50</td>
+<td>738</td>
+<td>676</td>
+<td>562828</td>
+<td>0.950362</td>
+<td>13</td>
+<td><code>1/13</code></td>
+<td>230.82</td>
+</tr>
+<tr>
+<td>100</td>
+<td>582</td>
+<td>582</td>
+<td>1.000</td>
+<td>1.000000</td>
+<td>47</td>
+<td><code>1/47</code></td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>100</td>
+<td>640</td>
+<td>630</td>
+<td>24.783</td>
+<td>1.000000</td>
+<td>47</td>
+<td><code>1/47</code></td>
+<td>2.15</td>
+</tr>
+<tr>
+<td>100</td>
+<td>727</td>
+<td>708</td>
+<td>192.00</td>
+<td>1.000000</td>
+<td>37</td>
+<td><code>1/37</code></td>
+<td>6.37</td>
+</tr>
+<tr>
+<td>100</td>
+<td>873</td>
+<td>870</td>
+<td>19025.5</td>
+<td>1.000000</td>
+<td>31</td>
+<td><code>1/31</code></td>
+<td>43.70</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1164</td>
+<td>1150</td>
+<td>8.842e6</td>
+<td>1.000000</td>
+<td>29</td>
+<td><code>1/29</code></td>
+<td>634.03</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1746</td>
+<td>1280</td>
+<td>3.566e7</td>
+<td>0.986123</td>
+<td>17</td>
+<td><code>1/17</code></td>
+<td>1829.49</td>
+</tr>
+<tr>
+<td>200</td>
+<td>1240</td>
+<td>1308</td>
+<td>1.000</td>
+<td>1.000000</td>
+<td>83</td>
+<td><code>1/83</code></td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>200</td>
+<td>1308</td>
+<td>1308</td>
+<td>1.000</td>
+<td>1.000000</td>
+<td>83</td>
+<td><code>1/83</code></td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>200</td>
+<td>1635</td>
+<td>1608</td>
+<td>7.697</td>
+<td>1.000000</td>
+<td>73</td>
+<td><code>1/73</code></td>
+<td>21.61</td>
+</tr>
+<tr>
+<td>200</td>
+<td>1962</td>
+<td>1946</td>
+<td>3667.8</td>
+<td>1.000000</td>
+<td>73</td>
+<td><code>1/73</code></td>
+<td>428.00</td>
+</tr>
+<tr>
+<td>200</td>
+<td>2616</td>
+<td>2450</td>
+<td>8.765e7</td>
+<td>1.000000</td>
+<td>61</td>
+<td><code>1/61</code></td>
+<td>1254.08</td>
+</tr>
+<tr>
+<td>200</td>
+<td>3924</td>
+<td>2450</td>
+<td>8.765e7</td>
+<td>1.000000</td>
+<td>61</td>
+<td><code>1/61</code></td>
+<td>1254.08</td>
+</tr>
+</tbody>
+</table>
+<p>The maxima are</p>
+<pre><code>max ratio vs greedy            = 87646596.69571254   at (k = 200, width cap = 2616)
+min core share over gaining rows = 0.9503621786689935
+max core share                 = 1.0
+max span-matched ratio         = 1.1000000000000012   (k = 20 only; 1.0 elsewhere)
+max randomised successes        = 0
+</code></pre>
+<p>Note that the ratio saturates at <code>k = 200</code>: a larger width cap (<code>3924</code>) yields the same span (<code>2450</code>) and the same ratio, because the search stops at the span it can realise.</p>
+<h3>4.2 Exact enumeration at small diameter</h3>
+<p>For small <code>k</code> the optimum at a fixed diameter can be enumerated exhaustively; the module's independent enumerator is compared against the independent M2b enumerator (<code>floorattain.density_optimum_at_diameter</code>) and they agree in all five cases:</p>
+<table>
+<thead>
+<tr>
+<th><code>k</code></th>
+<th>diameter</th>
+<th>shapes at diameter</th>
+<th>admissible at diameter</th>
+<th>best numerator</th>
+<th>best <code>rho_min</code></th>
+<th>agrees with M2b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>3</td>
+<td>1</td>
+<td><code>1/35</code></td>
+<td><code>1/5</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>12</td>
+<td>10</td>
+<td>2</td>
+<td><code>4/385</code></td>
+<td><code>1/5</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>16</td>
+<td>35</td>
+<td>1</td>
+<td><code>1/429</code></td>
+<td><code>1/7</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>20</td>
+<td>126</td>
+<td>2</td>
+<td><code>192/323323</code></td>
+<td><code>1/7</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>8</td>
+<td>26</td>
+<td>924</td>
+<td>3</td>
+<td><code>432/676039</code></td>
+<td><code>1/5</code></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>(The exact numerators are identical to the M2b values, including the optimising offset sets, e.g. <code>k = 8</code>: <code>[0, 2, 6, 12, 14, 20, 24, 26]</code>.)</p>
+<h3>4.3 The extension-density theorem against brute force</h3>
+<p>For each shape we enumerate the even candidates in a window and compare the count of admissible extensions with the CRT prediction of M2c.6:</p>
+<table>
+<thead>
+<tr>
+<th><code>k</code></th>
+<th>shape</th>
+<th>tight primes</th>
+<th>CRT modulus</th>
+<th>predicted</th>
+<th>observed</th>
+<th>deviation</th>
+<th>error bound</th>
+<th>within bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>greedy</td>
+<td>6</td>
+<td>255255</td>
+<td>72.21</td>
+<td>73</td>
+<td>0.79</td>
+<td>255255</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>20</td>
+<td>widest</td>
+<td>3</td>
+<td>105</td>
+<td>91.43</td>
+<td>91</td>
+<td>-0.43</td>
+<td>105</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>50</td>
+<td>greedy</td>
+<td>9</td>
+<td>3457939485</td>
+<td>63.32</td>
+<td>64</td>
+<td>0.68</td>
+<td>3457939485</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>50</td>
+<td>widest</td>
+<td>5</td>
+<td>15015</td>
+<td>76.72</td>
+<td>75</td>
+<td>-1.72</td>
+<td>15015</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>100</td>
+<td>greedy</td>
+<td>14</td>
+<td>307444891294245705</td>
+<td>55.48</td>
+<td>54</td>
+<td>-1.48</td>
+<td>3.07e17</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>100</td>
+<td>widest</td>
+<td>6</td>
+<td>255255</td>
+<td>72.21</td>
+<td>71</td>
+<td>-1.21</td>
+<td>255255</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>200</td>
+<td>greedy</td>
+<td>19</td>
+<td>3.90e23</td>
+<td>51.36</td>
+<td>48</td>
+<td>-3.36</td>
+<td>3.90e23</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>200</td>
+<td>widest</td>
+<td>15</td>
+<td>1.88e19</td>
+<td>54.57</td>
+<td>54</td>
+<td>-0.57</td>
+<td>1.88e19</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honesty note.</strong> The <code>O(prod q)</code> error bound is <em>effective</em> only in the small cases: at <code>k = 200</code> the modulus is <code>3.9e23</code> while the deviation is <code>3.4</code>, so the bound carries no information there. The meaningful confirmation of M2c.6 is the <code>k = 20</code> rows (bounds <code>105</code> and <code>255255</code> against deviations below <code>1</code>), plus the exact brute-force agreement of the <em>predicate</em> (not the density) at every size, checked separately in the test suite.</p>
+<h3>4.4 One-class check (M2c.2)</h3>
+<table>
+<thead>
+<tr>
+<th><code>k</code></th>
+<th>offset gcd</th>
+<th>primes <code>q &lt;= Q</code> with <code>nu_q(H) = 1</code> (direct)</th>
+<th>claimed by the module</th>
+<th>agrees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>2</td>
+<td>empty</td>
+<td>empty</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>50</td>
+<td>2</td>
+<td>empty</td>
+<td>empty</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>100</td>
+<td>2</td>
+<td>empty</td>
+<td>empty</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>200</td>
+<td>2</td>
+<td>empty</td>
+<td>empty</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. What this paper does not do</h2>
+<ul>
+<li><strong>No asymptotic claim.</strong> All numbers are finite-range measurements at <code>k = 20, 50, 100, 200</code> and diameters <code>&lt;= 3924</code>. The existence of tight-prime compression at <em>every</em> <code>k</code>, and the growth of the ratio with <code>k</code>, are open.</li>
+<li><strong>No optimality claim.</strong> The wide shapes are produced by a local search; they are <strong>lower bounds</strong> for the optimum at each width, never optima.</li>
+<li><strong>No sharpness claim.</strong> The tail bound of M2c.3 is valid but loose (measured slack up to <code>1.8e3</code>); the core is computed exactly for the given pair, not bounded.</li>
+<li><strong>No new sieve principle.</strong> Nothing here changes how a sieve is run, and no classical sieve constant (including Lichtman's <code>3.29956</code>) is improved.</li>
+<li><strong>No bearing on the twin prime conjecture.</strong> The paper studies the shape-selection side of the theory; it neither proves nor disproves any statement about twin primes.</li>
+<li><strong>No priority claim.</strong> We have not checked the primary literature for the concepts named here ("width effect", "tight-prime compression"); the terms are ours and are used descriptively.</li>
+<li><strong>The <code>k = 20</code> caveat stands.</strong> The <code>1.1x</code> span-matched gain at <code>k = 20</code> is a genuine search effect and is not a width effect; any reader quoting "the gain is always width" must carry the caveat.</li>
+</ul>
+<hr />
+<h2>6. A correction to an earlier hypothesis of ours</h2>
+<p>An earlier version of our own code and notes asserted that the width effect "lives in the tail", the tail being what the budget bound controls, and quoted a slack of <code>~1e22</code> for the core. Measurement refuted this:</p>
+<ul>
+<li>the core ratio of a <em>pair</em> of known shapes is an <strong>exact rational number</strong>, so it never needed a bound;</li>
+<li>the gain is carried by the core: <code>95.0% - 100%</code> of it, with the tail ratio at <code>1</code> or close to <code>1</code>.</li>
+</ul>
+<p>The <code>~1e22</code> figure is still meaningful, but for a different statement: it is the slack of any <strong>uniform</strong> bound on the core (a bound that must work for all shape pairs, not for the given pair). The uniform bound is vacuous; the per-pair core is exact. The old sentence has been removed from the module documentation and the ledger entry updated.</p>
+<hr />
+<h2>7. Implementation and reproduction</h2>
+<table>
+<thead>
+<tr>
+<th>artefact</th>
+<th>role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>twinsieve/widthgain.py</code></td>
+<td>the module: exact rational gain decomposition, collision accounting, budget bound, tight primes, extension density, occupancy profile, width scan, span-matched control, exact enumeration</td>
+</tr>
+<tr>
+<td><code>run_widthgain.py</code></td>
+<td>the CLI: <code>python run_widthgain.py --out results/widthgain.json</code> (<code>--quick</code> for a smoke test, <code>--iterations</code>, <code>--seed</code>)</td>
+</tr>
+<tr>
+<td><code>tests/test_widthgain.py</code></td>
+<td>22 tests, including an <strong>independent</strong> re-implementation of <code>nu_q</code>, the ratio and the odd-divisor count used as an oracle</td>
+</tr>
+<tr>
+<td><code>results/widthgain.json</code></td>
+<td>the machine-verified output quoted in §4</td>
+</tr>
+</tbody>
+</table>
+<p>Environment of the quoted run: Windows 10 (build 26300), Python 3.13.13, 8 logical cores, single process, foreground.</p>
+<hr />
+<h2>8. References to our own artefacts</h2>
+<ul>
+<li><code>twinsieve/widthgain.py</code> — module implementing M2c.1 - M2c.7.</li>
+<li><code>run_widthgain.py</code> — CLI producing <code>results/widthgain.json</code>.</li>
+<li><code>tests/test_widthgain.py</code> — test suite (22 tests) with independent oracles.</li>
+<li><code>results/widthgain.json</code> — machine-verified output (SHA-256 <code>eadd6d3bf361298a4b175bf2c645ba1fabd99a163637fe42df505e993b5ac315</code>).</li>
+<li><code>twinsieve/tuplegen.py</code> — the greedy / dense / random shape generators (<code>Y2</code> line).</li>
+<li><code>twinsieve/floorattain.py</code> — the M2b floor-attainment and density-optimum enumerator used as an independent cross-check in §4.2.</li>
+<li><code>twinsieve/bottleneck.py</code> — the floor bound <code>B(k)</code> used for the "floor margin" of §3.4.</li>
+<li><code>twinsieve/margin.py</code>, <code>twinsieve/clusters.py</code> — margin enumeration and occupancy helpers.</li>
+<li>Project report and ledger: <code>docs/REPORT.md</code> (§2.24, ledger group M2c).</li>
+</ul>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/width-gain-tight-prime-compression.md">docs/papers/width-gain-tight-prime-compression.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

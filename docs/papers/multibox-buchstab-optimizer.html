@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_abstract" content="The Buchstab-side bookkeeping of the *disjoint bilinear box* — an elementary device for reading off the parity of a sieved integer from the shape of its factorisation — is usually done with a **pair count**: one counts, per box, how many `Ω = 3` layer members the box represents, and sums. That sum o">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-24",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.html",
+  "description": "The Buchstab-side bookkeeping of the *disjoint bilinear box* — an elementary device for reading off the parity of a sieved integer from the shape of its factorisation — is usually done with a **pair count**: one counts, per box, how many `Ω = 3` layer members the box represents, and sums. That sum o",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box</h1>
+<p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p><em>Unreviewed preprint, submitted to a computation-number-theory / experimental-mathematics venue. No DOI, no peer review, no release tag. The software archive referenced here is a Git repository; GitHub does not mint DOIs, and none is claimed.</em></p>
+<hr />
+<h2>Abstract</h2>
+<p>The Buchstab-side bookkeeping of the <em>disjoint bilinear box</em> — an elementary device for reading off the parity of a sieved integer from the shape of its factorisation — is usually done with a <strong>pair count</strong>: one counts, per box, how many <code>Ω = 3</code> layer members the box represents, and sums. That sum over-counts every value carrying more than one representation, and the over-count is not negligible: on our five-point test grid it amounts to 17 %–44 % of the raw pair count (on the three points where it is non-zero; it vanishes on a fourth non-vacuous point and on the vacuous fifth), and it is not a fixed fraction, so it cannot be absorbed into a constant.</p>
+<p>This paper replaces the pair count by an <strong>exact union coverage with an exact, finite overlap correction</strong>, proves three structural facts that make the correction computable in closed form, and gives a deterministic greedy optimiser that returns, for a given <code>(x, z, g)</code>, the box family maximising the captured <code>Ω = 3</code> layer under the natural disjointness constraint (pairwise disjoint first-factor ranges).</p>
+<p>The three propositions are elementary but they are what the bookkeeping needs:</p>
+<ul>
+<li><strong>(X12.0)</strong> every <code>z</code>-rough <code>u</code> with <code>Ω(u) = 3</code> satisfies <code>u ≥ p₁(z)³</code>; hence the <code>Ω = 3</code> layer is <em>empty</em> whenever <code>x &lt; p₁(z)³</code>, so the whole Buchstab-side interface is vacuous for <code>z &gt; x^{1/3}</code>. A coverage of <code>0</code> there is a property of the layer, not a failure of the packing.</li>
+<li><strong>(X12.1)</strong> no <code>Ω = 2</code> value can be covered twice by admissible boxes; a doubly covered value carries at least three prime factors.</li>
+<li><strong>(X12.2)</strong> for a family with pairwise disjoint first-factor ranges, (a) every pairwise overlap is an explicit set of prime triples <code>u = m_i m_j p</code>, and (b) no value is covered by more than three boxes, so the inclusion–exclusion truncates <strong>exactly</strong> at order three:
+  <code>|⋃ S_i| = Σ_i c_i − Σ_{i&lt;j} d_ij + Σ_{i&lt;j&lt;k} t_ijk</code>.</li>
+</ul>
+<p>We report exact figures on five grid points, a greedy family that attains the optimum of a restricted candidate pool on all five, and a coverage gain over the best single box of <code>+148 / +69 / +15 / +5</code> (and <code>0</code> on the vacuous point). We also state plainly what the work does <em>not</em> do: it introduces no new sieve principle, improves no classical twin-prime upper-bound constant, and says nothing about the twin prime conjecture; the factor <code>1 − α</code> that enters the Buchstab bookkeeping remains <strong>conditional</strong>.</p>
+<hr />
+<h2>1. Introduction</h2>
+<h3>1.1 The device</h3>
+<p>Fix <code>z</code> and let <code>P(z) = ∏_{q ≤ z} q</code>. A <em>twin-sifted set</em> is</p>
+<pre><code>U(x, z, g) = { n ≤ x : gcd(n, P(z)) = 1 and gcd(n + g, P(z)) = 1 },
+</code></pre>
+<p>the integers that survive the elementary sieve by all primes <code>q ≤ z</code>: <strong>both</strong> <code>n</code> and <code>n+g</code> are <code>z</code>-rough.
+Equivalently, for every prime <code>q ≤ z</code> one has <code>q ∤ n</code> and <code>q ∤ n + g</code> (for <code>g</code> even this is the classical twin
+sifting condition; note that it is <em>not</em> expressible as a condition on <code>n(n+g)</code> alone, since <code>n(n+g)</code> is then
+always even). In particular every member of <code>U</code> is <code>z</code>-rough, which is the only property used below; the
+implementation is <code>twinsieve/sieve_interface.twin_sifted_set</code>.</p>
+<p>A <em>bilinear box</em> is a rectangle of factor ranges <code>(M₁, M₂) × (N₁, N₂)</code>: the box "represents" <code>n</code> if <code>n = m·k</code> with <code>M₁ ≤ m ≤ M₂</code> and <code>N₁ ≤ k ≤ N₂</code>. A box is <strong>admissible</strong> when its two factor ranges are disjoint (<code>M₂ &lt; N₁</code>), because a non-disjoint box can represent <code>n</code> in more than one way, and the disjointness of the ranges is what makes the <em>first</em> factor of a representation well defined.</p>
+<p>The <strong>disjoint bilinear box</strong> (our X-line, <code>twinsieve/operators.py</code>) is a box with a stronger geometry: the first-factor range lies below <code>p₁(z)²</code> (so that every first factor is necessarily prime — see §2.3), and the second-factor range lies below <code>p₁(z)^{t+1}</code> for a tier <code>t</code> fixed by the geometry.</p>
+<h3>1.2 The Buchstab-side motivation</h3>
+<p>In the Buchstab/Chen-type upper bounds for <code>π₂(x)</code>, the <code>Ω = 3</code> products (three prime factors, counted with multiplicity) lie in the <em>odd</em> layer, together with the primes themselves. Any sieve that cannot distinguish a prime from a product of three primes over-counts the odd layer, and the over-count inflates the error constant of the resulting bound. The X-line identifies, pointwise and with no error, the <code>Ω = 3</code> values inside a prescribed geometric region (<code>X6</code>): a value in the region is <code>Ω = 3</code> <strong>iff</strong> it has a representation with a prime first factor, and a value outside is not.</p>
+<p>The natural next step is quantitative: <em>how much of the <code>Ω = 3</code> layer can a family of disjoint boxes capture?</em> Captured <code>Ω = 3</code> values are exactly the contamination that a subtraction term could remove, so the coverage fraction <code>α</code> is the natural "size of the prize". Our earlier interface (<code>Y1</code>, <code>twinsieve/sieve_interface.py</code>) books that prize with a <strong>pair count</strong> — the sum of the per-box coverage — and reports <code>1 − α</code> as a <em>conditional</em> factor on the error constant.</p>
+<h3>1.3 What this paper changes</h3>
+<p>The pair count over-counts. On our grid the raw pair count <code>Σ c_i</code> exceeds the true union by 93, 149, 116, 0 and 0 members respectively (Table 1), i.e. by 17 %, 36 %, 44 %, 0 % and — (the fifth point has an empty pair count, so the fraction is undefined) — of the raw count. Three things follow.</p>
+<ol>
+<li>The <em>numerical</em> bookkeeping has to be exact if it is to be compared with anything: a conditional factor <code>1 − α</code> computed from an over-counting upper bound is not even the right direction of error for the quantity it claims to describe. This paper supplies the exact union and the exact correction term.</li>
+<li>The correction term must be <em>provably finite and computable</em> — otherwise it is just as expensive as enumerating the union. X12.2 provides this: the overlap of two boxes is an explicit set of prime triples, and no value is covered more than three times, so the whole correction is a sum over pairs and triples of <em>explicitly enumerable</em> sets.</li>
+<li>The <em>optimisation</em> question ("which family of boxes?") becomes well posed once the objective is the union rather than the pair count. A greedy rule on marginal gain, under the disjointness constraint, is deterministic and is compared with an exhaustive optimum on a restricted pool (X13).</li>
+</ol>
+<h3>1.4 Contributions</h3>
+<ul>
+<li>Three propositions with proofs (X12.0, X12.1, X12.2) — §3.</li>
+<li>A deterministic greedy optimiser and an exact restricted-pool optimum (X13) — §4.</li>
+<li>Exact coverage accounting with a certified identity residual — §5.</li>
+<li>An independent re-implementation of the checks, with the expectation values taken from elementary sources rather than from the implementation under test — §6.2.</li>
+</ul>
+<hr />
+<h2>2. Notation and the disjoint bilinear box</h2>
+<h3>2.1 The layer</h3>
+<p>For <code>n ≥ 2</code>, let <code>Ω(n)</code> be the number of prime factors of <code>n</code>, counted with multiplicity. Write <code>p₁(z)</code> for the least prime strictly greater than <code>z</code>. Call <code>n</code> <strong><code>z</code>-rough</strong> if no prime <code>q ≤ z</code> divides <code>n</code>. Put</p>
+<pre><code>L₃(x, z, g) = { n ∈ U(x, z, g) : Ω(n) = 3 },
+</code></pre>
+<p>the <em><code>Ω = 3</code> layer</em>. Every <code>n ∈ L₃</code> is <code>z</code>-rough, hence all three of its prime factors are <code>≥ p₁(z)</code>.</p>
+<h3>2.2 Boxes and representations</h3>
+<p>A box <code>B = (M₁, M₂, N₁, N₂)</code> represents <code>n</code> if <code>n = m·k</code> with <code>M₁ ≤ m ≤ M₂</code>, <code>N₁ ≤ k ≤ N₂</code>. For a family <code>𝔅 = {B₁, …, B_m}</code> and a set <code>A</code>, write</p>
+<pre><code>S_i = { n ∈ A : B_i represents n },      c_i = |S_i|,
+d_ij = |S_i ∩ S_j|,                       t_ijk = |S_i ∩ S_j ∩ S_k|.
+</code></pre>
+<h3>2.3 Admissibility</h3>
+<p>Following the X6 conditions, a box is admissible at level <code>z</code> when</p>
+<pre><code>C1   M₁ ≥ 2                     (the factor 1 is excluded),
+C2   M₂ &lt; N₁                    (the two factor ranges are disjoint),
+C3   M₂ &lt; p₁(z)²                (every first factor is automatically prime),
+C4   N₂ &lt; p₁(z)^{t+1}           (tier bound, with t fixed by the geometry).
+</code></pre>
+<p><strong>Lemma 0 (primality of the first factor).</strong> Let <code>n</code> be <code>z</code>-rough and let <code>m ≥ 2</code> be a divisor of <code>n</code> with <code>m &lt; p₁(z)²</code>. Then <code>m</code> is prime.</p>
+<p><em>Proof.</em> If <code>m</code> were composite it would have a prime divisor <code>q ≤ √m &lt; p₁(z)</code>, hence <code>q ≤ z</code>; but <code>q | m | n</code> contradicts <code>z</code>-roughness. ∎</p>
+<p>Lemma 0 is why C3 is the right shape: it makes the <em>first</em> factor of every representation of a <code>z</code>-rough value automatically prime, which is the fact X12.2(a) is built on.</p>
+<h3>2.4 The tier</h3>
+<p><code>t = t(z, N₂)</code> is the least <code>t ≥ 1</code> with <code>N₂ &lt; p₁(z)^{t+1}</code>. With this choice C4 holds by construction, so admissibility reduces to C1, C2, C3. In the implementation (<code>twinsieve/multibox.box_tier</code>) the tier is a function of <code>(z, N₂)</code> alone.</p>
+<hr />
+<h2>3. Three propositions</h2>
+<p>Throughout this section the boxes are admissible at level <code>z</code>, and the values under consideration lie in <code>L₃(x, z, g)</code>.</p>
+<h3>3.1 X12.0 — non-emptiness and vacuity</h3>
+<blockquote>
+<p><strong>Proposition X12.0.</strong> Let <code>u ∈ L₃(x, z, g)</code> and let <code>p₁ = p₁(z)</code>. Then <code>u ≥ p₁³</code>. Consequently <code>L₃(x, z, g) = ∅</code> whenever <code>x &lt; p₁(z)³</code>.</p>
+</blockquote>
+<p><em>Proof.</em> Write <code>u = p·q·r</code> with <code>p, q, r</code> the three prime factors of <code>u</code>, counted with multiplicity. Since <code>u</code> is <code>z</code>-rough, none of <code>p, q, r</code> is <code>≤ z</code>, so each is <code>≥ p₁</code>. Hence <code>u = p·q·r ≥ p₁³</code>. If <code>x &lt; p₁³</code> then every <code>u ∈ L₃</code> would satisfy <code>u ≤ x &lt; p₁³ ≤ u</code>, a contradiction, so <code>L₃ = ∅</code>. ∎</p>
+<p><strong>Consequence (the vacuity boundary).</strong> The Buchstab-side interface is non-vacuous only when <code>x ≥ p₁(z)³</code>, i.e. roughly <code>z &lt; x^{1/3}</code>. Any coverage figure reported for <code>z &gt; x^{1/3}</code> is <code>0</code> because the layer is empty.</p>
+<p>This is not a technicality: it <em>reinterprets an earlier measurement</em>. The X11 "box packing coverage" series of the project reported a coverage of <code>0.0</code> at <code>z = 50, x = 10⁵</code> and read it as a packing failure. With X12.0 it is read correctly: <code>p₁(50) = 53</code> and <code>53³ = 148 877 &gt; 10⁵</code>, so the <code>Ω = 3</code> layer is empty there — the packing was never asked to do anything. The fifth row of Table 1 is kept in this paper precisely as a <em>vacuity witness</em>.</p>
+<h3>3.2 X12.1 — no <code>Ω = 2</code> double coverage</h3>
+<blockquote>
+<p><strong>Proposition X12.1.</strong> Let <code>𝔅</code> be a family of admissible boxes whose first-factor ranges are pairwise disjoint. If <code>u</code> is represented by two boxes of <code>𝔅</code>, then <code>Ω(u) ≥ 3</code>.</p>
+</blockquote>
+<p><em>Proof.</em> Suppose <code>u</code> is represented by <code>B_i</code> and <code>B_j</code>, <code>i ≠ j</code>, so <code>u = m_i k_i = m_j k_j</code> with <code>m_i ∈ [M₁_i, M₂_i]</code>, <code>k_i ∈ [N₁_i, N₂_i]</code>, <code>m_j ∈ [M₁_j, M₂_j]</code>, <code>k_j ∈ [N₁_j, N₂_j]</code>. Assume <code>u</code> is <code>z</code>-rough; then by Lemma 0 the first factors <code>m_i</code>, <code>m_j</code> are prime. Since the first-factor ranges are pairwise disjoint, <code>m_i ≠ m_j</code>. Suppose for contradiction that <code>Ω(u) = 2</code>. Then <code>u = m_i m_j</code> with <code>{m_i, m_j}</code> the two prime factors of <code>u</code>, so <code>k_i = u/m_i = m_j</code> and <code>k_j = m_i</code>. Hence <code>m_j = k_i ∈ [N₁_i, N₂_i]</code>, and by C2 <code>N₁_i &gt; M₂_i ≥ m_i</code>; so <code>m_j &gt; m_i</code>. Symmetrically <code>m_i = k_j ≥ N₁_j &gt; M₂_j ≥ m_j</code>, so <code>m_i &gt; m_j</code> — a contradiction. ∎</p>
+<p>Two remarks.</p>
+<ul>
+<li>The hypothesis "first-factor ranges pairwise disjoint" is exactly the constraint the optimiser imposes (§4), and it is satisfied by every family this paper optimises.</li>
+<li>In the <em>default candidate pool</em> of the implementation (whose first-factor grid and second-factor grid are each pairwise disjoint ranges) the conclusion is even stronger: <strong>no <code>Ω = 2</code> value of the whole layer is covered by two distinct candidate boxes at all</strong>. This is verified by brute force in §6.2.</li>
+</ul>
+<h3>3.3 X12.2 — overlap characterisation and exact inclusion–exclusion</h3>
+<blockquote>
+<p><strong>Proposition X12.2.</strong> Let <code>𝔅 = {B₁, …, B_m}</code> be a family of admissible boxes with pairwise disjoint first-factor ranges, and let <code>u ∈ L₃(x, z, g)</code> be represented by two boxes <code>B_i</code>, <code>B_j</code>.</p>
+<p><strong>(a)</strong> <code>u = m_i · m_j · p</code> with <code>m_i</code>, <code>m_j</code>, <code>p</code> prime, <code>m_i ∈ [M₁_i, M₂_i]</code>, <code>m_j ∈ [M₁_j, M₂_j]</code>, <code>m_j p ∈ [N₁_i, N₂_i]</code>, <code>m_i p ∈ [N₁_j, N₂_j]</code>.</p>
+<p><strong>(b)</strong> Every <code>u ∈ L₃</code> is represented by <strong>at most three</strong> boxes of <code>𝔅</code>.</p>
+</blockquote>
+<p><em>Proof of (a).</em> As in the proof of X12.1, <code>m_i</code> and <code>m_j</code> are prime (Lemma 0) and distinct (disjoint first-factor ranges). Since <code>u</code> is <code>z</code>-rough and <code>Ω(u) = 3</code>, the factorisation of <code>u</code> is <code>m_i · m_j · p</code> with <code>p</code> prime. The representations give <code>k_i = u/m_i = m_j p ∈ [N₁_i, N₂_i]</code> and <code>k_j = u/m_j = m_i p ∈ [N₁_j, N₂_j]</code>. ∎</p>
+<p><em>Proof of (b).</em> If <code>u</code> were represented by four boxes <code>B_{i₁}, …, B_{i₄}</code>, their first factors <code>m_{i₁}, …, m_{i₄}</code> would be four <em>distinct</em> primes dividing <code>u</code> (distinct by disjointness of the first-factor ranges, prime by Lemma 0), contradicting <code>Ω(u) = 3</code>. ∎</p>
+<p><strong>Corollary (exact three-term inclusion–exclusion).</strong> Under the hypotheses of X12.2,</p>
+<pre><code>|⋃_{i} S_i|  =  Σ_i c_i  −  Σ_{i&lt;j} d_ij  +  Σ_{i&lt;j&lt;k} t_ijk ,
+</code></pre>
+<p>with <strong>no</strong> term of order <code>≥ 4</code>, and every <code>d_ij</code> is an explicitly enumerable set of prime triples.</p>
+<p><em>Proof.</em> Inclusion–exclusion is exact for any finite family; the point of (b) is that all terms of order <code>≥ 4</code> vanish (there is no value in four sets), so the truncation at order three is not an approximation but an identity. ∎</p>
+<p><strong>Why this matters for the bookkeeping.</strong> The correction to the pair count is now a finite, explicit sum: <code>d_ij</code> is obtained by enumerating primes <code>m_i ∈ [M₁_i, M₂_i]</code>, <code>m_j ∈ [M₁_j, M₂_j]</code>, <code>p ≤ x/(m_i m_j)</code> subject to two range conditions — no union enumeration required. And the whole correction is <em>bounded</em>: by (b) the multiplicity of any value is at most 3, so</p>
+<pre><code>Σ_i c_i  ≤  3·|⋃ S_i| ,      Σ_i c_i − 2·|⋃ S_i|  ≤  Σ_{i&lt;j} d_ij  ≤  2·Σ_i c_i ,
+</code></pre>
+<p>i.e. the pair count over-counts by a factor of at most 3 (the first bound: every value is counted at
+most three times), and the correction term is itself a bounded fraction of the pair count.</p>
+<hr />
+<h2>4. X13 — the optimiser</h2>
+<h3>4.1 The problem</h3>
+<p>Given <code>(x, z, g)</code>, build the candidate pool of admissible boxes from a grid of first-factor ranges and a grid of second-factor ranges; let <code>L₃</code> be the <code>Ω = 3</code> layer. <strong>Problem (X13).</strong> Find a family <code>𝔅</code> of candidates with pairwise disjoint first-factor ranges maximising <code>|⋃_{B ∈ 𝔅} S_B|</code>, i.e. maximising the captured <code>Ω = 3</code> layer.</p>
+<p>The disjointness constraint is not cosmetic: it is what makes X12.2 applicable, and hence what makes the coverage figure <em>certifiable</em>.</p>
+<h3>4.2 The greedy rule</h3>
+<p><code>twinsieve.multibox.greedy_family</code>:</p>
+<ol>
+<li>Start with the empty family and the empty covered set.</li>
+<li>Among all candidates whose first-factor range does not meet any already used first-factor range, take the one with the largest <strong>marginal gain</strong> <code>|S_i \ (current union)|</code>; ties are broken by the candidate index.</li>
+<li>Repeat until no admissible candidate has positive marginal gain.</li>
+</ol>
+<p>The rule is deterministic (index tie-break) and the result depends only on <code>(x, z, g)</code> and the grids.</p>
+<blockquote>
+<p><strong>Proposition X13.1.</strong> The greedy family dominates the best single box: <code>|⋃ S_i| ≥ max_i |S_i|</code>.</p>
+</blockquote>
+<p><em>Proof.</em> At the first step the covered set is empty, so the marginal gain of a candidate equals its individual coverage; the greedy rule therefore takes a candidate of maximal individual coverage, and the union only grows afterwards. ∎</p>
+<p>(This is a proposition, not a measurement — but it is also measured on every grid point of Table 1, as a guard on the implementation.)</p>
+<h3>4.3 The comparison optimum</h3>
+<p>Two optima are reported.</p>
+<ul>
+<li><code>exhaustive_optimum</code> — the exact optimum over the <em>whole</em> pool by enumerating all <code>2^m</code> subsets, available when the pool has <code>m ≤ 12</code> candidates.</li>
+<li><code>restricted_optimum</code> — the exact optimum over the <strong>top-<code>k</code> candidates by individual coverage</strong> (<code>k = 12</code> here), again by exhaustive search over <code>2^k</code> subsets, with the disjointness constraint checked subset by subset.</li>
+</ul>
+<p>The restricted optimum is a lower bound for the global optimum, and the greedy family may beat it (it may use candidates outside the top-<code>k</code>); both numbers are reported, and their difference is signed. On all five grid points of Table 1 the greedy family <strong>attains</strong> the restricted optimum (<code>gap = 0</code>).</p>
+<h3>4.4 Interface with the Buchstab bookkeeping</h3>
+<p>For the family returned by the optimiser, the existing interface <code>twinsieve.sieve_interface.buchstab_deduction</code> computes the coverage fraction <code>α = |⋃ S_i| / |L₃|</code> and the <strong>conditional</strong> factor <code>1 − α</code>. The condition is unchanged from the previous interface and is restated here because it is the single most important caveat of this paper: the factor <code>1 − α</code> multiplies the error constant <strong>only under an assumed proportionality between the sieve error term and the <code>Ω = 3</code> contamination</strong>. This work improves the <em>measurement</em> of <code>α</code> (from an over-counting upper bound to an exact value) and does not touch the condition.</p>
+<hr />
+<h2>5. Results</h2>
+<p>All figures below are produced by <code>python run_multibox.py --out results/multibox.json</code> (single process, sequential, <code>g = 2</code> throughout) and are stored verbatim in <code>results/multibox.json</code>. <code>p₁</code> is the least prime above <code>z</code>; <code>Σc</code>, <code>Σd</code>, <code>Σt</code> are the sums of the per-box coverage, of the pairwise overlaps and of the triple overlaps; "identity residual" is <code>|⋃ S_i| − (Σc − Σd + Σt)</code>.</p>
+<p><strong>Table 1.</strong> Exact multi-box coverage on the five-point grid.</p>
+<table>
+<thead>
+<tr>
+<th><code>x</code></th>
+<th><code>z</code></th>
+<th><code>p₁</code></th>
+<th><code>|L₃|</code></th>
+<th>pool</th>
+<th>boxes chosen</th>
+<th><code>Σc</code></th>
+<th><code>Σd</code></th>
+<th><code>Σt</code></th>
+<th><code>|⋃ S|</code></th>
+<th>coverage <code>α</code></th>
+<th>best single box</th>
+<th>gain</th>
+<th>identity residual</th>
+<th>greedy vs restricted optimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 000</td>
+<td>3</td>
+<td>5</td>
+<td>584</td>
+<td>20</td>
+<td>3</td>
+<td>533</td>
+<td>93</td>
+<td>0</td>
+<td>440</td>
+<td>0.7534</td>
+<td>292</td>
+<td><strong>+148</strong></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>50 000</td>
+<td>7</td>
+<td>11</td>
+<td>325</td>
+<td>29</td>
+<td>3</td>
+<td>418</td>
+<td>190</td>
+<td>41</td>
+<td>269</td>
+<td>0.8277</td>
+<td>200</td>
+<td><strong>+69</strong></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>50 000</td>
+<td>11</td>
+<td>13</td>
+<td>170</td>
+<td>24</td>
+<td>3</td>
+<td>265</td>
+<td>150</td>
+<td>34</td>
+<td>149</td>
+<td>0.8765</td>
+<td>134</td>
+<td><strong>+15</strong></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>100 000</td>
+<td>30</td>
+<td>31</td>
+<td>17</td>
+<td>27</td>
+<td>2</td>
+<td>17</td>
+<td>0</td>
+<td>0</td>
+<td>17</td>
+<td>1.0000</td>
+<td>12</td>
+<td><strong>+5</strong></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>100 000</td>
+<td>50</td>
+<td>53</td>
+<td>0</td>
+<td>30</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>— (vacuous, X12.0)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Observations, in order of how much they constrain the interpretation.</p>
+<ol>
+<li><strong>The identity is exact everywhere.</strong> <code>identity_residual = 0</code> on all five points, including the two points with a non-zero triple term (<code>Σt = 41</code> and <code>34</code>). The triple term is not decorative: dropping it changes the union by 41 and 34 members respectively on those two rows.</li>
+<li><strong>The pair count is a bad proxy for the union.</strong> <code>Σc</code> exceeds <code>|⋃ S|</code> by 93, 149, 116, 0 and 0 members. As a fraction of <code>Σc</code> that is 17.4 %, 35.6 %, 43.8 %, 0 %, — . The over-count fraction grows with <code>z</code> on rows 1–3 (17.4 %, 35.6 %, 43.8 %) and vanishes on row 4, where the two chosen boxes are disjoint on the layer (<code>Σd = 0</code>); it is therefore <strong>not</strong> a monotone function of the layer size and cannot be modelled by a single constant.</li>
+<li><strong>Multiplicity is at most 3.</strong> The measured <code>max_multiplicity</code> never exceeds 3 on any grid point, as X12.2(b) requires; the observed values are 2, 3, 3, 1 and 0 on rows 1–5.</li>
+<li><strong>The optimiser gains over the best single box</strong> by <code>+148 / +69 / +15 / +5</code> members (i.e. <code>+50.7 %</code>, <code>+34.5 %</code>, <code>+11.2 %</code>, <code>+41.7 %</code> relative to the single-box coverage). The gain shrinks with <code>z</code> because the layer itself shrinks.</li>
+<li><strong>The greedy family is optimal on the restricted pool at every point</strong> (<code>gap = 0</code>), and the pool sizes (20, 29, 24, 27, 30) exceed the exhaustive limit of 12, so the global optimum is <em>not</em> claimed.</li>
+<li><strong>Row 5 is a vacuity witness, not a failure.</strong> <code>p₁(50)³ = 148 877 &gt; 10⁵</code> ⇒ <code>L₃ = ∅</code> by X12.0. The optimiser correctly returns the empty family. This row replaces the earlier reading of a <code>0.0</code> coverage as a packing failure.</li>
+</ol>
+<p><strong>Table 2.</strong> The greedy families themselves (first-factor ranges are pairwise disjoint in every row).</p>
+<table>
+<thead>
+<tr>
+<th><code>x</code>, <code>z</code></th>
+<th>greedy family</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 000, 3</td>
+<td><code>(5,9,1280,5119)</code>, <code>(10,19,320,1279)</code>, <code>(20,24,80,319)</code></td>
+</tr>
+<tr>
+<td>50 000, 7</td>
+<td><code>(11,21,704,2815)</code>, <code>(22,43,704,2815)</code>, <code>(44,87,176,703)</code></td>
+</tr>
+<tr>
+<td>50 000, 11</td>
+<td><code>(13,25,832,3327)</code>, <code>(26,51,832,3327)</code>, <code>(52,103,208,831)</code></td>
+</tr>
+<tr>
+<td>100 000, 30</td>
+<td><code>(31,61,496,1983)</code>, <code>(62,123,496,1983)</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Verification</h2>
+<h3>6.1 What the numbers are</h3>
+<p>Every number in Table 1 is read back from <code>results/multibox.json</code>, which is produced by the CLI and is regenerated by the command in §6.4. The output file also carries, per grid point, the <code>nonemptiness</code> report of X12.0 (<code>p₁³</code>, <code>min_layer3</code>, the vacuity flag), the per-box coverage <code>c_i</code>, the pairwise overlaps <code>d_ij</code> and triple overlaps <code>t_ijk</code> individually, the candidate pool, the greedy family, the best single box, the restricted optimum and the conditional Buchstab bookkeeping.</p>
+<h3>6.2 What is checked and how</h3>
+<p><code>tests/test_multibox.py</code> contains 14 tests. Each states in its docstring (a) which clause it checks, (b) where the expected value comes from — always an elementary source, never the output of the implementation under test — and (c) what a failure would mean.</p>
+<p>The <strong>independent re-implementation</strong> is the point. The test file rebuilds, with plain trial division and no sieve tables, the least prime above <code>z</code>, the <code>Ω</code> labelling, the <code>z</code>-rough mask, the twin-sifted set, the representation sets of every box, and the prime-triple enumeration; it then checks the module against these. Specifically:</p>
+<ul>
+<li>the module's <code>Ω = 3</code> layer equals the independently built layer, and every element satisfies <code>u ≥ p₁³</code> (X12.0);</li>
+<li>the layer is empty on the vacuous grid, and the module reports <code>vacuous = True</code> there (X12.0);</li>
+<li><strong>no <code>Ω = 2</code> value is covered by two candidate boxes</strong>, by brute-force enumeration of all representations of all <code>Ω = 2</code> layer members (X12.1);</li>
+<li>the three-term identity holds with residual <code>0</code>, computed on independently built representation sets (X12.2);</li>
+<li><strong>the triple term is load-bearing</strong>: on the grid <code>(z, x) = (7, 50 000)</code>, the admissible family built by the test's own selection has <code>Σt = 53</code> (the CLI's greedy family on the same grid has <code>Σt = 41</code>), and dropping the triple term changes the union, so the order-three truncation is a sharp statement rather than a truncation (X12.2, negative test);</li>
+<li>the explicit prime-triple characterisation of the pairwise overlap equals the brute-force set intersection, for every pair of boxes of the family (X12.2(a));</li>
+<li><strong>the second-factor ranges are load-bearing</strong>: deleting the two range conditions <code>N₁ᵢ ≤ m_j p ≤ N₂ᵢ</code> and <code>N₁ⱼ ≤ m_i p ≤ N₂ⱼ</code> from the characterisation strictly enlarges the set, so the explicit description is not vacuous (X12.2(a), negative test);</li>
+<li>the greedy family dominates the best single box, has pairwise disjoint first-factor ranges, and equals the restricted-pool optimum on the tested grids (X13);</li>
+<li>the result file is self-consistent (all residuals zero, all overlap characterisations identical).</li>
+</ul>
+<p>The two negative tests are worth a remark on methodology. An earlier draft of the second one asserted that "the primality of the third factor is load-bearing". That premise is <strong>false</strong>, and the test caught it: since <code>u ∈ L₃</code> has <code>Ω(u) = 3</code> and two of its factors are already prime, the third factor is <em>automatically</em> prime, so relaxing that condition changes nothing. The test was replaced by the second-factor-range version above, whose premise does hold. The failure is recorded here rather than deleted, because it is the intended behaviour of a differential test.</p>
+<h3>6.3 Mutation discipline</h3>
+<p>The project convention is that a check must be able to fail: an assertion that cannot fail proves nothing. The negative tests above are the mutation-facing half of the file — each of them isolates one condition of a characterisation and requires that removing the condition changes the outcome.</p>
+<h3>6.4 Reproducibility</h3>
+<pre><code>python run_multibox.py --out results/multibox.json      # regenerates Table 1 (≈ 12 s)
+python -m pytest tests/test_multibox.py -q               # 14 passed
+</code></pre>
+<p>The project as a whole is verified by <code>python -m pytest tests/ -q</code> (632 passed in 964.98 s on the machine used here; the paper's own file contributes 14 of the 632); the numerical figures quoted in this paper are produced by the first command and checked by the second. Python 3.13; single process, sequential; <code>g = 2</code>; <code>x ≤ 10⁵</code>.</p>
+<hr />
+<h2>7. Scope and limitations</h2>
+<p>Stated explicitly, because the temptation to read more into these numbers than they support is the main risk of this kind of work.</p>
+<ol>
+<li><strong>No new sieve principle.</strong> Nothing here changes what a sieve can or cannot distinguish.</li>
+<li><strong>No classical upper-bound constant is improved.</strong> In particular, the factor <code>1 − α</code> does <strong>not</strong> lower Lichtman's <code>3.29956</code> or any other published constant. The relationship between <code>α</code> and an error constant remains a <strong>conditional</strong> proportionality assumption, unchanged from the previous interface.</li>
+<li><strong>No statement about the twin prime conjecture.</strong> The paper is about the geometry of a finite-range bookkeeping device, not about the distribution of twins.</li>
+<li><strong>Finite grid.</strong> <code>x ≤ 10⁵</code>, <code>g = 2</code>, five grid points, 20–30 candidates per point. The three propositions are proved (and hence not grid-dependent), but the <em>figures</em> are.</li>
+<li><strong>No asymptotic claim.</strong> There is no asymptotic upper bound for the coverage fraction <code>α</code>; the coverage at <code>z = 30</code> being <code>1.0</code> is a statement about 17 layer members, not about a limit.</li>
+<li><strong>Optimality is relative.</strong> "Greedy is optimal" is verified against the optimum of a <em>restricted</em> pool (top-12 candidates by individual coverage) on five points; the optimum over the full pool is not computed (pool sizes 20–30 ⇒ <code>2^m</code> subsets).</li>
+<li><strong>The X12.0 vacuity boundary cuts both ways.</strong> For <code>z &gt; x^{1/3}</code> the interface is empty and all coverage figures there are <code>0</code>. Any use of this bookkeeping must state which side of <code>x^{1/3}</code> it operates on.</li>
+<li><strong>Status.</strong> Unreviewed preprint; software archive without DOI; no third-party reproduction has been performed.</li>
+</ol>
+<hr />
+<h2>8. Related work and context</h2>
+<ul>
+<li><strong>Hardy–Littlewood (1923)</strong> — the twin-prime conjecture and the singular series; the constant <code>C₂</code> used by the project's counting interface.</li>
+<li><strong>Selberg (1947)</strong> and <strong>Brun (1919/1915)</strong> — the sieve and the twin-prime upper bound whose error constant is the natural consumer of an <code>Ω = 3</code> subtraction.</li>
+<li><strong>Chen (1978)</strong> — the "prime or semiprime" theorem; the classical place where the odd layer (primes together with <code>Ω = 3</code> products) is handled by a parity-sensitive device.</li>
+<li><strong>Maynard–Tao (2013)</strong> and <strong>Polymath8b (2014)</strong> — bounded gaps between primes; the modern route around the parity problem, and the source of the "admissible tuple" machinery that this project's <code>E16</code> closed-form criterion makes explicit.</li>
+<li><strong>Bombieri–Davenport (1966)</strong>, <strong>Bombieri–Friedlander–Iwaniec (1986)</strong>, <strong>Lichtman (2025)</strong> — the distribution-level constants whose relation to the sifting limit the project tabulates; Lichtman's <code>π₂(x) ≲ 3.29956 Π(x)</code> is the constant this paper explicitly does <strong>not</strong> improve.</li>
+<li><strong>Franze (2010)</strong>, <em>Sifting Limits for the Λ²Λ⁻ Sieve</em> (arXiv:1012.3809v1) and <strong>Booker–Browning (2016)</strong>, <em>Square-free values of reducible polynomials</em> (Discrete Analysis 2016:8, doi:10.2140/da.732) — the sifting-limit parameters <code>β₂</code> that fix the gap between the current sifting limit and what a twin-prime bound would need.</li>
+<li><strong>Sawin–Shusterman (2022)</strong> — the function-field twin-prime conjecture (proved); the project uses the function domain as a laboratory where exact answers are available, and mirrors the algebraic identities across the two domains.</li>
+</ul>
+<p>Two caveats about the citation list. First, it is deliberately restricted to works whose primary source the project has actually retrieved; several classical items (Chen 1966/1973, Elliott–Halberstam 1971, the exact volume and pages of BFI 1986, the Granville–Soundararajan second-order correction) are still pointers in the project's literature table and are <strong>not</strong> cited here, because their primary sources have not been obtained. Second, the present paper's own contribution is <em>not</em> claimed to be new literature: the propositions are elementary and their novelty status — with respect to the existing literature on bilinear boxes and Buchstab bookkeeping — has <strong>not</strong> been checked against primary sources; they are recorded as the project's own results pending a literature search.</p>
+<hr />
+<h2>9. References</h2>
+<p><strong>Provenance of this list.</strong> Items 8–11 carry identifiers (doi / arXiv) that this project has actually retrieved and checked against the primary document. Items 1–7 are given in their conventional bibliographic form from the authors' standard citation data; the project has <strong>not</strong> re-verified their volume and page numbers against the primary sources, and they are listed for orientation, not as verified citations. No citation here is invented, and no DOI is claimed for any item that does not carry one.</p>
+<ol>
+<li>G. H. Hardy and J. E. Littlewood, "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes", <em>Acta Mathematica</em> <strong>44</strong> (1923), 1–70.</li>
+<li>A. Selberg, "On the sieve problem", <em>Acta Mathematica</em> <strong>75</strong> (1947), 286–310.</li>
+<li>V. Brun, "Über das Sieb von Eratosthenes", <em>Videnskapsselskapets Skrifter</em> I (1915), no. 2.</li>
+<li>J.-R. Chen, "On the representation of a large even integer as the sum of a prime and the product of at most two primes", <em>Scientia Sinica</em> <strong>21</strong> (1978), 366–375.</li>
+<li>J. Maynard, "Small gaps between primes", <em>Annals of Mathematics</em> <strong>181</strong> (2015), 383–413; D. H. J. Polymath, "Variants of the Selberg sieve, and bounded intervals containing many primes", <em>Research in the Mathematical Sciences</em> <strong>1</strong> (2014), art. 12.</li>
+<li>E. Bombieri and H. Davenport, "On small differences between prime numbers", <em>Rendiconti del Seminario Matematico e Fisico di Milano</em> <strong>35</strong> (1966), 308–320.</li>
+<li>E. Bombieri, J. Friedlander and H. Iwaniec, "Sieving to infinity", <em>Canadian Journal of Mathematics</em> <strong>38</strong> (1986), 633–660.</li>
+<li>J. D. Lichtman, "A modification of the linear sieve, and the count of twin primes", <em>Algebra &amp; Number Theory</em> <strong>19</strong> (2025), no. 1, doi:10.2140/ant.2025.19.1.</li>
+<li>C. S. Franze, <em>Sifting Limits for the Λ²Λ⁻ Sieve</em>, arXiv:1012.3809v1 (2010-12-17).</li>
+<li>A. Booker and T. D. Browning, "Square-free values of reducible polynomials", <em>Discrete Analysis</em> <strong>2016</strong>:8, doi:10.19086/da.732.</li>
+<li>W. Sawin and M. Shusterman, "The Chowla and the Elliott–Halberstam conjectures for function fields", arXiv:1808.04001v2.</li>
+</ol>
+<p><strong>Software.</strong> Twinsieve, <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>. Modules used in this paper: <code>twinsieve/multibox.py</code>, <code>twinsieve/sieve_interface.py</code>, <code>twinsieve/operators.py</code>. No DOI is claimed.</p>
+<hr />
+<h2>Appendix A. Where each number lives</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>File</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grid, coverage, identities</td>
+<td><code>results/multibox.json</code></td>
+<td><code>grid[i].coverage</code></td>
+</tr>
+<tr>
+<td>X12.0 vacuity report</td>
+<td><code>results/multibox.json</code></td>
+<td><code>grid[i].nonemptiness</code></td>
+</tr>
+<tr>
+<td>greedy family, best single box</td>
+<td><code>results/multibox.json</code></td>
+<td><code>grid[i].greedy_family</code>, <code>grid[i].best_single_box</code></td>
+</tr>
+<tr>
+<td>restricted-pool optimum</td>
+<td><code>results/multibox.json</code></td>
+<td><code>grid[i].restricted_optimum</code></td>
+</tr>
+<tr>
+<td>conditional Buchstab factor</td>
+<td><code>results/multibox.json</code></td>
+<td><code>grid[i].buchstab</code></td>
+</tr>
+<tr>
+<td>the three propositions</td>
+<td><code>twinsieve/multibox.py</code></td>
+<td>module docstring, <code>admissible_conditions</code>, <code>joint_coverage</code>, <code>overlap_prime_triples</code></td>
+</tr>
+<tr>
+<td>optimiser</td>
+<td><code>twinsieve/multibox.py</code></td>
+<td><code>greedy_family</code>, <code>exhaustive_optimum</code>, <code>restricted_optimum</code>, <code>optimize_multibox</code></td>
+</tr>
+<tr>
+<td>independent checks</td>
+<td><code>tests/test_multibox.py</code></td>
+<td>14 tests</td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix B. Ledger correspondence</h2>
+<p>In the project's ledger (<code>docs/REPORT.md</code> §9.1, group X) this work is recorded as <strong>X12</strong> (exact three-term inclusion–exclusion accounting), <strong>X12.0</strong> (non-emptiness / vacuity bound), <strong>X12.1</strong> (no <code>Ω = 2</code> double coverage), <strong>X12.2</strong> (prime-triple characterisation of the overlap) and <strong>X13</strong> (greedy multi-box optimiser). The earlier ledger entry <strong>X11</strong> (box packing coverage, observation level) is re-interpreted by X12.0: its <code>z = 50</code> zero is a vacuous point, not a packing failure. The interface entry <strong>Y1</strong> (Buchstab <code>Ω = 3</code> deduction, §9.1 group Y) is upgraded by X12: its coverage fraction <code>α</code> is now the <strong>exact union coverage</strong> rather than a pair-count upper bound.</p>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/multibox-buchstab-optimizer.md">docs/papers/multibox-buchstab-optimizer.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

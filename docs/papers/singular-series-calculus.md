@@ -1,38 +1,35 @@
-# A perturbation calculus for the singular series of admissible tuples, with a counterexample family showing that the singular series is not monotone under admissible superset extension
+# A perturbation calculus for the singular series of admissible tuples
 
-**Twinsieve Working Group** (software project: <https://github.com/MaoChen1980/twinsieve>)
+**Mao Chen** (Twinsieve Working Group; software project: <https://github.com/MaoChen1980/twinsieve>)
 
-*Unreviewed preprint (round #48 of the twinsieve ledger; companion Chinese round report: docs/ROUND48-singular-series-calculus.md). No DOI, no peer review. An independent adversarial referee (fresh context) re-derived every lemma line-by-line, verified all classical special cases symbolically, performed the novelty search, and — in the largest correction of this round — resolved the paper's central open question by proving Theorem 4 (non-monotonicity, with an explicit counterexample family), overturning the authors' "open" classification. The referee's report is quoted verbatim in the round report.*
+**Keywords:** singular series; admissible tuple; prime k-tuple; Hardy–Littlewood constant; dilation; Mertens' theorem; CRT construction
+
+**2010 Mathematics Subject Classification:** 11N37 (distribution of primes in residue classes); 11N05 (distribution of primes); 11A41 (elementary number theory); 11B75 (combinatorial number theory)
+
+**Status:** unreviewed preprint in submission-ready format (INTEGERS / Acta Arith. short-note style). No DOI, no peer review. Companion round reports: docs/ROUND48–ROUND52 (Chinese, with verbatim referee verdicts).
 
 ---
 
 ## Abstract
 
-For an admissible tuple H (a finite set of integers avoiding a full residue system modulo every prime), let
+For an admissible tuple H (a finite set of integers avoiding a full residue class modulo every prime), let
 
 𝔖(H) = ∏_q (1 − ν_q(H)/q)·(1 − 1/q)^{−k},   k = |H|,
 
-be its singular series, where ν_q(H) is the number of residue classes occupied by H modulo the prime q. We develop a perturbation calculus for 𝔖 under the two basic growth operations on tuples, and answer a monotonicity question that this calculus raises:
+be its singular series, where ν_q(H) is the number of residue classes occupied by H modulo the prime q. We develop a perturbation calculus for 𝔖 under the two basic growth operations on tuples — **adding one element** and **dilation** — and settle the monotonicity and range questions it raises. The results are eight elementary, entirely deductive theorems, each line re-derived by an independent adversarial referee:
 
-**Theorem 1 (perturbation ratio).** For a₀ ∉ H with H⁺ = H ∪ {a₀} admissible, with Δ = {a₀ − a : a ∈ H},
+1. **Perturbation ratio.** For a₀ ∉ H with H⁺ = H ∪ {a₀} admissible, 𝔖(H⁺)/𝔖(H) factors prime-by-prime into collision gains q/(q−1) > 1 and new-class losses 1 − ν/((q−1)(q−ν)) < 1, with the first-order 1/q term cancelling identically. For k = 1 the formula reproduces the classical gap formula 2C₂·∏(p−1)/(p−2) exactly — a built-in symbolic verification against the Hardy–Littlewood constant C₂ (OEIS A005597).
+2. **Dilation law.** 𝔖(mH)/𝔖(H) = ∏_{q | m} (1−1/q)/(1−ν_q/q) ≥ 1, with equality iff rad(m) divides the offset gcd g(H): dilation is the widening direction that never loses.
+3. **Non-monotonicity.** There exist admissible H ⊊ H⁺ = H ∪ {0} with 𝔖(H⁺)/𝔖(H) = 2^{2−π(Y)}·e^{O(1)}·log Y → 0 — admissible superset extension can drive the singular series arbitrarily close to zero (CRT class assignment + Dirichlet primes; the counterexample was constructed by the referee, overturning the authors' initial open classification).
+4. **Two-sided unboundedness.** For fixed H the insertion ratios are unbounded above (CRT collision family a₀ = a₁ + t·W_Y, Mertens asymptotics); the infimum 0 holds in the existential-pair sense (|H| → ∞), while for fixed H every insertion is bounded below by an explicit positive floor.
+5. **Collision domination.** Collisions strictly dominate fresh classes term by term; the optimal family is the CRT collision set on the smallest primes (gain ≥ e^γ·log M).
+6. **Explicit floor.** For fixed H every admissible insertion satisfies 𝔖(H⁺)/𝔖(H) ≥ floor′(H) > 0 — a computable product over the must-collide set, small primes, and a convergent tail (the first stated truncation was falsified by the referee's counterexample ({0,2}, 6) and repaired).
+7. **Width-for-series achievability.** Gains ≍ e^γ·log Y are attainable at span cost ≍ exp((1+o(1))·Y).
+8. **Matching exchange law.** The attainable gain from one insertion in span S is e^γ·log log S·(1+o(1)) — achievable (7) and optimal (8), sharp already for k = 1 at g = W_Y.
 
-𝔖(H⁺)/𝔖(H) = ∏_{q : q | gcd(a₀ − H)} q/(q−1)  ×  ∏_{q : q ∤ gcd(a₀ − H)} (1 − ν_q(H)/((q−1)(q − ν_q(H)))).
+Novelty: multi-route referee searches (arXiv, general web, full-text extractions; the Hensley–Richards direction compared pointwise) found no published statement of these theorems in general form; the k = 1 special case of Theorem 1 is the classical gap formula. A folklore-risk footnote applies: MathSciNet full text was not searched.
 
-At every prime the local factor is exactly one of: a **collision gain** q/(q−1) > 1 (a₀ lands on an occupied class), a **strict new-class loss** 1 − ν/((q−1)(q−ν)) < 1 (a₀ opens a fresh class, ν ≥ 1; the first-order term in 1/q cancels identically, so the loss product is absolutely convergent), or a neutral factor. For k = 1 the formula reproduces the classical gap formula 𝔖({0,g}) = 2C₂·∏_{p | g, p > 2}(p−1)/(p−2) exactly — a built-in symbolic verification against the Hardy–Littlewood constant C₂ (OEIS A005597).
-
-**Theorem 2 (dilation).** For every m ≥ 1, 𝔖(mH)/𝔖(H) = ∏_{q | m} (1 − 1/q)/(1 − ν_q(H)/q) ≥ 1, with equality at q iff q divides the offset gcd g(H) = gcd{a − a′}. This places the recent width-gain decomposition of the twinsieve M2c line (each widening tail factor ≥ 1; the one-exception classification ν_q = 1 ⟺ q | g(H)) as the special case of the calculus corresponding to pure dilation — and shows that **dilation is the widening direction that never loses**.
-
-**Theorem 3 (non-monotonicity — the referee's theorem).** Superset extension is the other widening direction, and here the calculus exposes a failure: there exist admissible tuples H ⊊ H⁺ = H ∪ {0} with
-
-𝔖(H⁺)/𝔖(H) = 2^{2−π(Y)}·e^{O(1)}·log Y → 0 (Y → ∞).
-
-The construction (CRT class assignment making H occupy exactly q−2 classes at every odd prime q ≤ Y, the elements realized as −2m_j with m_j primes in prescribed classes modulo the primorial ∏_{q ≤ Y²} q via Dirichlet's theorem) shows that **admissible superset extension can drive the singular series arbitrarily close to zero**. In particular the singular series is not monotone under admissible superset extension; the safe widening direction for weight construction is dilation, not arbitrary superset growth.
-
-The theorems are elementary, entirely deductive, and were verified by an independent referee; novelty searches (arXiv + general web, multiple query families) found no published statement of Theorems 1–3 in general form (the k = 1 special case of Theorem 1 is the classical gap formula). A folklore-risk footnote applies: the searches covered arXiv and general web, not MathSciNet full text.
-
-**Round #49 addition.** The range characterization is completed: the insertion ratios are unbounded in *both* directions — sup = ∞ (Theorem 4: the explicit CRT family a₀ = a₁ + t·W_Y, with Mertens asymptotics e^γ·log Y on the collision gains and a bounded-below loss tail) and inf = 0 (Theorem 3) — together with a term-wise collision-domination structure theorem for optimal insertions (Theorem 5).
-
-This paper makes no claim toward proving or disproving the twin prime conjecture: the singular series is the conjectural main-term coefficient, and the calculus concerns its exact algebraic structure, independent of the conjecture's truth.
+The singular series is the conjectural main-term coefficient of prime-tuple counts; the calculus concerns its exact algebraic structure and makes no claim toward proving or disproving the twin prime conjecture.
 
 ---
 
@@ -82,7 +79,7 @@ by Mertens' theorem ∏_{q ≤ Y} q/(q−1) = e^γ log Y + O(1). ∎
 
 **Consequences for weight construction.** In sieve-optimization practice (Maynard–Tao tuple growth), Theorem 3 shows that careless superset growth can silently destroy the singular series — the ratio has no positive lower bound over admissible one-point extensions — while Theorem 2 shows dilation never loses. The safe widening direction is dilation; arbitrary supersets require the per-prime accounting of Theorem 1.
 
-## 4b. Two-sided unboundedness and optimal insertion (round #49 addition)
+## 5. Two-sided unboundedness and optimal insertion
 
 **Theorem 4 (two-sided unboundedness).** For every admissible k-tuple H (k ≥ 1):
 (i) **sup = ∞.** For Y ≥ k+1 let W_Y = ∏_{q ≤ Y} q and set a₀ = a₁ + t·W_Y (t ≥ 1, chosen so a₀ exceeds max H). Then H⁺ = H ∪ {a₀} is admissible (collisions at every q ≤ Y keep ν_q(H⁺) = ν_q(H) ≤ q−1; for q > Y, ν ≤ k+1 < q) and
@@ -96,7 +93,7 @@ by Mertens' theorem and the convergence of the loss tail. In particular the inse
 
 **Theorem 5 (collision domination; optimal insertion).** For a fixed H, the local factor at prime q is strictly larger when the insertion *collides* (q/(q−1)) than when it *opens a fresh class* (1 − ν/((q−1)(q−ν))), for every ν ≥ 1 — the comparison q(q−ν−1) vs (q−1)(q−ν) reduces to 0 < ν. Hence among insertions, enlarging the collision set C(a₀) improves the ratio factor-by-factor at every prime; the CRT family of Theorem 4(i) (collisions at the smallest primes) is optimal in this term-wise sense, with ratio ≥ e^γ·log M + O(1) when collisions cover all primes up to M. ∎
 
-## 4c. Round #50 addition: an explicit floor for fixed H, and the width-for-series exchange law
+## 6. An explicit floor for fixed H, and the width-for-series exchange law
 
 **Theorem 6 (explicit floor — corrected form; the first stated version is falsified, see below).** Let B(H) = {prime q : ν_q(H) = q−1} (the *must-collide* set). Then for every admissible insertion a₀ ∉ H:
 
@@ -118,7 +115,7 @@ where c_k := ∏_{q > k+1}(1 − k/((q−1)(q−k−1))) > 0 (first factor 1/(k+
 
 *Reading (achievability only; corrected per the referee).* With span S ≍ e^{(1+o(1))·Y}: the gain is ≍ log S, i.e. **log-gain ≍ log log S** — one log fewer than an earlier draft; the necessary direction is not claimed.
 
-## 4d. Round #52 addition: the necessity direction — a matching two-sided exchange law
+## 7. The necessity direction: a matching two-sided exchange law
 
 **Theorem 8 (necessity upper bound).** Fix an admissible k-tuple H and an admissible insertion a₀ with S = diam(H∪{a₀}) ≥ 2, and let Y_* = max{prime p : ∏_{q≤p} q ≤ S^k} (prime truncation). Then
 
@@ -132,7 +129,7 @@ R := 𝔖(H∪{a₀})/𝔖(H) ≤ ∏_{q ≤ Y_*} q/(q−1) ≤ e^γ·log(k log 
 
 The *width-for-series exchange rate* is therefore not merely achievable but asymptotically optimal up to the 1+o(1): the maximum attainable singular-series gain from one insertion grows exactly like e^γ·log log(span). Sharpness at the constant level is witnessed already for k = 1 by g = W_Y (referee-verified: R(W_Y) = ∏_{q≤Y} q/(q−1)·Tail(Y), Tail → 1). Novelty: multi-route search found no equivalent published statement (nearest: Hensley–Richards' large-𝔖 phenomenon over diameter-bounded families — orthogonal direction); folklore-risk note applies (elementary derivation; MathSciNet full text not searched).
 
-## 5. The calculus at a glance
+## 8. The calculus at a glance
 
 | Operation | Ratio formula | Sign |
 |---|---|---|
@@ -140,19 +137,23 @@ The *width-for-series exchange rate* is therefore not merely achievable but asym
 | add element +a₀ | ∏_{C} q/(q−1) × ∏_{N} (1 − ν/((q−1)(q−ν))) | competition; **can be arbitrarily small** (Thm 3) **and arbitrarily large** (Thm 4) |
 | translate +t | 1 | invariant |
 
-## 6. Provenance and verification protocol
+## 9. Provenance and verification protocol
 
 This paper is the product of a two-agent convergence event: the Prover (this project's main session) and a parallel independent session derived the same calculus (Theorems 1–2, the open monotonicity question) independently and simultaneously; the round-#48 document records the parallel session's version as canonical. Referee #3 (fresh context) then re-derived every lemma, verified the classical special cases symbolically, performed the novelty search, corrected two errors in the Prover's auxiliary analysis (the product ∏_{odd q ≤ Y}(1 − 1/(q−1)²) tends to C₂ ≈ 0.66, not 1/2), and **resolved the open monotonicity question by proving Theorem 3** — overturning the Prover's "open" classification into a falsification with an explicit counterexample family. The referee's report is quoted verbatim in the companion round report. Novelty searches found no published statement of Theorems 1–3 in general form; the k = 1 case of Theorem 1 is classical (Hardy–Littlewood gap formula), and a folklore-risk footnote applies (searches: arXiv + general web; MathSciNet full text not searched).
 
-## 7. Scope statement
+## 10. Scope statement
 
 The singular series is the conjectural main-term coefficient of prime-tuple counts; the calculus concerns its exact algebraic structure and is independent of the truth of any prime-tuple conjecture. All results are elementary and deductive. Nothing here constitutes progress on the twin prime conjecture itself, and no classical constant is improved.
 
 ## References
 
-1. G. H. Hardy, J. E. Littlewood, *Some problems of "Partitio Numerorum"; III*, Acta Math. 44 (1923) — the singular series.
-2. OEIS A005597 (the twin-prime constant C₂; the twinsieve B-line recomputes it to 15 decimals from first principles).
-3. The twinsieve M2c line: width-gain decomposition (docs/papers/width-gain-tight-prime-compression.md).
-4. The twinsieve round reports #45–#48 (docs/ROUND45–ROUND48; the #48 report contains the verbatim Referee #3 verdict).
-5. P. X. Gallagher, *On the distribution of primes in short intervals* — the average of the singular series over tuples (context for Theorem 3's mean-one heuristic).
-6. G. H. Hardy–Littlewood gap formula anchors: OEIS A005597; t5k Prime Constellations page.
+1. G. H. Hardy, J. E. Littlewood, *Some problems of "Partitio Numerorum"; III: On the expression of a number as a sum of primes*, Acta Math. 44 (1923), 1–70.
+2. N. J. A. Sloane et al., *The On-Line Encyclopedia of Integer Sequences*, A005597 (twin-prime constant C₂ ≈ 0.6601618158…), <https://oeis.org/A005597>; independently recomputed to 15 decimals from first principles in the twinsieve B-line (docs/REPORT.md §2.1).
+3. R. C. Vaughan, *The Hardy–Littlewood Method*, 2nd ed., Cambridge Univ. Press, 1997.
+4. D. A. Goldston, J. Pintz, Ş. Yıldırım, *Primes in tuples I*, Ann. of Math. 170 (2009), 819–862.
+5. J. Maynard, *Small gaps between primes*, Ann. of Math. 183 (2016), 383–431.
+6. D. H. J. Polymath, *Variants of the Selberg sieve, and bounded intervals containing many primes*, Res. Math. Sci. 1 (2014), no. 12.
+7. D. Hensley, H. Richards, *Primes in intervals*, Acta Arith. 25 (1973/74), 375–391. — nearest published neighbour of Theorems 6–8 (large-𝔖 phenomenon over diameter-bounded families; no per-insertion floor, no exchange rate).
+8. H. Mertens, *Über eine zahlentheoretische Function*, Acta Math. 4 (1884), 110–139. — the product theorem ∏_{p≤x} p/(p−1) = e^γ log x + O(1) used in Theorems 4, 7, 8.
+9. P. X. Gallagher, *On the distribution of primes in short intervals*, Mathematika 17 (1970), 232–236. — averaging 𝔖 over tuples (context for Theorem 3).
+10. Twinsieve Working Group, round reports #48–#52: docs/ROUND48-singular-series-calculus.md, ROUND49-insertion-range.md, ROUND50-insertion-floor.md, ROUND51-channel-reaudit.md, ROUND52-exchange-necessity.md — full proofs, verbatim referee verdicts, novelty-search tables.

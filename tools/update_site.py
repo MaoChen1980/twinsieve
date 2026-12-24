@@ -16,14 +16,30 @@ publication dates come from the file's last commit date (fallback: mtime).
 import datetime
 import glob
 import io
+import json
 import os
 import re
 import subprocess
+import sys
 import xml.sax.saxutils as sx
+from collections import namedtuple
+
+try:
+    import markdown
+except ImportError:
+    sys.exit("update_site.py needs the 'markdown' package to render doc pages: pip install markdown")
 
 BASE = "https://maochen1980.github.io/twinsieve/"
 REPO = "https://github.com/MaoChen1980/twinsieve"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# One record per source document, built once, driving every output
+# (per-doc HTML page, index.html card, JSON-LD entry, sitemap entry).
+Doc = namedtuple("Doc", "src_rel out_rel title date abstract lang body_html")
+
+MD_EXTENSIONS = ["tables", "fenced_code", "sane_lists", "md_in_html"]
+
+REPORT_REL = "docs/REPORT.md"
 
 INTRO_ROWS = [
     ("Exact counting",
@@ -61,23 +77,7 @@ TEMPLATE = """<!DOCTYPE html>
   <meta name="citation_language" content="en">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "twinsieve",
-        "description": "Computational twin-prime sieve lab: exact counting, barrier quantification, certificate devices, and reproducible benchmarks.",
-        "codeRepository": "%(REPO)s",
-        "programmingLanguage": "Python",
-        "license": "https://opensource.org/licenses/MIT",
-        "author": { "@type": "Person", "name": "Mao Chen" },
-        "dateModified": "%(TODAY)s",
-        "creativeWorkStatus": "Public repository (unreviewed; no DOI)"
-      },
-      %(ARTICLES)s
-    ]
-  }
+%(JSONLD)s
   </script>
   <style>
     body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
@@ -103,7 +103,7 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
     <div class="links">
       <a class="primary" href="%(REPO)s">GitHub Repository</a>
-      <a href="%(BASE)sdocs/REPORT.md">Engineering Report (中文总报告)</a>
+      <a href="%(BASE)sdocs/REPORT.html">Engineering Report (中文总报告)</a>
       <a href="%(BASE)sdocs/REPRODUCE.md">Reproducibility Manifest (SHA-256 per artifact)</a>
       <a href="%(BASE)sdocs/ROUND45-bridge-audits.md">Round #45 Report (bridge audits, 中文)</a>
       <a href="%(BASE)sCITATION.cff">Citation metadata (CFF)</a>
@@ -142,7 +142,7 @@ python run_widthgain.py --out results/widthgain.json</code></pre>
         Array.prototype.forEach.call(document.querySelectorAll("#paper-list .paper h3 a"), function (a) { have[a.getAttribute("href")] = 1; });
         var box = document.getElementById("paper-list");
         files.filter(function (f) { return /[.]md$/.test(f.name); }).forEach(function (f) {
-          var page = "%(BASE)s" + f.path;
+          var page = "%(BASE)s" + f.path.replace(/\\.md$/, ".html");
           if (have[page]) return;
           var div = document.createElement("div");
           div.className = "paper";
@@ -154,6 +154,60 @@ python run_widthgain.py --out results/widthgain.json</code></pre>
       .catch(function () {});
   })();
   </script>
+</body>
+</html>
+"""
+
+# Per-document page: no YAML front matter, so GitHub Pages copies it verbatim.
+DOC_TEMPLATE = """<!DOCTYPE html>
+<html lang="%(LANG)s">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>%(PAGE_TITLE)s</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="%(SELF_URL)s">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="%(C_TITLE)s">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="%(DATE)s">
+  <meta name="citation_abstract" content="%(C_ABSTRACT)s">
+  <meta name="citation_fulltext_html_url" content="%(SELF_URL)s">
+  <meta name="citation_language" content="%(LANG)s">
+
+  <script type="application/ld+json">
+%(JSONLD)s
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="%(BASE)s">&larr; Twinsieve home</a></p>
+    <h1>%(H_TITLE)s</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> %(DATE)s &bull; <strong>Status:</strong> %(STATUS)s</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+%(BODY)s
+  </main>
+  <footer>
+    <p>Source: <a href="%(REPO)s/blob/main/%(SRC_REL)s">%(SRC_REL)s</a> (Markdown) &bull; <a href="%(BASE)s">Back to the Twinsieve landing page</a></p>
+  </footer>
 </body>
 </html>
 """
@@ -177,7 +231,12 @@ def _read_head(path, limit=40):
 
 
 def paper_meta(rel):
-    """(rel, date, title, description) from the document's own header."""
+    """(rel, date, title, description) from the document's own header.
+
+    The description is the first real prose paragraph; horizontal rules
+    (``---`` / ``***`` / ``___``) are structural, not prose, and must not
+    be mistaken for the abstract (the live JSON-LD once reported "---").
+    """
     lines = _read_head(os.path.join(ROOT, rel))
     title, desc = None, ""
     for ln in lines:
@@ -186,7 +245,8 @@ def paper_meta(rel):
             continue
         if title is not None:
             s = ln.strip()
-            if not s or s.startswith("**") or s.startswith("*") or s.startswith("#"):
+            if (not s or (s and not s.strip("-*_"))
+                    or s.startswith("**") or s.startswith("*") or s.startswith("#")):
                 if desc:
                     break
                 continue
@@ -196,51 +256,127 @@ def paper_meta(rel):
         title = os.path.basename(rel)
     if not desc:
         desc = "Preprint (unreviewed) — see the document for the abstract and scope notice."
-    return rel, _git_date(rel), title, sx.escape(desc[:300])
+    return rel, _git_date(rel), title, desc[:300]
+
+
+def _attr(s):
+    """Escape for use inside a double-quoted HTML attribute."""
+    return sx.escape(s, {'"': "&quot;"})
+
+
+def _status(rel):
+    # Explicit rule, no heuristic: the report is engineering prose, the rest preprints.
+    if rel == REPORT_REL:
+        return "Engineering report (unreviewed)"
+    return "Preprint (unreviewed)"
+
+
+def build_doc(rel, lang):
+    """Build the one Doc record that drives every output for this document."""
+    with io.open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace") as f:
+        text = f.read()
+    _, date, title, abstract = paper_meta(rel)
+    body_html = markdown.markdown(text, extensions=MD_EXTENSIONS)
+    return Doc(rel, re.sub(r"\.md$", ".html", rel), title, date, abstract, lang, body_html)
+
+
+def write_doc_page(doc):
+    self_url = BASE + doc.out_rel
+    status = _status(doc.src_rel)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": doc.title,
+        "author": {"@type": "Person", "name": "Mao Chen"},
+        "datePublished": doc.date,
+        "url": self_url,
+        "description": doc.abstract,
+        "language": doc.lang,
+        "creativeWorkStatus": status,
+    }
+    ctx = {
+        "BASE": BASE, "REPO": REPO,
+        "LANG": doc.lang,
+        "PAGE_TITLE": sx.escape(doc.title) + " — Twinsieve",
+        "H_TITLE": sx.escape(doc.title),
+        "C_TITLE": _attr(doc.title),
+        "DATE": doc.date,
+        "C_ABSTRACT": _attr(doc.abstract),
+        "SELF_URL": self_url,
+        "STATUS": status,
+        "JSONLD": json.dumps(ld, ensure_ascii=False, indent=2),
+        "BODY": doc.body_html,
+        "SRC_REL": doc.src_rel,
+    }
+    out = os.path.join(ROOT, doc.out_rel.replace("/", os.sep))
+    io.open(out, "w", encoding="utf-8", newline="\n").write(DOC_TEMPLATE % ctx)
 
 
 def main():
-    docs = sorted(glob.glob(os.path.join(ROOT, "docs", "papers", "*.md")))
-    metas = [paper_meta(os.path.relpath(p, ROOT).replace(os.sep, "/")) for p in docs]
-    metas.sort(key=lambda m: m[1], reverse=True)  # newest first
+    paper_paths = sorted(glob.glob(os.path.join(ROOT, "docs", "papers", "*.md")))
+    papers = [build_doc(os.path.relpath(p, ROOT).replace(os.sep, "/"), "en")
+              for p in paper_paths]
+    papers.sort(key=lambda d: d.date, reverse=True)  # newest first
+    report = build_doc(REPORT_REL, "zh")
+
+    for doc in papers + [report]:
+        write_doc_page(doc)
 
     cards, arts, sitemap_urls = [], [], [
         (BASE, "1.0", datetime.date.today().isoformat())]
-    for rel, date, title, desc in metas:
-        url = BASE + rel
+    for doc in papers:
+        url = BASE + doc.out_rel
         cards.append(
             '    <div class="paper">\n'
-            '      <h3><a href="' + url + '">' + sx.escape(title) + '</a></h3>\n'
-            '      <div class="meta">Mao Chen &bull; ' + date +
-            ' &bull; preprint (unreviewed) &bull; <a href="' + REPO + '/blob/main/' + rel + '">on GitHub</a></div>\n'
-            '      <p>' + desc + '</p>\n'
+            '      <h3><a href="' + url + '">' + sx.escape(doc.title) + '</a></h3>\n'
+            '      <div class="meta">Mao Chen &bull; ' + doc.date +
+            ' &bull; preprint (unreviewed) &bull; <a href="' + REPO + '/blob/main/' + doc.src_rel + '">on GitHub</a></div>\n'
+            '      <p>' + sx.escape(doc.abstract) + '</p>\n'
             '    </div>\n')
-        arts.append(
-            '      {\n'
-            '        "@type": "ScholarlyArticle",\n'
-            '        "headline": ' + repr(title).replace("'", '"') + ',\n'
-            '        "author": { "@type": "Person", "name": "Mao Chen" },\n'
-            '        "datePublished": "' + date + '",\n'
-            '        "url": "' + url + '",\n'
-            '        "description": ' + repr(desc).replace("'", '"') + ',\n'
-            '        "creativeWorkStatus": "Preprint (unreviewed)",\n'
-            '        "isPartOf": { "@type": "SoftwareSourceCode", "name": "twinsieve", "codeRepository": "' + REPO + '" }\n'
-            '      }')
-        sitemap_urls.append((url, "0.9", date))
+        arts.append({
+            "@type": "ScholarlyArticle",
+            "headline": doc.title,
+            "author": {"@type": "Person", "name": "Mao Chen"},
+            "datePublished": doc.date,
+            "url": url,
+            "description": doc.abstract,
+            "creativeWorkStatus": "Preprint (unreviewed)",
+            "isPartOf": {"@type": "SoftwareSourceCode", "name": "twinsieve",
+                         "codeRepository": REPO},
+        })
+        sitemap_urls.append((url, "0.9", doc.date))
 
-    for rel, prio in ([("docs/REPORT.md", "0.8"), ("docs/REPRODUCE.md", "0.7"),
-                       ("CITATION.cff", "0.6")]
-                      + [(p.replace(os.sep, "/"), "0.8") for p in sorted(glob.glob(os.path.join(ROOT, "docs", "ROUND*.md")))]):
-        sitemap_urls.append((BASE + rel, prio, _git_date(rel)))
+    # glob returns absolute paths; sitemap entries must be site-relative
+    rounds = [os.path.relpath(p, ROOT).replace(os.sep, "/")
+              for p in sorted(glob.glob(os.path.join(ROOT, "docs", "ROUND*.md")))]
+    for src, loc, prio in ([("docs/REPORT.md", "docs/REPORT.html", "0.8"),
+                            ("docs/REPRODUCE.md", "docs/REPRODUCE.md", "0.7"),
+                            ("CITATION.cff", "CITATION.cff", "0.6")]
+                           + [(r, r, "0.8") for r in rounds]):
+        sitemap_urls.append((BASE + loc, prio, _git_date(src)))
+
+    graph = [{
+        "@type": "SoftwareSourceCode",
+        "name": "twinsieve",
+        "description": "Computational twin-prime sieve lab: exact counting, barrier quantification, certificate devices, and reproducible benchmarks.",
+        "codeRepository": REPO,
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {"@type": "Person", "name": "Mao Chen"},
+        "dateModified": datetime.date.today().isoformat(),
+        "creativeWorkStatus": "Public repository (unreviewed; no DOI)",
+    }] + arts
+    jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                        ensure_ascii=False, indent=2)
 
     ctx = {
-        "BASE": BASE, "REPO": REPO, "TODAY": datetime.date.today().isoformat(),
-        "FLAG_TITLE": sx.escape(metas[0][2]), "FLAG_DATE": metas[0][1],
-        "FLAG_URL": BASE + metas[0][0],
+        "BASE": BASE, "REPO": REPO,
+        "FLAG_TITLE": _attr(papers[0].title), "FLAG_DATE": papers[0].date,
+        "FLAG_URL": BASE + papers[0].out_rel,
         "INTRO_ROWS": "\n".join(
             "      <tr><td>" + k + "</td><td>" + v + "</td></tr>" for k, v in INTRO_ROWS),
         "PAPER_CARDS": "\n".join(cards).rstrip("\n"),
-        "ARTICLES": ",\n".join(arts),
+        "JSONLD": jsonld,
     }
     io.open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8", newline="\n").write(TEMPLATE % ctx)
 
@@ -279,17 +415,17 @@ def main():
         "  - reproducibility\n"
         "preferred-citation:\n"
         "  type: article\n"
-        '  title: "' + metas[0][2] + '"\n'
+        '  title: "' + papers[0].title + '"\n'
         "  authors:\n"
         '    - family-names: "Chen"\n'
         '      given-names: "Mao"\n'
         "  year: 2026\n"
-        '  url: "' + BASE + metas[0][0] + '"\n'
+        '  url: "' + BASE + papers[0].src_rel + '"\n'
         '  notes: "Preprint (unreviewed); the preferred-citation entry follows the newest preprint in docs/papers/."\n'
     )
     io.open(os.path.join(ROOT, "CITATION.cff"), "w", encoding="utf-8", newline="\n").write(cff)
-    print("regenerated index.html (%d papers), sitemap.xml (%d urls), robots.txt, CITATION.cff"
-          % (len(metas), len(sitemap_urls)))
+    print("regenerated index.html (%d papers), %d doc pages, sitemap.xml (%d urls), robots.txt, CITATION.cff"
+          % (len(papers), len(papers) + 1, len(sitemap_urls)))
 
 
 if __name__ == "__main__":

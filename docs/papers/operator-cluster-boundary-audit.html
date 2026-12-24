@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boundary Audit of Two Candidate Operator Clusters for Sieve-Obstacle Quantification — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/operator-cluster-boundary-audit.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="Boundary Audit of Two Candidate Operator Clusters for Sieve-Obstacle Quantification">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-24">
+  <meta name="citation_abstract" content="quantification of sieve obstacles on twin primes, and we settle both with">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/operator-cluster-boundary-audit.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Boundary Audit of Two Candidate Operator Clusters for Sieve-Obstacle Quantification",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-24",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/operator-cluster-boundary-audit.html",
+  "description": "quantification of sieve obstacles on twin primes, and we settle both with",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>Boundary Audit of Two Candidate Operator Clusters for Sieve-Obstacle Quantification</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>Boundary Audit of Two Candidate Operator Clusters for Sieve-Obstacle Quantification</h1>
+<p><strong>Abstract.</strong> We audit two operator clusters that were proposed for the
+quantification of sieve obstacles on twin primes, and we settle both with
+exact finite computations rather than with heuristic modelling.</p>
+<p><em>Cluster 3</em> (the arithmetic derivative and the Hasse–Schmidt derivatives)
+is shown to be <strong>incapable of adding discriminative power</strong> to the parity
+channel that the sieve already uses. On the integer side, the arithmetic
+derivative satisfies <code>D(n) ≡ Ω(n) (mod 2)</code> for every odd <code>n</code>, and the
+survivor set of any <code>z</code>-rough sieve is odd; the two channels coincide
+<em>identically</em>, not merely on average. On the function-field side the
+Hasse–Schmidt derivative <code>D^{(k)}</code> satisfies <code>ker D^{(1)} = F_p[T^p]</code>
+exactly, is constant on the cosets of <code>F_p[T^p]</code>, and therefore is <strong>blind
+in the Frobenius direction</strong> — the very direction that generates the
+"flat grey zone" the operator was supposed to attack. The blindness has an
+exact order: <code>D^{(p)}(h^p) = h'(T^p)</code>, so the elimination stops precisely at
+order <code>p − 1</code>.</p>
+<p><em>Cluster 4</em> (a Ruelle-type residue transfer operator) is shown to be a
+<strong>re-encoding</strong> rather than a new channel: the transfer matrix is a
+deterministic function of the state-conditional gap-residue profile, so
+its spectrum cannot carry information beyond that profile. Empirically its
+stationary distribution is within <code>χ² = 3.6·10⁻⁵</code> (mod 30) and
+<code>1.4·10⁻⁴</code> (mod 210) of the uniform distribution.</p>
+<p>Finally we run the decisive experiment for the residual dispersion deficit
+measured earlier by the same project: conditioning the twin-gap
+dispersion on the admissible residue class. The global deficit is
+<code>8.28 %</code> of variance; the mean conditional deficit is <code>78.9 %</code> of it at
+mod 30 (verdict: <em>mixed</em>) and <code>97.4 %</code> of it at mod 210 (verdict:
+<em>higher-order effect</em>). The deficit therefore survives the finest lattice
+conditioning available at this scale: it is <strong>not</strong> a low-order lattice
+artefact.</p>
+<p>Along the way we correct a genuine mathematical error: the Hasse–Schmidt
+derivative obeys the Leibniz rule <strong>without</strong> binomial coefficients,
+<code>D^{(k)}(fg) = Σ_j D^{(j)} f · D^{(k−j)} g</code>. The frequently quoted form
+with <code>C(k,j)</code> belongs to the <em>ordinary</em> derivative and fails already at
+<code>f = g = T</code>, <code>k = 2</code>, in every characteristic. We keep the failing form in
+the code as a permanent negative control.</p>
+<p><strong>Scope.</strong> Everything below is an exact algebraic identity, an exhaustive
+finite computation, or a direct measurement on 58 980 twin pairs. Nothing
+here is a proof or disproof of the twin prime conjecture, no sieve constant
+is improved, and no claim of literature novelty is made.</p>
+<hr />
+<h2>1. Why these two clusters, and what "audit" means here</h2>
+<p>A recurring methodological question in sieve-obstacle work is: <em>given a
+candidate new "channel" — an extra arithmetic function, an extra operator,
+an extra dynamical system — does it actually see anything the existing
+channels do not already see?</em> Merely exhibiting a coupling between two
+quantities is not sufficient: a channel that is a function of the
+factorisation of the survivor is, on the survivor set, a re-encoding of the
+existing multiplicative closure.</p>
+<p>This paper asks that question of two concrete candidates that were
+proposed inside the <code>twinsieve</code> project (<code>docs/REPORT.md</code> §12.1.2) and had
+previously been neither implemented nor tested:</p>
+<ul>
+<li><strong>Cluster 3</strong> — the <em>arithmetic derivative</em> <code>D</code> on <code>ℤ</code>
+  (<code>D(p) = 1</code>, <code>D(ab) = aD(b) + bD(a)</code>) together with the higher
+  Hasse–Schmidt derivatives <code>D^{(k)}</code> on <code>F_p[T]</code>. The promised deliverable
+  was an asymmetric coupling law between <code>D mod q</code> and the parity of
+  <code>Ω(u)</code>, plus an exact order formula for how far a differential operator
+  removes the flat grey zone of the function-field laboratory.</li>
+<li><strong>Cluster 4</strong> — a Ruelle-type transfer matrix <code>T_M</code> on residue classes
+  whose second eigenvalue was supposed to correspond quantitatively to the
+  residual variance deficit (8.3 % at <code>x ≤ 10⁷</code>) left over after hard-core
+  zero-mean calibration in the same project.</li>
+</ul>
+<p>The audit has three parts: exact identities with exhaustive machine
+verification (cluster 3), a structural redundancy argument with a spectral
+measurement (cluster 4), and one decisive measurement that attributes the
+residual deficit (both).</p>
+<h2>2. Cluster 3, integer side: <code>D</code> is inside the multiplicative closure</h2>
+<h3>2.1 The closed form</h3>
+<p>For every <code>n ≥ 1</code></p>
+<pre><code>D(n) = Σ_{p | n} v_p(n) · (n / p) .
+</code></pre>
+<p>This is immediate from the Leibniz rule applied to the prime
+factorisation <code>n = Π p^{v_p(n)}</code>: <code>D(p^a) = a p^{a−1}</code>, and the rule is
+additive across distinct primes. The implementation
+(<code>twinsieve/arithderivative.py</code>) computes this closed form and compares it
+against an <em>independent oracle</em> — the recursion
+<code>D(ab) = aD(b) + bD(a)</code> applied to the factorisation tree — over the whole
+square <code>1 ≤ a, b ≤ 200</code> and on a seeded random sample of 20 000 pairs.</p>
+<p><strong>Result (machine-checked).</strong> No mismatch anywhere: the closed form and
+the recursion agree on every tested pair, and <code>D(n)/n = Σ_p v_p(n)/p</code>
+holds exactly as a rational.</p>
+<h3>2.2 The parity statement</h3>
+<p>Write <code>n = 2^e · m</code> with <code>m</code> odd. Then</p>
+<pre><code>D(n) ≡ Ω(n)   (mod 2)   if n is odd,
+D(n) ≡ 1      (mod 2)   if n = 2m with m odd  (v₂(n) = 1),
+D(n) ≡ 0      (mod 2)   if 4 | n.
+</code></pre>
+<p><em>Proof.</em> If <code>n</code> is odd, every <code>n/p</code> is odd, so <code>D(n) ≡ Σ_p v_p(n) = Ω(n)</code>
+mod 2. If <code>n</code> is even, every term with <code>p | m</code> carries an even factor
+<code>n/p</code> and vanishes mod 2; the only surviving term is <code>e·(n/2) = e·2^{e−1} m</code>,
+which is odd exactly when <code>e = 1</code>. ∎</p>
+<p>The audit classifies all <code>n ≤ 2000</code> into the three classes (1000 odd,
+500 with <code>v₂ = 1</code>, 500 with <code>v₂ ≥ 2</code>) and finds <strong>zero</strong> odd integers
+where <code>D mod 2</code> and <code>Ω mod 2</code> disagree. The disagreements are precisely the
+even integers with <code>v₂(n) = 1</code> (20 explicit witnesses are recorded in the
+result file, e.g. <code>n = 6</code>, <code>10</code>, <code>14</code>).</p>
+<h3>2.3 Consequence for sieving</h3>
+<p>For every <code>z ≥ 2</code> the <code>z</code>-rough survivor set consists of odd integers.
+Therefore</p>
+<blockquote>
+<p><strong>Proposition 1.</strong> On the survivor set of any <code>z</code>-rough sieve, the
+channel <code>D(n) mod 2</code> is <em>identical</em> to the channel <code>Ω(n) mod 2</code>. The
+arithmetic derivative adds <strong>no incremental discriminative power</strong> to
+the parity device.</p>
+</blockquote>
+<p>This is the audit verdict for the integer side of cluster 3. The
+arithmetic derivative is a classical and non-trivial object, but as a
+sieving channel it lies strictly inside the multiplicative closure that
+the sieve already uses. Note that <code>D</code> is <em>not</em> a multiplicative function —
+it is a derivation — so the failure is not the trivial one; it is the
+sharper statement that its <em>only</em> parity-level information is the parity
+of the factor count on the set the sieve actually works on.</p>
+<h2>3. Cluster 3, function-field side: the Frobenius blind spot is exact</h2>
+<p>Let <code>p</code> be prime and let <code>D^{(k)}</code> be the Hasse–Schmidt derivative over
+<code>F_p[T]</code>,</p>
+<pre><code>D^{(k)} ( Σ_i a_i T^i ) = Σ_{i ≥ k} a_i C(i,k) T^{i−k}.
+</code></pre>
+<h3>3.1 Four exact statements</h3>
+<ol>
+<li><strong><code>D^{(k)}(h^p) = 0</code> for <code>1 ≤ k ≤ p − 1</code>.</strong> By Lucas' theorem
+   <code>C(pj, k) = 0 (mod p)</code> for <code>0 &lt; k &lt; p</code>.</li>
+<li><strong><code>ker D^{(1)} = F_p[T^p]</code> exactly.</strong> <code>D^{(1)} f = 0</code> iff every
+   non-constant coefficient of <code>f</code> sits at a degree divisible by <code>p</code>.</li>
+<li><strong>Coset constancy.</strong> <code>D^{(k)}</code> is constant on the cosets of
+   <code>F_p[T^p]</code> for <code>1 ≤ k ≤ p − 1</code>: if <code>f ≡ g (mod T^p)</code> then
+   <code>D^{(k)} f = D^{(k)} g</code>.</li>
+<li><strong>Exact failure order.</strong> <code>D^{(p)}(h^p) = h'(T^p)</code>, which is non-zero for
+   generic <code>h</code>. Hence the elimination of the <code>p</code>-th-power direction stops
+   exactly at order <code>p − 1</code>.</li>
+</ol>
+<p>Statement 2 is verified in <em>both</em> directions over the complete
+enumeration of <code>F_p[T]</code> up to the stated degree. Statement 4 is the
+"exact order formula" that the project asked for.</p>
+<blockquote>
+<p><strong>Proposition 2.</strong> For every prime <code>p</code>, the Hasse–Schmidt derivative
+<code>D^{(k)}</code> is blind in the Frobenius direction for <code>1 ≤ k ≤ p − 1</code>, and
+the blindness has sharp order <code>p − 1</code>.</p>
+</blockquote>
+<p>The consequence for the function-field laboratory is direct and negative:
+the flat grey zone is generated precisely by the Frobenius direction, and
+<code>D^{(k)}</code> cannot see that direction at all until order <code>p</code>, where it has
+already stopped being useful (it acts as the ordinary derivative there).
+An exact order formula exists, but it certifies the <em>failure</em> of the
+proposed operator, not its power.</p>
+<h3>3.2 The Leibniz rule — a correction</h3>
+<p>The Hasse–Schmidt derivative satisfies</p>
+<pre><code>D^{(k)} (f g) = Σ_{j=0}^{k} D^{(j)} f · D^{(k−j)} g          (no binomial coefficients)
+</code></pre>
+<p>This is Vandermonde's identity applied to the monomials
+(<code>D^{(k)} T^n = C(n,k) T^{n−k}</code>), so it holds over <code>ℤ</code> and hence in every
+characteristic.</p>
+<p>The form</p>
+<pre><code>D^{(k)} (f g) = Σ_{j=0}^{k} C(k,j) D^{(j)} f · D^{(k−j)} g
+</code></pre>
+<p>is the <strong>ordinary</strong> Leibniz rule and is <strong>wrong</strong> for the Hasse–Schmidt
+derivative. The smallest counterexample is <code>f = g = T</code>, <code>k = 2</code>:</p>
+<pre><code>D^{(2)}(T²) = C(2,2) = 1,
+C(2,0)·D^{(0)}T·D^{(2)}T + C(2,1)·D^{(1)}T·D^{(1)}T + C(2,2)·D^{(2)}T·D^{(0)}T = 0 + 2 + 0 = 2,
+</code></pre>
+<p>a difference of <code>1</code>, which is non-zero in <strong>every</strong> characteristic
+(in characteristic 2 the binomial form gives <code>0</code>, so the difference is
+<code>−1 ≡ 1</code>).</p>
+<blockquote>
+<p><strong>Correction (old → new).</strong> An earlier implementation of
+<code>hs_leibniz_residual</code> in this project used the binomial form. The
+negative control <code>hs_binomial_leibniz_residual((0,1), (0,1), 2, p)</code>
+exposed it; the implementation was corrected to the binomial-free form,
+and the failing form is retained in the code as a permanent negative
+control so that the error cannot silently return.</p>
+</blockquote>
+<p>We report this correction explicitly because a wrong Leibniz rule would
+have produced a wrong statement 3 in a paper, and because the audit
+methodology — <em>always keep the failing variant as a test</em> — is what caught
+it.</p>
+<h3>3.3 Exhaustive verification</h3>
+<p><code>frobenius_audit(p, degree)</code> enumerates <strong>all</strong> polynomials of degree
+<code>≤ degree</code> over <code>F_p</code> and checks statements 1–4, the general-pair Leibniz
+rule, and the negative control. Results of the published run:</p>
+<table>
+<thead>
+<tr>
+<th><code>p</code></th>
+<th>degree</th>
+<th><code>#polys</code></th>
+<th>kernel size</th>
+<th>expected</th>
+<th>elimination order</th>
+<th>Leibniz pairs</th>
+<th>binomial form fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>64</td>
+<td>8</td>
+<td>8</td>
+<td>1</td>
+<td>8 192</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>81</td>
+<td>9</td>
+<td>9</td>
+<td>2</td>
+<td>12 288</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td>125</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>12 288</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>All six claims per <code>p</code> (<code>pth_powers_killed_up_to_p_minus_1</code>,
+<code>kernel_exactly_Fp_Tp</code>, <code>blind_in_frobenius_direction</code>,
+<code>leibniz_rule_holds</code>, <code>binomial_form_fails_as_documented</code>,
+<code>exact_failure_at_order_p</code>) hold. Exhaustive enumeration over a fixed
+degree is a complete verification <em>in those degrees</em>, not a proof for all
+degrees; the proofs are given in §3.1–§3.2 and the enumeration is their
+machine guard.</p>
+<h2>4. Cluster 4: the transfer operator is a re-encoding</h2>
+<h3>4.1 Construction</h3>
+<p>Fix <code>M ∈ {30, 210}</code> and let <code>𝒜_M</code> be the set of residue classes <code>r (mod M)</code>
+that are <em>admissible</em> for twin pairs, i.e. <code>gcd(r, M) = 1</code> and
+<code>gcd(r+2, M) = 1</code>. These are enumerated independently by the code:</p>
+<ul>
+<li><code>M = 30</code>: <code>{11, 17, 29}</code> — 3 classes, matching the project's existing
+  constant;</li>
+<li><code>M = 210</code>: 15 classes <code>{11, 17, 29, 41, 59, 71, 101, 107, 137, 149, 167,
+  179, 191, 197, 209}</code>.</li>
+</ul>
+<p>The state of the chain is the residue class of a twin-pair <em>start</em>; a
+transition is a step between consecutive twin-pair starts. With</p>
+<pre><code>C(a → b) = #{ i : u_i ≡ a (mod M), u_{i+1} ≡ b (mod M) },
+</code></pre>
+<p>the transfer matrix is <code>P_M = D^{-1} C</code>, which is row-stochastic.</p>
+<h3>4.2 The redundancy witness</h3>
+<blockquote>
+<p><strong>Proposition 3.</strong> <code>P_M</code> is a deterministic function of the
+state-conditional gap-residue profile. Consequently two chains with the
+same profile have the same matrix and the same spectrum, and the
+spectrum is invariant under a relabelling of the states.</p>
+</blockquote>
+<p>The implementation verifies both halves mechanically:</p>
+<ul>
+<li><em>same profile ⇒ same matrix</em> — the matrix is rebuilt from the profile
+  and compared entry by entry;</li>
+<li><em>spectrum invariant under state relabelling</em> — the spectrum of <code>P_M</code>
+  and of the matrix built with the classes in reversed order agree
+  (complex spectra compared through <code>numpy.sort_complex</code>, so the comparison
+  is on the multiset of eigenvalues, not on an arbitrary ordering).</li>
+</ul>
+<p>Therefore the spectral data of <code>T_M</code> cannot be an <em>independent</em>
+explanation of anything: it is a re-encoding of the profile, and the
+profile is itself a finite statistic of the gap residues. Any
+correspondence between "the spectral gap" and a dispersion statistic must
+be re-examined for the possibility that it is an artefact of the
+re-encoding.</p>
+<h3>4.3 Spectrum and stationary distribution</h3>
+<p>Published run, <code>x ≤ 10⁷</code> (58 980 twin pairs, 58 979 gaps):</p>
+<table>
+<thead>
+<tr>
+<th><code>M</code></th>
+<th>states</th>
+<th><code>γ</code> (gap to 1)</th>
+<th><code>γ₂</code> (2nd modulus)</th>
+<th>unit-modulus eigenvalues</th>
+<th><code>χ²</code> vs uniform</th>
+<th>max deviation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>3</td>
+<td><code>−6.7·10⁻¹⁶</code></td>
+<td>0.93886</td>
+<td>1</td>
+<td><code>3.63·10⁻⁵</code></td>
+<td>2.58·10⁻³</td>
+</tr>
+<tr>
+<td>210</td>
+<td>15</td>
+<td><code>1.6·10⁻¹⁵</code></td>
+<td>0.80523</td>
+<td>1</td>
+<td><code>1.44·10⁻⁴</code></td>
+<td>2.36·10⁻³</td>
+</tr>
+</tbody>
+</table>
+<p>The leading "gap" <code>γ</code> is numerically zero (at the level of the
+double-precision eigenvalue computation), i.e. the chain is essentially
+unmixed; the stationary distribution is indistinguishable from uniform at
+the <code>10⁻⁵</code>–<code>10⁻⁴</code> level in the <code>χ²</code> statistic, and no state is
+unvisited.</p>
+<p>So the empirical content of cluster 4 is: <strong>there is no class-mixing
+structure to be found at mod 30 or mod 210</strong>, and the spectrum of the
+transfer operator is a re-encoding (Proposition 3). The proposal that
+<code>γ₂</code> "corresponds quantitatively" to the dispersion deficit is therefore
+unsupported: the quantity is both redundant (Proposition 3) and, at this
+scale, uninformative (near-uniform stationary distribution).</p>
+<h2>5. The decisive experiment: where does the residual deficit live?</h2>
+<p>The project had measured a residual deficit of the twin-gap dispersion
+after hard-core zero-mean calibration: <strong>8.3 % of the variance</strong>
+(<code>std_z</code> ratio 0.95771 ⇒ <code>1 − ratio = 4.23 %</code> of the standard deviation,
+<code>1 − ratio² = 8.28 %</code> of the variance). Two competing explanations were
+open: a <em>low-order lattice effect</em> (the mod-30 / mod-210 grid structure
+distorting the gap statistics) or a <em>higher-order effect</em>.</p>
+<p>The test: <strong>condition on the admissible residue class.</strong> Inside one
+admissible class mod <code>M</code>, the twin-pair starts form their own renewal
+process living on the <code>M</code>-grid, with conditional mean gap</p>
+<pre><code>μ_r = (#classes) · log²(x) / (2 C₂),
+</code></pre>
+<p>and the correct null for such a sub-process is the same hard-core
+(Hardy–Littlewood second order) null with <strong>spacing <code>M</code></strong> rather than
+spacing 6. We therefore extended the dispersion machinery with an
+optional <code>spacing</code> parameter (default 6, so that the pre-existing
+behaviour is bit-identical — verified by an A/B comparison against the
+previous revision) and computed, for each class, the ratio of the
+observed standard deviation to the null standard deviation.</p>
+<p>Attribution rule (fixed in advance, thresholds <code>0.5</code> / <code>0.8</code> of the global
+deficit): a conditional deficit below half of the global one means a
+low-order lattice effect; above <code>0.8</code> means a higher-order effect;
+otherwise mixed.</p>
+<p>Published run (<code>x ≤ 10⁷</code>, 58 979 gaps):</p>
+<table>
+<thead>
+<tr>
+<th><code>M</code></th>
+<th>classes used</th>
+<th>global variance deficit</th>
+<th>mean conditional deficit</th>
+<th>median</th>
+<th>ratio (conditional / global)</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>3</td>
+<td>0.08280</td>
+<td>0.06535</td>
+<td>0.06877</td>
+<td>0.7892</td>
+<td><strong>mixed</strong></td>
+</tr>
+<tr>
+<td>210</td>
+<td>15</td>
+<td>0.08280</td>
+<td>0.08063</td>
+<td>0.08899</td>
+<td>0.9738</td>
+<td><strong>higher-order effect</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Per-class variance deficits at mod 30: <code>0.08151</code> (class 11, 19 796 gaps),
+<code>0.04576</code> (class 17, 19 673 gaps), <code>0.06877</code> (class 29, 19 506 gaps).
+At mod 210 the fifteen classes range from <code>0.00576</code> (class 101, 3 905 gaps)
+to <code>0.15815</code> (class 11, 4 071 gaps).</p>
+<blockquote>
+<p><strong>Proposition 4 (measurement).</strong> The residual dispersion deficit is not
+explained by the mod-30 or mod-210 lattice structure. At mod 210 the
+mean conditional deficit retains <code>97.4 %</code> of the global deficit; at
+mod 30 it retains <code>78.9 %</code>.</p>
+</blockquote>
+<p><strong>Interpretation, and its limits.</strong> The deficit survives conditioning on
+the finest lattice partition available at this scale, so it must be
+attributed to a mechanism that is <em>not</em> a low-order congruence effect. The
+candidates that remain — Maier-type irregularities of the sieve, higher
+order correlations between gaps, or the local-mean model itself being
+slightly mis-specified — are <strong>not distinguished by this experiment</strong>; the
+experiment only removes one class of explanations. In particular, the
+mod-30 verdict "mixed" indicates that the coarse partition still leaves
+some class-level heterogeneity (the three mod-30 classes differ by a
+factor <code>≈ 1.8</code> in their deficit), while the finer mod-210 partition shows
+that this heterogeneity does not simply accumulate into a lattice-level
+explanation.</p>
+<p>The natural next step, which this audit does <strong>not</strong> perform, is to push
+the conditioning to <code>M = 2310</code> and beyond, where the class sizes at
+<code>x ≤ 10⁷</code> (≈ 300–400 gaps per class) are still large enough to estimate
+the conditional dispersion.</p>
+<h2>6. A general-purpose ingredient: the twin-gap singular series</h2>
+<p>To build the class-conditional nulls above, we needed the Hardy–Littlewood
+singular series of the <em>general</em> twin-gap constellation
+<code>{0, 2, Mk, Mk+2}</code> as a function of <code>k</code>. We implemented a closed-form
+local rule (<code>twin_gap_singular_series_many</code>) and validated it three ways:</p>
+<ul>
+<li>at <code>M = 6</code> it reproduces the quadruplet series <strong>bit-for-bit</strong>
+  (max absolute difference <code>0.0</code>);</li>
+<li>at <code>M = 30</code> and <code>M = 210</code> it agrees with a brute-force product over
+  local densities with relative error <code>≤ 2.71·10⁻¹⁴</code>;</li>
+<li>the local factors follow the rule <code>ν₂ = 1</code>; <code>ν₃ = 2</code>; <code>ν_p = 2</code> for
+  <code>p ≥ 5</code> with <code>p | M</code>; <code>ν_p = 2</code> when <code>k ≡ 0 (mod p)</code>; <code>ν_p = 3</code> when
+  <code>Mk ≡ ±2 (mod p)</code>; and <code>ν_p = 4</code> otherwise — and the rule is
+  <strong>translation invariant</strong>, so it applies unchanged to the class-local
+  shape <code>{r, r+2, r+Mk, r+Mk+2}</code>.</li>
+</ul>
+<p>This ingredient is reusable: it gives the class-conditional null for
+<em>any</em> modulus <code>M</code>, which is what a finer lattice study would need.</p>
+<h2>7. What this audit does and does not establish</h2>
+<p><strong>Established (exact or exhaustive).</strong></p>
+<ol>
+<li>The closed form for <code>D</code> and its agreement with the Leibniz recursion
+   (§2.1).</li>
+<li>The parity theorem <code>D(n) ≡ Ω(n) (mod 2)</code> for odd <code>n</code>, hence Proposition 1
+   (§2.2–§2.3).</li>
+<li><code>ker D^{(1)} = F_p[T^p]</code> exactly, coset constancy, and the sharp
+   elimination order <code>p − 1</code>, verified exhaustively for <code>p = 2, 3, 5</code> in
+   bounded degree (§3.1, §3.3).</li>
+<li>The binomial-free Leibniz rule, with the smallest counterexample to the
+   binomial form and the correction it forced (§3.2).</li>
+<li>Proposition 3: the transfer matrix is determined by the profile and its
+   spectrum is relabelling-invariant (§4.2).</li>
+<li>Proposition 4: the residual deficit survives class-conditional
+   decomposition (§5).</li>
+</ol>
+<p><strong>Not established, and explicitly out of scope.</strong></p>
+<ul>
+<li>No proof or disproof of the twin prime conjecture; no statement about
+  the parity barrier beyond the narrow, channel-level statement of
+  Proposition 1.</li>
+<li>No improvement of any sieve constant (in particular nothing here bears
+  on the unconditional upper bound for the twin-prime counting function).</li>
+<li>No asymptotic claim: all conditional-deficit numbers are measurements at
+  <code>x ≤ 10⁷</code>, and the class-conditional sample sizes (3 889 – 4 071 gaps
+  per mod-210 class) limit the resolution of the per-class deficits.</li>
+<li>No claim of literature novelty. The arithmetic derivative and the
+  Hasse–Schmidt derivatives are classical objects; the questions asked
+  here are project-specific and are stated as such.</li>
+<li>The identity <code>D(n) ≡ Ω(n) (mod 2)</code> on odd <code>n</code> is a one-line
+  consequence of the closed form and is not claimed as new.</li>
+</ul>
+<h2>8. Reproduction</h2>
+<p>Single process, single thread (the machine is shared):</p>
+<pre><code>python run_operaudit.py --collect-max 10000000 --workers 1 \
+    --k-max 1000 --out results/operaudit.json
+</code></pre>
+<p>Runtime on the reference machine (Python 3.13.13, numpy 2.5.2): 139 s
+wall clock, of which 0.03 s is the twin-pair collection (58 980 pairs).
+The published result file is <code>results/operaudit.json</code>
+(SHA-256 <code>ac806c8e0f33a8624015d9d59af1767ba0f21f6ddc5bb48def5c56666187cb89</code>).
+All nine top-level claims in that file are <code>true</code>.</p>
+<p>Code: <code>twinsieve/arithderivative.py</code> (cluster 3),
+<code>twinsieve/transfer.py</code> (cluster 4 and the conditional decomposition),
+<code>twinsieve/singular.py</code> (the general twin-gap series),
+<code>twinsieve/dispersion.py</code> (the <code>spacing</code> generalisation of the null
+models). Tests: <code>tests/test_operaudit.py</code> (64 items, including the
+negative controls and the boundary cases).</p>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/operator-cluster-boundary-audit.md">docs/papers/operator-cluster-boundary-audit.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

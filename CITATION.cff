@@ -18,10 +18,10 @@ keywords:
   - reproducibility
 preferred-citation:
   type: article
-  title: "Exact multi-box coverage accounting and a greedy Buchstab optimiser for the disjoint bilinear box"
+  title: "Verification Discipline for Machine-Assisted Experimental Number Theory: A Field Report from a Twin-Prime Sieve Project"
   authors:
     - family-names: "Chen"
       given-names: "Mao"
   year: 2026
-  url: "https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.md"
+  url: "https://maochen1980.github.io/twinsieve/docs/papers/Verification Discipline.md"
   notes: "Preprint (unreviewed); the preferred-citation entry follows the newest preprint in docs/papers/."

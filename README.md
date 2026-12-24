@@ -244,7 +244,7 @@ tests/       测试（期望值来自 OEIS、论文表格或手工独立计算�
              test_interfaces / test_residue_fix / test_report_consistency / test_multibox /
              test_leverage
              test_widthgain
-             test_operaudit / test_antihallucination
+             test_operaudit / test_antihallucination / test_site_guard
 run_*.py     命令行入口（run_sieve / run_sifting / run_stats / run_gapmodel /
              run_lattice / run_hlmodel / run_clusters / run_interior /
              run_leftover / run_horizon / run_certcount / run_uniform /
