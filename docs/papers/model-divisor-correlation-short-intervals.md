@@ -48,28 +48,31 @@ involved. The price for shortening \(H\) is that the shift range
 \(X^{\delta}\) shrinks with \(\theta\).
 
 **Corollary 1.2 (unconditional lower bound for the true divisor correlation).**
-Put \(c_\theta:=\theta^2/32\) and take \(\eta=\theta/4\le1/8\)
-(so \(4\eta=\theta\)). Then there is \(\delta=\delta(\theta)>0\) such that,
+For every \(\theta\in(0,1/2)\) and every \(0<\rho<1\), take
+\(\eta=\theta/4\le1/8\) and set
+\(c_{\theta,\rho}:=(1-\rho)\theta^2/16\). Then there is
+\(\delta=\delta(\theta,\rho)>0\) such that,
 for all sufficiently large
 \(X\), all \(X^\theta\le H\le X/(\log X)^2\), all \(x\in[X,2X]\), and
 all integers \(1\le g\le X^\delta\),
 \[
  \sum_{x<n\le x+H}d_2(n)d_2(n+g)
- \ge c_\theta\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
+ \ge c_{\theta,\rho}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
  \tag{1.2}
 \]
 Thus, for every fixed \(\theta\in(0,1/2)\), the expected-order lower bound
 holds uniformly for all short windows and a polynomial range of shifts,
-with the single formula \(c_\theta=\theta^2/32\).
+with a constant that can be made arbitrarily close to \(\theta^2/16\) by
+taking \(\rho\to0\) (at the cost of shrinking \(\delta\)).
 
 **Corollary 1.3 (maximal small-shift correlation: lower bound).** With the
 same notation and a sufficiently large \(X\), outside no exceptional set
 and uniformly for all \(x\in[X,2X]\), \(X^\theta\le H\le X/(\log X)^2\),
 \[
  \max_{1\le g\le X^\delta}\sum_{x<n\le x+H}d_2(n)d_2(n+g)
- \ge c_\theta\frac{H(\log X)^2}{\zeta(2)}
+ \ge c_{\theta,\rho}\frac{H(\log X)^2}{\zeta(2)}
    \max_{1\le g\le X^\delta}\sigma_{-1}(g)
- =c_\theta\frac{e^\gamma}{\zeta(2)}
+ =c_{\theta,\rho}\frac{e^\gamma}{\zeta(2)}
    H(\log X)^2\log\log X\,(1+o(1)).
  \tag{1.3}
 \]
@@ -293,27 +296,28 @@ sufficiently large \(X\) (using \(g\le H\le X/(\log X)^2\), so
 Now take \(\eta=\theta/4\le1/8\), so \(4\eta=\theta\), and apply
 Theorem 1.1
 with this \(\eta\) and an error parameter \(\kappa_0>0\) so small that its
-absolute implied constant times \(\kappa_0\) is at most \(1/2\). Then for
+absolute implied constant (call it \(C_0\)) times \(\kappa_0\) is at most
+\(\rho\). Then for
 all sufficiently large \(X\),
 \[
  \sum_{n\in I}d_2^\sharp(n)d_2^\sharp(n+g)
- \ge \frac12\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
+ \ge (1-\rho)\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
 \]
 Combining this with (3.10) gives (1.2) with
-\(c_\theta=\eta^2/2=\theta^2/32\). \(\square\)
+\(c_{\theta,\rho}=(1-\rho)\eta^2=(1-\rho)\theta^2/16\). \(\square\)
 
 **Proof of Corollary 1.3.** Corollary 1.2 applies with the same
-\(\delta=\delta(\theta)\). Taking the maximum over
+\(\delta=\delta(\theta,\rho)\). Taking the maximum over
 \(1\le g\le X^\delta\) yields
 \[
  \max_{1\le g\le X^\delta}\sum_{n\in I}d_2(n)d_2(n+g)
- \ge c_\theta\frac{H(\log X)^2}{\zeta(2)}
+ \ge c_{\theta,\rho}\frac{H(\log X)^2}{\zeta(2)}
     \max_{1\le g\le X^\delta}\sigma_{-1}(g).
 \]
 By Gronwall's theorem,
 \(\max_{g\le G}\sigma_{-1}(g)=(e^\gamma+o(1))\log\log G\).
 Here \(G=X^\delta\), so \(\log\log G=\log\log X+O(1)\), and the
-right-hand side is \(c_\theta e^\gamma/\zeta(2)\,
+right-hand side is \(c_{\theta,\rho} e^\gamma/\zeta(2)\,
 H(\log X)^2\log\log X(1+o(1))\). This proves (1.3). \(\square\)
 
 ## 4. Scope and relation to the retracted divisor theorem

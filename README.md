@@ -10,9 +10,9 @@
 \]
 证明不使用 P215/P216/P222，且对 \(x\) 无例外集。**它只关于近似 \(d_2^\sharp\)，不恢复关于真实 \(d_2\) 的 P216/P219。** 见 [`ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) 与 [`docs/papers/model-divisor-correlation-short-intervals.md`](docs/papers/model-divisor-correlation-short-intervals.md)。
 
-**#72–75 真实除子相关的无条件下界（P224/P225）**：对任意固定 \(\theta\in(0,1/2)\)，取 \(\eta=\theta/4\le1/8\)（不依赖 MRTT 的 η≤1/20 相关估计）、\(c_\theta=\theta^2/32\)；存在 \(\delta(\theta)>0\)，使对所有充分大的 X、\(X^\theta\le H\le X/(\log X)^2\)、一切 x∈[X,2X]、一切 \(1\le g\le X^\delta\)，
-\[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge c_\theta\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.\]
-取最大 g 还得到无条件单边极值下界 \(\max_{g\le X^\delta}\sum_I d_2(n)d_2(n+g)\ge c_\theta\,e^\gamma/\zeta(2)\,H(\log X)^2\log\log X(1+o(1))\)（P225）。**均为真实 d₂ 的下界，无上界；不依赖 P215/P216/P222，也不证明孪生素数。** 见 [`ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md)、[`ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md)、[`ROUND74-exact-constant-and-long-windows.md`](docs/ROUND74-exact-constant-and-long-windows.md)、[`ROUND75-no-eta-cap.md`](docs/ROUND75-no-eta-cap.md)。
+**#72–76 真实除子相关的无条件下界（P224/P225）**：对任意固定 \(\theta\in(0,1/2)\) 与 \(0<\rho<1\)，取 \(\eta=\theta/4\le1/8\)（不依赖 MRTT 的 η≤1/20 相关估计）及 \(c_{\theta,\rho}=(1-\rho)\theta^2/16\)；存在 \(\delta(\theta,\rho)>0\)，使对所有充分大的 X、\(X^\theta\le H\le X/(\log X)^2\)、一切 x∈[X,2X]、一切 \(1\le g\le X^\delta\)，
+\[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge c_{\theta,\rho}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.\]
+\(\rho\to0\) 时常数任意接近 \(\theta^2/16\)（固定 1/2 误差因子为 \(\theta^2/32\)）。取最大 g 还得到无条件单边极值下界 \(\max_{g\le X^\delta}\sum_I d_2(n)d_2(n+g)\ge c_{\theta,\rho}\,e^\gamma/\zeta(2)\,H(\log X)^2\log\log X(1+o(1))\)（P225）。**均为真实 d₂ 的下界，无上界；不依赖 P215/P216/P222，也不证明孪生素数。** 见 [`ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md)、[`ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md)、[`ROUND74-exact-constant-and-long-windows.md`](docs/ROUND74-exact-constant-and-long-windows.md)、[`ROUND75-no-eta-cap.md`](docs/ROUND75-no-eta-cap.md)、[`ROUND76-arbitrary-precision-constant.md`](docs/ROUND76-arbitrary-precision-constant.md)。
 
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
@@ -315,6 +315,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md) | #73 轮报：P224 常数优化（θ²/32 级）与最大移位下界 P225 |
 | [`docs/ROUND74-exact-constant-and-long-windows.md`](docs/ROUND74-exact-constant-and-long-windows.md) | #74 轮报：P224/P225 精确常数 \(M_\theta^2/2\)、窗口上界扩展到 \(X/(\log X)^2\) |
 | [`docs/ROUND75-no-eta-cap.md`](docs/ROUND75-no-eta-cap.md) | #75 轮报：去掉 \(\eta\le1/20\) 表面上限，P224/P225 常数统一为 \(\theta^2/32\) |
+| [`docs/ROUND76-arbitrary-precision-constant.md`](docs/ROUND76-arbitrary-precision-constant.md) | #76 轮报：P224/P225 常数可任意接近 \(\theta^2/16\)（常数—移位范围权衡） |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）
