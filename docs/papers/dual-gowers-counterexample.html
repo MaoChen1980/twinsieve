@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A counterexample to the dual-Gowers bound for local \(U^2\) — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/dual-gowers-counterexample.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="A counterexample to the dual-Gowers bound for local \(U^2\)">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-25">
+  <meta name="citation_abstract" content="Let \(I\subset\mathbb Z\) be an interval of length \(H\), let \(U^2(I)\) be the local Gowers norm obtained by zero-extension, and let \(U^{2,*}(I)\) be its dual norm. We prove that there is **no absolute constant** \(C\) such that">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/dual-gowers-counterexample.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "A counterexample to the dual-Gowers bound for local \\(U^2\\)",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-25",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/dual-gowers-counterexample.html",
+  "description": "Let \\(I\\subset\\mathbb Z\\) be an interval of length \\(H\\), let \\(U^2(I)\\) be the local Gowers norm obtained by zero-extension, and let \\(U^{2,*}(I)\\) be its dual norm. We prove that there is **no absolute constant** \\(C\\) such that",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>A counterexample to the dual-Gowers bound for local \(U^2\)</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>A counterexample to the dual-Gowers bound for local (U^2)</h1>
+<p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p><strong>Status:</strong> short correction note, 2026-12-25 (Round 70). Unreviewed; no DOI. This note refutes the universal auxiliary lemma used in the proof of P215 in the withdrawn preprint <code>short-interval-fixed-shift-correlations.md</code>.</p>
+<h2>Abstract</h2>
+<p>Let (I\subset\mathbb Z) be an interval of length (H), let (U^2(I)) be the local Gowers norm obtained by zero-extension, and let (U^{2,<em>}(I)) be its dual norm. We prove that there is </em><em>no absolute constant</em><em> (C) such that
+[
+ |w|_{U^{2,</em>}(I)}\le C|w|<em>{L^4(I)}
+]
+for all intervals and all (w:I\to\mathbb C). In fact, for every (H\ge1) there is (w:I\to{\pm1}) with
+[
+ |w|</em>{U^2(I)}^4\le \frac6H,\qquad
+ |w|<em>{L^4(I)}=1,\qquad
+ |w|</em>{U^{2,<em>}(I)}\ge (H/6)^{1/4}.
+]
+The proof is a four-line fourth-moment computation for independent Rademacher variables. The erroneous in-repository proof applied Hausdorff–Young outside its range (1\le p\le2). This note records the counterexample and the resulting withdrawal of the proofs of P215/P216/P219–P221 in this repository. The (d_2)-specific estimate stated as P215(U) is </em><em>not</em>* refuted by this counterexample; it loses its proof and is now open.</p>
+<h2>1. Definitions</h2>
+<p>For a finitely supported (f:\mathbb Z\to\mathbb C), following [MRTT-I, §1.2], put
+[
+ |f|<em>{U^2(\mathbb Z)}^4
+ :=\sum</em>{\substack{n_1,n_2,n_3,n_4\in\operatorname{supp}f\
+                   n_1+n_2=n_3+n_4}}
+   f(n_1)f(n_2)\overline{f(n_3)f(n_4)}.
+]
+For an interval (I) of length (H) and (w:I\to\mathbb C), extend (w1_I) and (1_I) by zero to (\mathbb Z), and define
+[
+ |w|<em>{U^2(I)}:=\frac{|w1_I|</em>{U^2(\mathbb Z)}}{|1_I|<em>{U^2(\mathbb Z)}},
+ \qquad
+ |w|</em>{L^4(I)}^4:=\frac1H\sum_{n\in I}|w(n)|^4,
+]
+[
+ |w|<em>{U^{2,<em>}(I)}
+ :=\sup_{|h|<em>{U^2(I)}\le1}
+   \left|\frac1H\sum</em>{n\in I}h(n)\overline{w(n)}\right|.
+]
+The proof of P215 used the universal assertion that (|w|_{U^{2,</em>}(I)}\le C|w|</em>{L^4(I)}) with an absolute (C) for all finite (I,w). We refute this universal assertion.</p>
+<h2>2. The counterexample</h2>
+<p><strong>Theorem.</strong> For every (H\ge1), let (I={1,\dots,H}). There exists (w:I\to{\pm1}) such that
+[
+ |w|<em>{U^2(I)}^4\le\frac6H,
+ \qquad
+ |w|</em>{U^{2,*}(I)}\ge\left(\frac H6\right)^{1/4}.
+ \tag{2.1}
+]</p>
+<p><em>Proof.</em> Let (w(n)) be independent random signs (\mathbb P(w(n)=\pm1)=1/2). Put
+[
+ T:={(a,b,c,d)\in I^4:a+b=c+d},\qquad N:=|T|.
+]
+For (2\le s\le H+1), the equation (a+b=s) has (s-1) solutions in (I).
+Therefore
+[
+ N=\sum_{s=2}^{2H}r(s)^2
+ \ge\sum_{s=2}^{H+1}(s-1)^2
+ =\frac{H(H+1)(2H+1)}6
+ \ge \frac{H^3}{3}.
+ \tag{2.2}
+]
+By definition,
+[
+ |w1_I|<em>{U^2(\mathbb Z)}^4
+ =\sum</em>{(a,b,c,d)\in T}w(a)w(b)w(c)w(d).
+]
+For independent signs, the expectation of this product is (1) precisely when
+each index occurs an even number of times. Under (a+b=c+d), this is
+equivalent to the multiset equality ({a,b}={c,d}). The number of such
+quadruples is
+[
+ M=2H^2-H,
+ \tag{2.3}
+]
+because either ((c,d)=(a,b)) or ((c,d)=(b,a)), and the intersection
+(a=b=c=d) has been counted twice. Consequently,
+[
+ \mathbb E|w1_I|<em>{U^2(\mathbb Z)}^4=M,\qquad
+ |1_I|</em>{U^2(\mathbb Z)}^4=N,
+]
+and hence
+[
+ \mathbb E|w|<em>{U^2(I)}^4
+ =\frac{M}{N}\le\frac{2H^2}{H^3/3}=\frac6H.
+]
+Since a nonnegative random variable has expectation at most (6/H), some
+sign vector (w) satisfies (|w|</em>{U^2(I)}^4\le6/H). It also satisfies
+(|w|<em>{L^4(I)}=1). Put (h:=w/|w|</em>{U^2(I)}). Then
+(|h|<em>{U^2(I)}=1), so
+[
+ |w|</em>{U^{2,*}(I)}
+ \ge\left|\frac1H\sum_{n\in I}h(n)w(n)\right|
+ =\frac1{|w|_{U^2(I)}}
+ \ge\left(\frac H6\right)^{1/4}.
+]
+This proves (2.1). (\square)</p>
+<p>For (H=3,4,5), exhaustive enumeration of all (2^H) sign vectors confirms
+(\mathbb E|w|_{U^2(I)}^4=M/N=15/19,28/44,45/85), respectively.</p>
+<h2>3. Where the former proof failed</h2>
+<p>The argument for P215 reached
+[
+ \left|\mathbb E_{I}h w\right|
+ \le H^{-1}|\widehat{h1_I}|<em>{L^4(\mathbb T)}
+       |\widehat{w1_I}|</em>{L^{4/3}(\mathbb T)}
+]
+and then claimed
+[
+ |\widehat{w1_I}|<em>{L^{4/3}(\mathbb T)}\ll |w|</em>{\ell^4(I)}.
+ \tag{3.1}
+]
+The Hausdorff–Young theorem on (\mathbb Z) is valid only for
+(1\le p\le2) and gives (\widehat f\in L^{p'}) for (f\in\ell^p),
+(p'=p/(p-1)). At (p=4) it yields the opposite-direction statement
+(\ell^{4/3}\to L^4), not (\ell^4\to L^{4/3}). Thus (3.1) is invalid.
+The counterexample above shows that no possible constant (C) repairs it.</p>
+<h2>4. Consequences</h2>
+<ol>
+<li>The universal dual-Gowers assertion used in the proof of P215 is false. (The (d_2)-specific estimate recorded as P215(U) is not refuted by this counterexample; its former proof is withdrawn and the estimate is open.)</li>
+<li>The proof of P215 used this assertion as the sole estimate for the two
+   cross terms in P216; accordingly P216 and its corollaries P219, P220 and
+   P221 are withdrawn as unproved. Their stated conclusions have not been
+   disproved by this note; they are open.</li>
+<li>The model computation P212, the (U^2)-discorrelation input of
+   Matomäki–Radziwiłł–Shao–Tao–Teräväinen, and unrelated results such as
+   P213, P214 and P218 are not affected by this particular error.</li>
+<li>A replacement estimate for
+   (\sum_{n\in I}(d_2(n)-d_2^\sharp(n))d_2(n+g))
+   must use arithmetic structure (for instance divisor/hyperbola
+   decompositions, Type I/II estimates, or maximal Gowers estimates), not a
+   bound by (|d_2(\cdot+g)|_{L^4}).</li>
+</ol>
+<h2>References</h2>
+<ul>
+<li>[MRTT-I] K. Matomäki, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals I. All intervals</em>, Forum Math. Pi <strong>11</strong> (2023), e29; arXiv:2204.03754 — local (U^s) normalisation.</li>
+<li>[P215] Twinsieve project, Round 59 audit, <code>docs/ROUND59-cross-term-and-triage.md</code> — the now-refuted dual-Gowers argument.</li>
+<li>[ROUND70] Twinsieve project, <code>docs/ROUND70-retraction-dual-gowers.md</code> — full retraction record and ledger changes.</li>
+</ul>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/dual-gowers-counterexample.md">docs/papers/dual-gowers-counterexample.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

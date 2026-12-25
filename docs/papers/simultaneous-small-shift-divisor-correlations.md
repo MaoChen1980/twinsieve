@@ -1,12 +1,14 @@
 # Simultaneous small-shift divisor correlations in almost all short intervals
 
+> **RETRACTED — 2026-12-25 (Round 70 / C-48).** The proofs of Theorems 1.1, 1.2 and 1.3 (and all abstract claims) depend on the dual-Gowers inequality P215, which is **false**. The proof misapplies Hausdorff–Young to \(p=4>2\); an explicit Rademacher counterexample family is proved in [ROUND70](../ROUND70-retraction-dual-gowers.md). The theorem statements here are withdrawn as unproved (not disproved). This file is retained for provenance.
+
 **Mao Chen** (Twinsieve Working Group; software project: <https://github.com/MaoChen1980/twinsieve>)
 
 **Keywords:** divisor correlation; short intervals; almost all x; simultaneous shifts; Gowers norm; dual norm; singular series
 
 **2010 Mathematics Subject Classification:** 11N37 (primary); 11N25; 11P32 (context only).
 
-**Status:** unreviewed preprint, no DOI, no peer review. Companion Chinese round reports: `docs/ROUND67-simultaneous-small-shifts.md` and `docs/ROUND68-extremal-small-shift-divisor-correlations.md`. The theorem and its extremal corollary were checked by fresh-context adversarial referees; the present version incorporates their corrections. These are unconditional positive theorems, not a proof of the twin prime conjecture.
+**Status:** **RETRACTED** — Theorems 1.1–1.3 are withdrawn (C-48); see the notice above. Formerly an unreviewed preprint, no DOI. Companion Chinese round reports: `docs/ROUND67`–`docs/ROUND70`; the retraction is recorded in `docs/REPORT.md` §10.3 (C-48).
 
 ---
 

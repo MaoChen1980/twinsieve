@@ -1,12 +1,14 @@
 # Fixed-shift divisor correlations in almost all short intervals, a dual Gowers bound, and a sieve closure for the Cramér model
 
+> **RETRACTED — 2026-12-25 (Round 70 / C-48).** The proof of Theorem A uses Lemma B (P215), the claimed universal bound \(\|w\|_{U^{2,*}(I)}\ll\|w\|_{L^4(I)}\). That inequality is **false**: the proof applies Hausdorff–Young outside its range \(1\le p\le2\), and a Rademacher counterexample family is proved in [ROUND70](../ROUND70-retraction-dual-gowers.md). Theorem A and Lemma B are withdrawn; the fixed-shift theorem is open, not disproved by this error. Other parts are retained for provenance only and have not been re-audited as a consequence of this retraction.
+
 **Mao Chen** (Twinsieve Working Group; software project: <https://github.com/MaoChen1980/twinsieve>)
 
 **Keywords:** divisor correlation; short intervals; almost all x; fixed shift; Gowers norm; dual norm; Cramér model; Hardy–Littlewood constant; Siegel–Walfisz; Bonferroni sieve
 
 **2010 Mathematics Subject Classification:** 11N37 (divisor functions); 11N25 (distribution of primes in short intervals); 11N30 (Jacobi theta functions and Maass forms — none); 11M06 (ζ(s) and L(s,χ) — none); 11N45 (asymptotic results related to binomial coefficients; none) — primary: **11N37, 11N25, 11A25**.
 
-**Status:** unreviewed preprint in submission-ready format. No DOI, no peer review. Companion round reports: docs/ROUND58–ROUND64 (Chinese, with verbatim adversarial referee verdicts). Every theorem below was independently audited by a fresh-context referee; corrections adopted are recorded in docs/REPORT.md §10.3 (entries C-44, C-46) and the round reports.
+**Status:** **RETRACTED** — Theorem A and Lemma B are withdrawn (C-48); see the notice above. Formerly an unreviewed preprint with no DOI. Companion round reports: docs/ROUND58–ROUND64; the retraction is recorded in docs/ROUND70 and docs/REPORT.md §10.3 (C-48).
 
 ---
 
