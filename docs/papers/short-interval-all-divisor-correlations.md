@@ -280,6 +280,22 @@ this into the CRT bound (3.1) and absorbing the two \(o\)-terms proves
 The bound remains one-sided; restoring \(\sigma_{-1}(g)\) does not
 produce a main term for the true correlation.
 
+**Corollary 5.2 (maximal small-shift correlation).** Under the
+hypotheses and notation of Theorem 5.1,
+\[
+ \max_{1\le g\le X^\delta}
+ \sum_{x<n\le x+H}d_k(n)d_\ell(n+g)
+ \ge
+ c_{k,\ell}(1-2\varepsilon)^K\theta^K
+ e^\gamma H(\log X)^K\log\log X(1+o(1)).
+ \tag{5.2}
+\]
+
+*Proof.* Apply Theorem 5.1 to every \(g\le X^\delta\), take the maximum,
+and use Gronwall's theorem
+\(\max_{1\le g\le G}\sigma_{-1}(g)=(e^\gamma+o(1))\log\log G\)
+with \(G=X^\delta\). \(\square\)
+
 ## References
 
 - [AS] J. C. Andrade and K. Smith, *The additive divisor problem and minorants of divisor functions*, arXiv:1903.01566.

@@ -46,6 +46,10 @@
 \[\sum d_k(n)d_l(n+g)\ge\bigl(c_{k,l}(1-2\varepsilon)^{k+l-2}\theta^{k+l-2}\sigma_{-1}(g)-o(1)\bigr)H(\log X)^{k+l-2}.\]
 由 gcd 分层恢复奇异级数因子；k=l=2 时（允许损失）回到 P227 的 σ_{−1}(g) 因子。仍为单边下界，缩小 shift 幂范围。见 [`ROUND84-singular-series-all-order.md`](docs/ROUND84-singular-series-all-order.md)。
 
+**#86 任意阶最大移位下界（P234）**：在 P233 参数下，
+\[\max_{1\le g\le X^\delta}\sum d_k(n)d_l(n+g)\ge c_{k,l}(1-2\varepsilon)^K\theta^K e^\gamma H(\log X)^K\log\log X(1+o(1)).\]
+由 P233 + Gronwall 得；是极值下界，仍非主项渐近。见 [`ROUND86-max-shift-singular-series.md`](docs/ROUND86-max-shift-singular-series.md)。
+
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
 **范围声明**：本项目覆盖孪生素数研究中的**计算 / 实验 / 筛法障碍量化**分支，**不是**解析数论全领域进展的综述；有界间隙（GPY / Maynard–Tao）、分布水平（BV / BFI / EH）、parity-breaking 与自守形式等主线未被系统覆盖。正确定位是「**孪生素数计算与筛法障碍的工程化现状**」这一分支的参考材料。
@@ -223,7 +227,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **264 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **265 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -361,6 +365,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND83-all-order-divisor-correlations.md`](docs/ROUND83-all-order-divisor-correlations.md) | #83 轮报：P232——统一任意阶除子相关下界 |
 | [`docs/ROUND84-singular-series-all-order.md`](docs/ROUND84-singular-series-all-order.md) | #84 轮报：P233——任意阶奇异级数因子恢复 |
 | [`docs/ROUND85-p233-full-range.md`](docs/ROUND85-p233-full-range.md) | #85 轮报：P233 移位范围扩至 ε<1/2，覆盖 P227 全部 ρ<1 |
+| [`docs/ROUND86-max-shift-singular-series.md`](docs/ROUND86-max-shift-singular-series.md) | #86 轮报：P234——任意阶最大移位相关下界（Gronwall 极值） |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）

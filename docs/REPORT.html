@@ -193,7 +193,7 @@
 </tbody>
 </table>
 <p>产线 B 的模型拒绝（口径已修正为格点零分布）与产线 C 的障碍表共同给出一个明确判断：<strong>统计证据目前完全站在猜想一边（没有任何可用的证伪信号），而"差一步"的那一步（筛法极限从 4.26645028414864191641 / 4.516 降到 2）无法靠提升分布水平补上。</strong></p>
-<p>本报告 §9 把整个工程拆成 <strong>264 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
+<p>本报告 §9 把整个工程拆成 <strong>265 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
 <blockquote>
 <p><strong>本轮（#14）新增内容</strong>：§2.6 构型层（第一性原理从基本命题重推，不沿既有台账路线）——障碍层级判据（标准可容许性判据的显式展开，非新定理）、mod 7 层（同一判据的算术后果）、密度分解律 <code>li_n = li_n_asympt + K_n</code>、构型计数律；台账新增<strong>组 E（E1–E16）</strong>。本轮同时<strong>推翻了一条旧结论</strong>（"HL 6-元组式高估约 2 倍"作废——口径错了约 4 倍，数据从未异常），详见 §2.6.6 与台账 E9。</p>
 <p><strong>本轮（#18）新增内容</strong>：§2.6.8「密度抵消律」（E17，从 <code>li_n</code> 展开重新求导——<strong>推翻</strong>台账 E11 的旧前提，并把 E11 重构为一个可实测的模型检验）与 §2.6.9「间距 6k 孪生对的内部结构」（E18，<strong>项目内首次实测</strong>该条件空隙因子模型（文献是否已有未查重）：算术依赖可被数据检出）；台账新增 <strong>E17、E18</strong>，并重写 E11 行（old → new）。</p>
@@ -7572,7 +7572,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <li>"开放"= 目前无已知既证又证伪的答案，且本项目没有能力闭合；</li>
 <li>"被阻塞"= 结论依赖一个尚未成立的前提（该前提本身的命题状态见台账）。</li>
 </ol>
-<h3>9.1 台账（264 条）</h3>
+<h3>9.1 台账（265 条）</h3>
 <h4>组 0 — 元命题</h4>
 <table>
 <thead>
@@ -9579,7 +9579,8 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | P230 | 「三重除子相关短区间下界：对任意 θ∈(0,1)、充分大 X、X^θ≤H≤X、一切 x∈[X,2X]、</em><em>一切 g≥1</em><em>，有 <code>Σ_I d₃(n)d₃(n+g) ≥ (θ⁴/640)H(logX)⁴−O_θ(H(logX)³)</code>」 | </em><em>已证</em><em>（无条件；真实 d₃d₃ 下界；不依赖 P215–P229） | ROUND81；论文 docs/papers/short-interval-triple-divisor-lower-bound.md；独立 Referee 审计 tmp/round81/audit.md | </em><em>证明</em><em>：g_{3,Y}≤d₃；Y=√H，CRT 给 ≤主和 + O(Hlog²X)。S(Y)=Σ_{(a,b)=1}d₂(a)d₂(b)/(ab)=Σ_{d≤Y}μ(d)A_d(Y)²。固定 squarefree d 时 Selberg–Delange 给 A_d(Y)=c_d/2(logY)²+O_d(logY), c_d=∏_{p|d}(1−(1−1/p)²)；A_d≤2^{ω(d)}A(Y)/d 控制尾部（Σμ²4^ω/d²&lt;∞）。无穷和 =∏_p(1−c_p²)&gt;0.18，故 S(Y)≥0.1A(Y)²≥(1/40−o)log⁴Y，代回得 θ⁴/640。</em><em>限定</em><em>：单边下界、常数小；不解决 d₃d₃ 渐近问题；不是孪生定理。 |
 | P231 | 「固定移位 g=1 的精确 minorant 常数：令 C₃=∏_p(1−(2/p−1/p²)²)&gt;0.18；对任意 θ∈(0,1)、充分大 X、X^θ≤H≤X、一切 x，有 <code>Σ_I d₃(n)d₃(n+1) ≥ (C₃θ⁴/64−o(1))H(logX)⁴</code>；特别常数 &gt;9θ⁴/3200」 | </em><em>已证</em><em>（无条件；真实 d₃d₃ 固定移位下界；不依赖 P215–P230 以外的猜想） | ROUND82；论文 short-interval-triple-divisor-lower-bound.md §5 / Thm 5.1；独立 Referee 审计 tmp/round82/audit.md | </em><em>证明</em><em>：g=1 时 CRT 主和恰为 S(Y)=Σ_{(a,b)=1,a,b≤Y}d₂(a)d₂(b)/(ab)；Möbius 与固定 D 主项 + 绝对收敛尾部给 S(Y)=C₃A(Y)²(1+o)，A~½log²Y。Y=√H ⇒ (C₃/64)θ⁴Hlog⁴（C₃&gt;0.18 ⇒ 9θ⁴/3200）。</em><em>限定</em><em>：只固定移位 g=1；仍单边下界，非 d₃d₃ 渐近；不证明孪生。 |
 | P232 | 「任意固定阶 d_k d_l 的短区间一致下界：k,l≥2 固定，θ∈(0,1)，C_{k,l}=∏<em>p(1−r</em>{p,k}r_{p,l})&gt;0, r_{p,k}=1−(1−1/p)^{k−1}, c_{k,l}=C_{k,l}/(2^{k+l−2}(k−1)!(l−1)!)。则充分大 X、X^θ≤H≤X、一切 x、一切 g≥1：<code>Σ_I d_k(n)d_l(n+g) ≥ c_{k,l}θ^{k+l−2}H(logX)^{k+l−2}−o(H(logX)^{k+l−2})</code>」 | </em><em>已证</em><em>（无条件；统一 P227/P229/P230/P231；真实 d_kd_l 下界） | ROUND83；新论文 docs/papers/short-interval-all-divisor-correlations.md；独立 Referee 审计 tmp/round83/audit.md | </em><em>证明</em><em>：g_{k,Y}≤d_k，Y=√H；CRT 主和下界 S_{k,l}=Σ_{(a,b)=1}d_{k−1}(a)d_{l−1}(b)/(ab)。Möbius 展开 =Σμ(d)A_{d,k}A_{d,l}；固定 squarefree d 的 Selberg–Delange 给 A_{d,k}~c_{d,k}L^{k−1}/(k−1)!，尾项用 A_{d,k}≤(k−1)^ω(d)A_k/d 与收敛乘积。得 S~C_{k,l}A_kA_l；代回即得。</em><em>限定</em><em>：单边下界，无上界/渐近；非孪生。 |
-| P233 | 「任意阶奇异级数版：固定 k,l≥2、θ∈(0,1)、0&lt;ε&lt;1/2，δ=εθ；对充分大 X、X^θ≤H≤X、一切 x、1≤g≤X^δ，有 <code>Σ_I d_k(n)d_l(n+g) ≥ (c_{k,l}(1−2ε)^{K}θ^{K}σ_{−1}(g)−o(1))H(logX)^K</code>，K=k+l−2，c_{k,l} 同 P232」 | </em><em>已证</em><em>（无条件；真实 d_kd_l 下界；恢复奇异级数因子） | ROUND84；论文 short-interval-all-divisor-correlations.md §5 / Thm5.1；独立 Referee 审计 tmp/round84/audit.md | </em><em>证明</em><em>：按 d=(a,b)|g 分层 a=da',b=db'，(a',b')=1；d_{k−1}(da')≥d_{k−1}(a') ⇒ 主和≥Σ_{d|g}(1/d)S_{k,l}(Y/d)。g≤Y^{2ε} ⇒ Y/d≥Y^{1/2}，一致应用P232的 S 渐近；log(Y/d)≥(1−2ε)θ/2 logX，求和得σ_{−1}(g)。</em><em>限定</em>*：shift 幂范围缩小；仍仅下界。 |</p>
+| P233 | 「任意阶奇异级数版：固定 k,l≥2、θ∈(0,1)、0&lt;ε&lt;1/2，δ=εθ；对充分大 X、X^θ≤H≤X、一切 x、1≤g≤X^δ，有 <code>Σ_I d_k(n)d_l(n+g) ≥ (c_{k,l}(1−2ε)^{K}θ^{K}σ_{−1}(g)−o(1))H(logX)^K</code>，K=k+l−2，c_{k,l} 同 P232」 | </em><em>已证</em><em>（无条件；真实 d_kd_l 下界；恢复奇异级数因子） | ROUND84；论文 short-interval-all-divisor-correlations.md §5 / Thm5.1；独立 Referee 审计 tmp/round84/audit.md | </em><em>证明</em><em>：按 d=(a,b)|g 分层 a=da',b=db'，(a',b')=1；d_{k−1}(da')≥d_{k−1}(a') ⇒ 主和≥Σ_{d|g}(1/d)S_{k,l}(Y/d)。g≤Y^{2ε} ⇒ Y/d≥Y^{1/2}，一致应用P232的 S 渐近；log(Y/d)≥(1−2ε)θ/2 logX，求和得σ_{−1}(g)。</em><em>限定</em><em>：shift 幂范围缩小；仍仅下界。 |
+| P234 | 「任意阶最大移位奇异级数下界：固定 k,l≥2、θ∈(0,1)、0&lt;ε&lt;1/2，δ=εθ；对充分大 X、X^θ≤H≤X、一切 x，有 <code>max_{1≤g≤X^δ}Σ_I d_k(n)d_l(n+g) ≥ c_{k,l}(1−2ε)^Kθ^K e^γ H(logX)^K loglogX (1+o(1))</code>，K=k+l−2」 | </em><em>已证</em><em>（无条件；真实 d_kd_l 极值下界） | ROUND86；论文 short-interval-all-divisor-correlations.md Cor5.2；独立 Referee 审计 tmp/round86/audit.md | </em><em>证明</em><em>：对每个 g 用 P233，取最大；Gronwall <code>max_{g≤G}σ_{−1}(g)=(e^γ+o(1))loglogG</code>，G=X^δ。</em><em>限定</em>*：仅极值下界，无上界/主项渐近。 |</p>
 <h3>9.2 台账的推进路线（把"开放"再拆一层）</h3>
 <p>每条开放/被阻塞命题的<strong>下一步原子拆分</strong>——这是继续推进的施工图：</p>
 <table>
