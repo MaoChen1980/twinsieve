@@ -67,7 +67,7 @@
 ]
 No exceptional set in (x) is needed. This is a completely unconditional statement about the model function alone; the proof uses only its definition, elementary divisor sums, Shiu's second-moment theorem, and a deterministic lattice count. It does not give an asymptotic for the true divisor function without a new estimate for the cross terms. However, because (0\le d_2^\sharp\ll_\eta d_2) on (n\in[X,3X]), it does yield an unconditional lower bound of the conjectured order for the true correlation (\sum_I d_2(n)d_2(n+g)), uniformly for all windows with (H\ge X^\theta) and all (1\le g\le X^\delta); see Corollary 1.2.</p>
 <h2>1. The approximant and the result</h2>
-<p>For (0&lt;\eta\le1/20), write (R=X^\eta), (r=\log R=\eta\log X), and set
+<p>For (0&lt;\eta\le1/8), write (R=X^\eta), (r=\log R=\eta\log X), and set
 [
  P_m(t):=
  \begin{cases}
@@ -79,9 +79,11 @@ No exceptional set in (x) is needed. This is a completely unconditional statemen
  d_2^\sharp(n):=\sum_{\substack{m\mid n\m\le R^2}}P_m(\log n).
  \tag{1.1}
 ]
-This is the (k=2) case of the approximant in [MRTT-I, (1.2)–(1.3)].</p>
+This is the (k=2) formula in [MRTT-I, (1.2)–(1.3)], used here for any
+fixed (0&lt;\eta\le1/8); no correlation estimate for (d_2^\sharp) from
+that paper is required.</p>
 <p><strong>Theorem 1.1.</strong> Fix (\theta\in(0,1/2)), (\kappa&gt;0), and any
-(\eta&gt;0) satisfying (0&lt;\eta\le1/20) and (4\eta\le\theta). Define
+(\eta&gt;0) satisfying (0&lt;\eta\le1/8) and (4\eta\le\theta). Define
 (d_2^\sharp) by (1.1) with this (\eta), and set
 [
  \delta:=\min\left{\frac{\eta}{4},\frac{\kappa}{100}\right}.
@@ -94,21 +96,19 @@ Then for all sufficiently large (X), all
 involved. The price for shortening (H) is that the shift range
 (X^{\delta}) shrinks with (\theta).</p>
 <p><strong>Corollary 1.2 (unconditional lower bound for the true divisor correlation).</strong>
-Put (M_\theta:=\min{\theta/4,1/20}) and
-(c_\theta:=M_\theta^2/2). Take (\eta=M_\theta) (so
-(4\eta\le\theta)). Then there is (\delta=\delta(\theta)&gt;0) such that,
+Put (c_\theta:=\theta^2/32) and take (\eta=\theta/4\le1/8)
+(so (4\eta=\theta)). Then there is (\delta=\delta(\theta)&gt;0) such that,
 for all sufficiently large
 (X), all (X^\theta\le H\le X/(\log X)^2), all (x\in[X,2X]), and
 all integers (1\le g\le X^\delta),
 [
- \sum_{x<n\le x+H}d_2(n)d_2(n+g)
+ \sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)
  \ge c_\theta\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
  \tag{1.2}
-\]
-Thus, for every fixed \(\theta>0), the expected-order lower bound holds
-uniformly for all short windows and a polynomial range of shifts. In
-particular, when (\theta\le1/5) one has (c_\theta=\theta^2/32);
-when (\theta\in(1/5,1/2)), (c_\theta=1/800).</p>
+]
+Thus, for every fixed (\theta\in(0,1/2)), the expected-order lower bound
+holds uniformly for all short windows and a polynomial range of shifts,
+with the single formula (c_\theta=\theta^2/32).</p>
 <p><strong>Corollary 1.3 (maximal small-shift correlation: lower bound).</strong> With the
 same notation and a sufficiently large (X), outside no exceptional set
 and uniformly for all (x\in[X,2X]), (X^\theta\le H\le X/(\log X)^2),
@@ -129,7 +129,7 @@ bound is asserted.</p>
  P_m(t)P_{m'}(t)\frac{(m,m')}{mm'}.
  \tag{2.1}
 ]</p>
-<p><strong>Lemma 2.1.</strong> Let (0&lt;\eta\le1/20) and (0&lt;\delta&lt;\eta/2). Uniformly in
+<p><strong>Lemma 2.1.</strong> Let (0&lt;\eta\le1/8) and (0&lt;\delta&lt;\eta/2). Uniformly in
 (x\in[X,2X]) and (1\le g\le X^\delta),
 [
  S_g(t)=
@@ -302,7 +302,7 @@ for all sufficiently large (X) (the threshold depends on
 the (O(1/\log X)) term is also (\le\kappa) for large (X). This proves
 Theorem 1.1. (\square)</p>
 <h3>3.1 Proof of Corollary 1.2</h3>
-<p>For (n\in[X,3X]) and (\eta\le1/20), every coefficient in (1.1)
+<p>For (n\in[X,3X]) and (\eta\le1/8), every coefficient in (1.1)
 satisfies, once (X) is so large that (\log X\ge1/\eta),
 [
  0\le P_m(\log n)\le
@@ -325,7 +325,7 @@ sufficiently large (X) (using (g\le H\le X/(\log X)^2), so
  d_2^\sharp(n)d_2^\sharp(n+g).
  \tag{3.10}
 ]
-Now take (\eta=M_\theta\le1/20), so (4\eta\le\theta), and apply
+Now take (\eta=\theta/4\le1/8), so (4\eta=\theta), and apply
 Theorem 1.1
 with this (\eta) and an error parameter (\kappa_0&gt;0) so small that its
 absolute implied constant times (\kappa_0) is at most (1/2). Then for
@@ -335,7 +335,7 @@ all sufficiently large (X),
  \ge \frac12\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
 ]
 Combining this with (3.10) gives (1.2) with
-(c_\theta=\eta^2/2=M_\theta^2/2). (\square)</p>
+(c_\theta=\eta^2/2=\theta^2/32). (\square)</p>
 <p><strong>Proof of Corollary 1.3.</strong> Corollary 1.2 applies with the same
 (\delta=\delta(\theta)). Taking the maximum over
 (1\le g\le X^\delta) yields

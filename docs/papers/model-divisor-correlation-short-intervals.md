@@ -16,7 +16,7 @@ No exceptional set in \(x\) is needed. This is a completely unconditional statem
 
 ## 1. The approximant and the result
 
-For \(0<\eta\le1/20\), write \(R=X^\eta\), \(r=\log R=\eta\log X\), and set
+For \(0<\eta\le1/8\), write \(R=X^\eta\), \(r=\log R=\eta\log X\), and set
 \[
  P_m(t):=
  \begin{cases}
@@ -28,10 +28,12 @@ For \(0<\eta\le1/20\), write \(R=X^\eta\), \(r=\log R=\eta\log X\), and set
  d_2^\sharp(n):=\sum_{\substack{m\mid n\\m\le R^2}}P_m(\log n).
  \tag{1.1}
 \]
-This is the \(k=2\) case of the approximant in [MRTT-I, (1.2)–(1.3)].
+This is the \(k=2\) formula in [MRTT-I, (1.2)–(1.3)], used here for any
+fixed \(0<\eta\le1/8\); no correlation estimate for \(d_2^\sharp\) from
+that paper is required.
 
 **Theorem 1.1.** Fix \(\theta\in(0,1/2)\), \(\kappa>0\), and any
-\(\eta>0\) satisfying \(0<\eta\le1/20\) and \(4\eta\le\theta\). Define
+\(\eta>0\) satisfying \(0<\eta\le1/8\) and \(4\eta\le\theta\). Define
 \(d_2^\sharp\) by (1.1) with this \(\eta\), and set
 \[
  \delta:=\min\left\{\frac{\eta}{4},\frac{\kappa}{100}\right\}.
@@ -46,9 +48,8 @@ involved. The price for shortening \(H\) is that the shift range
 \(X^{\delta}\) shrinks with \(\theta\).
 
 **Corollary 1.2 (unconditional lower bound for the true divisor correlation).**
-Put \(M_\theta:=\min\{\theta/4,1/20\}\) and
-\(c_\theta:=M_\theta^2/2\). Take \(\eta=M_\theta\) (so
-\(4\eta\le\theta\)). Then there is \(\delta=\delta(\theta)>0\) such that,
+Put \(c_\theta:=\theta^2/32\) and take \(\eta=\theta/4\le1/8\)
+(so \(4\eta=\theta\)). Then there is \(\delta=\delta(\theta)>0\) such that,
 for all sufficiently large
 \(X\), all \(X^\theta\le H\le X/(\log X)^2\), all \(x\in[X,2X]\), and
 all integers \(1\le g\le X^\delta\),
@@ -57,10 +58,9 @@ all integers \(1\le g\le X^\delta\),
  \ge c_\theta\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
  \tag{1.2}
 \]
-Thus, for every fixed \(\theta>0\), the expected-order lower bound holds
-uniformly for all short windows and a polynomial range of shifts. In
-particular, when \(\theta\le1/5\) one has \(c_\theta=\theta^2/32\);
-when \(\theta\in(1/5,1/2)\), \(c_\theta=1/800\).
+Thus, for every fixed \(\theta\in(0,1/2)\), the expected-order lower bound
+holds uniformly for all short windows and a polynomial range of shifts,
+with the single formula \(c_\theta=\theta^2/32\).
 
 **Corollary 1.3 (maximal small-shift correlation: lower bound).** With the
 same notation and a sufficiently large \(X\), outside no exceptional set
@@ -85,7 +85,7 @@ For \(t=\log x\), \(x\in[X,2X]\), and \(1\le g\le X^\delta\), put
  \tag{2.1}
 \]
 
-**Lemma 2.1.** Let \(0<\eta\le1/20\) and \(0<\delta<\eta/2\). Uniformly in
+**Lemma 2.1.** Let \(0<\eta\le1/8\) and \(0<\delta<\eta/2\). Uniformly in
 \(x\in[X,2X]\) and \(1\le g\le X^\delta\),
 \[
  S_g(t)=
@@ -267,7 +267,7 @@ Theorem 1.1. \(\square\)
 
 ### 3.1 Proof of Corollary 1.2
 
-For \(n\in[X,3X]\) and \(\eta\le1/20\), every coefficient in (1.1)
+For \(n\in[X,3X]\) and \(\eta\le1/8\), every coefficient in (1.1)
 satisfies, once \(X\) is so large that \(\log X\ge1/\eta\),
 \[
  0\le P_m(\log n)\le
@@ -290,7 +290,7 @@ sufficiently large \(X\) (using \(g\le H\le X/(\log X)^2\), so
  d_2^\sharp(n)d_2^\sharp(n+g).
  \tag{3.10}
 \]
-Now take \(\eta=M_\theta\le1/20\), so \(4\eta\le\theta\), and apply
+Now take \(\eta=\theta/4\le1/8\), so \(4\eta=\theta\), and apply
 Theorem 1.1
 with this \(\eta\) and an error parameter \(\kappa_0>0\) so small that its
 absolute implied constant times \(\kappa_0\) is at most \(1/2\). Then for
@@ -300,7 +300,7 @@ all sufficiently large \(X\),
  \ge \frac12\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
 \]
 Combining this with (3.10) gives (1.2) with
-\(c_\theta=\eta^2/2=M_\theta^2/2\). \(\square\)
+\(c_\theta=\eta^2/2=\theta^2/32\). \(\square\)
 
 **Proof of Corollary 1.3.** Corollary 1.2 applies with the same
 \(\delta=\delta(\theta)\). Taking the maximum over
