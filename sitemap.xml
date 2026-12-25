@@ -16,6 +16,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/model-divisor-correlation-short-intervals.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-fixed-shift-correlations.html</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
@@ -217,6 +222,11 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND70-retraction-dual-gowers.md</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND71-model-only-salvage.md</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>

@@ -4,6 +4,12 @@
 
 **最新更正（#70，2026-12-25）——撤回 P215/P216/P219–P221 的原证**：复核对偶 Gowers 界时发现，P215 原证所依据的**普适** Hausdorff–Young 步误用于 \(p=4>2\)（该不等式只对 \(1\le p\le2\) 给出 \(\ell^p\to L^{p'}\)）。ROUND70 给出反例族（P222）：对任意 H 存在 w:I→{±1}，使 \(\|w\|_{U^2(I)}^4\le 6/H\)；取 \(h=w/\|w\|_{U^2(I)}\) 得 \(\|w\|_{U^{2,*}(I)}\ge (H/6)^{1/4}\)，故普适界 \(\|w\|_{U^{2,*}(I)}\ll\|w\|_{L^4(I)}\) 无绝对常数。因此依赖该引理的 P215/P216/P219/P220/P221 原证**全部撤回**（其中 P215(U) 的 d₂-specific 陈述及下游命题未被证明，也未证伪，退回被阻塞/未证；P215(L) 的旧证伪亦失效）；P212 模型计算与 MRSTT 的 U² 输入不受影响。详见 [ROUND70](docs/ROUND70-retraction-dual-gowers.md)，主报告 §9 的 P215/P216/P219–P221 行与 §10.3 的 C-48 已同步更正。**它不证明孪生素数猜想。**
 
+**#71 有效增量（模型侧）**：已撤回的 P219 证明中，不依赖 P215 的模型部分被独立成新定理 **P223**：对任意固定 \(\theta\in(0,1/2)\)、\(\kappa>0\)，取 \(\eta=\theta/16\)、\(\delta=\min(\eta/4,\kappa/100)\)，则对所有充分大的 \(X\)、\(X^\theta\le H\le X^{1-\theta}\)、一切 \(x\in[X,2X]\)、一切 \(1\le g\le X^\delta\)，关于 MRSTT 近似函数 \(d_2^\sharp\) 有
+\[
+\sum_{x<n\le x+H}d_2^\sharp(n)d_2^\sharp(n+g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+O(\kappa)).
+\]
+证明不使用 P215/P216/P222，且对 \(x\) 无例外集。**它只关于近似 \(d_2^\sharp\)，不恢复关于真实 \(d_2\) 的 P216/P219。** 见 [`ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) 与 [`docs/papers/model-divisor-correlation-short-intervals.md`](docs/papers/model-divisor-correlation-short-intervals.md)。
+
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
 **范围声明**：本项目覆盖孪生素数研究中的**计算 / 实验 / 筛法障碍量化**分支，**不是**解析数论全领域进展的综述；有界间隙（GPY / Maynard–Tao）、分布水平（BV / BFI / EH）、parity-breaking 与自守形式等主线未被系统覆盖。正确定位是「**孪生素数计算与筛法障碍的工程化现状**」这一分支的参考材料。
@@ -181,7 +187,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **253 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **254 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -295,10 +301,12 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/papers/sieve-trap-antihallucination-benchmark.md`](docs/papers/sieve-trap-antihallucination-benchmark.md) | 论文（英文）：Sieve-Trap 反幻觉基准与评测管线的测量卫生（#44c 轮成稿） |
 | [`docs/papers/simultaneous-small-shift-divisor-correlations.md`](docs/papers/simultaneous-small-shift-divisor-correlations.md) | 论文（英文，**已撤回**，见 #70）：同时小移位除子相关原稿（P215 反例使证明失效） |
 | [`docs/papers/dual-gowers-counterexample.md`](docs/papers/dual-gowers-counterexample.md) | 更正短稿（英文）：局部 \(U^2\) 对偶 Gowers 上界的 Rademacher 反例（P222 / ROUND70） |
+| [`docs/papers/model-divisor-correlation-short-intervals.md`](docs/papers/model-divisor-correlation-short-intervals.md) | 新论文（英文，P223）：MRSTT 除子近似 \(d_2^\sharp\) 的短区间一致相关定理（不依赖 P215） |
 | [`docs/ROUND67-simultaneous-small-shifts.md`](docs/ROUND67-simultaneous-small-shifts.md) | #67 轮报（**已撤回**）：P219 原证；见 #70 撤回声明 |
 | [`docs/ROUND68-extremal-small-shift-divisor-correlations.md`](docs/ROUND68-extremal-small-shift-divisor-correlations.md) | #68 轮报（**已撤回**）：P220 原证；见 #70 撤回声明 |
 | [`docs/ROUND69-rate-range-tradeoff.md`](docs/ROUND69-rate-range-tradeoff.md) | #69 轮报（**已撤回**）：P221 原证；见 #70 撤回声明 |
 | [`docs/ROUND70-retraction-dual-gowers.md`](docs/ROUND70-retraction-dual-gowers.md) | #70 更正轮报：P215 对偶 Gowers 引理反例（P222）、P216/P219–P221 原证撤回 |
+| [`docs/ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) | #71 轮报：从撤回稿中独立出有效的模型侧定理 P223 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）
