@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Let \(d_2(n)=\sum_{d\mid n}1\), and let \(d_2^\sharp(n)\) be the explicit two-fold divisor approximant of Matomäki–Shao–Tao–Teräväinen. We prove that, for every fixed \(\theta\in(0,1/2)\) and every \(\kappa>0\), there is \(\delta=\delta(\theta,\kappa)>0\) such that for all sufficiently large \(X\), all \(X^\theta\le H\le X^{1-\theta}\), all \(x\in[X,2X]\), and all integers \(1\le g\le X^\delta\),
+Let \(d_2(n)=\sum_{d\mid n}1\), and let \(d_2^\sharp(n)\) be the explicit two-fold divisor approximant of Matomäki–Shao–Tao–Teräväinen. We prove that, for every fixed \(\theta\in(0,1/2)\) and every \(\kappa>0\), there is \(\delta=\delta(\theta,\kappa)>0\) such that for all sufficiently large \(X\), all \(X^\theta\le H\le X/(\log X)^2\), all \(x\in[X,2X]\), and all integers \(1\le g\le X^\delta\),
 \[
  \sum_{x<n\le x+H}d_2^\sharp(n)d_2^\sharp(n+g)
  =\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\bigl(1+O(\kappa)\bigr).
@@ -31,13 +31,13 @@ For \(0<\eta\le1/20\), write \(R=X^\eta\), \(r=\log R=\eta\log X\), and set
 This is the \(k=2\) case of the approximant in [MRTT-I, (1.2)–(1.3)].
 
 **Theorem 1.1.** Fix \(\theta\in(0,1/2)\), \(\kappa>0\), and any
-\(\eta>0\) satisfying \(0<\eta\le1/20\) and \(4\eta<\theta\). Define
+\(\eta>0\) satisfying \(0<\eta\le1/20\) and \(4\eta\le\theta\). Define
 \(d_2^\sharp\) by (1.1) with this \(\eta\), and set
 \[
  \delta:=\min\left\{\frac{\eta}{4},\frac{\kappa}{100}\right\}.
 \]
 Then for all sufficiently large \(X\), all
-\(X^\theta\le H\le X^{1-\theta}\), all \(x\in[X,2X]\), and all integers
+\(X^\theta\le H\le X/(\log X)^2\), all \(x\in[X,2X]\), and all integers
 \(1\le g\le X^\delta\), (0.1) holds. The implied constant in the
 \(O(\kappa)\) term is absolute.
 
@@ -46,30 +46,30 @@ involved. The price for shortening \(H\) is that the shift range
 \(X^{\delta}\) shrinks with \(\theta\).
 
 **Corollary 1.2 (unconditional lower bound for the true divisor correlation).**
-Put \(M_\theta:=\min\{\theta/4,1/20\}\). For every \(0<\rho<1\), set
-\(\eta_\rho:=(1-\rho)M_\theta\) (so \(4\eta_\rho<\theta\)) and
-\(c_{\theta,\rho}:=\eta_\rho^2/2\). Then there is
-\(\delta=\delta(\theta,\rho)>0\) such that, for all sufficiently large
-\(X\), all \(X^\theta\le H\le X^{1-\theta}\), all \(x\in[X,2X]\), and
+Put \(M_\theta:=\min\{\theta/4,1/20\}\) and
+\(c_\theta:=M_\theta^2/2\). Take \(\eta=M_\theta\) (so
+\(4\eta\le\theta\)). Then there is \(\delta=\delta(\theta)>0\) such that,
+for all sufficiently large
+\(X\), all \(X^\theta\le H\le X/(\log X)^2\), all \(x\in[X,2X]\), and
 all integers \(1\le g\le X^\delta\),
 \[
  \sum_{x<n\le x+H}d_2(n)d_2(n+g)
- \ge c_{\theta,\rho}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
+ \ge c_\theta\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
  \tag{1.2}
 \]
 Thus, for every fixed \(\theta>0\), the expected-order lower bound holds
-uniformly for all short windows and a polynomial range of shifts, with a
-constant that can be made arbitrarily close to
-\(\frac12 M_\theta^2\) by taking \(\rho\to0\).
+uniformly for all short windows and a polynomial range of shifts. In
+particular, when \(\theta\le1/5\) one has \(c_\theta=\theta^2/32\);
+when \(\theta\in(1/5,1/2)\), \(c_\theta=1/800\).
 
 **Corollary 1.3 (maximal small-shift correlation: lower bound).** With the
 same notation and a sufficiently large \(X\), outside no exceptional set
-and uniformly for all \(x\in[X,2X]\), \(X^\theta\le H\le X^{1-\theta}\),
+and uniformly for all \(x\in[X,2X]\), \(X^\theta\le H\le X/(\log X)^2\),
 \[
  \max_{1\le g\le X^\delta}\sum_{x<n\le x+H}d_2(n)d_2(n+g)
- \ge c_{\theta,\rho}\frac{H(\log X)^2}{\zeta(2)}
+ \ge c_\theta\frac{H(\log X)^2}{\zeta(2)}
    \max_{1\le g\le X^\delta}\sigma_{-1}(g)
- =c_{\theta,\rho}\frac{e^\gamma}{\zeta(2)}
+ =c_\theta\frac{e^\gamma}{\zeta(2)}
    H(\log X)^2\log\log X\,(1+o(1)).
  \tag{1.3}
 \]
@@ -223,7 +223,7 @@ By Cauchy--Schwarz and (3.4),
  \end{aligned}
  \tag{3.5}
 \]
-uniformly in \(x,g\), because \(H\le X^{1-\theta}\).
+uniformly in \(x,g\), because \(H\le X/(\log X)^2\).
 
 Now expand the frozen product:
 \[
@@ -238,8 +238,8 @@ Now expand the frozen product:
 \]
 Here we used that \(n\equiv0\pmod m\), \(n\equiv g\pmod{m'}\) is solvable
 iff \((m,m')\mid g\), and then has \(H(m,m')/(mm')+O(1)\) solutions in an
-interval of length \(H\). Also \(R^4=X^{4\eta}<X^\theta\le H\), in fact
-\(R^4=o(X^\theta)=o(H)\).
+interval of length \(H\). Also \(R^4=X^{4\eta}\le X^\theta\le H\), so
+\(R^4=O(H)=o(H(\log X)^2)\).
 
 Combining (3.5)--(3.6), Lemma 2.1 and
 \(\log x=\log X+O(1)\) gives
@@ -283,15 +283,15 @@ satisfies, once \(X\) is so large that \(\log X\ge1/\eta\),
  \tag{3.9}
 \]
 Consequently, for \(n\in I\), since \(n,n+g\in[X,3X]\) for all
-sufficiently large \(X\) (using \(g\le H\le X^{1-\theta}\), so
-\(n+g\le2X+2X^{1-\theta}\le3X\)),
+sufficiently large \(X\) (using \(g\le H\le X/(\log X)^2\), so
+\(n+g\le2X+2X/(\log X)^2\le3X\)),
 \[
  d_2(n)d_2(n+g)\ge \eta^2\,
  d_2^\sharp(n)d_2^\sharp(n+g).
  \tag{3.10}
 \]
-Now fix \(0<\rho<1\), take
-\(\eta=\eta_\rho=(1-\rho)M_\theta<\theta/4\), and apply Theorem 1.1
+Now take \(\eta=M_\theta\le1/20\), so \(4\eta\le\theta\), and apply
+Theorem 1.1
 with this \(\eta\) and an error parameter \(\kappa_0>0\) so small that its
 absolute implied constant times \(\kappa_0\) is at most \(1/2\). Then for
 all sufficiently large \(X\),
@@ -300,20 +300,20 @@ all sufficiently large \(X\),
  \ge \frac12\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
 \]
 Combining this with (3.10) gives (1.2) with
-\(c_{\theta,\rho}=\eta_\rho^2/2\). \(\square\)
+\(c_\theta=\eta^2/2=M_\theta^2/2\). \(\square\)
 
 **Proof of Corollary 1.3.** Corollary 1.2 applies with the same
-\(\delta=\delta(\theta,\rho)\). Taking the maximum over
+\(\delta=\delta(\theta)\). Taking the maximum over
 \(1\le g\le X^\delta\) yields
 \[
  \max_{1\le g\le X^\delta}\sum_{n\in I}d_2(n)d_2(n+g)
- \ge c_{\theta,\rho}\frac{H(\log X)^2}{\zeta(2)}
+ \ge c_\theta\frac{H(\log X)^2}{\zeta(2)}
     \max_{1\le g\le X^\delta}\sigma_{-1}(g).
 \]
 By Gronwall's theorem,
 \(\max_{g\le G}\sigma_{-1}(g)=(e^\gamma+o(1))\log\log G\).
 Here \(G=X^\delta\), so \(\log\log G=\log\log X+O(1)\), and the
-right-hand side is \(c_{\theta,\rho}e^\gamma/\zeta(2)\,
+right-hand side is \(c_\theta e^\gamma/\zeta(2)\,
 H(\log X)^2\log\log X(1+o(1))\). This proves (1.3). \(\square\)
 
 ## 4. Scope and relation to the retracted divisor theorem

@@ -4,15 +4,15 @@
 
 **最新更正（#70，2026-12-25）——撤回 P215/P216/P219–P221 的原证**：复核对偶 Gowers 界时发现，P215 原证所依据的**普适** Hausdorff–Young 步误用于 \(p=4>2\)（该不等式只对 \(1\le p\le2\) 给出 \(\ell^p\to L^{p'}\)）。ROUND70 给出反例族（P222）：对任意 H 存在 w:I→{±1}，使 \(\|w\|_{U^2(I)}^4\le 6/H\)；取 \(h=w/\|w\|_{U^2(I)}\) 得 \(\|w\|_{U^{2,*}(I)}\ge (H/6)^{1/4}\)，故普适界 \(\|w\|_{U^{2,*}(I)}\ll\|w\|_{L^4(I)}\) 无绝对常数。因此依赖该引理的 P215/P216/P219/P220/P221 原证**全部撤回**（其中 P215(U) 的 d₂-specific 陈述及下游命题未被证明，也未证伪，退回被阻塞/未证；P215(L) 的旧证伪亦失效）；P212 模型计算与 MRSTT 的 U² 输入不受影响。详见 [ROUND70](docs/ROUND70-retraction-dual-gowers.md)，主报告 §9 的 P215/P216/P219–P221 行与 §10.3 的 C-48 已同步更正。**它不证明孪生素数猜想。**
 
-**#71 有效增量（模型侧）**：已撤回的 P219 证明中，不依赖 P215 的模型部分被独立成新定理 **P223**：对任意固定 \(\theta\in(0,1/2)\)、\(\kappa>0\)，取 \(\eta=\theta/16\)、\(\delta=\min(\eta/4,\kappa/100)\)，则对所有充分大的 \(X\)、\(X^\theta\le H\le X^{1-\theta}\)、一切 \(x\in[X,2X]\)、一切 \(1\le g\le X^\delta\)，关于 MRSTT 近似函数 \(d_2^\sharp\) 有
+**#71 有效增量（模型侧）**：已撤回的 P219 证明中，不依赖 P215 的模型部分被独立成新定理 **P223**：对任意固定 \(\theta\in(0,1/2)\)、\(\kappa>0\)，以及任意 \(0<\eta\le1/20,\ 4\eta\le\theta\)，取 \(\delta=\min(\eta/4,\kappa/100)\)，则对所有充分大的 \(X\)、\(X^\theta\le H\le X/(\log X)^2\)、一切 \(x\in[X,2X]\)、一切 \(1\le g\le X^\delta\)，关于 MRSTT 近似函数 \(d_2^\sharp\) 有
 \[
 \sum_{x<n\le x+H}d_2^\sharp(n)d_2^\sharp(n+g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+O(\kappa)).
 \]
 证明不使用 P215/P216/P222，且对 \(x\) 无例外集。**它只关于近似 \(d_2^\sharp\)，不恢复关于真实 \(d_2\) 的 P216/P219。** 见 [`ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) 与 [`docs/papers/model-divisor-correlation-short-intervals.md`](docs/papers/model-divisor-correlation-short-intervals.md)。
 
-**#72–73 真实除子相关的无条件下界（P224/P225）**：由 \(0\le d_2^\sharp(n)\le(1/\eta)d_2(n)\)（充分大 X, n∈[X,3X]）与 P223 的模型渐近，得到：对任意固定 \(\theta\in(0,1/2)\)、\(0<\rho<1\)，令 \(M_\theta=\min\{\theta/4,1/20\}\)、\(\eta=(1-\rho)M_\theta\)、\(c=\eta^2/2\)，存在 \(\delta(\theta,\rho)>0\)，使对所有充分大的 X、\(X^\theta\le H\le X^{1-\theta}\)、一切 x∈[X,2X]、一切 \(1\le g\le X^\delta\)，
-\[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge c\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.\]
-令 \(\rho\to0\)，常数可任意接近 \(\frac12M_\theta^2\)（\(\theta\le1/5\) 时接近 \(\theta^2/32\)，较初版 \(\theta^2/4608\) 提高144倍）。取最大 g 还得到无条件单边极值下界 \(\max_{g\le X^\delta}\sum_I d_2(n)d_2(n+g)\ge c\,e^\gamma/\zeta(2)\,H(\log X)^2\log\log X(1+o(1))\)（P225）。**均为真实 d₂ 的下界，无上界；不依赖 P215/P216/P222，也不证明孪生素数。** 见 [`ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md)、[`ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md)。
+**#72–74 真实除子相关的无条件下界（P224/P225）**：令 \(M_\theta=\min\{\theta/4,1/20\}\)、\(c_\theta=M_\theta^2/2\)。对任意固定 \(\theta\in(0,1/2)\)，存在 \(\delta(\theta)>0\)，使对所有充分大的 X、\(X^\theta\le H\le X/(\log X)^2\)、一切 x∈[X,2X]、一切 \(1\le g\le X^\delta\)，
+\[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge c_\theta\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.\]
+其中 \(\theta\le1/5\) 时 \(c_\theta=\theta^2/32\)，\(\theta>1/5\) 时 \(c_\theta=1/800\)。取最大 g 还得到无条件单边极值下界 \(\max_{g\le X^\delta}\sum_I d_2(n)d_2(n+g)\ge c_\theta\,e^\gamma/\zeta(2)\,H(\log X)^2\log\log X(1+o(1))\)（P225）。**均为真实 d₂ 的下界，无上界；不依赖 P215/P216/P222，也不证明孪生素数。** 见 [`ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md)、[`ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md)、[`ROUND74-exact-constant-and-long-windows.md`](docs/ROUND74-exact-constant-and-long-windows.md)。
 
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
@@ -313,6 +313,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) | #71 轮报：从撤回稿中独立出有效的模型侧定理 P223 |
 | [`docs/ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md) | #72 轮报：P224——真实除子相关的无条件下界 |
 | [`docs/ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md) | #73 轮报：P224 常数优化（θ²/32 级）与最大移位下界 P225 |
+| [`docs/ROUND74-exact-constant-and-long-windows.md`](docs/ROUND74-exact-constant-and-long-windows.md) | #74 轮报：P224/P225 精确常数 \(M_\theta^2/2\)、窗口上界扩展到 \(X/(\log X)^2\) |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）
