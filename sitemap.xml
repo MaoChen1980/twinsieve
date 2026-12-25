@@ -16,6 +16,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/simultaneous-small-shift-divisor-correlations.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/papers/Verification Discipline.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
@@ -182,6 +187,16 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND65-direction10-dynamical.md</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND66-theta-budget-pricing.md</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND67-simultaneous-small-shifts.md</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>

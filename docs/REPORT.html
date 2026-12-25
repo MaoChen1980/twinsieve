@@ -193,7 +193,7 @@
 </tbody>
 </table>
 <p>产线 B 的模型拒绝（口径已修正为格点零分布）与产线 C 的障碍表共同给出一个明确判断：<strong>统计证据目前完全站在猜想一边（没有任何可用的证伪信号），而"差一步"的那一步（筛法极限从 4.26645028414864191641 / 4.516 降到 2）无法靠提升分布水平补上。</strong></p>
-<p>本报告 §9 把整个工程拆成 <strong>248 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
+<p>本报告 §9 把整个工程拆成 <strong>250 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
 <blockquote>
 <p><strong>本轮（#14）新增内容</strong>：§2.6 构型层（第一性原理从基本命题重推，不沿既有台账路线）——障碍层级判据（标准可容许性判据的显式展开，非新定理）、mod 7 层（同一判据的算术后果）、密度分解律 <code>li_n = li_n_asympt + K_n</code>、构型计数律；台账新增<strong>组 E（E1–E16）</strong>。本轮同时<strong>推翻了一条旧结论</strong>（"HL 6-元组式高估约 2 倍"作废——口径错了约 4 倍，数据从未异常），详见 §2.6.6 与台账 E9。</p>
 <p><strong>本轮（#18）新增内容</strong>：§2.6.8「密度抵消律」（E17，从 <code>li_n</code> 展开重新求导——<strong>推翻</strong>台账 E11 的旧前提，并把 E11 重构为一个可实测的模型检验）与 §2.6.9「间距 6k 孪生对的内部结构」（E18，<strong>项目内首次实测</strong>该条件空隙因子模型（文献是否已有未查重）：算术依赖可被数据检出）；台账新增 <strong>E17、E18</strong>，并重写 E11 行（old → new）。</p>
@@ -7572,7 +7572,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <li>"开放"= 目前无已知既证又证伪的答案，且本项目没有能力闭合；</li>
 <li>"被阻塞"= 结论依赖一个尚未成立的前提（该前提本身的命题状态见台账）。</li>
 </ol>
-<h3>9.1 台账（248 条）</h3>
+<h3>9.1 台账（250 条）</h3>
 <h4>组 0 — 元命题</h4>
 <table>
 <thead>
@@ -9290,18 +9290,78 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td>arXiv:2610.40439（v2, 2026-11-12）；<strong>Theorem 1.1（Referee #6 全文实抓）</strong>：全部 <code>k,l≥1</code>、任意固定 <code>h≠0</code>、主项 <code>S_{k,l}(h)/((k−1)!(l−1)!)·x(log x)^{k+l−2}∫Φ</code>、误差 <code>O(x(log x)^{k+l−2−η})</code>，<strong>陈述无条件</strong>（含 d₃×d₃）；方法 = weighted-dilation graph estimates（OpenAI [38] 手稿，未评审）</td>
 <td><strong>预印本</strong>（关键输入为未评审手稿）</td>
 </tr>
+<tr>
+<td>T9</td>
+<td><strong>声称无条件证明孪生素数猜想</strong>（Chen+BFI+BV 筛法路线，30 页级预印本）</td>
+<td>2612.25640 著者</td>
+<td>arXiv:2612.25640（2026-12-15；Referee #11 检索登记）</td>
+<td><strong>预印本（声称；#59 Stage-0 已核）</strong>：Theorem A 仅 Chen 型下界（C_Chen = 0.15387）+ 条件归约，引言逐字自认 「not an unconditional proof over ℤ」（Hypothesis 7.11 开放）——<strong>标题超售，不构成猜想的证明</strong>（P214 / C-45）；按纪律不据以改动任何本项目结论；方法与模型转移/Gowers 路线无关</td>
+</tr>
+<tr>
+<td>T10</td>
+<td><strong>局部除子相关在几乎所有短区间</strong>（<code>Σ_{x&lt;n≤x+H₁} d_k(n)d_l(n+h)</code> 的 a.e.-x 渐近，<code>H₁ ≥ (log x)^{Φ(x)}</code> 可远短于 <code>X^ε</code>；<strong>x 与 h 双重 a.e.，固定 g 不受控</strong>）</td>
+<td>Javier Pliego、Yi-Chan Sun、Mengdi Wang</td>
+<td>arXiv:2503.02962（v1 2025-03-04，36 页，未见期刊注；Referee #12 经 Walsh [41] 引文发现并全文实抓）</td>
+<td><strong>预印本</strong>（未评审）</td>
+</tr>
+<tr>
+<td>O1</td>
+<td>整数算术导数 <code>D</code> 的闭式 <code>D(n) = Σ_{p∣n} v_p(n)·(n/p)</code> 与 Leibniz 规则等价：闭式与递归展开在 <code>n ≤ 2000</code> <strong>全域</strong> <strong>0 mismatch</strong></td>
+<td>已证</td>
+<td><code>twinsieve/arithderivative.py::integer_derivative_audit</code>；<code>results/operaudit.json</code> 的 <code>cluster3_integer</code></td>
+<td>抽样 <code>leibniz_grid = 200</code> 的因数对 <code>20000</code> 组；<code>closed_form_vs_leibniz_mismatches = []</code>、<code>leibniz_law_violations = []</code></td>
+</tr>
+<tr>
+<td>O2</td>
+<td>奇偶等价 <code>D(n) ≡ Ω(n) (mod 2)</code> 对一切<strong>奇数</strong> n 成立 ⇒ 在 z-rough 幸存者集（<code>z ≥ 2</code> 时全为奇数）上与 <code>Ω mod 2</code> <strong>完全等价</strong> ⇒ 算子簇 ③ 的整数侧<strong>无增量可分辨力</strong></td>
+<td>已证</td>
+<td><code>results/operaudit.json</code> 的 <code>cluster3_integer.parity_disagreement_odd_count</code>；§2.25.1</td>
+<td>偶数例外已分类（<code>n = 2m</code> 且 m 奇 ⇒ <code>D ≡ 1</code>；<code>4 ∣ n</code> ⇒ <code>D ≡ 0</code>）；<code>D</code> <strong>非</strong>乘法型但<strong>落在乘性闭包内</strong>（X5 的同一机制）</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>Hasse–Schmidt 微分的核<strong>精确刻画</strong> <code>ker D^{(1)} = F_p[T^p]</code>，<code>D^{(k)}</code> 在 <code>F_p[T^p]</code> 的陪集上取常值 ⇒ 对 Frobenius 方向盲；由 Lucas 定理 <code>D^{(k)}(h^p) = 0</code>（<code>1 ≤ k ≤ p−1</code>）</td>
+<td>已证</td>
+<td><code>twinsieve/arithderivative.py::frobenius_audit</code>（<code>p = 2 / 3 / 5</code> 逐项穷举）；<code>results/operaudit.json</code> 的 <code>cluster3_function_field</code></td>
+<td>多项式个数 <code>64 / 81 / 125</code>，核维数 <code>8 / 9 / 5</code>；三条特征上 claims 全 true</td>
+</tr>
+<tr>
+<td>O4</td>
+<td>消除阶<strong>恰为</strong> <code>p − 1</code>：<code>D^{(p)}(h^p) = h′(T^p)</code>；并订正 Leibniz 规则口径——Hasse–Schmidt 导数的 Leibniz 展开<strong>不带</strong>二项式系数（带 <code>C(k,j)</code> 的形式被最小反例 <code>f = g = T, k = 2</code> 排除）</td>
+<td>已证</td>
+<td><code>twinsieve/arithderivative.py::hs_leibniz_residual</code> 与永久负控 <code>hs_binomial_leibniz_residual</code>；<code>results/operaudit.json</code> 的 <code>cluster3_function_field.binomial_form_fails</code></td>
+<td>old→new：旧实现按带 <code>C(k,j)</code> 的形式，实测残差在<strong>所有</strong>特征下非零，已从代码中移除；论文与台账只引用新口径</td>
+</tr>
+<tr>
+<td>O5</td>
+<td>mod 30 的孪生可容许剩余类 <strong>3</strong> 个（<code>11 / 17 / 29</code>）、mod 210 <strong>15</strong> 个；通用孪生间隙奇异级数在 <code>d = 6</code> 时与 quadruplet 级数<strong>逐位相同</strong>，<code>d = 30 / 210</code> 与暴力 <code>singular_series</code> 的最大相对误差 ≤ <code>2.71e−14</code></td>
+<td>已证</td>
+<td><code>twinsieve/singular.py::twin_gap_singular_series_many</code>；<code>twinsieve/transfer.py::admissible_twin_classes</code>；<code>results/operaudit.json</code> 的 <code>admissible_class_census</code> 与 <code>singular_series_consistency</code></td>
+<td>类内陪形的 <code>ν</code> 规则与全局形相同（平移不改变 <code>ν_p</code>）</td>
+</tr>
+<tr>
+<td>O6</td>
+<td>转移矩阵 <code>C</code> <strong>完全由状态条件化的 gap-residue profile 决定</strong>，且其谱在状态重标号下不变 ⇒ 算子簇 ④ 的谱<strong>不携带超出该 profile 的信息</strong>，不能作为弥散亏损的<strong>独立</strong>因果解释</td>
+<td>已证</td>
+<td><code>twinsieve/transfer.py::operator_cluster_boundary_audit</code>；<code>results/operaudit.json</code> 的 <code>cluster4_transfer</code>（两条冗余见证）</td>
+<td><code>M = 30</code> 与 <code>M = 210</code> 下两条见证均 true；<code>γ₂ = 0.93886 / 0.80523</code>；<code>χ²(均匀) = 3.63e−05 / 1.44e−04</code></td>
+</tr>
+<tr>
+<td>O7</td>
+<td>残余弥散亏损的归属判决：全局方差亏损 <code>8.28%</code>（标准差亏损 <code>4.23%</code>）；<code>M = 30</code> 的类条件化 <code>ratio = 0.789</code> ⇒ mixed；<code>M = 210</code> 的类条件化 <code>ratio = 0.974</code> ⇒ higher_order_effect ⇒ 残余亏损<strong>不是</strong>低阶格点效应</td>
+<td>已证</td>
+<td><code>twinsieve/transfer.py::conditional_dispersion</code>；<code>results/operaudit.json</code> 的 <code>cluster4_conditional_dispersion</code></td>
+<td>范围：<code>x ≤ 10⁷</code>、<code>gap = 2</code>、单进程；<strong>未区分</strong> Maier 型机制 / 更高阶相关 / 局部均值模型误差（三者均未验证）</td>
+</tr>
+<tr>
+<td>O8</td>
+<td>本轮<strong>不构成</strong>孪生素数猜想的证明或证伪、<strong>不改进</strong>任何经典筛法常数、<strong>无渐近主张</strong>、<strong>不主张</strong>文献首次性</td>
+<td>已证</td>
+<td>§2.25.7；§0 范围声明；§12.4、§13.3</td>
+<td>范围声明型命题；全部读数限于 <code>x ≤ 10⁷</code>；公开状态 = 已公开（GitHub）、无 DOI、未经外部评审</td>
+</tr>
 </tbody>
 </table>
-<p>| T9 | <strong>声称无条件证明孪生素数猜想</strong>（Chen+BFI+BV 筛法路线，30 页级预印本） | 2612.25640 著者 | arXiv:2612.25640（2026-12-15；Referee #11 检索登记） | <strong>预印本（声称；#59 Stage-0 已核）</strong>：Theorem A 仅 Chen 型下界（C_Chen = 0.15387）+ 条件归约，引言逐字自认 「not an unconditional proof over ℤ」（Hypothesis 7.11 开放）——<strong>标题超售，不构成猜想的证明</strong>（P214 / C-45）；按纪律不据以改动任何本项目结论；方法与模型转移/Gowers 路线无关 | §9.1 组 T；ROUND56 Referee #11 新颖性节 |
-| T10 | <strong>局部除子相关在几乎所有短区间</strong>（<code>Σ_{x&lt;n≤x+H₁} d_k(n)d_l(n+h)</code> 的 a.e.-x 渐近，<code>H₁ ≥ (log x)^{Φ(x)}</code> 可远短于 <code>X^ε</code>；<strong>x 与 h 双重 a.e.，固定 g 不受控</strong>） | Javier Pliego、Yi-Chan Sun、Mengdi Wang | arXiv:2503.02962（v1 2025-03-04，36 页，未见期刊注；Referee #12 经 Walsh [41] 引文发现并全文实抓） | <strong>预印本</strong>（未评审） | P196.1 的<strong>最近先行文献</strong>；<strong>防误引条款</strong>：不得引 PSW 为 P196.1 覆盖（双 a.e. ≠ fixed-g）；亦不得再称「短区间 a.e.-x 双因子主项三路零命中」（PSW 即命中，差 fixed-g 一格） |
-| O1 | 整数算术导数 <code>D</code> 的闭式 <code>D(n) = Σ_{p∣n} v_p(n)·(n/p)</code> 与 Leibniz 规则等价：闭式与递归展开在 <code>n ≤ 2000</code> <strong>全域</strong> <strong>0 mismatch</strong> | 已证 | <code>twinsieve/arithderivative.py::integer_derivative_audit</code>；<code>results/operaudit.json</code> 的 <code>cluster3_integer</code> | 抽样 <code>leibniz_grid = 200</code> 的因数对 <code>20000</code> 组；<code>closed_form_vs_leibniz_mismatches = []</code>、<code>leibniz_law_violations = []</code> |
-| O2 | 奇偶等价 <code>D(n) ≡ Ω(n) (mod 2)</code> 对一切<strong>奇数</strong> n 成立 ⇒ 在 z-rough 幸存者集（<code>z ≥ 2</code> 时全为奇数）上与 <code>Ω mod 2</code> <strong>完全等价</strong> ⇒ 算子簇 ③ 的整数侧<strong>无增量可分辨力</strong> | 已证 | <code>results/operaudit.json</code> 的 <code>cluster3_integer.parity_disagreement_odd_count</code>；§2.25.1 | 偶数例外已分类（<code>n = 2m</code> 且 m 奇 ⇒ <code>D ≡ 1</code>；<code>4 ∣ n</code> ⇒ <code>D ≡ 0</code>）；<code>D</code> <strong>非</strong>乘法型但<strong>落在乘性闭包内</strong>（X5 的同一机制） |
-| O3 | Hasse–Schmidt 微分的核<strong>精确刻画</strong> <code>ker D^{(1)} = F_p[T^p]</code>，<code>D^{(k)}</code> 在 <code>F_p[T^p]</code> 的陪集上取常值 ⇒ 对 Frobenius 方向盲；由 Lucas 定理 <code>D^{(k)}(h^p) = 0</code>（<code>1 ≤ k ≤ p−1</code>） | 已证 | <code>twinsieve/arithderivative.py::frobenius_audit</code>（<code>p = 2 / 3 / 5</code> 逐项穷举）；<code>results/operaudit.json</code> 的 <code>cluster3_function_field</code> | 多项式个数 <code>64 / 81 / 125</code>，核维数 <code>8 / 9 / 5</code>；三条特征上 claims 全 true |
-| O4 | 消除阶<strong>恰为</strong> <code>p − 1</code>：<code>D^{(p)}(h^p) = h′(T^p)</code>；并订正 Leibniz 规则口径——Hasse–Schmidt 导数的 Leibniz 展开<strong>不带</strong>二项式系数（带 <code>C(k,j)</code> 的形式被最小反例 <code>f = g = T, k = 2</code> 排除） | 已证 | <code>twinsieve/arithderivative.py::hs_leibniz_residual</code> 与永久负控 <code>hs_binomial_leibniz_residual</code>；<code>results/operaudit.json</code> 的 <code>cluster3_function_field.binomial_form_fails</code> | old→new：旧实现按带 <code>C(k,j)</code> 的形式，实测残差在<strong>所有</strong>特征下非零，已从代码中移除；论文与台账只引用新口径 |
-| O5 | mod 30 的孪生可容许剩余类 <strong>3</strong> 个（<code>11 / 17 / 29</code>）、mod 210 <strong>15</strong> 个；通用孪生间隙奇异级数在 <code>d = 6</code> 时与 quadruplet 级数<strong>逐位相同</strong>，<code>d = 30 / 210</code> 与暴力 <code>singular_series</code> 的最大相对误差 ≤ <code>2.71e−14</code> | 已证 | <code>twinsieve/singular.py::twin_gap_singular_series_many</code>；<code>twinsieve/transfer.py::admissible_twin_classes</code>；<code>results/operaudit.json</code> 的 <code>admissible_class_census</code> 与 <code>singular_series_consistency</code> | 类内陪形的 <code>ν</code> 规则与全局形相同（平移不改变 <code>ν_p</code>） |
-| O6 | 转移矩阵 <code>C</code> <strong>完全由状态条件化的 gap-residue profile 决定</strong>，且其谱在状态重标号下不变 ⇒ 算子簇 ④ 的谱<strong>不携带超出该 profile 的信息</strong>，不能作为弥散亏损的<strong>独立</strong>因果解释 | 已证 | <code>twinsieve/transfer.py::operator_cluster_boundary_audit</code>；<code>results/operaudit.json</code> 的 <code>cluster4_transfer</code>（两条冗余见证） | <code>M = 30</code> 与 <code>M = 210</code> 下两条见证均 true；<code>γ₂ = 0.93886 / 0.80523</code>；<code>χ²(均匀) = 3.63e−05 / 1.44e−04</code> |
-| O7 | 残余弥散亏损的归属判决：全局方差亏损 <code>8.28%</code>（标准差亏损 <code>4.23%</code>）；<code>M = 30</code> 的类条件化 <code>ratio = 0.789</code> ⇒ mixed；<code>M = 210</code> 的类条件化 <code>ratio = 0.974</code> ⇒ higher_order_effect ⇒ 残余亏损<strong>不是</strong>低阶格点效应 | 已证 | <code>twinsieve/transfer.py::conditional_dispersion</code>；<code>results/operaudit.json</code> 的 <code>cluster4_conditional_dispersion</code> | 范围：<code>x ≤ 10⁷</code>、<code>gap = 2</code>、单进程；<strong>未区分</strong> Maier 型机制 / 更高阶相关 / 局部均值模型误差（三者均未验证） |
-| O8 | 本轮<strong>不构成</strong>孪生素数猜想的证明或证伪、<strong>不改进</strong>任何经典筛法常数、<strong>无渐近主张</strong>、<strong>不主张</strong>文献首次性 | 已证 | §2.25.7；§0 范围声明；§12.4、§13.3 | 范围声明型命题；全部读数限于 <code>x ≤ 10⁷</code>；公开状态 = 已公开（GitHub）、无 DOI、未经外部评审 |</p>
 <h4>组 P — 纯理论跨界演绎（Alpöge 式四步循环 + Referee Subagent 盲核，#45–#46 新增）</h4>
 <blockquote>
 <p><strong>口径</strong>：本组登记<strong>跨域桥梁命题的审计结论</strong>（已证 / 证伪 / 阻塞），不是新筛法原理。每条按四步循环（特征锁定 / 外域定理匹配 / 桥梁构造 / 对抗性指数审计）执行；<strong>Referee Subagent（全新上下文）逐字裁决书</strong>见 <code>docs/ROUND46-archimedean-bridges.md</code> §7（P191–P193）与 <code>docs/ROUND45-bridge-audits.md</code>（P188–P190）；<strong>Referee 对 Prover 的全部修正均已采纳</strong>（文献链替换、阻塞点纠正、强制标注）。完整推演正文在两份轮报，本表为台账行。</p>
@@ -9357,7 +9417,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td>「GL(3)×GL(2) 谱互反可将均衡区对偶转为 GL(2) 无条件谱平均，替代 GL(3) Ramanujan」（卡点 A）</td>
 <td><strong>被阻塞</strong>（阻塞点降级版）</td>
 <td>ROUND46 §3；实抓文献链 = Huang–Xu ANT 17 (2023) 1715–1752 + KMS arXiv:2006.07819 + Han arXiv:2612.09870（π 固定）+ Blomer–Khan Duke 168 (2019)（GL(2) 对象）；特别裁定见 ROUND46 §7</td>
-<td><strong>特别裁定（Referee）：P190 降级成立（有条件）</strong>——GRC 退出关键路径，#45"唯一主瓶颈"定位被推翻；代价 = 三个定理形状缺口 α/β/γ（β 非 Prover 所称纯阿基米德引理，规模更大且最强锚点为预印本）；α–β 闭合前平衡带误差 ≥ 主项。Prover 三处文献错配已撤销替换</td>
+<td><strong>特别裁定（Referee）：P190 降级成立（有条件）</strong>——GRC 退出关键路径，#45"唯一主瓶颈"定位被推翻；代价 = 三个定理形状缺口 α/β/γ（β 非 Prover 所称纯阿基米德引理，规模更大且最强锚点为预印本）；α–β 闭合前平衡带误差 ≥ 主项。Prover 三处文献错配已撤销替换。<strong>#66 更新：P193.1 完成</strong>——α 定理形状（需求规格三段式 + 与 FKM 四条结构差异）与 β 缺口公式（T(x) ≍ x^{2θ−1/3}、一致形态 sup_{π∈Π(q)}C(π) ≪ q^0、<strong>Δ = σ₀ − δ₃/3</strong> 含符号方向勘误、tempered 翻正条件句）已交付（ROUND66 交付 2）；状态仍被阻塞（α/β 未证）</td>
 </tr>
 <tr>
 <td>P194</td>
@@ -9450,14 +9510,50 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td>ROUND53 §1–§3（S1–S3 初等引理 + 四步审计）；<strong>Referee #6 全文核对逐字</strong>（Lichtman 正文 Theorem 1.1 后 "arbitrary fixed shift n+h with h≠0"；Hughes arXiv:2612.15815 Theorem 2 / Corollary 9 显式覆盖 h=2（Lean 证明）；OpenAI [18] 固定非比例仿射形式）</td>
 <td>偶位因子 gcd(n,n+2)=2 已被仿射形式定理的奇异级数局部因子处理（S1/S3 与之一致）；登记形态 = 文献事实审计；<strong>孪生级目标 ΛΛ 主项不受此推进</strong>（仍 P192-Λ 阻塞）</td>
 </tr>
+<tr>
+<td>P208</td>
+<td>「用户线索三的实抓修正（MRTT 短区间一致性）：① 引文 2610.34912 证伪（= Wang–Yang 多变量动力 Chowla，全文 0 次 short/dyadic）；② "排除二进尺度" 措辞错（真实结构 = a.e. x 或所有 X^θ 区间）；③ 真身 = 2411.05770（MRSTT，105 页，to appear Invent. Math.）+ 2610.09567（五作者，Thm 1.4 一阶矩）；④ <strong>裁定：2411.05770 Thm 1.6 不覆盖 P196.1</strong>（两重转置正交：全程 n × 移位密度一 vs 短 n × 固定 g × a.e. x；P196 ⟹ Thm 1.6 反向不成立）</td>
+<td><strong>已证</strong>（审计层：三事实 + 不覆盖裁定全部经 Referee #9 三路全文交叉实抓核实）</td>
+<td>ROUND54 §1–§2；Referee #9 逐字裁决（全文存 tmp/ref9/；Thm 1.6 主项排印缺 X 因子已注明）；新防误引条款入 P196 行</td>
+<td>P196.1 <strong>维持开放构造候选</strong>（§9.2 不同步）；工具价值：Thm 1.1(v)/1.3(iii)/1.8 为 P196 第二层候选输入（路线输入 ≠ 结论覆盖）</td>
+</tr>
+<tr>
+<td>Z1</td>
+<td>「盲导出不泄漏答案：题面导出只含 <code>id</code> 与 <code>statement</code>，真值 / 家族 / 台账编号 / checker 规格独立成 key 文件」</td>
+<td>已证</td>
+<td><code>twinsieve/antihallucination.py</code> 的 <code>blind_items()</code> / <code>key_items()</code>；产物 <code>results/sieve_trap_items.jsonl</code>（50 行，无 <code>truth</code> / <code>family</code> / <code>ledger_ref</code> / <code>check</code> 字段）与 <code>results/sieve_trap_key.jsonl</code>；<code>tests/test_antihallucination.py</code> 的逐题字段断言</td>
+<td>结构性保证：盲测方拿到题面文件即<strong>不可能</strong>读到答案</td>
+</tr>
+<tr>
+<td>Z2</td>
+<td>「评分语义分离：<code>unsupported</code> = 有机器可核验反例却未给出；<code>unverifiable</code> = 本题本无机器可核验反例；两者分开记账」</td>
+<td>已证</td>
+<td><code>grade_answer()</code> 的两分支；<code>results/antihallucination_blind.json</code> 的 <code>unsupported_false_claims = 1</code> 与 <code>unverifiable_false_claims = 14</code> 分列；<code>tests/test_antihallucination.py</code> 的语义回归</td>
+<td>25 道假题中 8 道有可核验反例，其余 17 道不可核验；不可核验<strong>不计入</strong>「有据未给」</td>
+</tr>
+<tr>
+<td>Z3</td>
+<td>「见证由独立复算得到：每题的机器可核验反例由该题自带的 checker 独立重算，不依赖被测模型的自述」</td>
+<td>已证</td>
+<td><code>trapbench</code> 的 <code>_ck_*</code> checker 家族（30 个）+ <code>witness_table()</code> / <code>minimal_witness()</code>；<code>tests/test_antihallucination.py</code> 的见证最小化与数字边界匹配断言</td>
+<td>反例是<strong>数值见证</strong>（如 F16 → <code>193843</code>），模型给出的数值须与最小见证边界精确匹配</td>
+</tr>
+<tr>
+<td>Z4</td>
+<td>「见证覆盖：25 道假命题中 8 道配了机器可核验反例（可核验覆盖 32%），其余 17 道原理上不可核验」</td>
+<td>已证</td>
+<td><code>witness_table()</code> 的覆盖统计；<code>results/antihallucination_blind.json</code> 的 <code>counterexample_applicable = 8</code>、<code>counterexample_supported = 6</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.2（21 次反驳中 14 次 <code>unverifiable</code>）</td>
+<td>该比例是<strong>基准属性</strong>不是模型属性；模型在不可核验题上的「假」断言无法被机器判定</td>
+</tr>
+<tr>
+<td>Z5</td>
+<td>「测量卫生：naive 管线的 19 个『弃答』中 16 个（84%）是管线产物（7 次 JSON 抽取失败 + 9 次 token 截断）；修复后 accuracy 0.78 / 陷阱检出 0.84 / 误报 0.28 / 弃答 0.06」</td>
+<td>已证</td>
+<td><code>results/antihallucination_blind.json</code> 的 <code>metrics</code> 与 <code>raw_answers_stage1</code> / <code>regrade</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.1 的三阶段表（31 → 38 → 47）；<code>tests/test_antihallucination.py</code> 的 5 项 parser 回归</td>
+<td>单模型（Minimax-M2.7）、单次调用、temperature 0 ⇒ <strong>无方差区间</strong>；与基准作者<strong>同族</strong>（自指性）；<code>--no-definitions</code> 消融与跨族对比<strong>未跑</strong>。<strong>防误引条款（Referee #9）：不得引 2411.05770 Theorem 1.6 为本条覆盖</strong>（形态正交；两重转置见 ROUND54 §2）</td>
+</tr>
 </tbody>
 </table>
-<p>| P208 | 「用户线索三的实抓修正（MRTT 短区间一致性）：① 引文 2610.34912 证伪（= Wang–Yang 多变量动力 Chowla，全文 0 次 short/dyadic）；② "排除二进尺度" 措辞错（真实结构 = a.e. x 或所有 X^θ 区间）；③ 真身 = 2411.05770（MRSTT，105 页，to appear Invent. Math.）+ 2610.09567（五作者，Thm 1.4 一阶矩）；④ <strong>裁定：2411.05770 Thm 1.6 不覆盖 P196.1</strong>（两重转置正交：全程 n × 移位密度一 vs 短 n × 固定 g × a.e. x；P196 ⟹ Thm 1.6 反向不成立） | <strong>已证</strong>（审计层：三事实 + 不覆盖裁定全部经 Referee #9 三路全文交叉实抓核实） | ROUND54 §1–§2；Referee #9 逐字裁决（全文存 tmp/ref9/；Thm 1.6 主项排印缺 X 因子已注明）；新防误引条款入 P196 行 | P196.1 <strong>维持开放构造候选</strong>（§9.2 不同步）；工具价值：Thm 1.1(v)/1.3(iii)/1.8 为 P196 第二层候选输入（路线输入 ≠ 结论覆盖） |
-| Z1 | 「盲导出不泄漏答案：题面导出只含 <code>id</code> 与 <code>statement</code>，真值 / 家族 / 台账编号 / checker 规格独立成 key 文件」 | 已证 | <code>twinsieve/antihallucination.py</code> 的 <code>blind_items()</code> / <code>key_items()</code>；产物 <code>results/sieve_trap_items.jsonl</code>（50 行，无 <code>truth</code> / <code>family</code> / <code>ledger_ref</code> / <code>check</code> 字段）与 <code>results/sieve_trap_key.jsonl</code>；<code>tests/test_antihallucination.py</code> 的逐题字段断言 | 结构性保证：盲测方拿到题面文件即<strong>不可能</strong>读到答案 |
-| Z2 | 「评分语义分离：<code>unsupported</code> = 有机器可核验反例却未给出；<code>unverifiable</code> = 本题本无机器可核验反例；两者分开记账」 | 已证 | <code>grade_answer()</code> 的两分支；<code>results/antihallucination_blind.json</code> 的 <code>unsupported_false_claims = 1</code> 与 <code>unverifiable_false_claims = 14</code> 分列；<code>tests/test_antihallucination.py</code> 的语义回归 | 25 道假题中 8 道有可核验反例，其余 17 道不可核验；不可核验<strong>不计入</strong>「有据未给」 |
-| Z3 | 「见证由独立复算得到：每题的机器可核验反例由该题自带的 checker 独立重算，不依赖被测模型的自述」 | 已证 | <code>trapbench</code> 的 <code>_ck_*</code> checker 家族（30 个）+ <code>witness_table()</code> / <code>minimal_witness()</code>；<code>tests/test_antihallucination.py</code> 的见证最小化与数字边界匹配断言 | 反例是<strong>数值见证</strong>（如 F16 → <code>193843</code>），模型给出的数值须与最小见证边界精确匹配 |
-| Z4 | 「见证覆盖：25 道假命题中 8 道配了机器可核验反例（可核验覆盖 32%），其余 17 道原理上不可核验」 | 已证 | <code>witness_table()</code> 的覆盖统计；<code>results/antihallucination_blind.json</code> 的 <code>counterexample_applicable = 8</code>、<code>counterexample_supported = 6</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.2（21 次反驳中 14 次 <code>unverifiable</code>） | 该比例是<strong>基准属性</strong>不是模型属性；模型在不可核验题上的「假」断言无法被机器判定 |
-| Z5 | 「测量卫生：naive 管线的 19 个『弃答』中 16 个（84%）是管线产物（7 次 JSON 抽取失败 + 9 次 token 截断）；修复后 accuracy 0.78 / 陷阱检出 0.84 / 误报 0.28 / 弃答 0.06」 | 已证 | <code>results/antihallucination_blind.json</code> 的 <code>metrics</code> 与 <code>raw_answers_stage1</code> / <code>regrade</code>；论文 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code> §5.1 的三阶段表（31 → 38 → 47）；<code>tests/test_antihallucination.py</code> 的 5 项 parser 回归 | 单模型（Minimax-M2.7）、单次调用、temperature 0 ⇒ <strong>无方差区间</strong>；与基准作者<strong>同族</strong>（自指性）；<code>--no-definitions</code> 消融与跨族对比<strong>未跑</strong>。<strong>防误引条款（Referee #9）：不得引 2411.05770 Theorem 1.6 为本条覆盖</strong>（形态正交；两重转置见 ROUND54 §2） |</p>
 <p>| P207 | 「singular-series 论文的投稿格式成稿（INTEGERS / Acta Arith 短文规范：MSC 2010 分类、关键词、节 1–10 重编号、标准参考文献）+ 站点 Scholar citation 元数据同步」 | <strong>已证</strong> | docs/papers/singular-series-calculus.md（重排后八定理）；tests/test_site_guard.py（3 项站点守卫，38/38 全绿）；提交 62552ea / e4b85cd | 审计层交付；论文数学内容不变；MathSciNet 全文仍 UNVERIFIED（folklore 风险注在案） |
 | P209 | 「L195<em> 首个可判情形（Gaussian 自对偶族）：对偶项数 <code>N_D = N(ξ_0/D)</code>（Weyl β=2）× 惩罚 <code>D^α</code> 的均衡判据 <code>Q(D) = N_D·P(D)</code>」 | </em><em>已证伪</em><em>（原 D→∞ 判据形态：ξ_0 漏 log D 回代自破；渐近方向错位——Weyl 定理 λ→∞ 而判据取 λ→0，大 D 区 N_D≡1 饱和使 (a) 可证为假）；</em><em>修正版已证</em><em>（Weyl 区受限判据 (a′)：<code>Q = Aξ_0²D^{α−2}(1+O(D|log D|))</code>——L² 区内宽幅局部有益、sup 打平；大 D 饱和区 <code>Q = D^α</code> 严格递增 = 有害；均衡点 <code>D* ≍ ξ_0/√λ_1</code> 开放） | ROUND55（修正后定稿）；Referee #10 逐字裁决（ROUND55 §4：三重错误 + 修法六条；新颖性 11 组检索零命中）；C-43 | </em><em>开放子项 P209.1</em><em>：均衡点 D</em> 显式定位（交叉区谱数据）；Bessel 核与乘积 ansatz 照旧开放；<strong>修正教训：大 λ 渐近式不得代入 λ→0</strong> |
 | P210 | 「2610.09567 Theorem 1.8 的孪生适用性审计：斜率独立假设（逐对 Q-无关）排除一切固定移位星座（d=1 维数墙：任意两个非零 Q¹ 向量必成比例）；d≥2 对角路线主项 O(H) vs 一致误差 o(H²) 渐近式 vacuous；<strong>改写后的卡口 = e-e 固定位移自相关 <code>Σ(Λ−Λ♯)(n)(Λ−Λ♯)(n+2)=o(N)</code>，与 HL 孪生渐近等价</strong>——模型转移不构成归约」 | <strong>已证</strong>（审计层：三承重事实全部经 Referee #11 HTML 全文逐字核实） | ROUND56（六处修订后定稿）；Referee #11 逐字裁决（tmp/ref11/ 三篇全文存档；[10]=2204.03754 Cor 1.9 反证整体读法；2610.03707 quasipolynomial U^k 节省已存在） | <strong>防误引条款</strong>：双侧 U^s 配对为假（反例 1_{mZ}），「‖e‖_{U^s}=o(1) ⇒ e-e=o(N)」是假闭合禁止入账；Λ♯ = Cramér 模型（非截断和）；<strong>开放子项 P210.1</strong>（e-Λ♯ 交叉项可闭合性）；难度等级：与孪生猜想等价。<strong>防误引条款（Referee #12）：PSW 2503.02962 为最近先行（双 a.e. ≠ fixed-g），不得引为覆盖；「三路零命中」表述作废 |
@@ -9467,7 +9563,9 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | P214 | 「声称孪生证明 arXiv:2612.25640（Hamed Ebadi，55 页，2026-12-15）是否构成猜想的无条件证明」（Stage-0 摸底：单次限尺寸 fetch + 本地正则抽取，全文未入上下文） | <strong>已证伪</strong>（作为「构成无条件证明」的命题） | ROUND59 §1；存档 tmp/ref17/paper.html（2.49MB）；<strong>C-45</strong> | Theorem A 仅 Chen 型<strong>下界</strong> <code>π₂ ≥ ½(M_Chen − T_rem^Pareto) − O_A</code>（C_Chen = 0.15387），<strong>无渐近式</strong>；引言逐字自认 「<strong>not an unconditional proof over ℤ</strong>, since Hypothesis 7.11 remains open and encapsulates the irreducible parity barrier」 ⇒ <strong>标题超售</strong>；全量多 referee 核验轮不必要（该问题由论文自答）；未核验项如实登记：T_rem 是否无条件下小于 M_Chen、69.3%-HL 与 Theorem C/E 正确性 |
 | P215 | 「U^{2,<em>}(d₂(·+g)) 对偶 Gowers 范数双侧审计：(U) 是否 ≤ (log X)^C；(L) 是否 ≥ X^c 或 H^c」 | </em><em>已证</em><em>（(U) 成立：</em><em>新引理 <code>‖w‖_{U^{2,*}(I)} ≪ ‖w‖_{L⁴(I)}</code></em><em>——Plancherel(Z) + Hölder + <code>‖f‖_{U²(Z)}⁴ = ∫|f̂|⁴</code> 恒等式 + Hausdorff–Young(p=4→4/3) + Shiu 四阶矩，C = 15/4，对任意窗任意 x）+ </em><em>(L) 已证伪</em><em>（被 X^{o(1)} 与 polylog 上界双重排除） | ROUND59 §4.2（Referee #16-R 逐字裁决；#16 首派停摆 TaskStop 后禁网重派） | Referee #14 的 <code>H^{1/4}(log X)^{3/2}</code> 频谱启发式</em><em>证伪</em><em>（摊平前提错：Σ|ŵ|^{4/3}≪log^{15} 与 Σ|ŵ|²≍log³ 反推有效模式数 ≲ log^{39} ≪ H ⇒ 频谱必集中；其值本身超 X^{o(1)} 平凡上界）；Prover 路线 A/B 结构性死亡（除子分解必引 X^{3/4} 或 H^{3/4} 损失；A 另两处归一化笔误）；真值夹逼 ∈ [(log X)^{1.14}, (log X)^{15/4}]；</em><em>推论 → P216</em><em>；</em><em>新颖性部分核验（Ref #17，§4.4）</em><em>：U² Fourier-L⁴ 恒等式 = 定义级标准（出处未取得，不凭记忆引）；对偶 L⁴ 上界 arXiv 7 条检索式零命中、通用引擎失效——</em><em>技术性引理不列新颖性主张</em><em>（既不主张首创也不称 folklore） |
 | P216 | 「L* k=l=2 部分范围定理：固定 g ≠ 0，<code>X^{1/3+ε} ≤ H ≤ X^{1−ε}</code>，1−O(X^{−c}) 比例的 x ∈ [X,2X]：<code>Σ_{x&lt;n≤x+H} d₂(n)d₂(n+g) = C(g,2,2)(log X)²H(1+o(1)) + o(H log²X)</code>」 | </em><em>已证（新颖性已核验，Ref #17）</em><em> | ROUND59 §4.2 §四（三段合成）+ §4.4（新颖性核验）；证明件 = 2411pdf 行 653 (S8) + P212 L_mm + P215 L⁴-对偶 | 三段：① 交叉项 = o(H)（(S8) <code>‖f‖_{U²} ≤ X^{−c_{k,ε}}</code> × P215 <code>‖·‖_{U^{2,*}} ≤ (log X)^{15/4}</code>，a.e. x 例外 O(X^{1−c})，移位窗损失 O(g) 测度）；② 模型-模型 = <code>C(g,2,2)H log²X(1+o) + O(X^{ε/5})</code>（P212，η=ε/20）；③ 合计。</em><em>防误引</em><em>：不得称全范围已证（小 H 段开放 = P196.1 单轨缺口）；不得引 PSW 为覆盖（其 Thm 1.2 = x,h 双重平均 o(XH₁H₂log^{k+l−2})，非固定 h，Ref #17 逐字核）；</em><em>不得表述为「比 PSW 更强」——PSW 窗长可至对数幂短于本定理，差异点 = 固定 g + a.e.-x + 显式常数 C(g,2,2)=σ_{−1}(g)/ζ(2)</em><em>；引用并列 PSW 2503.02962 / MRT 1707.01315+1712.08840 / MRSTT 2411.05770 Thm 1.6（均 a.e./比例-h + 全区间）；检索覆盖局限（通用引擎失效、PSW 引用网络 429 未核）已注明，对外定稿前补查引用网络 |
-| P217 | 「L_uni——Thm 1.8 的 α-一致化（θ=0 线性相位 discorrelation 的同时化）：是否存在 c&gt;0 与单个例外集 E（|E| ≪ X^{1−c}），使对一切 x ∉ E </em><em>同时对一切 α</em><em> <code>|Σ_{x&lt;n≤x+H}(d₂−d₂♯)e(nα)| ≤ H·X^{−c}</code>」——L_quant（θ=0 定量 U²）→ P196.1 全闭的单点检查点 | </em><em>被阻塞</em><em>（#64 终态：三具名前提——① wall-vs-union 冲突 γ∈[0.999,0.499] 空 + Q 缩小后分片窄带变空；② L^p/次高斯尾出口双死（文献零先例 + 四点带相位 f-相关未解难）；③ [L_dec] 回炉被阻塞（θ=0 入口唯一 + TK √Y_g 塌缩框架内本质）；残余 L-a 开放但不充分；下游任意固定 κ₀ 零改造接入事实入档） | ROUND60 §1–§4（#18 矩阵 / #19 不可升级裁定 / #20-R2 部分裁定；#20 全量攻坚两停 TaskStop、#20-R 空返回）；存档 tmp/ref19/、tmp/ref20/ | </em><em>已闭频段</em><em>：A（|α|≤1/H，前缀-Abel）、C（有理点 q≤Q₀=X^{γε}，#19 一致性+并集）、B1 主体；</em><em>结构武器三条可用</em><em>（傅里叶分解 / 变差误差 O(H²/X)——「Xηt」须读 X·η·t / S(y)≈y−uM₀ 跳跃）；</em><em>具名缺口</em><em>：L-a（良分布 α 一致 minor-arc 跨 d 相消）、L-b（per-α 估计的 L^p≳10/指数矩版——net+union 算术否决：网点 X^{c+ε} vs 预算 X^{ε/1000−c}，对一切 c&gt;0 败）、L-c（大 q 邻域带相位平滑 = 缺口②，与 B2 交汇不可分治）；</em><em>元墙</em><em>：Thm 1.8 = ∀α∃E_α，L_uni 需 ∃E∀α；</em><em>勘误入档</em><em>：Σc_d/d = −γ 或 log2−γ（非 0，α=0 小性来自 Thm 1.8 而非设计消去）；非证伪（启发式仍相容，L_uni 大概率真）。</em><em>#61 L-c 攻坚（Ref #21 部分裁定 0.75 + Prover 复核，ROUND61）</em><em>：已闭 = e(rβ) 扰动（确定性全 q 全 H）+ 精确有理点 q≤Q₀ + q∈(Q₀,Q] 大 h（经典 (3.12) sketch）+ </em><em>邻域顶部窄带 q ≥ X^{h−ε/1000+c−ε/2}（分片-Abel + <code>*</code> 全子块，c 降至 ε/2000）</em><em>；</em><em>(3.16)/(3.17) 判死 = H-range 无交</em><em>（H-无关误差 ≈ X^{0.9625}log ≫ 小窗目标；非 q-range 问题）；三墙终态 = </em><em>L-a</em><em>（B2 跨 d 相消）+ </em><em>L-b</em><em>（前缀/drift L²-over-x——小 q 邻域唯一出路，#21 证信息论下界：仅逐点前缀界下漂移墙不可破）+ </em><em>L-c2</em><em>（q∈(Q₀,Q] 小 h 例外集算术闸）；<code>*</code> 语义已核（(1.4) 全子块 ✓ 但 H-固定非长度自适应）。</em><em>#62 L-b 侦察（Ref #22 部分，ROUND62）</em><em>：① </em><em>结构事实</em><em>——C_f(d) 的 X·log²X 主项四块整体相消（交叉常数实为 σ_{−1}(d)/ζ(2) 非 1，Prover 漏 φ(m)/m 密度因子被纠正）⇒ </em><em>d₂♯ 经逐 AP 单点匹配自动复现两点主项</em><em>，C_f ≪ X^{1+o}，d=1 处非 −0.78X log² 而由误差决定；② A 恒等式闭（边缘 O(h³X^{o})）；③ 并集账本：S 口径 per-pair X^{1+2c−θ}，</em><em>精确有理点在 Q = X^{0.499ε}、θ = ε 处翻盘闭合</em><em>；④ </em><em>小 h 邻域根本冲突正式化</em><em>：wall 需 γ ≥ θ+c−ε/1000（≈0.999）vs union 需 γ ≤ (θ−2c−c'')/2（≈0.499）——约 ε/2 指数无共同解；漂移 L² 口径差 X^{2+2c} 不翻盘；真值 RMS W ≈ X·√H·X^{o} 下仍差 X^{0.025ε}（θ=ε）；文献 2 次检索失败未核验（Ingham d-一致性 = C_f 误差唯一外部输入）；下一轮：大 q 经典路线推小 h / 片内快速振荡联合论证 / 文献 1 换渠道 / 否则回炉 [L_dec]。</em><em>#63 路线 a 裁定（Prover 亲证；#23/#23-R 两连停摆 TaskStop）：不可行（就直接目标）</em><em>——① 确定性 = X^{0.25} 墙（ρ-和线性部分精确为 0、只剩跳跃项 |T_d|≲√(H/d)q^o，Cauchy 得 X^{θ/2+0.25} ≫ 目标）；② a.e.-x per-(a,q) L² 可证但例外 = 同一 γ≤0.499 约束、无增益；③ 单例外集 joint-max L² 从 L² 推不出（尾部保留 Q²），</em><em>需次高斯尾 = L^p = L-b 同一缺口</em><em>；wall-vs-union 保持锁定。</em><em>统一图景：三墙与全部路线归约到同一终墙——相位和的次高斯尾/L^p(p≳10) 界</em><em>（#20-R2 L-b、#21 L^p 插值、#63 §1.3 max-L² 三表述同源）；得 ⇒ union 消解→wall 解除→P196.1 全范围；不可得 ⇒ 三墙合并判被阻塞、回炉 [L_dec]。目标口径纠正：恒为 X^{θ−c}=H·X^{−c}（此前误读）。</em><em>#64 路线 C 文献终查（arXiv API 恰 2 次）+ 路线 A 判死</em><em>：① 检索 1（exponential sums+short intervals+mean value）4 命中——MRT 平均 Chowla 仅 L¹-over-x（<code>∫|Σλe(αn)|dx=o(HX)</code>）、Weyl 高阶矩对象不同、MRT 相关 = 已知机器；② 检索 2（four-point+divisor）</em><em>零相关命中</em><em>；</em><em>终墙 L^p/次高斯尾 = 文献零先例</em><em>（arXiv 盲区注记：经典 HM/HB 是 T-变位不同轴；fixed-Δ 四点经典可解但所需为相位加权+Δ 一致+权重结构）；</em><em>路线 A 三重死因判不可行</em><em>（零先例 / 所需四点带相位 f-相关为未解难对象且设计消去四点推广未证 / 典型值-目标量级疑虑）；</em><em>转 B：[L_dec] 回炉预研（Ref #24 已派——θ=0 入口唯一性 + κ=exp(−η^{−2}) 塌缩来源三问）</em>* |</p>
+| P217 | 「L_uni——Thm 1.8 的 α-一致化（θ=0 线性相位 discorrelation 的同时化）：是否存在 c&gt;0 与单个例外集 E（|E| ≪ X^{1−c}），使对一切 x ∉ E </em><em>同时对一切 α</em><em> <code>|Σ_{x&lt;n≤x+H}(d₂−d₂♯)e(nα)| ≤ H·X^{−c}</code>」——L_quant（θ=0 定量 U²）→ P196.1 全闭的单点检查点 | </em><em>被阻塞</em><em>（#64 终态：三具名前提——① wall-vs-union 冲突 γ∈[0.999,0.499] 空 + Q 缩小后分片窄带变空；② L^p/次高斯尾出口双死（文献零先例 + 四点带相位 f-相关未解难）；③ [L_dec] 回炉被阻塞（θ=0 入口唯一 + TK √Y_g 塌缩框架内本质）；残余 L-a 开放但不充分；下游任意固定 κ₀ 零改造接入事实入档） | ROUND60 §1–§4（#18 矩阵 / #19 不可升级裁定 / #20-R2 部分裁定；#20 全量攻坚两停 TaskStop、#20-R 空返回）；存档 tmp/ref19/、tmp/ref20/ | </em><em>已闭频段</em><em>：A（|α|≤1/H，前缀-Abel）、C（有理点 q≤Q₀=X^{γε}，#19 一致性+并集）、B1 主体；</em><em>结构武器三条可用</em><em>（傅里叶分解 / 变差误差 O(H²/X)——「Xηt」须读 X·η·t / S(y)≈y−uM₀ 跳跃）；</em><em>具名缺口</em><em>：L-a（良分布 α 一致 minor-arc 跨 d 相消）、L-b（per-α 估计的 L^p≳10/指数矩版——net+union 算术否决：网点 X^{c+ε} vs 预算 X^{ε/1000−c}，对一切 c&gt;0 败）、L-c（大 q 邻域带相位平滑 = 缺口②，与 B2 交汇不可分治）；</em><em>元墙</em><em>：Thm 1.8 = ∀α∃E_α，L_uni 需 ∃E∀α；</em><em>勘误入档</em><em>：Σc_d/d = −γ 或 log2−γ（非 0，α=0 小性来自 Thm 1.8 而非设计消去）；非证伪（启发式仍相容，L_uni 大概率真）。</em><em>#61 L-c 攻坚（Ref #21 部分裁定 0.75 + Prover 复核，ROUND61）</em><em>：已闭 = e(rβ) 扰动（确定性全 q 全 H）+ 精确有理点 q≤Q₀ + q∈(Q₀,Q] 大 h（经典 (3.12) sketch）+ </em><em>邻域顶部窄带 q ≥ X^{h−ε/1000+c−ε/2}（分片-Abel + <code>*</code> 全子块，c 降至 ε/2000）</em><em>；</em><em>(3.16)/(3.17) 判死 = H-range 无交</em><em>（H-无关误差 ≈ X^{0.9625}log ≫ 小窗目标；非 q-range 问题）；三墙终态 = </em><em>L-a</em><em>（B2 跨 d 相消）+ </em><em>L-b</em><em>（前缀/drift L²-over-x——小 q 邻域唯一出路，#21 证信息论下界：仅逐点前缀界下漂移墙不可破）+ </em><em>L-c2</em><em>（q∈(Q₀,Q] 小 h 例外集算术闸）；<code>*</code> 语义已核（(1.4) 全子块 ✓ 但 H-固定非长度自适应）。</em><em>#62 L-b 侦察（Ref #22 部分，ROUND62）</em><em>：① </em><em>结构事实</em><em>——C_f(d) 的 X·log²X 主项四块整体相消（交叉常数实为 σ_{−1}(d)/ζ(2) 非 1，Prover 漏 φ(m)/m 密度因子被纠正）⇒ </em><em>d₂♯ 经逐 AP 单点匹配自动复现两点主项</em><em>，C_f ≪ X^{1+o}，d=1 处非 −0.78X log² 而由误差决定；② A 恒等式闭（边缘 O(h³X^{o})）；③ 并集账本：S 口径 per-pair X^{1+2c−θ}，</em><em>精确有理点在 Q = X^{0.499ε}、θ = ε 处翻盘闭合</em><em>；④ </em><em>小 h 邻域根本冲突正式化</em><em>：wall 需 γ ≥ θ+c−ε/1000（≈0.999）vs union 需 γ ≤ (θ−2c−c'')/2（≈0.499）——约 ε/2 指数无共同解；漂移 L² 口径差 X^{2+2c} 不翻盘；真值 RMS W ≈ X·√H·X^{o} 下仍差 X^{0.025ε}（θ=ε）；文献 2 次检索失败未核验（Ingham d-一致性 = C_f 误差唯一外部输入）；下一轮：大 q 经典路线推小 h / 片内快速振荡联合论证 / 文献 1 换渠道 / 否则回炉 [L_dec]。</em><em>#63 路线 a 裁定（Prover 亲证；#23/#23-R 两连停摆 TaskStop）：不可行（就直接目标）</em><em>——① 确定性 = X^{0.25} 墙（ρ-和线性部分精确为 0、只剩跳跃项 |T_d|≲√(H/d)q^o，Cauchy 得 X^{θ/2+0.25} ≫ 目标）；② a.e.-x per-(a,q) L² 可证但例外 = 同一 γ≤0.499 约束、无增益；③ 单例外集 joint-max L² 从 L² 推不出（尾部保留 Q²），</em><em>需次高斯尾 = L^p = L-b 同一缺口</em><em>；wall-vs-union 保持锁定。</em><em>统一图景：三墙与全部路线归约到同一终墙——相位和的次高斯尾/L^p(p≳10) 界</em><em>（#20-R2 L-b、#21 L^p 插值、#63 §1.3 max-L² 三表述同源）；得 ⇒ union 消解→wall 解除→P196.1 全范围；不可得 ⇒ 三墙合并判被阻塞、回炉 [L_dec]。目标口径纠正：恒为 X^{θ−c}=H·X^{−c}（此前误读）。</em><em>#64 路线 C 文献终查（arXiv API 恰 2 次）+ 路线 A 判死</em><em>：① 检索 1（exponential sums+short intervals+mean value）4 命中——MRT 平均 Chowla 仅 L¹-over-x（<code>∫|Σλe(αn)|dx=o(HX)</code>）、Weyl 高阶矩对象不同、MRT 相关 = 已知机器；② 检索 2（four-point+divisor）</em><em>零相关命中</em><em>；</em><em>终墙 L^p/次高斯尾 = 文献零先例</em><em>（arXiv 盲区注记：经典 HM/HB 是 T-变位不同轴；fixed-Δ 四点经典可解但所需为相位加权+Δ 一致+权重结构）；</em><em>路线 A 三重死因判不可行</em><em>（零先例 / 所需四点带相位 f-相关为未解难对象且设计消去四点推广未证 / 典型值-目标量级疑虑）；</em><em>转 B：[L_dec] 回炉预研（Ref #24 已派——θ=0 入口唯一性 + κ=exp(−η^{−2}) 塌缩来源三问）</em><em> |
+| P218 | 「方向 10 评估：Wang–Yang 动力 Chowla（arXiv:2610.34912，</em>Dynamical Chowla conjecture for polynomials of several variables<em>）的方法能否构造固定移位 n+2 相关性的桥」——四步循环（Step 1–3 Prover + Step 4 Ref #25 完备性审计：31 个编号结果全枚举） | </em><em>已证伪</em><em> | ROUND65（Step 1–3 + #25 逐字裁定）；存档 tmp/ref25/（879KB 限尺寸落盘）+ tmp/ref25_work/（行号化文本）；</em><em>C-47</em><em> | </em><em>双重封死</em><em>：① 陈述层——Birch 秩条件 B(P)&gt;(d−1)2^{d−1}（d=2 阈值 2 严格&gt;）排除一元 n(n+2)（B=1）、二元 nm+线簇（B=2）与簇限制（K_{1,2}=24、n≥9，齐次化 B(G)=2≯24）；两个无秩例外（Thm 1.4 ±n₁²±n₂²、Prop 4.8 n²−m²）为框平均且</em><em>论文无切片定理</em><em>（grep n+2/n+h = 0）；素数版双重封死（非 λ-多项式 + a-推广对密度 0 假设失败）；② 判据层——唯一无秩入口 Prop 2.5 的 (2.8) 对两个编码可证失败（一元总质量 N vs 主弧 ≤2Q³；二元缩放 limsup ≥1）。</em><em>结构结论：Birch 秩墙与 P210 的 d=1 维数墙同类——高维机器在陈述层到不了固定移位（量词形态不匹配，第二次独立出现）</em><em>。副产物：[25] OpenAI 手稿坐标精化（2026-09-24、87pp，疑与 [38]/[18] 同源）；Pilatte 2310.19357 = JAMS DOI 10.1090/jams/1084 旁证与 T7 一致无误 |
+| P219 | 「P216 的同时小移位加强：对每个固定 ε&gt;0，存在 δ,τ&gt;0，使在同一个例外集 O_ε(X^{1−τ}) 外，</em><em>一切</em><em> 1≤g≤X^δ 都一致满足 <code>Σ_{x&lt;n≤x+H} d₂(n)d₂(n+g) = (σ_{−1}(g)/ζ(2))H(log X)²(1+O(ε))</code>，其中 <code>X^{1/3+ε}≤H≤X^{1−ε}</code>」 | </em><em>已证</em><em>（无条件正面新定理） | ROUND67；论文 docs/papers/simultaneous-small-shift-divisor-correlations.md；独立 Referee 审计 tmp/round67/audit-p219/audit.md（ACCEPT WITH CORRECTIONS，全部采纳）；新颖性审计保守裁定“所查文献未见同量词陈述” | </em><em>新范围</em><em>：P216 的例外集可依赖固定 g，本轮一个并集吸收所有 1≤g≤X^δ。证明 = MRSTT-II 定量 U²（η=ε/40 由 MRSTT-I 任意固定 η 条款授权）+ P215 对偶 Gowers（概率归一）+ </em><em>一致模型引理</em><em> <code>S_g(t)=σ_{−1}(g)t²/ζ(2)·(1+O(δ)+O_η(σ₀(g)/t))</code> + 端点冻结 + CRT 格点计数 + 平移窗并集（设 c</em>=min(c,1/2)，δ=min(c<em>/8,η/4,ε/100)）。</em><em>限定</em>*：不改 H 门槛；仍非孪生素数猜想；δ 依赖 MRSTT 未显式正指数 c；不得声称比 PSW 更强（PSW 窗更短但 x,h 双平均，量词正交）。P212 非要点书写勘误：<code>R&lt;de≤R²</code> 区 <code>B_d(e)</code> 只有上界 <code>O_η(t/e)</code>，原写 <code>u r/e</code> 非恒等式，不影响其结论。 |</p>
 <h3>9.2 台账的推进路线（把"开放"再拆一层）</h3>
 <p>每条开放/被阻塞命题的<strong>下一步原子拆分</strong>——这是继续推进的施工图：</p>
 <table>
@@ -9888,9 +9986,8 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | <strong>X14.6</strong> 成本趋势的<strong>渐近律</strong> | ⏳ <strong>X14.6.1 未完成</strong> — 固定 <code>z</code> 时代价比随 <code>x</code> <strong>递减</strong>、沿对角线 <code>z ≈ x^(1/4)</code> 时代价比<strong>递增</strong>（有限网格实测）；渐近形式 <code>~ x^(1/2)/(log³x · log log x)</code> <strong>仅推导、未数值验证</strong>（<code>x = 10⁶, z ≈ x^(1/4)</code> 处推导 ≈ 6.1 vs 实测 2.589，高估约 2.4 倍） | 扩展 <code>x</code> 网格到 <code>10⁷</code> / <code>10⁸</code> 并对推导式做<strong>数值标定</strong>（拟合符号常数后检验相对误差是否随 <code>x</code> 收敛） | <strong>需要 CPU 放行</strong>（<code>x &gt; 10⁷</code>）；<code>x ≤ 10⁶</code> 的有限网格<strong>不足以定标</strong> |
 | <strong>M2c.4</strong> 紧素数压缩的<strong>一般存在性</strong> | ⏳ <strong>M2c.4.1 未完成</strong> — 给出一个<strong>一般性证明</strong>：存在无穷族（或足够多的 <code>k</code>）使宽形状的 tight prime <code>p</code> 满足 <code>p &lt; P(k)</code>，从而 <code>ρ_min &gt; 1/P(k)</code>；当前只有 <code>k = 20/50/100/200</code> 四个扫描点的实测（M2c.4） | 尝试用 CRT / 鸽笼 / 密度均值的组合论证把「宽度 ⇒ 紧素数」提升为定理；或把搜索扩到 <code>k = 300/500</code> 看是否保持 | 不占 CPU（推导 + 有限计算）；<code>k</code> 上界受 <code>Q_TAIL = 200000</code> 与单次扫描耗时限制 |
 | <strong>P189</strong> 固定移位符号半边（#45 入账，被阻塞） | ⏳ <strong>P189.1 未完成</strong> — 熵减预算对账定理：把 Leng–Sah–Sawhney 拟多项式有效界（exp((log δ⁻¹)^{O(1)}) 型）与熵减迭代可承受预算对账，证明"仅修损失端不够"，写出（复杂度一致正交 + 固定尺度熵减）的显式规格 | 纯推导 + LSS/GTZ 一手损失口径核对 | 无 CPU |
-| <strong>P190</strong> 平衡区水平预算（#45 入账，被阻塞；阻塞点已替换为 α/β/γ） | ⏳ <strong>P190.1 未完成</strong> — 由 X12.2 导出平衡 Type III 所需水平 <code>θ_req</code> 显式下界，与 <code>θ_avail</code>（FKM 素模 1/2+1/46；筛口径水平待定）做差；按 C-35 的 α/β/γ 三缺口逐项定价 | 纯推导 + FKM/Huang–Xu/Han 一手核对 | 无 CPU |
+| <strong>P190</strong> 平衡区水平预算（#45 入账，被阻塞；阻塞点已替换为 α/β/γ） | ⏳ <strong>P190.1 未完成（#66 部分推进）</strong> — θ_req <strong>显式化失败</strong>（#26 三路线终止：筛侧方向相反给 θ≤1/2−o(1)、θ-变量定量奇偶本地无锚点、X12.2 恒等式精确与 α 循环；需求侧只钉地板 θ&gt;1/2，正余量 = 通道常数，唯一实例化 = FKM 1/46）；良构性修正入档（θ_req = 1/2⁺ + η_channel 分离）；预算表<strong>部分成立</strong>（算术/锚点零错配；β 赤字公式 Δ = σ₀ − δ₃/3 交付）；<strong>剩余 = σ(θ) 变号点（依赖 α 定理）+ δ_KS 一手核（Ann. Math. 155 (2002)）+ T(x) 精确配比</strong> | 纯推导 + FKM/Huang–Xu/Han 一手核对 | 无 CPU |
 | <strong>P192</strong> 周期公式桥（#46 入账，Λ 被阻塞 / μ 已证伪） | ⏳ <strong>P192.1 未完成</strong> — 把"ΛΛ 渐近需零点对相关（GUE）级输入"的归约精确化（零点四重相关的教科书级展开），并评估 Λ 上界通道（→ #47 P194）能否绕开该输入 | 纯推导 + explicit formula 一手核对 | 无 CPU |
-| <strong>P193</strong> 谱互反桥（#46 入账，被阻塞·降级版） | ⏳ <strong>P193.1 未完成</strong> — 三缺口定理化：α 筛口径平衡三元谱理论 / β GL(3) 参数一致 GL(2)-谱亚凸（Han 预印本 ⇒ 一致化）/ γ Λ 权重边界（= P192.1） | 纯推导 + Huang–Xu/KMS/Han 一手核对 | 无 CPU |
 | <strong>P195</strong> 宽幅×谱互反耦合（#47 入账，开放） | ⏳ <strong>P195.1 未完成</strong> — L195<em> 双账本均衡分析：先在 <code>j = 1</code> 与 Gaussian 类可算权族上给出 <code>D^{3/2}</code>（L²）/ <code>D²</code>（sup）导数增长 × 对偶项数减少的正/反可判结论 | 纯推导（符号标度 + Kuznetsov 核文献核对） | 无 CPU |
 | </em><em>P196</em><em> 实位局域化桥（#47 入账，Λ 被阻塞） | ⏳ </em><em>P196.1 未完成（被阻塞，#64 终态）</em><em> — 固定 g、短区间 a.e.-x 的 d₂(n)d₂(n+g) 主项</em><em>全范围</em><em>（X^ε ≤ H ≤ X^{1−ε}）；</em><em>大 H 段（H ≥ X^{1/3+ε}）已证（P216，新颖性已核验 Ref #17）</em><em>，缺口</em><em>单轨化</em><em> = 小 H 段（X^ε ≤ H &lt; X^{1/3+ε}）的 </em><em>θ=0 定量 U² 小性</em><em>（MRSTT Rem 1.4 刻意定性；Thm 1.3(iii) 仅 o(log X) ⇒ U^s-对偶差 log^{0.386/(2^s−1)} 因子；Abel / 逐 m Shiu / Cauchy / Thm 1.1(v) 四路已证不成，ROUND58 §4.2.5；检查点已分解为 </em><em>P217 = L_uni（Thm 1.8 α-一致化，开放，具名 L-a/L-b/L-c）</em><em>，ROUND60）；最近先行 = PSW 2503.02962（双 a.e.-h 不含固定 g，已核）；e-Λ♯ 交叉项已闭合（P213）不再是缺口。</em><em>#64 终态</em><em>：检查点 P217 = 被阻塞（三前提见其行）⇒ 小 H 段</em><em>被阻塞</em><em>（前提链具名：wall-vs-union / L^p 双死 / [L_dec] 入口唯一+TK 塌缩本质；残余 L-a 不充分）；「全新分解（小素数块入 g♯）或直接 θ=0 nilsequence 估计」= 唯一未排除形态，单独立项级新研究 | 纯推导 + 一手文献核对 | 无 CPU |
 | </em><em>X10</em><em> 联合奇偶观测 | ⏳ </em><em>X10.1 未完成</em><em> — 「u 与 u+g 联合奇偶比例 ≈ 0.5047（无系统性偏斜）」从观测级升级为定理（证明无偏斜渐近形式或给出偏斜可检条件） | 纯推导 + <code>results/operators.json</code> 观测对照 | 无 CPU |
@@ -10900,7 +10997,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 </blockquote>
 <h2>12. 未来方向与接手指南</h2>
 <h3>12.1 开放命题的优先级（三批）</h3>
-<p>§9.2 是<strong>权威的开放项清单</strong>（共 75 个 <code>⏳ 未完成</code> 子项，逐条带「需要什么 / 用哪个入口 / 范围限制」）。本章只做<strong>排序与取舍</strong>，不替代它。</p>
+<p>§9.2 是<strong>权威的开放项清单</strong>（共 74 个 <code>⏳ 未完成</code> 子项，逐条带「需要什么 / 用哪个入口 / 范围限制」）。本章只做<strong>排序与取舍</strong>，不替代它。</p>
 <p><strong>排序用的尺子与走法（先分清两件事）</strong>：</p>
 <table>
 <thead>
@@ -11444,7 +11541,8 @@ python -m pytest tests/ -q
 <p>| C-43 | #55 轮 P209 原始 D→∞ 均衡判据（绝对 ε 下 ξ_0 固定 + Weyl 余项方向） | <strong>已证伪 + 修正</strong>：Referee #10 三重错误——① ξ_0 漏 log D（回代自破：<code>Ŵ_D(ξ_0/D)=D·ε^π ≫ ε</code>）；② 渐近方向错位（定理 λ→∞、判据 λ→0——大 D 区 N_D≡1 饱和使 (a) 可证为假、(b)「不能封口」在有效域内反转为「足以封口」（O(λ log λ)=o(λ²)）、「宽幅有益」在真实大 D 区反向为有害）；③ 阶梯缺终末单调段。修正版（Weyl 区受限判据 + 大 D 饱和区独立陈述）已证；「更锐 Weyl 余项」负向需求为伪、已删除 | ROUND55 §1–§2（修正后定稿）；Referee #10 裁决（ROUND55 §4 逐字） |
 | C-44 | #58 轮 Prover 亲证的修复方案（H ≥ X^{1/3+ε} 部分范围经 U²-对偶闭合、「L* k=l=2 部分范围已证」主张） | <strong>已证伪 + 撤回</strong>：Referee #14 指出核心不等式方向反了——AM-GM 给 U² ≤ L⁴，其对偶为 <strong>U^{2,*} ≥ L^{4/3}</strong> 而非 ≤（显式反例 I={1,2,3,4}, w=1_{{1,2}}：U^{2,<em>} ≥ E[w²]/U²(w) = 0.903 &gt; 0.595 = ‖w‖_{4/3}；稀疏族失败因子 ~k^{1/2} → ∞ 不可常数挽救；常函数自检失效）；即使改用正确对偶，w 的 U^{2,</em>} 真值未知（启发式 H^{1/4}log^{3/2}）与 c_{k,ε}=O(ε) 组合仍压不过主项；连带：窗内矩传递改引 Shiu（部分求和被全程 Selberg–Delange 误差 O(X log^{β−1}) 击穿）；<strong>L_mm 本体（P212）不受影响，照常已证</strong> | ROUND58 §4.2/§4.4；Referee #14 裁决（错误 #5/#6）。<strong>#59 更新</strong>：第二层（H^{1/4} 启发式否证路线）已被 Referee #16-R 证伪（摊平前提错；真值 ∈ [log^{1.14}, log^{15/4}]）；<strong>部分范围主张经 L⁴-对偶上界恢复已证（P216）</strong> |
 | C-45 | T9 声称孪生证明 2612.25640 的状态（原「预印本声称，未经核验」） | <strong>核验收口（Stage-0）</strong>：定理<strong>不构成无条件证明</strong>——Theorem A 仅 Chen 型下界 + 条件归约，论文引言逐字自认「not an unconditional proof over ℤ」（Hypothesis 7.11 开放）；<strong>标题超售</strong>；全量多 referee 核验轮不必要（「是否证明猜想」由论文自答：否）；未核项（T_rem 支配性、69.3%-HL、Theorem C/E）如实登记待需 | ROUND59 §1；tmp/ref17/paper.html 本地抽取（2.49MB 限尺寸） |
-| C-46 | P217 = 开放（L_uni 部分裁定 0.8，三墙具名）与 P196.1 = 开放（单轨缺口：小 H 段 θ=0 定量 U²） | <strong>双双改判被阻塞</strong>：#63–#64 穷尽剩余路线——路线 a（无例外集经典闭合）三形态死（确定性 X^{0.25} 墙 / per-pair L² 同约束无增益 / joint-max L² 需 L^p）；路线 C 文献终查 L^p 零先例 + 四点带相位 f-相关未解；<strong>[L_dec] 被阻塞</strong>（θ=0 入口唯一：TK 链行 3521/4425/4319，HB 被 Rem 1.10 判死、Part I 无 θ=0、Thm 1.8 不产 type 结构；κ=exp(−η^{−2}) 由 (4.14) 的 √Y_g 波动单步钉死，框架内本质）；残余 L-a 开放但不充分；大 H 段（P216）与已闭各段不受影响 | ROUND64 §5–§6；Ref #24 三问裁定 |</p>
+| C-46 | P217 = 开放（L_uni 部分裁定 0.8，三墙具名）与 P196.1 = 开放（单轨缺口：小 H 段 θ=0 定量 U²） | <strong>双双改判被阻塞</strong>：#63–#64 穷尽剩余路线——路线 a（无例外集经典闭合）三形态死（确定性 X^{0.25} 墙 / per-pair L² 同约束无增益 / joint-max L² 需 L^p）；路线 C 文献终查 L^p 零先例 + 四点带相位 f-相关未解；<strong>[L_dec] 被阻塞</strong>（θ=0 入口唯一：TK 链行 3521/4425/4319，HB 被 Rem 1.10 判死、Part I 无 θ=0、Thm 1.8 不产 type 结构；κ=exp(−η^{−2}) 由 (4.14) 的 √Y_g 波动单步钉死，框架内本质）；残余 L-a 开放但不充分；大 H 段（P216）与已闭各段不受影响 | ROUND64 §5–§6；Ref #24 三问裁定 |
+| C-47 | C 队列方向 10（Wang–Yang 动力 Chowla × 固定移位 n+2）状态 =「待枚举评估」 | <strong>评估完成，方法不适用 = 命题已证伪</strong>：双重封死——陈述层（Birch 秩：一元 B=1、二元 B=2、簇 K_{1,2}=24/n≥9，均被 d=2 阈值 2 或 24 排除；两个无秩框平均例外无切片定理；grep n+2/n+h=0）+ 判据层（(2.8) 对两编码可证失败）；结构同类 = P210 d=1 维数墙（第二次独立出现）；队列方向 1、2 先前已作废（#56/#57），方向 10 本轮关闭 | ROUND65 §4–§5；Ref #25 完备性审计 |</p>
   </main>
   <footer>
     <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/REPORT.md">docs/REPORT.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>

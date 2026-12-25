@@ -244,8 +244,8 @@ Every error is ≪ N/(log N)^A; the short-interval PNT input (Ingham, H ≥ X^{7
 
 ## 7. References
 
-- [MRTT] K. Matomäki, M. Radziwiłł, T. Tao, J. Teräväinen, *Higher uniformity of arithmetic functions in short intervals II. All intervals*, arXiv:2411.05770 (to appear, Invent. Math.) — Theorem 1.1(iii) remark (quantitative U², H ≥ X^{1/3+ε}); (1.2)–(1.3) models; (1.4) maximal convention; (1.12) constants; Prop. 8.1/Cor. 8.2.
-- [MRTT1] K. Matomäki, M. Radziwiłł, T. Tao, J. Teräväinen, *Higher uniformity of arithmetic functions in short intervals I. All intervals*, Forum Math. Pi 11 (2023), e29; arXiv:2204.03754 — Λ♯ = Cramér model; (3.14) d_k^♯ ≪ d_k; (3.16)–(3.17) congruence main terms.
+- [MRTT] K. Matomäki, M. Radziwiłł, X. Shao, T. Tao, J. Teräväinen, *Higher uniformity of arithmetic functions in short intervals II. Almost all intervals*, arXiv:2411.05770; Invent. Math. 244 (2026), 967–1091 — Theorem 1.1(iii) remark (quantitative U², H ≥ X^{1/3+ε}); (1.2)–(1.3) models; (1.4) maximal convention; (1.12) constants; Prop. 8.1/Cor. 8.2.
+- [MRTT1] K. Matomäki, X. Shao, T. Tao, J. Teräväinen, *Higher uniformity of arithmetic functions in short intervals I. All intervals*, Forum Math. Pi 11 (2023), e29; arXiv:2204.03754 — Λ♯ = Cramér model; (3.14) d_k^♯ ≪ d_k; (3.16)–(3.17) congruence main terms.
 - [PSW] J. Pliego, Y.-C. Sun, M. Wang, *Local divisor correlations in almost all short intervals*, arXiv:2503.02962 — double a.e. (x,h); Theorem 1.2.
 - [MRT1] K. Matomäki, M. Radziwiłł, T. Tao, *Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges*, arXiv:1707.01315; Proc. LMS (2019).
 - [MRT2] K. Matomäki, M. Radziwiłł, T. Tao, *An averaged form of Chowla's conjecture*, arXiv:1503.05121; Alg. Number Th. 9 (2015).
