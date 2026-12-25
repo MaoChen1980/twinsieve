@@ -18,10 +18,10 @@ keywords:
   - reproducibility
 preferred-citation:
   type: article
-  title: "Verification Discipline for Machine-Assisted Experimental Number Theory: A Field Report from a Twin-Prime Sieve Project"
+  title: "Fixed-shift divisor correlations in almost all short intervals, a dual Gowers bound, and a sieve closure for the Cramér model"
   authors:
     - family-names: "Chen"
       given-names: "Mao"
   year: 2026
-  url: "https://maochen1980.github.io/twinsieve/docs/papers/Verification Discipline.md"
+  url: "https://maochen1980.github.io/twinsieve/docs/papers/short-interval-fixed-shift-correlations.md"
   notes: "Preprint (unreviewed); the preferred-citation entry follows the newest preprint in docs/papers/."
