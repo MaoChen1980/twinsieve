@@ -35,6 +35,7 @@
 | 高阶除子 d₃d₂ 短区间下界（P229，新） | ROUND80；论文 short-interval-higher-divisor-minorant.md | 对 θ∈(0,1)、H∈[X^θ,X]、一切 x、一切 g≥1：`Σ d₃(n)d₂(n+g) ≥ (θ³/200−o(1)) H(logX)³`；截断卷积 minorant + 加权互素和；单边下界、常数小，无上界/孪生 |
 | 三重除子 d₃d₃ 短区间下界（P230，新） | ROUND81；论文 short-interval-triple-divisor-lower-bound.md | 对 θ∈(0,1)、H∈[X^θ,X]、一切 x、一切 g≥1：`Σ d₃(n)d₃(n+g) ≥ (θ⁴/640) H(logX)⁴ − O_θ(H(logX)³)`；Möbius + Selberg–Delange + 绝对收敛尾项；单边下界、常数小，不解决公开主项问题 |
 | 固定移位 d₃d₃ 精确 minorant 常数（P231，新） | ROUND82；论文 short-interval-triple-divisor-lower-bound.md §5 | θ∈(0,1)、H∈[X^θ,X]、一切 x：`Σ d₃(n)d₃(n+1) ≥ (C₃θ⁴/64−o(1))H(logX)⁴`, C₃=∏_p(1−(2/p−1/p²)²)>0.18；较 P230 的 θ⁴/640 提高约1.8倍；仅 g=1，单边，不解决主项渐近 |
+| 任意固定阶 d_kd_l 统一短区间下界（P232，新） | ROUND83；论文 short-interval-all-divisor-correlations.md | 对 k,l≥2、θ∈(0,1)，H∈[X^θ,X]、一切 x、一切 g≥1：`Σ d_k(n)d_l(n+g) ≥ c_{k,l}θ^{k+l−2}H(logX)^{k+l−2}−O(...H(logX)^{k+l−3})`，`C_{k,l}=∏_p(1−r_{p,k}r_{p,l})>0`；统一 P227/P229/P230/P231；仍仅单边下界 |
 | θ-传输律 | P194 | 谱/指数和贡献必经 θ 入账；常数 = f(θ, β₂(κ))（标准 Selberg 框架内） |
 | 均匀性闸门 U0–U3 + U0′ | P191 | 新桥预检：通道存在 / **阿基米德必要性** / 复杂度一致 / 有效 / 指数预算 |
 | 权重边界判据 + 两轴表 | P192/P193/P204 | 除子型可传输（P 型主项 + G 型主项[Walsh]）；±1 零均值可给上界/零主项渐近；**Λ 不可（孪生级）** |

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Short-interval lower bounds for all fixed-order shifted divisor correlations — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-all-divisor-correlations.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml on every push to main).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="Short-interval lower bounds for all fixed-order shifted divisor correlations">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-25">
+  <meta name="citation_abstract" content="Let \(d_k\) denote the \(k\)-fold divisor function. For every fixed">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-all-divisor-correlations.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Short-interval lower bounds for all fixed-order shifted divisor correlations",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-25",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/short-interval-all-divisor-correlations.html",
+  "description": "Let \\(d_k\\) denote the \\(k\\)-fold divisor function. For every fixed",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>Short-interval lower bounds for all fixed-order shifted divisor correlations</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>Short-interval lower bounds for all fixed-order shifted divisor correlations</h1>
+<p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p><strong>Status:</strong> unreviewed research note, 2026-12-25 (Round 83). Unconditional lower bounds for all fixed (k,\ell\ge2), all shifts (g\ge1). No unproved hypothesis. It does not prove any asymptotic formula or the twin prime conjecture.</p>
+<h2>Abstract</h2>
+<p>Let (d_k) denote the (k)-fold divisor function. For every fixed
+(k,\ell\ge2) and (0&lt;\theta&lt;1), we prove that for all sufficiently
+large (X), all
+[
+ X^\theta\le H\le X,
+]
+all (x\in[X,2X]), and every integer (g\ge1),
+[
+ \sum_{x<n\le x+H}d_k(n)d_\ell(n+g)
+ \ge
+ c_{k,\ell}\,\theta^{k+\ell-2}
+ H(\log X)^{k+\ell-2}(1-o(1)),
+ \tag{0.1}
+\]
+where
+\[
+ c_{k,\ell}:=\frac1{2^{k+\ell-2}(k-1)!(\ell-1)!}
+ \prod_p\Bigl(1-r_{p,k}r_{p,\ell}\Bigr)>0,
+ \qquad
+ r_{p,k}:=1-\Bigl(1-\frac1p\Bigr)^{k-1}.
+ \tag{0.2}
+]
+For (g=1) the constant is an exact leading constant for the
+truncated minorant. The proof combines truncated convolution minorants,
+CRT, Möbius inversion, Selberg–Delange asymptotics and absolute
+convergence of an Euler product. The case (k=\ell=2) recovers the
+sharp limiting constant of P227; (k=3,\ell=2) and (k=\ell=3)
+improve P229 and P230.</p>
+<h2>1. Statement and minorants</h2>
+<p>For (k\ge2) and (Y\ge1), define
+[
+ g_{k,Y}(n):=\sum_{\substack{d\mid n\d\le Y}}d_{k-1}(d).
+ \tag{1.1}
+]
+Since (d_k=1*d_{k-1}),
+[
+ 0\le g_{k,Y}(n)\le\sum_{d\mid n}d_{k-1}(d)=d_k(n).
+ \tag{1.2}
+]</p>
+<p><strong>Theorem 1.1.</strong> Let (k,\ell\ge2) be fixed and let
+(0&lt;\theta&lt;1). Then for all sufficiently large (X), all
+(X^\theta\le H\le X), all (x\in[X,2X]) and all integers (g\ge1),
+[
+ \sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g)
+ \ge c_{k,\ell}\theta^{k+\ell-2}
+ H(\log X)^{k+\ell-2}
+ -o!\left(H(\log X)^{k+\ell-2}\right),
+ \tag{1.3}
+]
+with (c_{k,\ell}) as in (0.2).</p>
+<p>In particular (0.1) holds. The result is uniform in (x,H) and
+(g\ge1).</p>
+<h2>2. Weighted coprime sums</h2>
+<p>For (k\ge2) put
+[
+ A_k(Y):=\sum_{a\le Y}\frac{d_{k-1}(a)}a.
+ \tag{2.1}
+]
+Then
+[
+ A_k(Y)=\frac{(\log Y)^{k-1}}{(k-1)!}+O_k\bigl((\log Y)^{k-2}\bigr).
+ \tag{2.2}
+]
+For squarefree (d) put
+[
+ A_{d,k}(Y):=\sum_{\substack{a\le Y\d\mid a}}\frac{d_{k-1}(a)}a,
+ \qquad
+ c_{d,k}:=\prod_{p\mid d}r_{p,k}.
+ \tag{2.3}
+]</p>
+<p><strong>Lemma 2.1.</strong> For each fixed squarefree (d),
+[
+ A_{d,k}(Y)=\frac{c_{d,k}}{(k-1)!}(\log Y)^{k-1}
+ +O_{d,k}\bigl((\log Y)^{k-2}\bigr).
+ \tag{2.4}
+]</p>
+<p><em>Proof.</em> The Dirichlet series
+(\sum_{d\mid n}d_{k-1}(n)n^{-s}) equals
+[
+ \zeta(s)^{k-1}\prod_{p\mid d}
+ \Bigl(1-(1-p^{-s})^{k-1}\Bigr).
+]
+At (s=1) the product is (c_{d,k}). The standard Selberg–Delange
+theorem for (\zeta(s)^{k-1}) and partial summation give (2.4). (\square)</p>
+<p>For squarefree (d), using
+[
+ \frac{d_{k-1}(pm)}{d_{k-1}(m)}
+ =\frac{a+k-1}{a+1}\le k-1
+ \quad\text{if }p^a\parallel m,
+ \tag{2.5}
+]
+we obtain
+[
+ A_{d,k}(Y)\le\frac{(k-1)^{\omega(d)}}d\,A_k(Y).
+ \tag{2.6}
+]</p>
+<p>Define
+[
+ S_{k,\ell}(Y):=
+ \sum_{\substack{a,b\le Y\(a,b)=1}}
+ \frac{d_{k-1}(a)d_{\ell-1}(b)}{ab}.
+ \tag{2.7}
+]
+By Möbius inversion,
+[
+ S_{k,\ell}(Y)=\sum_{d\le Y}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y).
+ \tag{2.8}
+]</p>
+<p><strong>Lemma 2.2.</strong> Uniformly as (Y\to\infty),
+[
+ S_{k,\ell}(Y)=
+ C_{k,\ell}\,A_k(Y)A_\ell(Y)(1+o(1)),
+ \qquad
+ C_{k,\ell}:=\prod_p(1-r_{p,k}r_{p,\ell})&gt;0.
+ \tag{2.9}
+]</p>
+<p><em>Proof.</em> Fix (D). By (2.4),
+[
+ \sum_{d\le D}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y)
+ =
+ \Bigl(\sum_{d\le D}\mu(d)c_{d,k}c_{d,\ell}\Bigr)
+ A_k(Y)A_\ell(Y)(1+o_D(1)).
+]
+For the tail, (2.6) gives
+[
+ \Bigl|\sum_{d&gt;D}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y)\Bigr|
+ \le A_k(Y)A_\ell(Y)
+ \sum_{d&gt;D}\frac{\mu^2(d)((k-1)(\ell-1))^{\omega(d)}}{d^2}.
+]
+The last series converges, since its full Euler product is
+(\prod_p(1+(k-1)(\ell-1)/p^2)&lt;\infty). Given any (\varepsilon&gt;0),
+first choose (D) so large that this tail and the tail of the
+(c_{d,k}c_{d,\ell})-series are below (\varepsilon), and then let
+(Y\to\infty). Since (\varepsilon&gt;0) is arbitrary, the coefficient tends to
+[
+ \sum_{d\ge1}\mu(d)c_{d,k}c_{d,\ell}
+ =\prod_p(1-r_{p,k}r_{p,\ell})=C_{k,\ell}.
+]
+Because (r_{p,k}\le(k-1)/p) and (\sum_pp^{-2}&lt;\infty), the product
+converges absolutely and is strictly positive (each factor is nonzero).
+(\square)</p>
+<h2>3. Proof of Theorem 1.1</h2>
+<p>Let (I=(x,x+H]) and (Y=\sqrt H). By (1.2) and CRT,
+[
+ \begin{aligned}
+ \sum_{n\in I}d_k(n)d_\ell(n+g)
+ &amp;\ge\sum_{n\in I}g_{k,Y}(n)g_{\ell,Y}(n+g)\
+ &amp;=H\sum_{\substack{a,b\le Y\(a,b)\mid g}}
+ \frac{(a,b)}{ab}d_{k-1}(a)d_{\ell-1}(b)
+ +O_{k,\ell}\Bigl(\sum_{a,b\le Y}d_{k-1}(a)d_{\ell-1}(b)\Bigr).
+ \end{aligned}
+ \tag{3.1}
+]
+The error is
+(O_{k,\ell}(Y^2(\log Y)^{k+\ell-4})=o_{k,\ell}(Y^2(\log Y)^{k+\ell-2})).
+The main sum contains every coprime pair ((a,b)=1), so
+[
+ \sum_{n\in I}d_k(n)d_\ell(n+g)
+ \ge H S_{k,\ell}(Y)-O_{k,\ell}(Y^2(\log X)^{k+\ell-4}).
+ \tag{3.2}
+]
+By Lemma 2.2 and (2.2),
+[
+ S_{k,\ell}(Y)=
+ \frac{C_{k,\ell}}{(k-1)!(\ell-1)!}(\log Y)^{k+\ell-2}(1+o(1)).
+ \tag{3.3}
+]
+Since (Y\ge X^{\theta/2}), we have
+(\log Y\ge\frac\theta2\log X). Inserting (3.3) into (3.2) gives
+(1.3). (\square)</p>
+<h2>4. Corollaries and comparison</h2>
+<ol>
+<li>For (k=\ell=2), (r_{p,2}=1/p) and
+   (C_{2,2}=1/\zeta(2)), so
+   (c_{2,2}\theta^2=\theta^2/(4\zeta(2))), matching the limiting
+   constant of P227.</li>
+<li>For (k=3,\ell=2), the constant is
+   (c_{3,2}=\frac1{16}C_{3,2}) with
+   (C_{3,2}=\prod_p(1-(2/p-1/p^2)/p)), improving P229's
+   (1/200).</li>
+<li>For (k=\ell=3), (c_{3,3}=C_{3,3}/64), improving P230's
+   (1/640); at (g=1) this equals the exact minorant constant
+   of P231.</li>
+<li>The lower bound (1.3) is one-sided. It gives no upper bound and no
+   asymptotic formula for true (d_kd_\ell)-correlations, and does not
+   imply any twin-prime statement.</li>
+<li>Long-range minorant lower bounds for general (k,\ell) were given by
+   Andrade–Smith [AS]; the present statement is the uniform
+   short-interval version for every (g\ge1).</li>
+</ol>
+<h2>References</h2>
+<ul>
+<li>[AS] J. C. Andrade and K. Smith, <em>The additive divisor problem and minorants of divisor functions</em>, arXiv:1903.01566.</li>
+<li>[P227] Twinsieve project, <code>docs/papers/short-interval-additive-divisor-minorant.md</code>.</li>
+<li>[P229] Twinsieve project, <code>docs/papers/short-interval-higher-divisor-minorant.md</code>.</li>
+<li>[P230/P231] Twinsieve project, <code>docs/papers/short-interval-triple-divisor-lower-bound.md</code>.</li>
+</ul>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-all-divisor-correlations.md">docs/papers/short-interval-all-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>
