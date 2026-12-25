@@ -34,6 +34,10 @@
 \[\sum_{x<n\le x+H}d_3(n)d_3(n+g)\ge \frac{\theta^4}{640}\,H(\log X)^4-O_\theta(H(\log X)^3).\]
 由截断卷积 minorant、Möbius 反演、Selberg–Delange、Euler 乘积下界 \(\prod_p(1-c_p^2)>0.18\) 得出。仍是单边下界，常数小；不解决 d₃d₃ 加性除子问题。见 [`ROUND81-triple-divisor-lower-bound.md`](docs/ROUND81-triple-divisor-lower-bound.md) 与 [`docs/papers/short-interval-triple-divisor-lower-bound.md`](docs/papers/short-interval-triple-divisor-lower-bound.md)。
 
+**#82 固定移位精确 minorant 常数（P231）**：令 \(C_3=\prod_p(1-(2/p-1/p^2)^2)>0.18\)。对任意固定 \(\theta\in(0,1)\)、\(X^\theta\le H\le X\)、一切 x∈[X,2X]，
+\[\sum_{x<n\le x+H}d_3(n)d_3(n+1)\ge\left(\frac{C_3\theta^4}{64}-o(1)\right)H(\log X)^4\]
+（特别常数 \(>9\theta^4/3200\)，为 P230 的 \(\theta^4/640\) 的约 1.8 倍）。这是 g=1 的精确 minorant 渐近；其他 g 仍只有 P230 的 \(\theta^4/640\)。见 [`ROUND82-sharp-fixed-shift-constant.md`](docs/ROUND82-sharp-fixed-shift-constant.md)。
+
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
 **范围声明**：本项目覆盖孪生素数研究中的**计算 / 实验 / 筛法障碍量化**分支，**不是**解析数论全领域进展的综述；有界间隙（GPY / Maynard–Tao）、分布水平（BV / BFI / EH）、parity-breaking 与自守形式等主线未被系统覆盖。正确定位是「**孪生素数计算与筛法障碍的工程化现状**」这一分支的参考材料。
@@ -211,7 +215,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **261 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **262 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -344,6 +348,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND80-higher-divisor-minorant-lower-bound.md`](docs/ROUND80-higher-divisor-minorant-lower-bound.md) | #80 轮报：P229——高阶除子短区间下界 θ³/200 |
 | [`docs/papers/short-interval-triple-divisor-lower-bound.md`](docs/papers/short-interval-triple-divisor-lower-bound.md) | 新论文（英文，P230）：d₃(n)d₃(n+g) 的短区间下界 θ⁴/640 |
 | [`docs/ROUND81-triple-divisor-lower-bound.md`](docs/ROUND81-triple-divisor-lower-bound.md) | #81 轮报：P230——d₃d₃ 短区间下界 |
+| [`docs/ROUND82-sharp-fixed-shift-constant.md`](docs/ROUND82-sharp-fixed-shift-constant.md) | #82 轮报：P231——固定移位 g=1 的精确 minorant 常数 C₃θ⁴/64 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）

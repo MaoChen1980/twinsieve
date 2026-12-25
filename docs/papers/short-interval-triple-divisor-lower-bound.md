@@ -24,6 +24,9 @@ The proof uses the truncated convolution minorants
 CRT, Möbius inversion for the coprime weighted divisor sum, and the
 Selberg–Delange asymptotics for \(\sum_{n\le Z,d\mid n}d_2(n)/n\).
 The constant \(1/640\) is explicit and not optimized.
+For the fixed shift \(g=1\), the Möbius computation is two-sided and
+improves the constant to \(C_3\theta^4/64>9\theta^4/3200\), where
+\(C_3=\prod_p(1-(2/p-1/p^2)^2)\).
 
 ## 1. Statement
 
@@ -190,6 +193,55 @@ The error \(O(H(\log X)^2)\) is absorbed into
 - The long-range minorant lower-bound strategy is that of
   Andrade–Smith [AS]; the present short-interval Möbius-unweighted
   uniform version appears to be new, but no priority claim is made.
+
+## 5. Exact leading constant of the fixed-shift minorant (\(g=1\))
+
+For \(g=1\) the coprime condition \((a,b)\mid1\) is exactly
+\((a,b)=1\), so the lower-bound main term of §3 equals \(H S(Y)\) and
+the Möbius computation gives the true asymptotic of the minorant
+correlation. The constant below is the exact leading constant of this
+truncated minorant at \(Y=\sqrt H\); it is not claimed to be the sharp
+constant for the true \(d_3d_3\) argument (for \(H\asymp X\), the
+long-range result [AS, Cor. 1.5] gives a larger constant).
+
+**Theorem 5.1.** Put
+\[
+ C_3:=\prod_p\left(1-\left(\frac2p-\frac1{p^2}\right)^2\right)>0.18.
+ \tag{5.1}
+\]
+For every fixed \(0<\theta<1\), all sufficiently large \(X\), all
+\(X^\theta\le H\le X\) and all \(x\in[X,2X]\),
+\[
+ \sum_{x<n\le x+H}d_3(n)d_3(n+1)
+ \ge \left(\frac{C_3\theta^4}{64}-o(1)\right)H(\log X)^4.
+ \tag{5.2}
+\]
+In particular, using \(C_3>0.18\), the constant \(\theta^4/640\) of
+(1.1) can be replaced by \(9\theta^4/3200\) for the fixed shift
+\(g=1\).
+
+*Proof.* The argument of §2, keeping both sides, shows
+\[
+ S(Y)=C_3 A(Y)^2(1+o(1)),\qquad A(Y)=\tfrac12(\log Y)^2+O(\log Y).
+ \tag{5.3}
+\]
+Indeed, for fixed \(D\),
+\[
+ \Bigl|S(Y)-\sum_{d\le D}\mu(d)A_d(Y)^2\Bigr|
+ \le A(Y)^2\sum_{d>D}\frac{\mu^2(d)4^{\omega(d)}}{d^2},
+\]
+\[
+ \sum_{d\le D}\mu(d)A_d(Y)^2
+ =\Bigl(\sum_{d\le D}\mu(d)c_d^2\Bigr)A(Y)^2(1+o_D(1)),
+\]
+and \(\sum_{d\le D}\mu(d)c_d^2\to C_3\) absolutely. For \(g=1\),
+(3.2) and (2.4) give
+\[
+ \sum_{n\in I}g_{3,Y}(n)g_{3,Y}(n+1)
+ =H S(Y)+O(Y^2\log^2Y).
+\]
+Using \(S(Y)\sim C_3/4(\log Y)^4(1+o)\), \(Y=\sqrt H\) and
+\(\log Y\ge\frac\theta2\log X\) proves (5.2). \(\square\)
 
 ## References
 
