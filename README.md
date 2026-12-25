@@ -10,6 +10,12 @@
 \]
 证明不使用 P215/P216/P222，且对 \(x\) 无例外集。**它只关于近似 \(d_2^\sharp\)，不恢复关于真实 \(d_2\) 的 P216/P219。** 见 [`ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) 与 [`docs/papers/model-divisor-correlation-short-intervals.md`](docs/papers/model-divisor-correlation-short-intervals.md)。
 
+**#72 真实除子相关的无条件下界（P224）**：由 \(0\le d_2^\sharp(n)\le(3/\eta)d_2(n)\)（\(n\in[X,3X]\)）与 P223 的模型渐近，得到：对任意固定 \(\theta\in(0,1/2)\)，存在 \(\delta(\theta)>0\)，使对所有充分大的 \(X\)、\(X^\theta\le H\le X^{1-\theta}\)、一切 \(x\in[X,2X]\)、一切 \(1\le g\le X^\delta\)，
+\[
+\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge\frac{\theta^2}{4608}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
+\]
+这是**真实 \(d_2\)** 的猜想主项同阶单边下界（常数未优化），不依赖 P215/P216/P222。见 [`ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md)。
+
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
 **范围声明**：本项目覆盖孪生素数研究中的**计算 / 实验 / 筛法障碍量化**分支，**不是**解析数论全领域进展的综述；有界间隙（GPY / Maynard–Tao）、分布水平（BV / BFI / EH）、parity-breaking 与自守形式等主线未被系统覆盖。正确定位是「**孪生素数计算与筛法障碍的工程化现状**」这一分支的参考材料。
@@ -187,7 +193,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **254 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **255 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -307,6 +313,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND69-rate-range-tradeoff.md`](docs/ROUND69-rate-range-tradeoff.md) | #69 轮报（**已撤回**）：P221 原证；见 #70 撤回声明 |
 | [`docs/ROUND70-retraction-dual-gowers.md`](docs/ROUND70-retraction-dual-gowers.md) | #70 更正轮报：P215 对偶 Gowers 引理反例（P222）、P216/P219–P221 原证撤回 |
 | [`docs/ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) | #71 轮报：从撤回稿中独立出有效的模型侧定理 P223 |
+| [`docs/ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md) | #72 轮报：P224——真实除子相关的无条件下界 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）

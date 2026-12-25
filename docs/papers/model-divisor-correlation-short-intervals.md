@@ -12,7 +12,7 @@ Let \(d_2(n)=\sum_{d\mid n}1\), and let \(d_2^\sharp(n)\) be the explicit two-fo
  =\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\bigl(1+O(\kappa)\bigr).
  \tag{0.1}
 \]
-No exceptional set in \(x\) is needed. This is a completely unconditional statement about the model function alone; the proof uses only its definition, elementary divisor sums, Shiu's second-moment theorem, and a deterministic lattice count. It does not transfer to the true divisor function without a new estimate for the cross terms.
+No exceptional set in \(x\) is needed. This is a completely unconditional statement about the model function alone; the proof uses only its definition, elementary divisor sums, Shiu's second-moment theorem, and a deterministic lattice count. It does not give an asymptotic for the true divisor function without a new estimate for the cross terms. However, because \(0\le d_2^\sharp\ll_\eta d_2\) on \(n\in[X,3X]\), it does yield an unconditional lower bound of the conjectured order for the true correlation \(\sum_I d_2(n)d_2(n+g)\), uniformly for all windows with \(H\ge X^\theta\) and all \(1\le g\le X^\delta\); see Corollary 1.2.
 
 ## 1. The approximant and the result
 
@@ -44,6 +44,21 @@ Then for all sufficiently large \(X\), all
 The result is uniform in \(x\) and \(g\); no averaging or exceptional set is
 involved. The price for shortening \(H\) is that the shift range
 \(X^{\delta}\) shrinks with \(\theta\).
+
+**Corollary 1.2 (unconditional lower bound for the true divisor correlation).**
+For every fixed \(\theta\in(0,1/2)\) there exist \(\delta=\delta(\theta)>0\)
+and an effective constant \(c(\theta)>0\) such that, for all sufficiently
+large \(X\), all \(X^\theta\le H\le X^{1-\theta}\), all \(x\in[X,2X]\),
+and all integers \(1\le g\le X^\delta\),
+\[
+ \sum_{x<n\le x+H}d_2(n)d_2(n+g)
+ \ge c(\theta)\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
+ \tag{1.2}
+\]
+An admissible choice is \(c(\theta)=\theta^2/4608\), after taking the error
+parameter in Theorem 1.1 sufficiently small; the constant is not optimized.
+Thus, for every fixed \(\theta>0\), the expected-order lower bound holds
+uniformly for all short windows and a polynomial range of shifts.
 
 ## 2. A uniform model Euler sum
 
@@ -234,13 +249,49 @@ for all sufficiently large \(X\) (the threshold depends on
 the \(O(1/\log X)\) term is also \(\le\kappa\) for large \(X\). This proves
 Theorem 1.1. \(\square\)
 
+### 3.1 Proof of Corollary 1.2
+
+For \(n\in[X,3X]\) and \(\eta\le1/20\), every coefficient in (1.1)
+satisfies
+\[
+ 0\le P_m(\log n)\le
+ 2+\frac{\log(3X)}{\eta\log X}
+ \le 2+\frac{1+2/\log X}{\eta}
+ \le\frac3\eta
+ \tag{3.8}
+\]
+(for \(X\ge e^2\), say). Hence
+\[
+ 0\le d_2^\sharp(n)\le\frac3\eta\sum_{m\mid n}1
+ =\frac3\eta\,d_2(n).
+ \tag{3.9}
+\]
+Consequently, for \(n\in I\), since \(n,n+g\in[X,3X]\) for all
+sufficiently large \(X\) (using \(g\le H\le X^{1-\theta}\), so
+\(n+g\le2X+2X^{1-\theta}\le3X\)),
+\[
+ d_2(n)d_2(n+g)\ge \frac{\eta^2}{9}\,
+ d_2^\sharp(n)d_2^\sharp(n+g).
+ \tag{3.10}
+\]
+Apply Theorem 1.1 with an error parameter \(\kappa_0>0\) so small that its
+absolute implied constant times \(\kappa_0\) is at most \(1/2\). Then for
+all sufficiently large \(X\),
+\[
+ \sum_{n\in I}d_2^\sharp(n)d_2^\sharp(n+g)
+ \ge \frac12\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
+\]
+Combining this with (3.10) and \(\eta=\theta/16\) gives (1.2) with
+\(c(\theta)=\eta^2/18=\theta^2/4608\). \(\square\)
+
 ## 4. Scope and relation to the retracted divisor theorem
 
-The only input from the true divisor function is that \(d_2^\sharp\) is
-explicitly defined by (1.1); no discorrelation estimate is used. Thus the
+The theorem uses only that \(d_2^\sharp\) is explicitly defined by (1.1);
+no discorrelation estimate is used. Thus the
 proof is independent of the refuted universal dual-Gowers bound of P215 and
 of the counterexample P222. It proves a genuine theorem about
-\(d_2^\sharp\), not about \(d_2\).
+\(d_2^\sharp\); Corollary 1.2 then gives a genuine one-sided (lower-bound)
+statement about \(d_2\) by positivity, without controlling the upper side.
 
 To pass from (0.1) to a theorem for \(d_2(n)d_2(n+g)\), one still has to
 estimate
