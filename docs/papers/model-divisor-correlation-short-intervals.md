@@ -30,9 +30,9 @@ For \(0<\eta\le1/20\), write \(R=X^\eta\), \(r=\log R=\eta\log X\), and set
 \]
 This is the \(k=2\) case of the approximant in [MRTT-I, (1.2)–(1.3)].
 
-**Theorem 1.1.** Fix \(\theta\in(0,1/2)\) and \(\kappa>0\), and put
-\(\eta=\min\{\theta/16,1/20\}\). Define \(d_2^\sharp\) by (1.1) with this
-\(\eta\), and set
+**Theorem 1.1.** Fix \(\theta\in(0,1/2)\), \(\kappa>0\), and any
+\(\eta>0\) satisfying \(0<\eta\le1/20\) and \(4\eta<\theta\). Define
+\(d_2^\sharp\) by (1.1) with this \(\eta\), and set
 \[
  \delta:=\min\left\{\frac{\eta}{4},\frac{\kappa}{100}\right\}.
 \]
@@ -46,19 +46,35 @@ involved. The price for shortening \(H\) is that the shift range
 \(X^{\delta}\) shrinks with \(\theta\).
 
 **Corollary 1.2 (unconditional lower bound for the true divisor correlation).**
-For every fixed \(\theta\in(0,1/2)\) there exist \(\delta=\delta(\theta)>0\)
-and an effective constant \(c(\theta)>0\) such that, for all sufficiently
-large \(X\), all \(X^\theta\le H\le X^{1-\theta}\), all \(x\in[X,2X]\),
-and all integers \(1\le g\le X^\delta\),
+Put \(M_\theta:=\min\{\theta/4,1/20\}\). For every \(0<\rho<1\), set
+\(\eta_\rho:=(1-\rho)M_\theta\) (so \(4\eta_\rho<\theta\)) and
+\(c_{\theta,\rho}:=\eta_\rho^2/2\). Then there is
+\(\delta=\delta(\theta,\rho)>0\) such that, for all sufficiently large
+\(X\), all \(X^\theta\le H\le X^{1-\theta}\), all \(x\in[X,2X]\), and
+all integers \(1\le g\le X^\delta\),
 \[
  \sum_{x<n\le x+H}d_2(n)d_2(n+g)
- \ge c(\theta)\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
+ \ge c_{\theta,\rho}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
  \tag{1.2}
 \]
-An admissible choice is \(c(\theta)=\theta^2/4608\), after taking the error
-parameter in Theorem 1.1 sufficiently small; the constant is not optimized.
 Thus, for every fixed \(\theta>0\), the expected-order lower bound holds
-uniformly for all short windows and a polynomial range of shifts.
+uniformly for all short windows and a polynomial range of shifts, with a
+constant that can be made arbitrarily close to
+\(\frac12 M_\theta^2\) by taking \(\rho\to0\).
+
+**Corollary 1.3 (maximal small-shift correlation: lower bound).** With the
+same notation and a sufficiently large \(X\), outside no exceptional set
+and uniformly for all \(x\in[X,2X]\), \(X^\theta\le H\le X^{1-\theta}\),
+\[
+ \max_{1\le g\le X^\delta}\sum_{x<n\le x+H}d_2(n)d_2(n+g)
+ \ge c_{\theta,\rho}\frac{H(\log X)^2}{\zeta(2)}
+   \max_{1\le g\le X^\delta}\sigma_{-1}(g)
+ =c_{\theta,\rho}\frac{e^\gamma}{\zeta(2)}
+   H(\log X)^2\log\log X\,(1+o(1)).
+ \tag{1.3}
+\]
+This is a lower bound for the true-divisor correlation; no matching upper
+bound is asserted.
 
 ## 2. A uniform model Euler sum
 
@@ -222,8 +238,8 @@ Now expand the frozen product:
 \]
 Here we used that \(n\equiv0\pmod m\), \(n\equiv g\pmod{m'}\) is solvable
 iff \((m,m')\mid g\), and then has \(H(m,m')/(mm')+O(1)\) solutions in an
-interval of length \(H\). Also \(R^4=X^{4\eta}\le X^{\theta/4}\), while
-\(H\ge X^\theta\), so \(R^4=o(H)\).
+interval of length \(H\). Also \(R^4=X^{4\eta}<X^\theta\le H\), in fact
+\(R^4=o(X^\theta)=o(H)\).
 
 Combining (3.5)--(3.6), Lemma 2.1 and
 \(\log x=\log X+O(1)\) gives
@@ -252,37 +268,53 @@ Theorem 1.1. \(\square\)
 ### 3.1 Proof of Corollary 1.2
 
 For \(n\in[X,3X]\) and \(\eta\le1/20\), every coefficient in (1.1)
-satisfies
+satisfies, once \(X\) is so large that \(\log X\ge1/\eta\),
 \[
  0\le P_m(\log n)\le
- 2+\frac{\log(3X)}{\eta\log X}
- \le 2+\frac{1+2/\log X}{\eta}
- \le\frac3\eta
+ \max\left\{2,\frac{\log(3X)}{\eta\log X}-2\right\}
+ \le\frac1\eta
  \tag{3.8}
 \]
-(for \(X\ge e^2\), say). Hence
+(the first entry is \(\le1/\eta\), and for the second one
+\(2/\log X\le2\eta\)). Hence
 \[
- 0\le d_2^\sharp(n)\le\frac3\eta\sum_{m\mid n}1
- =\frac3\eta\,d_2(n).
+ 0\le d_2^\sharp(n)\le\frac1\eta\sum_{m\mid n}1
+ =\frac1\eta\,d_2(n).
  \tag{3.9}
 \]
 Consequently, for \(n\in I\), since \(n,n+g\in[X,3X]\) for all
 sufficiently large \(X\) (using \(g\le H\le X^{1-\theta}\), so
 \(n+g\le2X+2X^{1-\theta}\le3X\)),
 \[
- d_2(n)d_2(n+g)\ge \frac{\eta^2}{9}\,
+ d_2(n)d_2(n+g)\ge \eta^2\,
  d_2^\sharp(n)d_2^\sharp(n+g).
  \tag{3.10}
 \]
-Apply Theorem 1.1 with an error parameter \(\kappa_0>0\) so small that its
+Now fix \(0<\rho<1\), take
+\(\eta=\eta_\rho=(1-\rho)M_\theta<\theta/4\), and apply Theorem 1.1
+with this \(\eta\) and an error parameter \(\kappa_0>0\) so small that its
 absolute implied constant times \(\kappa_0\) is at most \(1/2\). Then for
 all sufficiently large \(X\),
 \[
  \sum_{n\in I}d_2^\sharp(n)d_2^\sharp(n+g)
  \ge \frac12\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
 \]
-Combining this with (3.10) and \(\eta=\theta/16\) gives (1.2) with
-\(c(\theta)=\eta^2/18=\theta^2/4608\). \(\square\)
+Combining this with (3.10) gives (1.2) with
+\(c_{\theta,\rho}=\eta_\rho^2/2\). \(\square\)
+
+**Proof of Corollary 1.3.** Corollary 1.2 applies with the same
+\(\delta=\delta(\theta,\rho)\). Taking the maximum over
+\(1\le g\le X^\delta\) yields
+\[
+ \max_{1\le g\le X^\delta}\sum_{n\in I}d_2(n)d_2(n+g)
+ \ge c_{\theta,\rho}\frac{H(\log X)^2}{\zeta(2)}
+    \max_{1\le g\le X^\delta}\sigma_{-1}(g).
+\]
+By Gronwall's theorem,
+\(\max_{g\le G}\sigma_{-1}(g)=(e^\gamma+o(1))\log\log G\).
+Here \(G=X^\delta\), so \(\log\log G=\log\log X+O(1)\), and the
+right-hand side is \(c_{\theta,\rho}e^\gamma/\zeta(2)\,
+H(\log X)^2\log\log X(1+o(1))\). This proves (1.3). \(\square\)
 
 ## 4. Scope and relation to the retracted divisor theorem
 

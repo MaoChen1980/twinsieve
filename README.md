@@ -10,11 +10,9 @@
 \]
 证明不使用 P215/P216/P222，且对 \(x\) 无例外集。**它只关于近似 \(d_2^\sharp\)，不恢复关于真实 \(d_2\) 的 P216/P219。** 见 [`ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) 与 [`docs/papers/model-divisor-correlation-short-intervals.md`](docs/papers/model-divisor-correlation-short-intervals.md)。
 
-**#72 真实除子相关的无条件下界（P224）**：由 \(0\le d_2^\sharp(n)\le(3/\eta)d_2(n)\)（\(n\in[X,3X]\)）与 P223 的模型渐近，得到：对任意固定 \(\theta\in(0,1/2)\)，存在 \(\delta(\theta)>0\)，使对所有充分大的 \(X\)、\(X^\theta\le H\le X^{1-\theta}\)、一切 \(x\in[X,2X]\)、一切 \(1\le g\le X^\delta\)，
-\[
-\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge\frac{\theta^2}{4608}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
-\]
-这是**真实 \(d_2\)** 的猜想主项同阶单边下界（常数未优化），不依赖 P215/P216/P222。见 [`ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md)。
+**#72–73 真实除子相关的无条件下界（P224/P225）**：由 \(0\le d_2^\sharp(n)\le(1/\eta)d_2(n)\)（充分大 X, n∈[X,3X]）与 P223 的模型渐近，得到：对任意固定 \(\theta\in(0,1/2)\)、\(0<\rho<1\)，令 \(M_\theta=\min\{\theta/4,1/20\}\)、\(\eta=(1-\rho)M_\theta\)、\(c=\eta^2/2\)，存在 \(\delta(\theta,\rho)>0\)，使对所有充分大的 X、\(X^\theta\le H\le X^{1-\theta}\)、一切 x∈[X,2X]、一切 \(1\le g\le X^\delta\)，
+\[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge c\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.\]
+令 \(\rho\to0\)，常数可任意接近 \(\frac12M_\theta^2\)（\(\theta\le1/5\) 时接近 \(\theta^2/32\)，较初版 \(\theta^2/4608\) 提高144倍）。取最大 g 还得到无条件单边极值下界 \(\max_{g\le X^\delta}\sum_I d_2(n)d_2(n+g)\ge c\,e^\gamma/\zeta(2)\,H(\log X)^2\log\log X(1+o(1))\)（P225）。**均为真实 d₂ 的下界，无上界；不依赖 P215/P216/P222，也不证明孪生素数。** 见 [`ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md)、[`ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md)。
 
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
@@ -193,7 +191,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **255 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **256 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -314,6 +312,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND70-retraction-dual-gowers.md`](docs/ROUND70-retraction-dual-gowers.md) | #70 更正轮报：P215 对偶 Gowers 引理反例（P222）、P216/P219–P221 原证撤回 |
 | [`docs/ROUND71-model-only-salvage.md`](docs/ROUND71-model-only-salvage.md) | #71 轮报：从撤回稿中独立出有效的模型侧定理 P223 |
 | [`docs/ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md) | #72 轮报：P224——真实除子相关的无条件下界 |
+| [`docs/ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md) | #73 轮报：P224 常数优化（θ²/32 级）与最大移位下界 P225 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）
