@@ -102,6 +102,54 @@ This proves (2.1). \(\square\)
 For \(H=3,4,5\), exhaustive enumeration of all \(2^H\) sign vectors confirms
 \(\mathbb E\|w\|_{U^2(I)}^4=M/N=15/19,28/44,45/85\), respectively.
 
+## 2.1 The sharp-order valid dual bound
+
+The failure of the absolute \(L^4\)-bound leaves a correct dual estimate
+with an explicit loss of \(H^{1/4}\). With probability-normalised \(L^2\),
+
+**Theorem 2.1.** For every finite interval \(I\) of length \(H\ge1\) and
+every \(w:I\to\mathbb C\),
+\[
+ \|w\|_{U^{2,*}(I)}\le H^{1/4}\|w\|_{L^2(I)}.
+ \tag{2.4}
+\]
+Moreover, the exponent \(1/4\) and the factor \(H^{1/4}\) are sharp up to
+an absolute constant: the sign vector from §2 has
+\(\|w\|_{L^2(I)}=1\) and
+\(\|w\|_{U^{2,*}(I)}\ge(H/6)^{1/4}\).
+
+*Proof.* Let \(\|h\|_{U^2(I)}\le1\), and let \(G=h1_I\), \(W=w1_I\).
+The definition of the local Gowers norm gives
+\[
+ \|\widehat G\|_{L^4(\mathbb T)}
+ =\|G\|_{U^2(\mathbb Z)}
+ \le\|1_I\|_{U^2(\mathbb Z)}
+ \le H^{3/4}.
+\]
+By Plancherel, Hölder and the monotonicity of \(L^p\)-norms on the
+probability space \(\mathbb T\),
+\[
+ \begin{aligned}
+ \left|\frac1H\sum_{n\in I}h(n)\overline{w(n)}\right|
+ &=\frac1H\left|\int_{\mathbb T}
+   \widehat G(\alpha)\overline{\widehat W(\alpha)}\,d\alpha\right|\\
+ &\le\frac1H\|\widehat G\|_{L^4(\mathbb T)}
+              \|\widehat W\|_{L^{4/3}(\mathbb T)}\\
+ &\le\frac1H H^{3/4}\|\widehat W\|_{L^2(\mathbb T)}\\
+ &=\frac1H H^{3/4}\left(\sum_{n\in I}|w(n)|^2\right)^{1/2}
+ =H^{1/4}\|w\|_{L^2(I)}.
+ \end{aligned}
+\]
+Taking the supremum over \(h\) proves (2.4). \(\square\)
+
+The bound is too weak to restore P216 blindly: for \(w=d_2(\cdot+g)\),
+Shiu's upper bound gives \(\|w\|_{L^2(I)}\ll(\log X)^{3/2}\), so (2.4)
+only gives a dual bound \(O(H^{1/4}(\log X)^{3/2})\); a matching
+\(\asymp\) is not asserted (it would require a uniform short-interval
+lower second moment not supplied by Shiu). Thus (2.4) loses a factor
+\(H^{1/4}\), whereas the withdrawn argument claimed a polylogarithmic
+dual norm.
+
 ## 3. Where the former proof failed
 
 The argument for P215 reached

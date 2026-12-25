@@ -14,6 +14,10 @@
 \[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge c_{\theta,\rho}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.\]
 \(\rho\to0\) 时常数任意接近 \(\theta^2/16\)（固定 1/2 误差因子为 \(\theta^2/32\)）。取最大 g 还得到无条件单边极值下界 \(\max_{g\le X^\delta}\sum_I d_2(n)d_2(n+g)\ge c_{\theta,\rho}\,e^\gamma/\zeta(2)\,H(\log X)^2\log\log X(1+o(1))\)（P225）。**均为真实 d₂ 的下界，无上界；不依赖 P215/P216/P222，也不证明孪生素数。** 见 [`ROUND72-true-divisor-lower-bound.md`](docs/ROUND72-true-divisor-lower-bound.md)、[`ROUND73-optimized-lower-bound-and-max.md`](docs/ROUND73-optimized-lower-bound-and-max.md)、[`ROUND74-exact-constant-and-long-windows.md`](docs/ROUND74-exact-constant-and-long-windows.md)、[`ROUND75-no-eta-cap.md`](docs/ROUND75-no-eta-cap.md)、[`ROUND76-arbitrary-precision-constant.md`](docs/ROUND76-arbitrary-precision-constant.md)。
 
+**#77 正确阶界（P226）**：修正 P215 的假 \(L^4\) 对偶上界：对任意区间 \(I\)（长 \(H\)）与 \(w\)，
+\[\|w\|_{U^{2,*}(I)}\le H^{1/4}\|w\|_{L^2(I)},\]
+且由 P222 的符号反例，\(H^{1/4}\) 阶最优。该正确上界带 \(H^{1/4}\) 损失，代入 \(w=d_2(\cdot+g)\) 给 \(H^{1/4}(\log X)^{3/2}\)，不能恢复 P216/P219。见 [`ROUND77-sharp-dual-gowers-bound.md`](docs/ROUND77-sharp-dual-gowers-bound.md)。
+
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
 **范围声明**：本项目覆盖孪生素数研究中的**计算 / 实验 / 筛法障碍量化**分支，**不是**解析数论全领域进展的综述；有界间隙（GPY / Maynard–Tao）、分布水平（BV / BFI / EH）、parity-breaking 与自守形式等主线未被系统覆盖。正确定位是「**孪生素数计算与筛法障碍的工程化现状**」这一分支的参考材料。
@@ -191,7 +195,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **256 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **257 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -316,6 +320,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND74-exact-constant-and-long-windows.md`](docs/ROUND74-exact-constant-and-long-windows.md) | #74 轮报：P224/P225 精确常数 \(M_\theta^2/2\)、窗口上界扩展到 \(X/(\log X)^2\) |
 | [`docs/ROUND75-no-eta-cap.md`](docs/ROUND75-no-eta-cap.md) | #75 轮报：去掉 \(\eta\le1/20\) 表面上限，P224/P225 常数统一为 \(\theta^2/32\) |
 | [`docs/ROUND76-arbitrary-precision-constant.md`](docs/ROUND76-arbitrary-precision-constant.md) | #76 轮报：P224/P225 常数可任意接近 \(\theta^2/16\)（常数—移位范围权衡） |
+| [`docs/ROUND77-sharp-dual-gowers-bound.md`](docs/ROUND77-sharp-dual-gowers-bound.md) | #77 轮报：正确阶的对偶 Gowers 上界 P226（带 H^{1/4}，不恢复 P216） |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）
