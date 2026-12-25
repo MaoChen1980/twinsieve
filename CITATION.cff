@@ -18,7 +18,7 @@ keywords:
   - reproducibility
 preferred-citation:
   type: article
-  title: "auditable-ai4math-engineering-methodology.md"
+  title: "Auditable AI4Math: Adversarial Verification, Mutation-Guarded Ledgers, and Measurement Hygiene in Analytic Number Theory"
   authors:
     - family-names: "Chen"
       given-names: "Mao"
