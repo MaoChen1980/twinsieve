@@ -2,7 +2,7 @@
 
 **Mao Chen** (Twinsieve Working Group; software project: <https://github.com/MaoChen1980/twinsieve>)
 
-**Status:** unreviewed research note, 2026-12-25 (Round 78). Unconditional, one-sided lower bound for the true divisor function. Does not prove or disprove the twin prime conjecture.
+**Status:** unreviewed research note, 2026-12-25 (Rounds 78–79). Unconditional short-interval lower bound for the true divisor function, plus a matching upper bound in long intervals. Does not prove or disprove the twin prime conjecture.
 
 ## Abstract
 
@@ -38,6 +38,16 @@ estimate
 \]
 The method is a short-interval analogue of the minorant lower-bound method
 of Andrade–Smith [AS], who treated the long-range problem \(\sum_{n\le x}\).
+
+The same minorant also gives a matching **upper** bound
+\[
+ \sum_{x<n\le x+H}d_2(n)d_2(n+g)
+ \le \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
+ \left(1+O_\delta\!\left(\frac1{\log X}\right)\right)
+\]
+for all \(X^{1/2+\delta}\le H\le X\), every \(x\in[X,2X]\) and every
+\(1\le g\le X\). This upper bound is not available from the lower-bound
+argument alone; it uses \(d_2\le2g_Y\) with \(Y=2\sqrt X\).
 
 ## 1. Statement
 
@@ -88,12 +98,27 @@ all \(X^\theta\le H\le X\), all \(x\in[X,2X]\) and all
  \sum_{x<n\le x+H}d_2(n)d_2(n+g)
  \ge (1-o(1))\frac{\theta^2}{4}\,
  \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
- \tag{1.4}
+\tag{1.4}
 \]
+
+**Theorem 1.2 (an upper bound of the expected order in long intervals).**
+For every fixed \(0<\delta<1/2\), all sufficiently large \(X\), all
+\(x\in[X,2X]\), all \(X^{1/2+\delta}\le H\le X\), and all integers
+\(1\le g\le X\),
+\[
+ \sum_{x<n\le x+H}d_2(n)d_2(n+g)
+ \le \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
+ \left(1+O_\delta\!\left(\frac1{\log X}\right)\right).
+ \tag{1.5}
+\]
+The implied constant is independent of \(x,H,g\). This gives an upper
+bound matching the conjectured leading constant, but only for long
+intervals \(H\ge X^{1/2+\delta}\); it is not a pointwise asymptotic
+for \(d_2\).
 
 ## 2. The coprime harmonic sum
 
-For \(Z\ge2\), put
+For \(Z\ge1\), put
 \[
  S(Z):=\sum_{\substack{a,b\le Z\\(a,b)=1}}\frac1{ab},
  \qquad L:=\log Z.
@@ -102,7 +127,7 @@ For \(Z\ge2\), put
 
 **Lemma 2.1.** There is an absolute constant \(C>0\) such that
 \[
- S(Z)=\frac1{\zeta(2)}L^2+O(L).
+ S(Z)=\frac1{\zeta(2)}L^2+O(1+L).
  \tag{2.2}
 \]
 
@@ -182,6 +207,54 @@ Here we used \(Y^2=H\). Since
 \]
 the last two terms are \(o(H(\log X)^2)\), uniformly in
 \(x,g,H\). This proves (1.2).
+
+### 3.1 Proof of the upper bound (Theorem 1.2)
+
+Put \(Y:=2\sqrt X\). For every \(m\le Y^2=4X\),
+\[
+ d_2(m)\le2g_Y(m).
+ \tag{3.7}
+\]
+Indeed, divisors \(d\le Y\) are counted by \(g_Y(m)\); the remaining
+divisors \(d>Y\) map injectively to \(m/d<m/Y\le Y\), and their number
+is at most \(g_Y(m)\).
+
+On the range \(x\le2X\), \(H\le X\), \(g\le X\), every \(n\in I\) and
+\(n+g\) is at most \(4X=Y^2\). Therefore
+\[
+ \sum_{I}d_2(n)d_2(n+g)
+ \le4\sum_{I}g_Y(n)g_Y(n+g)
+ =4H\,T_g(Y)+O(Y^2),
+ \tag{3.8}
+\]
+where \(T_g(Y)\) is as in (3.4) and the CRT estimate (3.3) gives the
+last equality. From (2.1), for every \(d\ge1\),
+\[
+ S(Y/d)\le \frac{(\log(Y/d))^2}{\zeta(2)}
+            +C(1+\log(Y/d))
+\]
+when \(d\le Y\), while \(S(Y/d)=0\) for \(d>Y\). Hence
+\[
+ T_g(Y)\le \frac{\sigma_{-1}(g)}{\zeta(2)}(\log Y)^2
+           +C\sigma_{-1}(g)(1+\log Y).
+ \tag{3.9}
+\]
+Since \(\log Y=\tfrac12\log X+\log2\), the main term in (3.8) is
+\[
+ 4H(\log Y)^2=\bigl(\log X+O(1)\bigr)^2 H
+ =H(\log X)^2\bigl(1+O(1/\log X)\bigr).
+\]
+The error in (3.9) contributes \(O(\sigma_{-1}(g)H(1+\log X))\), and
+\(O(Y^2)=O(X)\). Dividing by
+\(\sigma_{-1}(g)H(\log X)^2/\zeta(2)\) gives
+\[
+ O\!\left(\frac1{\log X}\right)
+ +O\!\left(\frac{X}{\sigma_{-1}(g)H(\log X)^2}\right).
+\]
+The first term is absorbed into \(O(1/\log X)\). Since
+\(\sigma_{-1}(g)\ge1\) and \(H\ge X^{1/2+\delta}\), the second is
+\(O(X^{-1/2-\delta}/\log^2X)=O(1/\log X)\) for large \(X\). This proves
+(1.5), uniformly in \(g\le X\). \(\square\)
 
 ## 4. Comparison with previous bounds and literature
 
