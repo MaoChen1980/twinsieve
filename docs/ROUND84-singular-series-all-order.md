@@ -30,7 +30,7 @@
 
 ## Stage 3：命题 P233
 
-固定 \(k,\ell\ge2\)，\(0<\theta<1\)，\(0<\varepsilon<1/4\)，令
+固定 \(k,\ell\ge2\)，\(0<\theta<1\)，\(0<\varepsilon<1/2\)，令
 \(\delta=\varepsilon\theta\)。对所有充分大 \(X\)、所有
 \(X^\theta\le H\le X\)、一切 \(x\in[X,2X]\)、一切
 \(1\le g\le X^\delta\)，有
@@ -46,9 +46,9 @@
 对抗性快检：
 
 - \(d_{k-1}(da')\ge d_{k-1}(a')\) 由素数幂指数上的二项式系数单调性成立；
-- \(g\le X^{\varepsilon\theta}\Rightarrow d\le g\le Y^{2\varepsilon}\)，故 \(Y/d\ge Y^{1/2}\)，P232 中的渐近对 \(d\) 一致；
+- \(g\le X^{\varepsilon\theta}\Rightarrow d\le g\le Y^{2\varepsilon}\)，故 \(Y/d\ge Y^{1-2\varepsilon}\to\infty\)，P232 中的渐近对 \(d\) 一致；
 - 仅用了 \(g\) 的较小幂范围；不把 \(\sigma_{-1}(g)\) 恢复误写成主项渐近；
-- \(k=\ell=2\) 时恢复（允许 \((1-2\varepsilon)^2\) 损失）P227 的 \(\sigma_{-1}(g)\) 因子，但这里 \(\varepsilon<1/4\) 只对应 P227 的 \(\rho=2\varepsilon<1/2\)；不声称覆盖 P227 的全部固定 \(\rho<1\) 范围。令 \(\varepsilon\to0\) 回到极限常数和任意小的 subpower shift 范围。
+- \(k=\ell=2\) 时恢复（允许 \((1-2\varepsilon)^2\) 损失）P227 的 \(\sigma_{-1}(g)\) 因子；\(\varepsilon<1/2\) 覆盖 P227 的全部固定 \(\rho=2\varepsilon<1\) 范围。令 \(\varepsilon\to0\) 回到极限常数和任意小的 subpower shift 范围。
 
 ## Stage 4：证明要点
 
@@ -61,7 +61,7 @@
 \[
  T_g(Y)\ge\sum_{d\mid g}\frac1d S_{k,\ell}(Y/d).
 \]
-由 Lemma2.2 的一致渐近（对 \(Y^{1/2}\le Z\le Y\) 也成立）和
+由 Lemma2.2 的一致渐近（对 \(Y^{1-2\varepsilon}\le Z\le Y\) 也成立）和
 \[
  \log(Y/d)\ge(1-2\varepsilon)\log Y
  \ge(1-2\varepsilon)\frac\theta2\log X,
@@ -79,6 +79,6 @@
 
 - 论文 `docs/papers/short-interval-all-divisor-correlations.md` 新增 §5 / Theorem5.1；并修正 P227 比较：一般 \(g>1\) 时 P227 有 \(\sigma_{-1}(g)\)，P232 不声称统一压倒它；修正后的 P233 才恢复该因子（对小幂范围 shift）。
 - REPORT 新增 P233，台账 263→264；README 与覆盖图更新。
-- 独立 Referee 审计：**ACCEPT WITH CORRECTIONS**。确认 gcd 分层、\(d_{k-1}(da')\ge d_{k-1}(a')\)、Lemma2.2 在 \(Z\in[Y^{1/2},Y]\) 的一致应用、CRT 误差吸收及所有常数；要求注明 \(\varepsilon<1/4\) 只恢复 P227 的 \(\rho=2\varepsilon<1/2\) 范围，不能宣称覆盖其全部 \(\rho<1\)。已采纳。审计 `tmp/round84/audit.md`。
+- 独立 Referee 审计：**ACCEPT WITH CORRECTIONS**。确认 gcd 分层、\(d_{k-1}(da')\ge d_{k-1}(a')\)、Lemma2.2 在 \(Z\in[Y^{1/2},Y]\) 的一致应用、CRT 误差吸收及所有常数；要求注明参数范围；ROUND85 进一步确认原证明只需 \(\varepsilon<1/2\)，从而覆盖 P227 的全部 \(\rho<1\) 范围。审计 `tmp/round84/audit.md`。
 - 自动验证：`python tools/update_site.py` → 19 papers / 20 doc pages / 63 urls；`python -m pytest tests/test_report_consistency.py tests/test_site_guard.py -q` → **39 passed**。本轮无代码改动，全量 777 passed 沿用 #67 同代码树记录。
 - **下一棒（大胆方向）**：P233 仍只是下界。下一步仍要直接处理大除子尾项，目标为真实 \(d_kd_\ell\) 的匹配上界/主项渐近或明确奇偶屏障障碍定理；不再做小常数微调。

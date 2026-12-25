@@ -36,7 +36,7 @@ recovers the sharp limiting constant of P227; for general \(g\), P227
 has the extra factor \(\sigma_{-1}(g)\) and is stronger there.
 The cases \(k=3,\ell=2\) and \(k=\ell=3\) improve P229 and P230.
 For shifts restricted to \(1\le g\le X^{\varepsilon\theta}\) with
-\(0<\varepsilon<1/4\), a gcd decomposition of the CRT main sum restores
+\(0<\varepsilon<1/2\), a gcd decomposition of the CRT main sum restores
 the arithmetic factor \(\sigma_{-1}(g)\) for every fixed \(k,\ell\ge2\).
 
 ## 1. Statement and minorants
@@ -223,7 +223,7 @@ For shifts \(g\) restricted to a smaller power range one can restore the
 arithmetic factor \(\sigma_{-1}(g)\).
 
 **Theorem 5.1.** Fix \(k,\ell\ge2\), \(0<\theta<1\) and
-\(0<\varepsilon<1/4\), and put \(\delta:=\varepsilon\theta\). Then for
+\(0<\varepsilon<1/2\), and put \(\delta:=\varepsilon\theta\). Then for
 all sufficiently large \(X\), all \(X^\theta\le H\le X\), all
 \(x\in[X,2X]\), and all \(1\le g\le X^\delta\),
 \[
@@ -237,11 +237,9 @@ all sufficiently large \(X\), all \(X^\theta\le H\le X\), all
 Here \(c_{k,\ell}\) is the constant of (0.2). In particular, for
 \(k=\ell=2\) this recovers (up to the harmless loss
 \((1-2\varepsilon)^2\)) the singular-series factor \(\sigma_{-1}(g)\)
-of P227, uniformly for all \(g\le X^{\varepsilon\theta}\). Since
-\(\varepsilon<1/4\), this matches the P227 parameter
-\(\rho=2\varepsilon<1/2\); the whole fixed-\(\rho<1\) range of P227
-is not asserted here. Letting \(\varepsilon\to0\) recovers the sharp
-limiting constant and arbitrarily small subpower shift ranges.
+of P227, uniformly for all \(g\le X^{\varepsilon\theta}\). This now covers the whole P227 parameter range \(\rho=2\varepsilon<1\).
+Letting \(\varepsilon\to0\) recovers the sharp limiting constant and
+arbitrarily small subpower shift ranges.
 
 *Proof.* Let \(I=(x,x+H]\), \(Y=\sqrt H\). In the CRT main sum of (3.1),
 partition pairs \(a,b\le Y\) with \((a,b)\mid g\) according to
@@ -256,8 +254,9 @@ the contribution of the pairs with gcd \(d\) is at least
  \frac1d\, S_{k,\ell}(Y/d).
 \]
 Since \(d\le g\le X^\delta=Y^{2\varepsilon}\) and
-\(\varepsilon<1/4\), we have \(Y/d\ge Y^{1/2}\to\infty\). The
-asymptotic of Lemma 2.2 is uniform for \(Y^{1/2}\le Z\le Y\), so
+\(\varepsilon<1/2\), we have \(Y/d\ge Y^{1-2\varepsilon}\to\infty\).
+For every fixed \(\varepsilon<1/2\), the asymptotic of Lemma 2.2 is
+uniform for \(Y^{1-2\varepsilon}\le Z\le Y\), so
 \[
  S_{k,\ell}(Y/d)=
  C_{k,\ell}A_k(Y/d)A_\ell(Y/d)(1+o(1)).

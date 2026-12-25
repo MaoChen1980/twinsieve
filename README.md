@@ -42,7 +42,7 @@
 \[\sum_{x<n\le x+H}d_k(n)d_l(n+g)\ge c_{k,l}\theta^{k+l-2}H(\log X)^{k+l-2}-o(H(\log X)^{k+l-2}).\]
 统一并改进 P229、P230、P231；对 k=l=2 在 g=1 恢复 P227 的极限常数（一般 g 时 P227 有额外因子 σ_{−1}(g)，更强）。仍是单边下界。见 [`ROUND83-all-order-divisor-correlations.md`](docs/ROUND83-all-order-divisor-correlations.md) 与 [`docs/papers/short-interval-all-divisor-correlations.md`](docs/papers/short-interval-all-divisor-correlations.md)。
 
-**#84 任意阶奇异级数版（P233）**：对固定 \(k,l\ge2\), \(\theta\in(0,1)\), \(0<\varepsilon<1/4\)，令 \(\delta=\varepsilon\theta\)。所有 \(X^\theta\le H\le X\)、一切 x、\(1\le g\le X^\delta\)：
+**#84 任意阶奇异级数版（P233）**：对固定 \(k,l\ge2\), \(\theta\in(0,1)\), \(0<\varepsilon<1/2\)，令 \(\delta=\varepsilon\theta\)。所有 \(X^\theta\le H\le X\)、一切 x、\(1\le g\le X^\delta\)：
 \[\sum d_k(n)d_l(n+g)\ge\bigl(c_{k,l}(1-2\varepsilon)^{k+l-2}\theta^{k+l-2}\sigma_{-1}(g)-o(1)\bigr)H(\log X)^{k+l-2}.\]
 由 gcd 分层恢复奇异级数因子；k=l=2 时（允许损失）回到 P227 的 σ_{−1}(g) 因子。仍为单边下界，缩小 shift 幂范围。见 [`ROUND84-singular-series-all-order.md`](docs/ROUND84-singular-series-all-order.md)。
 
@@ -359,7 +359,8 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND82-sharp-fixed-shift-constant.md`](docs/ROUND82-sharp-fixed-shift-constant.md) | #82 轮报：P231——固定移位 g=1 的精确 minorant 常数 C₃θ⁴/64 |
 | [`docs/papers/short-interval-all-divisor-correlations.md`](docs/papers/short-interval-all-divisor-correlations.md) | 新论文（英文，P232）：任意固定阶 d_k d_l 的统一短区间下界 |
 | [`docs/ROUND83-all-order-divisor-correlations.md`](docs/ROUND83-all-order-divisor-correlations.md) | #83 轮报：P232——统一任意阶除子相关下界 |
-| [`docs/ROUND84-singular-series-all-order.md`](docs/ROUND84-singular-series-all-order.md) | #84 轮报：P232 对 P227 比较范围纠正（一般 g 时 P227 更强） |
+| [`docs/ROUND84-singular-series-all-order.md`](docs/ROUND84-singular-series-all-order.md) | #84 轮报：P233——任意阶奇异级数因子恢复 |
+| [`docs/ROUND85-p233-full-range.md`](docs/ROUND85-p233-full-range.md) | #85 轮报：P233 移位范围扩至 ε<1/2，覆盖 P227 全部 ρ<1 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）
