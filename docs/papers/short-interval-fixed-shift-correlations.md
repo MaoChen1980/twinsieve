@@ -15,7 +15,7 @@
 We prove three results about correlations of arithmetic functions in short intervals, each closed by an independent adversarial referee.
 
 1. **A fixed-shift divisor theorem in almost all short intervals (partial range).** Fix a nonzero integer g. For X^{1/3+ε} ≤ H ≤ X^{1−ε} and all x ∈ [X,2X] outside a set of measure O(X^{1−c}),
-   Σ_{x<n≤x+H} d₂(n)d₂(n+g) = C(g,2,2)·(log X)²·H·(1+o(1)) + o(H log²X),
+   Σ_{x<n≤x+H} d₂(n)d₂(n+g) = C(g,2,2)·(log X)²·H·(1 + o(1)),
    with the **explicit constant** C(g,2,2) = σ_{−1}(g)/ζ(2), where σ_{−1}(g) = Σ_{d|g} 1/d. The proof is a three-part synthesis: a quantitative U²-discorrelation input of Matomäki–Radziwiłł–Shao–Tao–Teräväinen, a new dual Gowers bound (result 2), and an exact computation of the model–model term (result 3). The novelty over Pliego–Sun–Wang (arXiv:2503.02962) is the **fixed-shift quantifier**: their theorem averages doubly over the window position *and* the shift h, so a single prescribed g is not covered; their windows are, in contrast, much shorter than ours. We do not claim our result is stronger in window length.
 
 2. **A dual Gowers bound via Fourier analysis.** For any finite set I ⊂ ℤ and any function w on I, with probability-normalised Gowers norms,
@@ -54,7 +54,7 @@ Throughout, ε ∈ (0,1/300) is fixed; X → ∞; I = (x, x+H] with x ∈ [X,2X]
 
 **Theorem A (fixed shift, almost all x, partial range).** Fix g ≠ 0. There is c = c(ε) > 0 such that for X^{1/3+ε} ≤ H ≤ X^{1−ε}, for all x ∈ [X,2X] outside a set of measure O_ε(X^{1−c}),
 ```
-Σ_{x<n≤x+H} d₂(n)d₂(n+g) = (σ_{−1}(g)/ζ(2))·(log X)²·H·(1+o(1)) + o(H(log X)²).
+Σ_{x<n≤x+H} d₂(n)d₂(n+g) = (σ_{−1}(g)/ζ(2))·(log X)²·H·(1 + o(1)).
 ```
 
 **Lemma B (dual Gowers bound).** There is an absolute constant C such that for every finite I ⊂ ℤ and every function w : I → ℂ,
@@ -130,7 +130,7 @@ C(g,2,2) = σ_{−1}(g)/ζ(2).                                    (2.2)
 ```
 Indeed, by Shiu's theorem applied to the multiplicative nonnegative function d₂⁴ (d₂(p) = 2 so f(p) = 16, f(p^k) = (k+1)^4 ≤ 16^k),
 Σ_{n∈I} d₂(n+g)⁴ ≪ (H/log X)·exp(16 Σ_{p≤2X} 1/p) ≪ H·(log X)^{15},
-and (·)^{1/4} gives the bound. The same argument bounds d₂^♯ by pointwise d₂ ≪ d₂^♯-comparison (2.2 of (3.14)).
+and (·)^{1/4} gives the bound. The same argument bounds ‖d₂^♯‖_{U^{2,*}(I)} via the pointwise bound d₂^♯ ≪ d₂ ([MRTT1, (3.14)]).
 
 **Remark.** The naive attempt ‖w‖_{U^{2,*}} ≤ ‖w‖_{L^{4/3}} is *false*: U² ≤ L⁴ by AM–GM, so the dual inequality runs the other way; the counterexample I = {1,2,3,4}, w = 1_{{1,2}} gives U^{2,*}(w) ≥ E[w²]/U²(w) = 0.903 > 0.595 = ‖w‖_{4/3}. The correct sandwich is L^{4/3} ≤ ‖·‖_{U^{2,*}} ≪ L⁴, both ends sharp (point indicators and constants). This correction (referee C-44) is what makes Theorem A's cross-term estimate work.
 
@@ -151,14 +151,14 @@ LHS = Σ_{d|g} (1/d)·Σ_{(a,b)=1} P_{da}(t)P_{db}(t)/(ab).
 
 **Step 2 (Möbius on the coprimality).** With 1_{(a,b)=1} = Σ_{e|gcd(a,b)} μ(e),
 ```
-LHS = Σ_{d|g} (1/d)·Σ_{e≥1} μ(e)·B_d(e)²,   B_d(e) := Σ_{a ≡ 0 (e)} P_{da}(a·e)^{−1}·e^{−1}… 
+LHS = Σ_{d|g} (1/d)·Σ_{e≥1} μ(e)·B_d(e)²,   B_d(e) := Σ_{a≥1, e|a} P_{da}(t)/a = (1/e)·Σ_{a′≥1} P_{dea′}(t)/a′;
 ```
-explicitly B_d(e) = (1/e)Σ_{a′≥1} P_{dea′}/a′; the e-sum truncates at de ≤ M₀ since P vanishes beyond R².
+the e-sum truncates at de ≤ M₀ since P vanishes beyond R².
 
 **Step 3 (regional closed forms).** With u = t/r − 2:
-- de ≤ R: A-block Σ_{a′≤R/(de)} 1/a′ = log(R/(de)) + γ + o(1), B-block Σ_{R/(de)<a′≤R²/(de)} 1/a′ = log R = r (the interval ratio is exactly R), so
-  B_d(e) = (1/e)[2(r − log(de) + γ) + u·r] = (t − 2log(de) + 2γ)/e, using 2r + ur = t — **the key cancellation is independent of η**;
-- R < de ≤ R²: B_d(e) = (u/e)·(2r − log(de) + γ + o(1)) (referee correction: the a′-sum runs from 1, the interval ratio is R²/(de));
+- de ≤ R: A-block Σ_{a′≤R/(de)} 1/a′ = log(R/(de)) + γ + O(de/R), B-block Σ_{R/(de)<a′≤R²/(de)} 1/a′ = log R + O(de/R) = r + O(de/R) (the interval ratio is exactly R), so
+  B_d(e) = (1/e)[2(r − log(de) + γ + O(de/R)) + u·r] = (t − 2log(de) + 2γ)/e + O(t·d/R), using 2r + ur = t — **the key cancellation is independent of η**;
+- R < de ≤ R²: B_d(e) = (u/e)·(2r − log(de) + γ + O(de/R²)) (referee correction: the a′-sum runs from 1, the interval ratio is R²/(de), endpoint O(1/M) with M = R²/(de));
 - de > R²: 0.
 
 **Step 4 (μ-sum).** Put A_d = t − 2log d + 2γ. On the region e ≤ R/d, expanding (A_d − 2log e)²,
@@ -191,32 +191,32 @@ C(g,2,2) = ∏_p(1−1/p²)·∏_{p^γ‖g, γ≥1}(1+1/p+…+1/p^γ) = σ_{−1
 ```
 Together with (4.2), Proposition C follows; with η ≤ ε/20 the boundary error O(X^{4η}) = O(X^{ε/5}) = o(H) for H ≥ X^ε. ∎
 
-**Remark (design strength).** A referee audit of the same computation at the level of full-range two-point correlations found that the cross constant of d₂ with d₂^♯ is *also* σ_{−1}(d)/ζ(2): the apparent mismatch (Σ_m P_m/m = t + 2γ vs. the gcd constant) is repaired by the arithmetic-progression density φ(m)/m and the weight W(m,d) of the class sum. Structurally: [MRTT]'s one-point congruence matching, valid for every modulus and every class simultaneously, convolves via Σ_m P_m into two-point matching. All four blocks of C_f(d) = Σ_n f(n)f(n+d), f = d₂ − d₂^♯, then cancel at order X(log X)², leaving C_f(d) ≪ X^{1+o}. (Recorded in ROUND62; the constant-level identity (4.4) is what Theorem A uses.)
+**Remark (design strength).** A referee audit of the same computation at the level of full-range two-point correlations found that the cross constant of d₂ with d₂^♯ is *also* σ_{−1}(d)/ζ(2): the apparent mismatch (Σ_m P_m/m = t + 2γ vs. the gcd constant) is repaired by the arithmetic-progression density φ(m)/m and the weight W(m,d) of the class sum. Structurally: [MRTT]'s one-point congruence matching, valid for every modulus and every class simultaneously, convolves via Σ_m P_m into two-point matching. All four blocks of C_f(d) = Σ_n f(n)f(n+d), f = d₂ − d₂^♯, then cancel at order X(log X)², leaving C_f(d) ≪ X^{1+o(1)}. (Recorded in ROUND62; the constant-level identity (4.4) is what Theorem A uses.)
 
 ---
 
 ## 5. Proof of Theorem A
 
-Write f = d₂ − d₂^♯ and I = (x, x+H]. Then
+Let c = c_{2,ε} > 0 be the exponent from [MRTT, remark after Theorem 1.1(iii)] at k = 2. Write f = d₂ − d₂^♯ and I = (x, x+H]. Then
 ```
 Σ_I d₂(n)d₂(n+g) = Σ_I d₂^♯(n)d₂^♯(n+g) + Σ_I f(n)d₂(n+g) + Σ_I d₂^♯(n)f(n+g).   (5.1)
 ```
 
 **Cross terms.** By Lemma B and Corollary B′, for the first cross term,
 ```
-|Σ_I f(n)d₂(n+g)| ≤ H·‖f‖_{U²(I)}·‖d₂(·+g)‖_{U^{2,*}(I)} ≤ H·X^{−c_{k,ε}}·C(log X)^{15/4} = o(H),   (5.2)
+|Σ_I f(n)d₂(n+g)| ≤ H·‖f‖_{U²(I)}·‖d₂(·+g)‖_{U^{2,*}(I)} ≤ H·X^{−c}·C(log X)^{15/4} = o(H),   (5.2)
 ```
-where ‖f‖_{U²(I)} ≤ X^{−c_{k,ε}} is the quantitative discorrelation of [MRTT] (their remark after Thm 1.1(iii): for H ≥ X^{1/3+ε}, ‖d_k − d_k^♯‖_{U²(x,x+H]} ≤ X^{−c} for all x outside O(X^{1−c})), c_{k,ε} > 0. The second cross term is identical with the roles exchanged: ‖f(·+g)‖_{U²(I+g)} ≤ X^{−c} on the shifted window (left endpoint x+g ∈ [X,2X], losing O(g) in measure), and ‖d₂^♯‖_{U^{2,*}} ≪ ‖d₂^♯‖_{L⁴} ≪ ‖d₂‖_{L⁴} ≪ (log X)^{15/4} by (3.14). Both exceptional sets are O(X^{1−c}).
+where ‖f‖_{U²(I)} ≤ X^{−c} is the quantitative discorrelation of [MRTT] (their remark after Thm 1.1(iii): for H ≥ X^{1/3+ε}, ‖d_k − d_k^♯‖_{U²(x,x+H]} ≤ X^{−c_{k,ε}} for all x outside O(X^{1−c_{k,ε}}), with c := c_{2,ε} > 0). The second cross term is identical with the roles exchanged: ‖f(·+g)‖_{U²(I+g)} ≤ X^{−c} on the shifted window (left endpoint x+g ∈ [X,2X], losing O(g) in measure), and ‖d₂^♯‖_{U^{2,*}} ≪ ‖d₂^♯‖_{L⁴} ≪ ‖d₂‖_{L⁴} ≪ (log X)^{15/4} by (3.14). Both exceptional sets are O(X^{1−c}).
 
 **Model–model term.** By (4.1) and Proposition C (with η = ε/20),
 ```
-Σ_I d₂^♯(n)d₂^♯(n+g) = H·(σ_{−1}(g)/ζ(2))·(log x)²·(1+o(1)) + O(X^{ε/5}),
+Σ_I d₂^♯(n)d₂^♯(n+g) = H·(σ_{−1}(g)/ζ(2))·(log x)²·(1+o(1)) + O_ε(X^{ε/5}) + O_ε(H² log X / X),
 ```
-and log x = log X + O(H/X) changes (log x)² into (log X)²(1+o(1)) since H ≤ X^{1−ε}. The variation of P_m(log n) across the window is absorbed by the same budget (slope 1/(ηt), degree 1).
+where O_ε(X^{ε/5}) = o(H) is the lattice boundary error of (4.1) and O_ε(H² log X / X) = o(H) accounts for replacing P_m(log n) by P_m(log x) across the window (slope 1/(ηt), degree 1; valid since H ≤ X^{1−ε}). Since H ≤ X^{1−ε}, log x = log X + O(H/X) replaces (log x)² by (log X)²(1+o(1)).
 
 **Conclusion.** Combining, outside one set of measure O(X^{1−c}),
 ```
-Σ_I d₂(n)d₂(n+g) = (σ_{−1}(g)/ζ(2))·(log X)²·H·(1+o(1)) + o(H(log X)²),
+Σ_I d₂(n)d₂(n+g) = (σ_{−1}(g)/ζ(2))·(log X)²·H·(1 + o(1)).
 ```
 which is Theorem A. ∎
 
@@ -226,7 +226,7 @@ which is Theorem A. ∎
 
 ## 6. Proof of Theorem D
 
-Write e = Λ − Λ♯ and c_R = P(R)/φ(P(R)) ~ e^γ log R (Mertens). Both mixed terms are handled identically; we bound T = Σ_{n∈I} e(n)·Λ♯(n+2) = c_R·[Σ_{n∈I} Λ(n)1_{(n+2,P(R))=1} − c_R·Σ_{n∈I} 1_{(n,P)=1}1_{(n+2,P)=1}] (the no-shift analogue is elementary: all primes in I exceed R, so Σ_{n∈I,(n,P)=1}Λ(n) = θ(I) = |I| + O(|I|exp(−c√log|I|)), and the rough-count follows from the fundamental lemma with s = log|I|/log R → ∞).
+Write N = |I| = H ≥ X^{7/12+ε}, e = Λ − Λ♯, and c_R = P(R)/φ(P(R)) ~ e^γ log R (Mertens). Both mixed terms are handled identically; we bound T = Σ_{n∈I} e(n)·Λ♯(n+2) = c_R·[Σ_{n∈I} Λ(n)1_{(n+2,P(R))=1} − c_R·Σ_{n∈I} 1_{(n,P)=1}1_{(n+2,P)=1}] (the no-shift analogue is elementary: all primes in I exceed R, so Σ_{n∈I,(n,P)=1}Λ(n) = θ(I) = N + O(N exp(−c₀√log N)) for an absolute constant c₀ > 0, and the rough-count follows from the fundamental lemma with s = log N / log R → ∞).
 
 For the shifted piece T′ = Σ_{p∈I, (p+2,P)=1} log p:
 
@@ -249,7 +249,7 @@ Every error is ≪ N/(log N)^A; the short-interval PNT input (Ingham, H ≥ X^{7
 - [PSW] J. Pliego, Y.-C. Sun, M. Wang, *Local divisor correlations in almost all short intervals*, arXiv:2503.02962 — double a.e. (x,h); Theorem 1.2.
 - [MRT1] K. Matomäki, M. Radziwiłł, T. Tao, *Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges*, arXiv:1707.01315; Proc. LMS (2019).
 - [MRT2] K. Matomäki, M. Radziwiłł, T. Tao, *An averaged form of Chowla's conjecture*, arXiv:1503.05121; Alg. Number Th. 9 (2015).
-- [Teräväainen26] J. Teräväainen, *Quantitative Gowers uniformity of the primes in intervals of length X^{5/8+ε}*, arXiv:2610.03707 — Theorem 1.1 (Λ̃_w); Λ♯ = Λ_w at w = R.
+- [Teräväinen26] J. Teräväainen, *Quantitative Gowers uniformity of the primes in intervals of length X^{5/8+ε}*, arXiv:2610.03707 — Theorem 1.1 (Λ̃_w); Λ♯ = Λ_w at w = R.
 - [Shiu] P. Shiu, *A Brun–Titchmarsh theorem for multiplicative functions*, J. reine angew. Math. 313 (1980), 161–170.
 - [Ingham] A. E. Ingham, *A mean-value theorem for prime numbers*, Quart. J. Math. Oxford (2) 11 (1939) — short-interval PNT at H ≥ X^{7/12+ε} (as used here); classical fixed-shift divisor-correlation error terms.
 - [Hausdorff–Young] the Hausdorff–Young theorem (ℤ → 𝕋, p ∈ [1,2]).
