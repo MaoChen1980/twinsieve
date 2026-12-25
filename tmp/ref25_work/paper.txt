@@ -1,0 +1,1934 @@
+
+Dynamical Chowla conjecture for polynomials of several variables
+Skip to main content
+Report GitHub Issue
+ ×
+ Title:
+Content selection saved. Describe the issue below:
+ Description:
+ Submit without GitHub
+ Submit in GitHub
+ Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1 Introduction
+1.1 Main results for polynomials of several variables
+1.2 Generalizations to integer points in algebraic varieties
+1.3 Main ideas in the proofs
+2 Circle method
+3 Proof of Theorem 
+4 Proof of Theorem 
+5 Proof of Theorem 
+6 Proof of Theorem 
+A Appendix. Uniformity for the sum of digits of the Omega function
+References
+ License: arXiv.org perpetual non-exclusive license
+arXiv:2610.34912v1 [math.NT] 26 Oct 2026
+Dynamical Chowla conjecture for polynomials of several variables
+Biao Wang
+Affiliation: School of Mathematics and Statistics, Yunnan University, Kunming, Yunnan 650500, China
+bwang@ynu.edu.cn
+Daodao Yang
+Note: Corresponding author: Daodao Yang.
+Affiliation: School of Mathematical Science, Eastern Institute of Technology, Ningbo, Zhejiang 315200, China
+yangdao2@126.com
+October 26, 2026
+Abstract
+In 1965, Chowla conjectured that the mean value of the Liouville function at non-square one-variable polynomials is zero. This conjecture is a generalization of the prime number theorem (PNT). In 2022, Bergelson and Richter established a dynamical generalization of this form of the PNT. For non-square multivariate polynomials, one also expects that Chowla’s conjecture is true. In this article, we extend Bergelson and Richter’s result to multivariate polynomials whose Birch rank is sufficiently large in terms of their degree. We also establish analogous results for averages over integer points on algebraic varieties.
+2020 MSC.
+37A44, 11N37, 14N07.
+Keywords. Unique ergodicity; Birch rank; Weyl sums; circle method.
+1 Introduction
+Let $\Omega(n)$ denote the number of prime factors of a positive integer
+ $n$ , counted with multiplicity, with $\Omega(1)=\Omega(0)=0$ and $\Omega(t)=\Omega(|t|)$ for any integer $tnon-square if $P(x)$ has positive leading coefficient and $P(x)$ is not of the form $cQ(x)^{2}$ for any integer $c\geq 1$ and polynomial $Q(x)\in\mathbb{Z}[x]$ . In 1965, Chowla [10] conjectured that
+ | 
+ $\displaystyle\lim_{N\to\infty}\frac{1}{N}\sum_{n\leq N}\lambda(P(n))=0$ | 
+ | 
+(1.1) | 
+for any such polynomial. For $P(n)=n$ , it is an equivalent form of the prime number theorem (PNT). For $P(n)=qn+a$ for any integers $q\geq 1$ and $0\leq a\leq q-1$ , it is an equivalent form of the PNT in arithmetic progressions. Let $k\geq 2$ . Equation (1.1) also contains Chowla’s well-known conjecture on $k$ -point correlations. See [24, 28, 29, 22, 26, 25] for the developments in this direction. A nonconstant multivariate polynomial $P\in\mathbb{Z}[X_{1},\dots,X_{k}]$ is non-square if $P$ is not of the form $cQ^{2}$ for any $c\in\mathbb{Z}\setminus\{0\}$ and $Q\in\mathbb{Z}[X_{1},\dots,X_{k}]$ . By analogy with Chowla’s conjecture for univariate polynomials, one may conjecture that
+ | 
+ $\displaystyle\lim_{N\to\infty}\frac{1}{N^{k}}\sum_{n_{1},\dots,n_{k}\leq N}\lambda(|P(n_{1},\dots,n_{k})|)=0$ | 
+ | 
+(1.2) | 
+for any non-square polynomial. For example, Helfgott [13, 14] proved that (1.2) holds for cubic homoegeneous polynomial. In [30], Teräväinen proved that there are infinitely many coprime pairs $(m,n)$ such that $\lambda(am^{3}+bn^{4})=\sigma$ for $\sigma\in\{-1,1\},1\leq a,b\leq 100,k\geq 1$ and the same for $\lambda(am^{2}+bn^{k})=\sigma$ .
+In 2022, Bergelson and Richter
+[3] established a dynamical generalization of (1.1) for $P(n)=n$ . Let $(X,\nu,T)$ be a uniquely ergodic topological dynamical system, where $X$ is a compact metric space, $T:X\to X$ is
+continuous, and $\nu$ is the unique
+ $T$ -invariant Borel probability measure.
+Bergelson and Richter
+[3] proved that
+ | 
+ $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}f(T^{\Omega(n)}x)=\int_{X}f\,\mathrm{d}\nu$ | 
+ | 
+(1.3) | 
+for every $x\in X$ , and every $f\in C(X)$ . Their arithmetic progression
+version, [3, Corollary 1.16], permits $n$ to be replaced by
+ $qn+a$ for any fixed modulus $q\geq 1$ and $a\in\{0,1,\dots,q-1\}$ . Their work has stimulated a number of generalizations and
+variants of (1.3); see [23, 35, 12, 9, 32, 33, 8, 1, 2, 16]. In [34], Wang and Yi conjectured that the analogous dynamical generalization of the multivariate Chowla conejcture (1.2) holds: let $P\in\mathbb{Z}[X_{1},\dots,X_{k}]$ be a polynomial with coprime coefficients such that there is no integer $d\geq 2$ such that the values of $|P(X_{1},\dots,X_{k})|$ at almost all positive integers are $d$ th powers, then
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{k}}\sum_{1\leq n_{1},\dots,n_{k}\leq N}f(T^{\Omega(|P(n_{1},\dots,n_{k})|)}x)=\int_{X}f\,d\nu$ | 
+ | 
+(1.4) | 
+holds for any $x\in X$ and $f\in C(X)$ . In [16], Qi and Zheng gave a criterion that implies (1.4). In this article, we will show that if the Birch rank of the highest-degree homogeneous part is sufficiently large in terms of the degree, then (1.4) holds. Moreover, we will generalize it to averages over integer points in algebraic varieties.
+1.1 Main results for polynomials of several variables
+Let $k\geq 1$ be an integer.
+If $H\in\mathbb{Z}[X_{1},\ldots,X_{k}]$ is a nonzero homogeneous polynomial of
+degree ${d}\geq 2$ , define its Birch rank by
+ | 
+ $\mathcal{B}(H)=k-\dim_{\mathbb{C}}\operatorname{Crit}(H),\qquad\operatorname{Crit}(H)=\{\mathbf{n}\in\mathbb{C}^{k}:\nabla H(\mathbf{n})=0\}.$ | 
+ | 
+(1.5) | 
+For example, a smooth
+projective hypersurface has $\mathcal{B}(H)=k$ . For a polynomial $P$ of degree
+ ${d}$ , write $P_{d}$ for its highest-degree homogeneous part and set
+ $\mathcal{B}(P)=\mathcal{B}(P_{d})$ . Put $[N]=\{1,\ldots,N\}$ .
+Theorem 1.1.
+Let $(X,\nu,T)$ be a uniquely ergodic system. Let $P\in\mathbb{Z}[X_{1},\ldots,X_{k}]$ be a fixed polynomial of degree
+ ${d}\geq 2$ .
+If the Birch rank of $P$ satisfies
+ | 
+ $\mathcal{B}(P)>({d}-1)2^{{d}-1},$ | 
+ | 
+(1.6) | 
+then we have
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{k}}\sum_{\mathbf{n}\in[N]^{k}}f\bigl(T^{\Omega(P(\mathbf{n}))}x\bigr)=\int_{X}f\,\mathrm{d}\nu$ | 
+ | 
+(1.7) | 
+for every $x\in X$ and
+every $f\in C(X)$ .
+The condition (1.6) is from
+Birch’s classical work [4] on forms in many variables. One may improve (1.6) by using refinements of Birch’s theorem, such as those in [11]. Theorem 1.1 gives the following two concrete consequences for quadratic polynomials.
+Corollary 1.2.
+Let $(X,\nu,T)$ be a uniquely ergodic system. Let $Q\in\mathbb{Z}[X_{1},\ldots,X_{k}]$ be a quadratic polynomial, written as
+ | 
+ $Q(\mathbf{X})=\mathbf{X}^{\mathsf{T}}A\mathbf{X}+L(\mathbf{X})+c,$ | 
+ | 
+where $A$ is a symmetric rational matrix, $L$ is linear, and $c$ is
+constant. If $\operatorname{rank}A\geq 3$ , then for every $x\in X$ and every $f\in C(X)$ , we have
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{k}}\sum_{\mathbf{n}\in[N]^{k}}f\bigl(T^{\Omega(Q(\mathbf{n}))}x\bigr)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+(1.8) | 
+Indeed, the leading form is $H(\mathbf{X})=\mathbf{X}^{\mathsf{T}}A\mathbf{X}$ .
+Since $\nabla H=2A\mathbf{X}$ ,
+ | 
+ $\operatorname{Crit}(H)=\ker_{\mathbb{C}}A,\qquad\mathcal{B}(H)=\operatorname{rank}A>2.$ | 
+ | 
+Theorem 1.1 with ${d}=2$ proves Corollary 1.2.
+It is a well-known conjecture in analytic number theory that there are infinitely many positive integers $n$ such that $n^{2}+1$ is prime. Chowla’s conejcture states that
+ | 
+ $\lim_{N\to\infty}\frac{1}{N}\sum_{n\leq N}\lambda(n^{2}+1)=0,$ | 
+ | 
+which remains open. As a consequence of Corollary 1.2, we prove that this holds for the sum of three squares plus one.
+Corollary 1.3.
+Let $k\geq 3$ . For every uniquely ergodic system $(X,\nu,T)$ , every
+ $x\in X$ , and every $f\in C(X)$ , we have
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{k}}\sum_{n_{1},\ldots,n_{k}=1}^{N}f\!\left(T^{\Omega(n_{1}^{2}+\cdots+n_{k}^{2}+1)}x\right)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+(1.9) | 
+In particular,
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{3}}\sum_{n_{1},n_{2},n_{3}=1}^{N}\lambda(n_{1}^{2}+n_{2}^{2}+n_{3}^{2}+1)=0$ | 
+ | 
+(1.10) | 
+The lower bound in (1.6) grows exponentially
+in $d$ . For signed sums of powers, we can reduce this
+exponential bound to a bound of quadratic order in $d$ . Fix signs
+ $\boldsymbol{\varepsilon}=(\varepsilon_{1},\ldots,\varepsilon_{k})\in\{1,-1\}^{k}$ , and let the signed sum of $n_{j}^{d}$ be the polynomial defined by
+ | 
+ $P_{\boldsymbol{\varepsilon}}(\mathbf{n})=\sum_{j=1}^{k}\varepsilon_{j}n_{j}^{d},$ | 
+ | 
+(1.11) | 
+Theorem 1.4.
+Let $(X,\nu,T)$ be a uniquely ergodic system. Let ${d}\geq 2$ be an integer. For ${d}\geq 4$ , put
+ | 
+ $D_{d}={d}({d}+1),\qquad a_{j}=\min\{2^{j},j(j+1)\},\qquad\Theta_{d}=\min_{1\leq j\leq{d}-1}\left\{D_{d}-\frac{D_{d}-a_{j}}{{d}+1-j}\right\}.$ | 
+ | 
+Define
+ | 
+ $K({d})=\begin{cases}2,&{d}=2,\\
+4,&{d}=3,\\
+\left\lfloor\Theta_{d}/2\right\rfloor+1,&{d}\geq 4.\end{cases}$ | 
+ | 
+(1.12) | 
+Let $k\geq K({d})$ and let
+ $\boldsymbol{\varepsilon}\in\{1,-1\}^{k}$ be arbitrary. Then for every $x\in X$ and every $f\in C(X)$ , we have
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{k}}\sum_{\mathbf{n}\in[N]^{k}}f\bigl(T^{\Omega(P_{\boldsymbol{\varepsilon}}(\mathbf{n}))}x\bigr)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+(1.13) | 
+The sufficient bounds in Theorem 1.4 are
+ ${d}$ | 
+ $2$ | 
+ $3$ | 
+ $4$ | 
+ $5$ | 
+ $6$ | 
+ $7$ | 
+ $8$ | 
+ $9$ | 
+ $10$ | 
+ $11$ | 
+ $12$ | 
+ $K({d})$ | 
+ $2$ | 
+ $4$ | 
+ $8$ | 
+ $12$ | 
+ $17$ | 
+ $24$ | 
+ $31$ | 
+ $39$ | 
+ $49$ | 
+ $59$ | 
+ $70$ | 
+Moreover, Proposition 4.7 shows that, for
+ ${d}\geq 4$ ,
+ | 
+ $K({d})\leq\frac{{d}({d}-1)}{2}+\left\lfloor\sqrt{2{d}+2}\right\rfloor=\frac{d^{2}}{2}-\frac{d}{2}+\sqrt{2d}+O(1),$ | 
+ | 
+which is of quadratic growth.
+In [16], Qi and Zheng asked whether (1.4) holds for $P(n_{1},n_{2})=n_{1}^{3}+n_{2}^{3}$ .
+Allowing more variables, Theorem 1.4 shows that
+(1.4) holds for the sum of four cubes.
+Corollary 1.5.
+For every uniquely ergodic system $(X,\nu,T)$ , every
+ $x\in X$ , and every $f\in C(X)$ , we have
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{4}}\sum_{n_{1},n_{2},n_{3},n_{4}=1}^{N}f\!\left(T^{\Omega(n_{1}^{3}+n_{2}^{3}+n_{3}^{3}+n_{4}^{3})}x\right)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+(1.14) | 
+1.2 Generalizations to integer points in algebraic varieties
+For a tuple $\mathbf{A}=(A_{1},\ldots,A_{s})$ of homogeneous forms of the
+same degree in $m$ variables, put
+ | 
+ $\operatorname{Crit}(\mathbf{A})=\{\mathbf{z}\in\mathbb{C}^{m}:\operatorname{rank}J_{\mathbf{A}}(\mathbf{z}) | 
+(1.15) | 
+Here $J_{\mathbf{A}}$ is the matrix with rows $\nabla A_{i}$ .
+We set $\mathcal{B}(\varnothing)=+\infty$ . Write
+ | 
+ $C_{d}=(d-1)2^{d-1},\qquad K_{r,d}=(2r+1)(2r+2)C_{d}.$ | 
+ | 
+All boxes below are fixed bounded boxes with sides parallel to the
+coordinate axes and with nonempty interior.
+Theorem 1.6.
+Let $F_{1},\ldots,F_{r},P\in\mathbb{Z}[x_{1},\ldots,x_{n}]$ have common degree
+ $d\geq 2$ , and write
+ | 
+ $\mathbf{F}=(F_{1},\ldots,F_{r}),\qquad\mathbf{G}=((F_{1})_{d},\ldots,(F_{r})_{d}),\qquad H=P_{d}.$ | 
+ | 
+Suppose
+ | 
+ $\min\{\mathcal{B}(\mathbf{G}),\,2\mathcal{B}(\mathbf{G},H)\}>K_{r,d}.$ | 
+ | 
+(1.16) | 
+Let $\mathcal{R}\subset\mathbb{R}^{n}$ be a box. Assume that $\mathbf{G}=0$ 
+has a nonsingular real solution in $\mathcal{R}^{\circ}$ , and that
+ $\mathbf{F}=0$ has a nonsingular solution in $\mathbb{Z}_{p}^{n}$ for every prime
+ $p$ . Set
+ | 
+ $V_{N}=\{\mathbf{x}\in N\mathcal{R}\cap\mathbb{Z}^{n}:\mathbf{F}(\mathbf{x})=0\}.$ | 
+ | 
+Then, for every uniquely ergodic system $(X,\nu,T)$ , every $x\in X$ ,
+and every $f\in C(X)$ ,
+ | 
+ $\lim_{N\to\infty}\frac{1}{|V_{N}|}\sum_{\mathbf{z}\in V_{N}}f(T^{\Omega(P(\mathbf{z}))}x)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+(1.17) | 
+Under these hypotheses, Birch’s theorem and its polynomial version give
+ | 
+ $|V_{N}|=c_{V}N^{h}+O(N^{h-\delta}),\qquad h=n-rd,\quad c_{V}>0,\quad\delta>0.$ | 
+ | 
+(1.18) | 
+See [6, Theorem 1.2] and the paragraph
+following it. For $r=0$ , $c_{V}$ is the volume of $\mathcal{R}$ . So for $r=0$ and $\mathcal{R}=(0,1]^{n}$ ,
+(1.16) is $2\mathcal{B}(H)>2C_{d}$ ,
+Theorem 1.6 recovers Theorem 1.1 with
+exactly the same rank bound (1.6). For a concrete example, one may take $r=1$ , $F=x_{1}^{2}+\cdots+x_{24}^{2}-x_{25}^{2}$ , and $P=\sum_{j=1}^{25}jx_{j}^{2}$ . For $r=2$ , let $m\geq 31$ and put
+ | 
+ $Q_{i}(\mathbf{x})=\sum_{j=1}^{m}x_{(i-1)m+j}^{2},\quad i=1,2,3.$ | 
+ | 
+Define
+ | 
+ $F_{1}=Q_{1}+Q_{2}-2Q_{3},\qquad F_{2}=Q_{1}-2Q_{2}+Q_{3},\qquad P=Q_{1}+Q_{2}+Q_{3}.$ | 
+ | 
+The equations $F_{1}=F_{2}=0$ are equivalent to $Q_{1}=Q_{2}=Q_{3}$ .
+Therefore, setting
+ | 
+ $V_{N}=\{\mathbf{z}\in[N]^{3m}:Q_{1}(\mathbf{z})=Q_{2}(\mathbf{z})=Q_{3}(\mathbf{z})\},$ | 
+ | 
+Theorem 1.6 gives
+ | 
+ $\lim_{N\to\infty}\frac{1}{|V_{N}|}\sum_{\mathbf{z}\in V_{N}}f\!\left(T^{\Omega(z_{1}^{2}+\cdots+z_{3m}^{2})}x\right)=\int_{X}f\,d\nu$ | 
+ | 
+for every $x\in X$ and every $f\in C(X)$ .
+We now extend Theorem 1.4 to integer points constrained
+by homogeneous equations. Let $K(d)$ be defined by (1.12), and put
+ | 
+ $K_{*}(d)=\begin{cases}3,&d=2,\\
+K(d),&d\geq 3.\end{cases}$ | 
+ | 
+(1.19) | 
+Theorem 1.7.
+Let $r\geq 1$ , $d\geq 2$ , $A=(a_{ij})\in\mathbb{Z}^{r\times n}$ , and
+ $\boldsymbol{\varepsilon}\in\{1,-1\}^{n}$ . Define
+ | 
+ $F_{i}(\mathbf{z})=\sum_{j=1}^{n}a_{ij}z_{j}^{d}\quad(1\leq i\leq r),\qquad P(\mathbf{z})=\sum_{j=1}^{n}\varepsilon_{j}z_{j}^{d},\qquad B=\begin{pmatrix}A\\
+\boldsymbol{\varepsilon}\end{pmatrix}.$ | 
+ | 
+Suppose that every $r$ columns of $A$ are linearly independent, and
+every $r+1$ columns of $B$ are linearly independent. Assume
+ | 
+ $n\geq(2r+1)K_{*}(d).$ | 
+ | 
+(1.20) | 
+Suppose also that $\mathbf{F}=0$ has a nonsingular real solution in
+ $(0,1)^{n}$ and a nonsingular solution in $\mathbb{Z}_{p}^{n}$ for every prime $p$ .
+Set
+ | 
+ $V_{N}=\{\mathbf{z}\in[N]^{n}:F_{1}(\mathbf{z})=\cdots=F_{r}(\mathbf{z})=0\}.$ | 
+ | 
+Then, for every uniquely ergodic system $(X,\nu,T)$ , every $x\in X$ ,
+and every $f\in C(X)$ ,
+ | 
+ $\lim_{N\to\infty}\frac{1}{|V_{N}|}\sum_{\mathbf{z}\in V_{N}}f(T^{\Omega(P(\mathbf{z}))}x)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+(1.21) | 
+The column hypotheses have a geometric formulation: the projective
+diagonal varieties $V(\mathbf{F})$ and $V(\mathbf{F},P)$ are smooth
+complete intersections over $\mathbb{Q}$ (equivalently, after base change to
+ $\mathbb{C}$ ) of codimensions $r$ and $r+1$ , respectively. For a single diagonal equation, (1.20)
+gives the following sufficient bounds:
+ $d$ | 
+2 | 
+3 | 
+4 | 
+5 | 
+6 | 
+ $n\geq 3K_{*}(d)$ | 
+9 | 
+12 | 
+24 | 
+36 | 
+51 | 
+For a concrete example, let $d=3$ , $n=12$ , and put
+ | 
+ $F(\mathbf{z})=\sum_{j=1}^{12}(2j-13)z_{j}^{3},\qquad P(\mathbf{z})=\sum_{j=1}^{12}z_{j}^{3},$ | 
+ | 
+ | 
+ $V_{N}=\{\mathbf{z}\in[N]^{12}:F(\mathbf{z})=0\}.$ | 
+ | 
+Then $|V_{N}|\sim c_{V}N^{9}$ with $c_{V}>0$ , and Theorem 1.7 gives
+ | 
+ $\lim_{N\to\infty}\frac{1}{|V_{N}|}\sum_{\mathbf{z}\in V_{N}}f\bigl(T^{\Omega(z_{1}^{3}+\cdots+z_{12}^{3})}x\bigr)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+1.3 Main ideas in the proofs
+To prove the main theorems, we use the circle method. For a multivariate polynomial $P\in\mathbb{Z}[X_{1},\dots,X_{k}]$ ,
+define the associated exponential sum by
+ | 
+ $S_{P,N}(\alpha)=\sum_{\mathbf{n}\in[N]^{k}}e(\alpha P(\mathbf{n})),\qquad e(t)=\exp(2\pi it).$ | 
+ | 
+Fix an integer $C\geq 1$ such that $|P(\mathbf{n})|\leq CN^{d}$ on
+ $[N]^{k}$ , put $L_{N}=CN^{d}$ . For any bounded sequence $b:\mathbb{Z}\to\mathbb{C}$ , define
+ | 
+ $B_{N}(\alpha)=\sum_{|t|\leq L_{N}}b(t)e(-t\alpha).$ | 
+ | 
+Let $\mathbb{T}=\mathbb{R}/\mathbb{Z}$ . All integrals over $\mathbb{T}$ are taken with respect
+to normalized Lebesgue measure. Then
+ | 
+ $\sum_{\mathbf{n}\in[N]^{k}}b(P(\mathbf{n}))=\int_{\mathbb{T}}S_{P,N}(\alpha)B_{N}(\alpha)\,d\alpha$ | 
+ | 
+For example, for any fixed $x\in X$ and $f\in C(X)$ , if we take
+ | 
+ $b(n)=b_{x}(n)=f(T^{\Omega(n)}x)-\int_{X}f\,\mathrm{d}\nu\qquad(n\in\mathbb{Z}),$ | 
+ | 
+then to prove (1.7), it suffices to prove that
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{k}}\sum_{\mathbf{n}\in[N]^{k}}b(P(\mathbf{n}))=0,$ | 
+ | 
+which is equivalent to proving
+ | 
+ $\lim_{N\to\infty}N^{-k}\int_{\mathbb{T}}S_{P,N}(\alpha)B_{N}(\alpha)\,d\alpha=0.$ | 
+ | 
+If $b$ has vanishing rational means, then its cancellation controls the major-arc contribution. For the minor arcs, using the Cauchy-Schwarz inequality yields an $L^{2}$ integral of $S_{P,N}(\alpha)$ . Using the identity
+ | 
+ $\int_{\mathbb{T}}|S_{P,N}(\alpha)|^{2}\,\mathrm{d}\alpha=\#\{(\mathbf{u},\mathbf{v})\in[N]^{2k}:P(\mathbf{u})=P(\mathbf{v})\},$ | 
+ | 
+Birch’s theorem gives an asymptotic formula for this integral. This will imply that the contribution from the minor arcs is negligible.
+For $\boldsymbol{\varepsilon}=(\varepsilon_{1},\ldots,\varepsilon_{k})\in\{1,-1\}^{k}$ , we have
+ | 
+ $|S_{P_{\boldsymbol{\varepsilon}},N}|^{2}=|W_{{d},N}|^{2k},\quad\text{where}\quad W_{d,N}(\alpha)=\sum_{n=1}^{N}e(\alpha n^{d}).$ | 
+ | 
+Therefore, we can use the classical estimate on the moments of the Weyl sum to control the square integral of $S_{P_{\boldsymbol{\varepsilon}},N}$ .
+In [16], Qi and Zheng use the exponential sum along $\Omega(|P(\mathbf{n})|)$ to give a criterion that implies (1.7). In this article, we use the exponential sum along $P(\mathbf{n})$ . The arguments based on Proposition 2.5, including their constrained analogues, also apply to arithmetic functions $a:\mathbb{N}\to\mathbb{N}_{0}$ , where $\mathbb{N}_{0}=\{0,1,2,\ldots\}$ , satisfying
+ | 
+ $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}f(T^{a(qn+r)}x)=\int_{X}f\,\mathrm{d}\nu$ | 
+ | 
+for every $q\geq 1$ , $r\in\{0,1,\ldots,q-1\}$ , $x\in X$ , and $f\in C(X)$ , see Lemma 2.2. For integer polynomial values, extend $a$ by $a(-n)=a(n)$ and choose any $a(0)\in\mathbb{N}_{0}$ . This gives the analogous conclusions of Theorems 1.1, 1.6 and 1.7, and of Theorem 1.4 except for the separately treated case $d=k=2$ . The progression hypothesis alone does not imply those two-variable quadratic cases.
+For example, for every integer base $b\geq 2$ , (1.7)
+still holds if $\Omega(P(\mathbf{n}))$ is replaced by
+ $s_{b}(\Omega(P(\mathbf{n})))$ , where $s_{b}(j)$ denotes the sum of the
+base- $b$ digits of $j\geq 0$ , with $s_{b}(0)=0$ .
+The required progression averages are proved in
+Corollary A.5 below. In [34, Theorem 1.9], Wang and Yi proved the case $q=1$ .
+In Section 2, using the ideas in this subsection, we will give a new criterion that implies (1.7). Then we will apply it to prove the main theorems one by one in the remaining sections.
+2 Circle method
+Let $(X,\nu,T)$ be a uniquely ergodic system. Let $e(u)=\exp(2\pi iu)$ for any $u\in\mathbb{R}$ . Let $\mathbb{T}=\mathbb{R}/\mathbb{Z}$ , and all integrals over $\mathbb{T}$ use the normalized Lebesgue measure.
+Definition 2.1.
+A bounded sequence $b:\mathbb{Z}\to\mathbb{C}$ has vanishing rational means
+if, for every $\theta\in\mathbb{Q}$ and $\sigma\in\{1,-1\}$ ,
+ | 
+ $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}b(\sigma n)e(n\theta)=0.$ | 
+ | 
+(2.1) | 
+Lemma 2.2.
+Let $b:\mathbb{Z}\to\mathbb{C}$ be bounded. If
+ | 
+ $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}b(qn+a)=0$ | 
+ | 
+(2.2) | 
+for any nonzero integer $q$ and every $a\in\{0,\ldots,|q|-1\}$ , then $b(t)$ has vanishing rational means.
+Proof.
+It suffices to show that
+ | 
+ $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}b(n)e(n\theta)=0$ | 
+ | 
+(2.3) | 
+for every $\theta\in\mathbb{Q}$ . The case $b(-n)$ is similar.
+Write $\theta=r/q$ , where $r\in\mathbb{Z}$ and
+ $q\geq 1$ . For each residue class $a\bmod q$ , define
+ | 
+ $A_{a}(N)=\sum_{\begin{subarray}{c}1\leq t\leq N\\
+t\equiv a\pmod{q}\end{subarray}}b(t).$ | 
+ | 
+Then by (2.2), we have
+ | 
+ $\lim_{N\to\infty}\frac{A_{a}(N)}{N}=0.$ | 
+ | 
+If $t\equiv a\pmod{q}$ , then
+ $e(rt/q)=e(ra/q)$ . Splitting the sum into residue classes
+gives
+ | 
+ $\sum_{t=1}^{N}b(t)e(rt/q)=\sum_{a=0}^{q-1}e(ra/q)A_{a}(N).$ | 
+ | 
+Since $q$ is fixed, it follows that
+ | 
+ $\left|\frac{1}{N}\sum_{t=1}^{N}b(t)e(rt/q)\right|\leq\sum_{a=0}^{q-1}\frac{|A_{a}(N)|}{N}\longrightarrow 0.$ | 
+ | 
+This proves (2.3).
+∎
+By [3, Corollary 1.16], we get the following corollary.
+Corollary 2.3.
+For a fixed $x\in X$ and $f\in C(X)$ ,
+the sequence
+ | 
+ $b_{x}(n)=f(T^{\Omega(n)}x)-\int_{X}f\,\mathrm{d}\nu\qquad(n\in\mathbb{Z})$ | 
+ | 
+(2.4) | 
+has vanishing rational means.
+By the Schwartz–Zippel lemma
+[19, Corollary 1], we have the following bound on the number of zeros of multivariable polynomials.
+Lemma 2.4.
+If $P\in\mathbb{Z}[X_{1},\ldots,X_{k}]$ is nonzero, then
+ | 
+ $\#\{\mathbf{n}\in[N]^{k}:P(\mathbf{n})=0\}=O_{P}(N^{k-1}).$ | 
+ | 
+Define $\|t\|:=\min\{|n-t|:n\in\mathbb{Z}\}$ . For a fixed degree ${d}\geq 2$ and integer $Q\geq 1$ , define
+ | 
+ $\displaystyle\mathfrak{M}_{N}(Q)$ | 
+ $\displaystyle=\bigcup_{\begin{subarray}{c}1\leq q\leq Q\\
+0\leq a | 
+(2.5) | 
+ | 
+ $\displaystyle\mathfrak{m}_{N}(Q)$ | 
+ $\displaystyle=\mathbb{T}\setminus\mathfrak{M}_{N}(Q).$ | 
+ | 
+We have
+ | 
+ $|\mathfrak{M}_{N}(Q)|\leq 2Q^{3}N^{-{d}}.$ | 
+ | 
+(2.6) | 
+Proposition 2.5.
+Let $P\in\mathbb{Z}[X_{1},\ldots,X_{k}]$ have degree ${d}\geq 2$ . Let
+ | 
+ $S_{P,N}(\alpha)=\sum_{\mathbf{n}\in[N]^{k}}e(\alpha P(\mathbf{n})).$ | 
+ | 
+(2.7) | 
+Suppose that
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{{d}-2k}\int_{\mathfrak{m}_{N}(Q)}|S_{P,N}(\alpha)|^{2}\,\mathrm{d}\alpha=0.$ | 
+ | 
+(2.8) | 
+If $b$ is bounded and has vanishing rational means, then
+ | 
+ $\lim_{N\to\infty}\frac{1}{N^{k}}\sum_{\mathbf{n}\in[N]^{k}}b(P(\mathbf{n}))=0.$ | 
+ | 
+(2.9) | 
+Consequently, (1.7) holds for $P$ .
+Proof.
+Fix an integer $C\geq 1$ such that $|P(\mathbf{n})|\leq CN^{d}$ on
+ $[N]^{k}$ , put $L_{N}=CN^{d}$ , and define
+ | 
+ $B_{N}(\alpha)=\sum_{|t|\leq L_{N}}b(t)e(-t\alpha).$ | 
+ | 
+(2.10) | 
+Then for $|t|\leq L_{N}$ we have
+ | 
+ $b(t)=\int_{\mathbb{T}}B_{N}(\alpha)e(t\alpha)\,d\alpha.$ | 
+ | 
+By Parseval’s formula, we have
+ | 
+ $\displaystyle\int_{\mathbb{T}}|B_{N}(\alpha)|^{2}\,d\alpha=\sum_{|t|\leq L_{N}}|b(t)|^{2}\ll_{C}\lVert b\rVert_{\infty}^{2}N^{d}.$ | 
+ | 
+(2.11) | 
+Moreover,
+ | 
+ $\displaystyle\int_{\mathbb{T}}S_{P,N}(\alpha)B_{N}(\alpha)\,d\alpha$ | 
+ $\displaystyle=\sum_{\mathbf{n}\in[N]^{k}}\sum_{|t|\leq L_{N}}b(t)\int_{\mathbb{T}}e\bigl(\alpha(P(\mathbf{n})-t)\bigr)\,d\alpha$ | 
+ | 
+ | 
+ | 
+ $\displaystyle=\sum_{\mathbf{n}\in[N]^{k}}\sum_{|t|\leq L_{N}}b(t)\,\mathbf{1}_{\{t=P(\mathbf{n})\}}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle=\sum_{\mathbf{n}\in[N]^{k}}b(P(\mathbf{n})).$ | 
+ | 
+(2.12) | 
+For every fixed rational $a/q$ and either sign, (2.1) implies
+ | 
+ $\max_{M\leq L_{N}}\left|\sum_{t=1}^{M}b(\pm t)e(\mp at/q)\right|=o(N^{d}).$ | 
+ | 
+(2.13) | 
+Then partial summation shows that
+ | 
+ $\sup_{|\beta|\leq QN^{-{d}}}|B_{N}(a/q+\beta)|=o_{Q}(N^{d}).$ | 
+ | 
+There are only finitely many rationals in (2.5). Hence
+ | 
+ $\sup_{\alpha\in\mathfrak{M}_{N}(Q)}|B_{N}(\alpha)|=o_{Q}(N^{d}).$ | 
+ | 
+(2.14) | 
+We now split (2.12) over $\mathfrak{M}_{N}(Q)$ and $\mathfrak{m}_{N}(Q)$ .
+The elementary bound $|S_{P,N}(\alpha)|\leq N^{k}$ and
+(2.6) show that
+ | 
+ $N^{-k}\left|\int_{\mathfrak{M}_{N}(Q)}S_{P,N}B_{N}\,\mathrm{d}\alpha\right|\leq|\mathfrak{M}_{N}(Q)|\sup_{\mathfrak{M}_{N}(Q)}|B_{N}|\leq 2Q^{3}N^{-{d}}\cdot o_{Q}(N^{d})=o_{Q}(1).$ | 
+ | 
+(2.15) | 
+On the minor arcs, Cauchy–Schwarz gives
+ | 
+ $N^{-k}\left|\int_{\mathfrak{m}_{N}(Q)}S_{P,N}B_{N}\,\mathrm{d}\alpha\right|\leq N^{-k}\left(\int_{\mathfrak{m}_{N}(Q)}|S_{P,N}|^{2}\,\mathrm{d}\alpha\right)^{1/2}\|B_{N}\|_{2}.$ | 
+ | 
+Substituting (2.11)
+yields
+ | 
+ $N^{-k}\left|\int_{\mathfrak{m}_{N}(Q)}S_{P,N}B_{N}\,\mathrm{d}\alpha\right|\ll_{C}\lVert b\rVert_{\infty}\left(N^{{d}-2k}\int_{\mathfrak{m}_{N}(Q)}|S_{P,N}|^{2}\,\mathrm{d}\alpha\right)^{1/2}.$ | 
+ | 
+(2.16) | 
+For clarity, put
+ | 
+ $E(Q)=\limsup_{N\to\infty}N^{{d}-2k}\int_{\mathfrak{m}_{N}(Q)}|S_{P,N}(\alpha)|^{2}\,\mathrm{d}\alpha.$ | 
+ | 
+Taking the upper limit in $N$ with $Q$ fixed in (2.15) and (2.16) gives
+ | 
+ $\limsup_{N\to\infty}\left|N^{-k}\sum_{\mathbf{n}\in[N]^{k}}b(P(\mathbf{n}))\right|\ll_{C}\|b\|_{\infty}E(Q)^{1/2}.$ | 
+ | 
+Hypothesis (2.8) states that $E(Q)\to 0$ as
+ $Q\to\infty$ . This proves (2.9) with the
+required order of limits.
+For the dynamical conclusion take $b=b_{x}$ from
+Corollary 2.3. Then $b_{x}$ has vanishing rational means. Its normalized polynomial average is
+exactly the left side of (1.7) minus $\int_{X}f\,\mathrm{d}\nu$ . Lemma 2.4 shows that the
+contribution of the value $b_{x}(0)$ in the average of (1.7) is $O_{P}(N^{-1})$ .
+Thus, (1.7) follows by (2.9).
+∎
+3 Proof of Theorem 1.1
+The following is the single-equation case of
+[6, Theorem 1.2], together with the discussion immediately
+following that theorem concerning nonhomogeneous polynomials.
+The Birch rank condition is imposed on the highest-degree homogeneous
+part. In the homogeneous case, this is the classical theorem
+of Birch [4]; see also [18, Theorem 1.1] with one equation.
+Proposition 3.1.
+Let $F\in\mathbb{Z}[X_{1},\ldots,X_{k}]$ have degree ${d}\geq 2$ . If
+ | 
+ $\mathcal{B}(F)>({d}-1)2^{d},$ | 
+ | 
+(3.1) | 
+then there exists some $\delta>0$ such that
+ | 
+ $\#\{\mathbf{n}\in[N]^{k}:F(\mathbf{n})=0\}=\mathfrak{S}_{F}\mathfrak{J}_{F_{d}}N^{k-{d}}+O_{F}(N^{k-{d}-\delta}).$ | 
+ | 
+(3.2) | 
+Here the singular series and singular integral are absolutely convergent,
+and are given by
+ | 
+ $\displaystyle\mathfrak{S}_{F}$ | 
+ $\displaystyle=\sum_{q=1}^{\infty}\ \sum_{\begin{subarray}{c}0\leq a | 
+(3.3) | 
+ | 
+ $\displaystyle\mathfrak{J}_{F_{d}}$ | 
+ $\displaystyle=\int_{\mathbb{R}}\int_{[0,1]^{k}}e(\gamma F_{d}(\mathbf{u}))\,\mathrm{d}\mathbf{u}\,\mathrm{d}\gamma.$ | 
+ | 
+(3.4) | 
+Let $P\in\mathbb{Z}[X_{1},\ldots,X_{k}]$ be a polynomial of degree
+ ${d}\geq 2$ 
+satisfying (1.6). That is, $\mathcal{B}(P)>({d}-1)2^{{d}-1}.$ 
+Set $H=P_{d}$ . Consider
+ | 
+ $F(\mathbf{u},\mathbf{v})=P(\mathbf{u})-P(\mathbf{v}),\qquad F_{d}(\mathbf{u},\mathbf{v})=H(\mathbf{u})-H(\mathbf{v}).$ | 
+ | 
+(3.5) | 
+Since the variables are disjoint,
+ | 
+ $\operatorname{Crit}(F_{d})=\operatorname{Crit}(H)\times\operatorname{Crit}(H),\qquad\mathcal{B}(F_{d})=2\mathcal{B}(H)=2\mathcal{B}(P)>({d}-1)2^{d}.$ | 
+ | 
+(3.6) | 
+Thus Proposition 3.1 applies. Write
+ | 
+ $C_{P}(q,a)=\sum_{\mathbf{n}\bmod q}e(aP(\mathbf{n})/q),\qquad V_{H}(\gamma)=\int_{[0,1]^{k}}e(\gamma H(\mathbf{u}))\,\mathrm{d}\mathbf{u}.$ | 
+ | 
+(3.7) | 
+Then by the definition of the difference polynomials in (3.5), we have
+ | 
+ $C_{F}(q,a)=|C_{P}(q,a)|^{2},\qquad V_{F_{d}}(\gamma)=|V_{H}(\gamma)|^{2}.$ | 
+ | 
+(3.8) | 
+In particular,
+ | 
+ $\mathfrak{S}_{P}=\sum_{q\geq 1}\sum_{\begin{subarray}{c}0\leq a | 
+(3.9) | 
+Proposition 3.2.
+Under (1.6), hypothesis
+(2.8) holds.
+Proof.
+Recall from (2.7) that
+ | 
+ $S_{P,N}(\alpha)=\sum_{\mathbf{n}\in[N]^{k}}e(\alpha P(\mathbf{n})).$ | 
+ | 
+Expanding the following square, we have
+ | 
+ $\displaystyle\int_{\mathbb{T}}|S_{P,N}(\alpha)|^{2}\,\mathrm{d}\alpha$ | 
+ $\displaystyle=\sum_{\mathbf{u},\mathbf{v}\in[N]^{k}}\int_{\mathbb{T}}e\bigl(\alpha(P(\mathbf{u})-P(\mathbf{v}))\bigr)\,\mathrm{d}\alpha$ | 
+ | 
+ | 
+ | 
+ $\displaystyle=\#\{(\mathbf{u},\mathbf{v})\in[N]^{2k}:P(\mathbf{u})=P(\mathbf{v})\}.$ | 
+ | 
+Applying Proposition 3.1 to $F$ defined by (3.5), we get that
+ | 
+ $N^{{d}-2k}\int_{\mathbb{T}}|S_{P,N}(\alpha)|^{2}\,\mathrm{d}\alpha=\mathfrak{S}_{P}\mathfrak{J}_{H}+O_{P}(N^{-\delta}).$ | 
+ | 
+(3.10) | 
+Next fix $Q\geq 1$ , integers $1\leq q\leq Q$ and $a$ , and consider $|\gamma|\leq Q$ . Splitting
+the sum into residue classes modulo $q$ gives
+ | 
+ $N^{-k}S_{P,N}(a/q+\gamma N^{-{d}})=\sum_{\mathbf{r}\bmod q}e(aP(\mathbf{r})/q)N^{-k}\sum_{\begin{subarray}{c}\mathbf{n}\in[N]^{k}\\
+\mathbf{n}\equiv\mathbf{r}\pmod{q}\end{subarray}}e\bigl(\gamma N^{-{d}}P(\mathbf{n})\bigr).$ | 
+ | 
+(3.11) | 
+Write $P=H+P_{{d}-1}+\cdots+P_{0}$ as a sum of homogeneous parts.
+Uniformly for $\mathbf{u}\in[0,1]^{k}$ ,
+ | 
+ $N^{-{d}}P(N\mathbf{u})=H(\mathbf{u})+\sum_{j=0}^{{d}-1}N^{j-{d}}P_{j}(\mathbf{u})=H(\mathbf{u})+O_{P}(N^{-1}).$ | 
+ | 
+Since $|e(v)-e(w)|\leq 2\pi|v-w|$ for real $v,w$ , we have
+ | 
+ $e(\gamma N^{-{d}}P(\mathbf{n}))=e(\gamma H(\mathbf{n}/N))+O_{P,Q}(N^{-1})$ | 
+ | 
+uniformly for $|\gamma|\leq Q$ .
+Write
+ | 
+ $f_{\gamma}(\mathbf{u})=e(\gamma H(\mathbf{u})),\qquad V_{H}(\gamma)=\int_{[0,1]^{k}}f_{\gamma}(\mathbf{u})\,d\mathbf{u},\qquad h=\frac{q}{N}.$ | 
+ | 
+Then $|f_{\gamma}(\mathbf{u})|=1$ and $0
+For any $\mathbf{u},\mathbf{v}\in[0,1]^{k}$ , we use $\|\mathbf{u}-\mathbf{v}\|_{2}$ to denote the Euclidean norm.
+By
+ | 
+ $\frac{\partial f_{\gamma}}{\partial u_{j}}(\mathbf{u})=2\pi i\gamma\frac{\partial H}{\partial u_{j}}(\mathbf{u})e(\gamma H(\mathbf{u})),$ | 
+ | 
+we have
+ | 
+ $\sup_{\mathbf{u}\in[0,1]^{k}}\|\nabla f_{\gamma}(\mathbf{u})\|_{2}\leq 2\pi Q\sup_{\mathbf{u}\in[0,1]^{k}}\|\nabla H(\mathbf{u})\|_{2}=:L_{H,Q}$ | 
+ | 
+for all $|\gamma|\leq Q$ .
+This gives the following uniform Lipschitz estimate
+ | 
+ $|f_{\gamma}(\mathbf{u})-f_{\gamma}(\mathbf{v})|\leq L_{H,Q}\|\mathbf{u}-\mathbf{v}\|_{2}\qquad(\mathbf{u},\mathbf{v}\in[0,1]^{k}).$ | 
+ | 
+Choose the representatives $r_{j}\in\{1,\ldots,q\}$ , so that $q$ represents the zero residue class. For each coordinate, the integers in $[N]$ satisfying $n_{j}\equiv r_{j}\pmod{q}$ 
+are
+ | 
+ $r_{j},\ r_{j}+q,\ \ldots,\ r_{j}+(m_{j}-1)q,\qquad m_{j}=\left\lfloor\frac{N-r_{j}}{q}\right\rfloor+1.$ | 
+ | 
+Let
+ | 
+ $b_{j}=r_{j}+(m_{j}-1)q$ | 
+ | 
+be the largest such integer. Then
+ | 
+ $N-q | 
+Set
+ | 
+ $\mathcal{G}=\{\mathbf{n}\in[N]^{k}:\mathbf{n}\equiv\mathbf{r}\pmod{q}\}.$ | 
+ | 
+For each $\mathbf{n}\in\mathcal{G}$ , define the truncated cell
+ | 
+ $C_{\mathbf{n}}=\prod_{j=1}^{k}\left(\max\left\{0,\frac{n_{j}-q}{N}\right\},\frac{n_{j}}{N}\right].$ | 
+ | 
+These cells are pairwise disjoint and satisfy
+ | 
+ $\bigcup_{\mathbf{n}\in\mathcal{G}}C_{\mathbf{n}}=D_{N}:=\prod_{j=1}^{k}\left(0,\frac{b_{j}}{N}\right].$ | 
+ | 
+Every side length is at most $h$ , and Cauchy-Schwarz gives
+ | 
+ $\left\|\frac{\mathbf{n}}{N}-\mathbf{u}\right\|_{2}\leq\sqrt{k}\,h\qquad(\mathbf{u}\in C_{\mathbf{n}}).$ | 
+ | 
+The Lipschitz estimate yields
+ | 
+ $\left||C_{\mathbf{n}}|f_{\gamma}(\mathbf{n}/N)-\int_{C_{\mathbf{n}}}f_{\gamma}(\mathbf{u})\,d\mathbf{u}\right|\leq\int_{C_{\mathbf{n}}}|f_{\gamma}(\mathbf{n}/N)-f_{\gamma}(\mathbf{u})|\,d\mathbf{u}\leq L_{H,Q}\sqrt{k}\,h\,|C_{\mathbf{n}}|.$ | 
+ | 
+Summing over $\mathcal{G}$ and using $|D_{N}|\leq 1$ , we obtain
+ | 
+ $\left|\sum_{\mathbf{n}\in\mathcal{G}}|C_{\mathbf{n}}|f_{\gamma}(\mathbf{n}/N)-\int_{D_{N}}f_{\gamma}(\mathbf{u})\,d\mathbf{u}\right|\leq L_{H,Q}\sqrt{k}\,h.$ | 
+ | 
+It remains to control two boundary errors. First, a cell can have
+volume smaller than $h^{k}$ only if $n_{j}=r_{j}$ for at least one
+coordinate $j$ . Since $m_{i}\leq h^{-1}+1$ , the number of such cells
+is at most
+ | 
+ $\sum_{j=1}^{k}\prod_{i\neq j}m_{i}\leq k(h^{-1}+1)^{k-1}.$ | 
+ | 
+Each cell has volume deficit at most $h^{k}$ . Thus
+ | 
+ | 
+ $\displaystyle\left|h^{k}\sum_{\mathbf{n}\in\mathcal{G}}f_{\gamma}(\mathbf{n}/N)-\sum_{\mathbf{n}\in\mathcal{G}}|C_{\mathbf{n}}|f_{\gamma}(\mathbf{n}/N)\right|$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\leq\sum_{\mathbf{n}\in\mathcal{G}}(h^{k}-|C_{\mathbf{n}}|)\leq k(h^{-1}+1)^{k-1}h^{k}=kh(1+h)^{k-1}\leq k2^{k-1}h.$ | 
+ | 
+Second, $0\leq 1-b_{j}/N
+ | 
+ $|[0,1]^{k}\setminus D_{N}|=1-\prod_{j=1}^{k}\frac{b_{j}}{N}\leq\sum_{j=1}^{k}\left(1-\frac{b_{j}}{N}\right)\leq kh.$ | 
+ | 
+Since $|f_{\gamma}|=1$ , it follows that
+ | 
+ $\left|V_{H}(\gamma)-\int_{D_{N}}f_{\gamma}(\mathbf{u})\,d\mathbf{u}\right|\leq kh.$ | 
+ | 
+Combining these estimates gives
+ | 
+ $\left|h^{k}\sum_{\mathbf{n}\in\mathcal{G}}f_{\gamma}(\mathbf{n}/N)-V_{H}(\gamma)\right|\leq\bigl(\sqrt{k}L_{H,Q}+k2^{k-1}+k\bigr)h.$ | 
+ | 
+Therefore
+ | 
+ $\left(\frac{q}{N}\right)^{k}\sum_{\begin{subarray}{c}\mathbf{n}\in[N]^{k}\\
+\mathbf{n}\equiv\mathbf{r}\pmod{q}\end{subarray}}e\bigl(\gamma H(\mathbf{n}/N)\bigr)=V_{H}(\gamma)+O_{H,Q,k}\left(\frac{q}{N}\right).$ | 
+ | 
+Multiplying by $q^{-k}$ , we conclude that
+ | 
+ $N^{-k}\sum_{\begin{subarray}{c}\mathbf{n}\in[N]^{k}\\
+\mathbf{n}\equiv\mathbf{r}\pmod{q}\end{subarray}}e\bigl(\gamma H(\mathbf{n}/N)\bigr)=q^{-k}V_{H}(\gamma)+O_{H,Q,k}\left(\frac{q^{1-k}}{N}\right).$ | 
+ | 
+In particular, for fixed $q$ , the error is
+ $O_{P,Q,q}(N^{-1})$ . All estimates are uniform for $|\gamma|\leq Q$ 
+and for all residue classes $\mathbf{r}\bmod q$ .
+By (3.11), summing the
+last approximation with their rational phases,
+ | 
+ $\displaystyle N^{-k}S_{P,N}(a/q+\gamma N^{-{d}})$ | 
+ $\displaystyle=q^{-k}V_{H}(\gamma)\sum_{\mathbf{r}\bmod q}e\bigl(aP(\mathbf{r})/q\bigr)+O_{P,Q,q}(N^{-1})$ | 
+ | 
+ | 
+ | 
+ $\displaystyle=q^{-k}C_{P}(q,a)V_{H}(\gamma)+O_{P,Q,q}(N^{-1}).$ | 
+ | 
+(3.12) | 
+holds uniformly for $|\gamma|\leq Q$ .
+Fix now $Q$ . Suppose that $2QN^{-{d}}
+ | 
+ $N^{{d}-2k}\int_{\mathfrak{M}_{N}(Q)}|S_{P,N}(\alpha)|^{2}\,\mathrm{d}\alpha=\sum_{q\leq Q}\sum_{\begin{subarray}{c}0\leq a | 
+Since (3.12) holds uniformly for $|\gamma|\leq Q$ , taking $N\to\infty$ above gives
+ | 
+ $\lim_{N\to\infty}N^{{d}-2k}\int_{\mathfrak{M}_{N}(Q)}|S_{P,N}(\alpha)|^{2}\,\mathrm{d}\alpha=\mathfrak{S}_{P}(Q)\mathfrak{J}_{H}(Q),$ | 
+ | 
+(3.13) | 
+where
+ | 
+ $\mathfrak{S}_{P}(Q)=\sum_{q\leq Q}\sum_{\begin{subarray}{c}0\leq a | 
+It follows by (3.10) that
+ | 
+ $\lim_{N\to\infty}N^{{d}-2k}\int_{\mathfrak{m}_{N}(Q)}|S_{P,N}(\alpha)|^{2}\,\mathrm{d}\alpha=\mathfrak{S}_{P}\mathfrak{J}_{H}-\mathfrak{S}_{P}(Q)\mathfrak{J}_{H}(Q).$ | 
+ | 
+(3.14) | 
+Taking $Q\to\infty$ in (3.14) proves (2.8).
+∎
+Proof of Theorem 1.1.
+Combine Corollary 2.3,
+Proposition 2.5, and Proposition 3.2.
+∎
+4 Proof of Theorem 1.4 
+For $d\geq 3$ put
+ | 
+ $W_{d,N}(\alpha)=\sum_{n=1}^{N}e(\alpha n^{d}).$ | 
+ | 
+(4.1) | 
+Recall that
+for $Q\geq 1$ , we have
+ | 
+ $\mathfrak{M}_{N}(Q)=\bigcup_{\begin{subarray}{c}1\leq q\leq Q\\
+0\leq a | 
+Proposition 4.1.
+Let $d\geq 3$ and $p=2^{d}$ . Then
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{d-p}\int_{\mathfrak{m}_{N}(Q)}|W_{d,N}(\alpha)|^{p}\,\mathrm{d}\alpha=0.$ | 
+ | 
+(4.2) | 
+Proof.
+We prove (4.2) separately for $d=3$ and $d\geq 4$ .
+The case $d=3$ .
+Let
+ | 
+ $\widehat{\mathfrak{M}}_{N}=\bigcup_{\begin{subarray}{c}1\leq q\leq N^{3/4}\\
+0\leq a | 
+where
+ | 
+ $\widehat{\mathfrak{M}}_{N}(q,a)=\left\{\frac{a}{q}+\beta\pmod{1}:|\beta|\leq q^{-1}N^{-9/4}\right\},\qquad\widehat{\mathfrak{m}}_{N}=\mathbb{T}\setminus\widehat{\mathfrak{M}}_{N}.$ | 
+ | 
+In this notation, the mean value estimates in
+[7, (2.6), (2.8)] give
+ | 
+ $\int_{\widehat{\mathfrak{m}}_{N}}|W_{3,N}(\alpha)|^{8}\,d\alpha\ll N^{5}(\log N)^{-2}$ | 
+ | 
+(4.3) | 
+and, whenever $a/q+\beta\in\widehat{\mathfrak{M}}_{N}(q,a)$ ,
+ | 
+ $|W_{3,N}(a/q+\beta)|\ll Nq^{-1/3}(1+N^{3}|\beta|)^{-1/3}.$ | 
+ | 
+(4.4) | 
+Decompose the integral as
+ | 
+ $\int_{\mathfrak{m}_{N}(Q)}|W_{3,N}(\alpha)|^{8}\,d\alpha=\int_{\mathfrak{m}_{N}(Q)\cap\widehat{\mathfrak{m}}_{N}}|W_{3,N}(\alpha)|^{8}\,d\alpha+\int_{\mathfrak{m}_{N}(Q)\cap\widehat{\mathfrak{M}}_{N}}|W_{3,N}(\alpha)|^{8}\,d\alpha.$ | 
+ | 
+The first term is bounded by (4.3).
+For the second term, observe that if
+ | 
+ $\alpha=\frac{a}{q}+\beta\in\mathfrak{m}_{N}(Q)\cap\widehat{\mathfrak{M}}_{N}(q,a),$ | 
+ | 
+then either $q>Q$ , or $q\leq Q$ and $|\beta|>QN^{-3}$ . Raising (4.4) to the eighth power
+and making the substitution $u=N^{3}\beta$ , we obtain
+ | 
+ $N^{-5}|W_{3,N}(a/q+\beta)|^{8}\,d\beta\ll q^{-8/3}(1+|u|)^{-8/3}\,du.$ | 
+ | 
+The contribution from denominators $q>Q$ is at most
+ | 
+ | 
+ $\displaystyle N^{-5}\sum_{Q | 
+ | 
+ | 
+ $\displaystyle\ll\sum_{q>Q}\varphi(q)q^{-8/3}\int_{\mathbb{R}}(1+|u|)^{-8/3}\,du$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\ll\sum_{q>Q}q^{-5/3}\ll Q^{-2/3}.$ | 
+ | 
+For $q\leq Q$ , the contribution from $|\beta|>QN^{-3}$ 
+is at most
+ | 
+ | 
+ $\displaystyle N^{-5}\sum_{q\leq Q}\sum_{\begin{subarray}{c}0\leq a | 
+ | 
+ | 
+ $\displaystyle\ll\sum_{q\leq Q}q^{-5/3}\int_{|u|>Q}(1+|u|)^{-8/3}\,du\ll Q^{-5/3}.$ | 
+ | 
+Combining these estimates gives
+ | 
+ $N^{-5}\int_{\mathfrak{m}_{N}(Q)}|W_{3,N}(\alpha)|^{8}\,d\alpha\ll(\log N)^{-2}+Q^{-2/3},$ | 
+ | 
+(4.5) | 
+for every fixed $Q\geq 1$ and all sufficiently large $N$ .
+Letting $N\to\infty$ and then $Q\to\infty$ in (4.5) proves (4.2) for $d=3$ .
+The case $d\geq 4$ .
+Notice that
+ | 
+ $\int_{\mathbb{T}}|W_{d,N}(\alpha)|^{p}\,d\alpha=\#\left\{(\mathbf{x},\mathbf{y})\in[N]^{s}\times[N]^{s}:\sum_{j=1}^{s}x_{j}^{d}=\sum_{j=1}^{s}y_{j}^{d}\right\},\qquad s=p/2=2^{d-1}.$ | 
+ | 
+Write
+ | 
+ $C_{d}(q,a)=\sum_{r\bmod q}e(ar^{d}/q),\qquad V_{d}(\gamma)=\int_{0}^{1}e(\gamma t^{d})\,dt.$ | 
+ | 
+For every $\varepsilon>0$ , Vaughan’s mean-value asymptotic
+[20, Theorem 2] states that
+ | 
+ $\int_{\mathbb{T}}|W_{d,N}(\alpha)|^{p}\,d\alpha=\mathfrak{S}_{d}\mathfrak{J}_{d}N^{p-d}+O_{d,\varepsilon}\bigl(N^{p-d}(\log N)^{\varepsilon-2}\bigr),$ | 
+ | 
+(4.6) | 
+where
+ | 
+ $\mathfrak{S}_{d}=\sum_{q=1}^{\infty}\sum_{\begin{subarray}{c}0\leq a | 
+Similar to the proof of (3.14) in Proposition 3.2, for each fixed $Q$ , by (4.6) we have
+ | 
+ $\lim_{N\to\infty}N^{d-p}\int_{\mathfrak{m}_{N}(Q)}|W_{d,N}(\alpha)|^{p}\,d\alpha=\mathfrak{S}_{d}\mathfrak{J}_{d}-\mathfrak{S}_{d}(Q)\mathfrak{J}_{d}(Q),$ | 
+ | 
+where
+ | 
+ $\mathfrak{S}_{d}(Q)=\sum_{q\leq Q}\sum_{\begin{subarray}{c}0\leq a | 
+Then (4.2) follows by taking $Q\to\infty$ .
+∎
+For $k\geq 2^{d-1}$ , using the trivial bound $|W_{d,N}|\leq N$ , we have
+ $|W_{d,N}|^{2k}\leq N^{2k-2^{d}}|W_{d,N}|^{2^{d}}$ . By Proposition 4.1, we obtain the following corollary.
+Corollary 4.2.
+For $d\geq 3$ and $k\geq 2^{d-1}$ ,
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{d-2k}\int_{\mathfrak{m}_{N}(Q)}|W_{d,N}(\alpha)|^{2k}\,\mathrm{d}\alpha=0.$ | 
+ | 
+(4.7) | 
+Now, we optimize the interpolation for every $d\geq 4$ . Define the larger
+major arcs
+ | 
+ $\begin{gathered}\mathfrak{M}_{N}^{*}(q,a)=\left\{\alpha\in\mathbb{T}:\left\|\alpha-\frac{a}{q}\right\|\leq\frac{N^{1-d}}{2dq}\right\},\\
+\mathfrak{M}_{N}^{*}=\bigcup_{\begin{subarray}{c}1\leq q\leq N/(2d)\\
+0\leq a | 
+(4.8) | 
+The major arcs are pairwise disjoint for sufficiently
+large $N$ . For fixed $Q$ and $N\geq 2dQ^{2}$ , one has
+ $\mathfrak{M}_{N}(Q)\subset\mathfrak{M}_{N}^{*}$ ; Proposition 2.5 still uses the
+fixed arcs $\mathfrak{M}_{N}(Q)$ , with $N\to\infty$ before $Q\to\infty$ .
+Proposition 4.3.
+For $d\geq 4$ and every $\eta>0$ ,
+ | 
+ | 
+ $\displaystyle\int_{\mathfrak{m}_{N}^{*}}|W_{d,N}(\alpha)|^{d(d+1)}\,\mathrm{d}\alpha\ll_{d,\eta}N^{d(d+1)-d-1+\eta},$ | 
+ | 
+(4.9) | 
+ | 
+ | 
+ $\displaystyle\int_{\mathbb{T}}|W_{d,N}(\alpha)|^{a_{j}}\,\mathrm{d}\alpha\ll_{d,\eta}N^{a_{j}-j+\eta}\quad(1\leq j\leq d-1),$ | 
+ | 
+(4.10) | 
+where $a_{j}=\min\{2^{j},j(j+1)\}$ .
+On the arc of
+(4.8) centered at $a/q$ , put
+ | 
+ $C_{d}(q,a)=\sum_{r\bmod q}e(ar^{d}/q),\qquad v_{d,N}(\beta)=\int_{0}^{N}e(\beta t^{d})\,\mathrm{d}t.$ | 
+ | 
+The standard major-arc approximation and estimates are
+ | 
+ $\displaystyle W_{d,N}(a/q+\beta)$ | 
+ $\displaystyle=q^{-1}C_{d}(q,a)v_{d,N}(\beta)+O_{d,\eta}\!\left(q^{1/2+\eta}(1+N^{d}|\beta|)^{1/2}\right),$ | 
+ | 
+(4.11) | 
+ | 
+ $\displaystyle|q^{-1}C_{d}(q,a)|$ | 
+ $\displaystyle\ll_{d,\eta}q^{-1/d+\eta},\qquad|v_{d,N}(\beta)|\ll_{d}N(1+N^{d}|\beta|)^{-1/d}.$ | 
+ | 
+(4.12) | 
+Proof.
+Estimate (4.9) follows directly from
+[31, Theorem 14.4(i)].
+For (4.10), Hua’s lemma [15] and Bourgain’s estimate [5, Theorem 10], respectively, give
+ | 
+ $\int_{\mathbb{T}}|W_{d,N}|^{2^{j}}\,\mathrm{d}\alpha\ll_{d,\eta}N^{2^{j}-j+\eta},\qquad\int_{\mathbb{T}}|W_{d,N}|^{j(j+1)}\,\mathrm{d}\alpha\ll_{d,\eta}N^{j^{2}+\eta}\quad(1\leq j\leq d).$ | 
+ | 
+So (4.10) holds for $a_{j}=\min\{2^{j},j(j+1)\}$ .
+Equations (4.11) and (4.12) follow by
+[21, Theorems 4.1 and 4.2].
+∎
+Lemma 4.4.
+Let $d\geq 4$ , and define
+ | 
+ $D_{d}=d(d+1),\qquad\theta_{d,j}=D_{d}-\frac{D_{d}-a_{j}}{d+1-j},\qquad\Theta_{d}=\min_{1\leq j\leq d-1}\theta_{d,j}.$ | 
+ | 
+If
+ | 
+ $p>\Theta_{d},$ | 
+ | 
+(4.13) | 
+then there is $\delta=\delta(d,p)>0$ such that
+ | 
+ $\int_{\mathfrak{m}_{N}^{*}}|W_{d,N}(\alpha)|^{p}\,\mathrm{d}\alpha\ll_{d,p}N^{p-d-\delta}.$ | 
+ | 
+(4.14) | 
+Moreover, $\Theta_{d}>D_{d}/2>2d$ .
+Proof.
+For $1\leq j\leq d-1$ we have $0
+ | 
+ $a_{j}0.$ | 
+ | 
+Taking the minimum proves $\Theta_{d}>D_{d}/2>2d$ for $d\geq 4$ .
+Choose $j$ attaining $\Theta_{d}$ . If $\Theta_{d}
+ | 
+ $\lambda=\frac{D_{d}-p}{D_{d}-a_{j}}\in(0,1),\qquad p=\lambda a_{j}+(1-\lambda)D_{d}.$ | 
+ | 
+Hölder’s inequality and
+(4.10), (4.9) give
+ | 
+ $\displaystyle\int_{\mathfrak{m}_{N}^{*}}|W_{d,N}|^{p}$ | 
+ $\displaystyle\leq\left(\int_{\mathbb{T}}|W_{d,N}|^{a_{j}}\right)^{\lambda}\left(\int_{\mathfrak{m}_{N}^{*}}|W_{d,N}|^{D_{d}}\right)^{1-\lambda}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\ll_{d,p,\eta}N^{\lambda(a_{j}-j)+(1-\lambda)(D_{d}-d-1)+\eta}=N^{p-d-\Delta+\eta},$ | 
+ | 
+where
+ | 
+ $\Delta=1-\frac{(D_{d}-p)(d+1-j)}{D_{d}-a_{j}}>0\quad\Longleftrightarrow\quad p>\theta_{d,j}=\Theta_{d}.$ | 
+ | 
+Take $\eta=\Delta/2$ and $\delta=\Delta/2$ . If $p\geq D_{d}$ ,
+the trivial bound $|W_{d,N}|\leq N$ instead gives
+ | 
+ $\int_{\mathfrak{m}_{N}^{*}}|W_{d,N}|^{p}\leq N^{p-D_{d}}\int_{\mathfrak{m}_{N}^{*}}|W_{d,N}|^{D_{d}}\ll_{d,p,\eta}N^{p-d-1+\eta}.$ | 
+ | 
+Taking $\eta=1/2$ proves the claim, including $p=D_{d}$ .
+∎
+Lemma 4.5.
+Suppose $p>2d$ and (4.14) holds. Then
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{d-p}\int_{\mathfrak{m}_{N}(Q)}|W_{d,N}(\alpha)|^{p}\,\mathrm{d}\alpha=0.$ | 
+ | 
+(4.15) | 
+Proof.
+For sufficiently large $N$ , we have $\mathfrak{M}_{N}(Q)\subset\mathfrak{M}_{N}^{*}$ , and
+ $\mathfrak{m}_{N}(Q)=\mathfrak{m}_{N}^{*}\,\cup\,\bigl(\mathfrak{M}_{N}^{*}\setminus\mathfrak{M}_{N}(Q)\bigr).$ 
+By Lemma 4.4, we have
+ | 
+ $N^{d-p}\int_{\mathfrak{m}_{N}^{*}}|W_{d,N}(\alpha)|^{p}\,d\alpha\ll_{d,p}N^{-\delta}.$ | 
+ | 
+So it remains to estimate the contribution from
+ $\mathfrak{M}_{N}^{*}\setminus\mathfrak{M}_{N}(Q)$ .
+Since each
+ $\alpha\in\mathfrak{M}_{N}^{*}$ belongs to a unique arc
+ $\mathfrak{M}_{N}^{*}(q,a)$ , write
+ | 
+ $\alpha=\frac{a}{q}+\beta\pmod{1},\qquad|\beta|\leq\frac{N^{1-d}}{2dq},$ | 
+ | 
+and define
+ | 
+ $A_{N}(\alpha)=A_{q,a}(\beta):=q^{-1}C_{d}(q,a)v_{d,N}(\beta),\qquad E_{N}(\alpha):=W_{d,N}(\alpha)-A_{N}(\alpha).$ | 
+ | 
+Then
+ | 
+ $W_{d,N}(\alpha)=A_{N}(\alpha)+E_{N}(\alpha)\qquad(\alpha\in\mathfrak{M}_{N}^{*}).$ | 
+ | 
+By $q\leq N/(2d)$ and $|\beta|\leq N^{1-d}/(2qd)$ ,
+ | 
+ $q(1+N^{d}|\beta|)=q+N^{d}q|\beta|\leq\frac{N}{2d}+\frac{N}{2d}=\frac{N}{d}.$ | 
+ | 
+By (4.11), we have
+ | 
+ $|E_{N}(\alpha)|\ll_{d,\eta}q^{1/2+\eta}(1+N^{d}|\beta|)^{1/2}\ll_{d,\eta}N^{1/2+\eta}$ | 
+ | 
+uniformly on $\mathfrak{M}_{N}^{*}$ .
+It follows that
+ | 
+ $\displaystyle N^{d-p}\int_{\mathfrak{M}_{N}^{*}}|E_{N}(\alpha)|^{p}\,d\alpha$ | 
+ $\displaystyle\ll_{d,p,\eta}N^{d-p}N^{p/2+p\eta}=N^{d-p/2+p\eta}.$ | 
+ | 
+For $p\geq 1$ , by the convexity inequality
+ $(x+y)^{p}\leq 2^{p-1}(x^{p}+y^{p})$ 
+for any $x,y\geq 0$ , we have
+ | 
+ $|W_{d,N}(\alpha)|^{p}\leq\bigl(|A_{N}(\alpha)|+|E_{N}(\alpha)|\bigr)^{p}\leq 2^{p-1}\bigl(|A_{N}(\alpha)|^{p}+|E_{N}(\alpha)|^{p}\bigr).$ | 
+ | 
+So it remains to estimate the main term.
+By (4.12),
+ | 
+ $|A_{q,a}(\beta)|^{p}\ll_{d,p,\eta}N^{p}q^{-p/d+p\eta}(1+N^{d}|\beta|)^{-p/d}.$ | 
+ | 
+Making the substitution $u=N^{d}\beta$ , we find that, for
+any measurable set $I$ contained in the corresponding
+ $\beta$ -interval
+ $\left[-\frac{N^{1-d}}{2dq},\frac{N^{1-d}}{2dq}\right],$ 
+ | 
+ $\displaystyle N^{d-p}\int_{I}|A_{q,a}(\beta)|^{p}\,d\beta$ | 
+ $\displaystyle\ll_{d,p,\eta}q^{-p/d+p\eta}\int_{N^{d}I}(1+|u|)^{-p/d}\,du.$ | 
+ | 
+For the contribution from $q>Q$ , we have
+ | 
+ | 
+ $\displaystyle N^{d-p}\sum_{Q | 
+ | 
+ | 
+ $\displaystyle\ll_{d,p,\eta}\sum_{q>Q}q^{1-p/d+p\eta}\int_{\mathbb{R}}(1+|u|)^{-p/d}\,du$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\ll_{d,p,\eta}Q^{2-p/d+p\eta}.$ | 
+ | 
+Next, suppose that $q\leq Q$ and
+ | 
+ $\alpha=\frac{a}{q}+\beta\in\mathfrak{M}_{N}^{*}(q,a)\setminus\mathfrak{M}_{N}(Q).$ | 
+ | 
+Then $|\beta|>QN^{-d}$ , $|u|>Q$ , and the contribution from these
+arcs is at most
+ | 
+ | 
+ $\displaystyle N^{d-p}\sum_{q\leq Q}\sum_{\begin{subarray}{c}0\leq a | 
+ | 
+ | 
+ $\displaystyle\ll_{d,p,\eta}\sum_{q\leq Q}q^{1-p/d+p\eta}\int_{|u|>Q}(1+|u|)^{-p/d}\,du$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\ll_{d,p,\eta}Q^{1-p/d}.$ | 
+ | 
+Combining the preceding estimates, we obtain, for fixed
+ $Q$ and sufficiently large $N$ ,
+ | 
+ $N^{d-p}\int_{\mathfrak{m}_{N}(Q)}|W_{d,N}(\alpha)|^{p}\,d\alpha\ll_{d,p,\eta}N^{-\delta}+N^{d-p/2+p\eta}+Q^{2-p/d+p\eta}+Q^{1-p/d},$ | 
+ | 
+where $\eta>0$ is sufficiently small.
+Then (4.15) follows by letting $N\to\infty$ first and then
+ $Q\to\infty$ .
+∎
+Proposition 4.6.
+For $d\geq 4$ and $k\geq K(d)=\lfloor\Theta_{d}/2\rfloor+1$ , the
+property (4.7) holds. That is,
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{d-2k}\int_{\mathfrak{m}_{N}(Q)}|W_{d,N}(\alpha)|^{2k}\,\mathrm{d}\alpha=0.$ | 
+ | 
+Proof.
+The integer $2K(d)$ is the smallest even integer strictly greater
+than $\Theta_{d}$ . Hence $p=2k>\Theta_{d}>2d$ , so
+Lemmas 4.4 and 4.5 apply.
+∎
+Proposition 4.7.
+For $d\geq 5$ ,
+ | 
+ $K(d)\leq\left\lceil\frac{d^{2}-2}{2}\right\rceil,$ | 
+ | 
+and for every $d\geq 4$ ,
+ | 
+ $K(d)\leq\frac{d(d-1)}{2}+\left\lfloor\sqrt{2d+2}\right\rfloor.$ | 
+ | 
+Proof.
+The choice $j=3$ , with $a_{3}=8$ , gives
+ | 
+ $\Theta_{d}\leq d(d+1)-\frac{d(d+1)-8}{d-2}=d^{2}-3+\frac{2}{d-2} | 
+This proves the first assertion. When $d=4$ , $K(4)=8$ .
+For the second assertion write $h=d+1-j$ . Since
+ $a_{j}\leq j(j+1)$ , expansion gives
+ | 
+ $\Theta_{d}\leq D_{d}-\frac{D_{d}-j(j+1)}{h}=d^{2}-d-3+h+\frac{2d+2}{h}.$ | 
+ | 
+Choose $h=\lfloor\sqrt{2d+2}\rfloor$ , which lies in $[2,d]$ .
+Then $2d+2
+ | 
+ $\Theta_{d}\leq d^{2}-d+2h-1 | 
+This proves the second assertion.
+∎
+Proof of Theorem 1.4.
+For $\boldsymbol{\varepsilon}=(\varepsilon_{1},\ldots,\varepsilon_{k})\in\{1,-1\}^{k}$ , let $k_{+}$ and $k_{-}$ count the plus and minus signs in $\boldsymbol{\varepsilon}$ , so
+ $k_{+}+k_{-}=k$ . For the polynomial
+ $P_{\boldsymbol{\varepsilon}}(\mathbf{n})=\sum_{j=1}^{k}\varepsilon_{j}n_{j}^{d}$ , we have
+ | 
+ $S_{P_{\boldsymbol{\varepsilon}},N}(\alpha)=\sum_{\mathbf{n}\in[N]^{k}}e(\alpha P_{\boldsymbol{\varepsilon}}(\mathbf{n}))=\prod_{j=1}^{k}\left(\sum_{n_{j}=1}^{N}e(\varepsilon_{j}\alpha n_{j}^{d})\right).$ | 
+ | 
+By
+ $W_{{d},N}(-\alpha)=\overline{W_{{d},N}(\alpha)}$ , we obtain that
+ | 
+ $S_{P_{\boldsymbol{\varepsilon}},N}(\alpha)=W_{{d},N}(\alpha)^{k_{+}}\overline{W_{{d},N}(\alpha)}^{\,k_{-}},\qquad|S_{P_{\boldsymbol{\varepsilon}},N}|^{2}=|W_{{d},N}|^{2k}.$ | 
+ | 
+(4.16) | 
+For ${d}=3$ , Corollary 4.2 proves
+(2.8); for ${d}\geq 4$ ,
+Proposition 4.6 proves
+(2.8). Proposition 2.5
+then gives (1.13).
+If ${d}=2$ and $k\geq 3$ , the diagonal
+quadratic form has rank $k$ , so Theorem 1.1 applies. For ${d}=k=2$ , by [12, Theorem D], (1.13) holds for $P_{\boldsymbol{\varepsilon}}(\mathbf{n})=n_{1}^{2}+n_{2}^{2}$ . By the following Proposition 4.8, it also holds for $P_{\boldsymbol{\varepsilon}}(\mathbf{n})=n_{1}^{2}-n_{2}^{2}$ . This completes the proof of Theorem 1.4.
+∎
+Proposition 4.8.
+For every uniquely ergodic system $(X,\nu,T)$ , every $x\in X$ , and $f\in C(X)$ ,
+ | 
+ $\lim_{N\to\infty}N^{-2}\sum_{m,n\leq N}f(T^{\Omega(n^{2}-m^{2})}x)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+(4.17) | 
+Proof.
+Let $f\in C(X)$ . By [17, Theorem 1.1], we get that (1.3) holds uniformly for $x\in X$ . That is,
+ | 
+ $\lim_{M\to\infty}\sup_{y\in X}\Big|\frac{1}{M}\sum_{n\leq M}f(T^{\Omega(n)}y)-\int_{X}f\,\mathrm{d}\nu\Big|=0.$ | 
+ | 
+(4.18) | 
+Then (4.18) holds for all even $n$ and hence for all odd $n$ . Set $h=f-\int_{X}f\,\mathrm{d}\nu$ , then $\int_{X}h\,\mathrm{d}\nu=0$ . It follows that for $r=0,1$ ,
+ | 
+ $\sup_{y\in X}\max_{0\leq L\leq 2N}\Big|\sum_{\begin{subarray}{c}1\leq v\leq L\\
+v\equiv r\ (2)\end{subarray}}h(T^{\Omega(v)}y)\Big|=o(N).$ | 
+ | 
+(4.19) | 
+Now, we prove that
+ | 
+ $\lim_{N\to\infty}N^{-2}\sum_{m,n\leq N}f(T^{\Omega(n^{2}-m^{2})}x)=\int_{X}f\,\mathrm{d}\nu.$ | 
+ | 
+The diagonal $m=n$ contributes $O_{f}(N)$ to the sum. On $n>m$ , put $u=n-m$ , then
+ | 
+ $\displaystyle\sum_{\begin{subarray}{c}m,n\leq N\\
+m\neq n\end{subarray}}h(T^{\Omega(|n^{2}-m^{2}|)}x)$ | 
+ $\displaystyle=2\sum_{u=1}^{N-1}\sum_{m=1}^{N-u}h\bigl(T^{\Omega(u+2m)}(T^{\Omega(u)}x)\bigr).$ | 
+ | 
+For $1\leq u\leq N-1$ , write
+ | 
+ $S_{N,u}(x)=\sum_{m=1}^{N-u}h\!\left(T^{\Omega(u+2m)}\bigl(T^{\Omega(u)}x\bigr)\right),\qquad y_{u}=T^{\Omega(u)}x.$ | 
+ | 
+Then
+ | 
+ $S_{N,u}(x)=\sum_{\begin{subarray}{c}u | 
+For $r\in\{0,1\}$ , define the parity-restricted partial sums
+ | 
+ $P_{r}(L,y)=\sum_{\begin{subarray}{c}1\leq v\leq L\\
+v\equiv r\pmod{2}\end{subarray}}h(T^{\Omega(v)}y).$ | 
+ | 
+Let $r_{u}\in\{0,1\}$ satisfy $r_{u}\equiv u\pmod{2}$ . Then
+ | 
+ $S_{N,u}(x)=P_{r_{u}}(2N-u,y_{u})-P_{r_{u}}(u,y_{u}).$ | 
+ | 
+Set
+ | 
+ $R_{N}=\max_{r\in\{0,1\}}\sup_{y\in X}\max_{\begin{subarray}{c}L\in\mathbb{Z}\\
+0\leq L\leq 2N\end{subarray}}|P_{r}(L,y)|.$ | 
+ | 
+By (4.19), we have $R_{N}=o(N)$ . By
+ | 
+ $\displaystyle|S_{N,u}(x)|$ | 
+ $\displaystyle\leq|P_{r_{u}}(2N-u,y_{u})|+|P_{r_{u}}(u,y_{u})|\leq 2R_{N},$ | 
+ | 
+we obtain that
+ | 
+ $\displaystyle\left|2\sum_{u=1}^{N-1}S_{N,u}(x)\right|$ | 
+ $\displaystyle\leq 2\sum_{u=1}^{N-1}|S_{N,u}(x)|\leq 4(N-1)R_{N}=o(N^{2}),$ | 
+ | 
+uniformly in $x$ . Adding the diagonal contribution, which is
+ $O_{f}(N)$ , proves (4.17).
+∎
+5 Proof of Theorem 1.6
+We will use the following absolute-value minor-arc estimate. Its proof
+combines the estimates in [6, Sections 7 and 8] with the tails of
+the major-arc expansion.
+Lemma 5.1.
+Let $R\geq 1$ , $d\geq 2$ , and let $\mathbf{A}=(A_{1},\ldots,A_{R})$ be degree- $d$ integer polynomials
+in $m$ variables, and suppose
+ | 
+ $\mathcal{B}(\mathbf{A}_{d})>R(R+1)C_{d}.$ | 
+ | 
+For a fixed bounded box $\mathcal{U}\subset\mathbb{R}^{m}$ , define
+ | 
+ $E_{N}(\boldsymbol{\theta})=\sum_{\mathbf{z}\in N\mathcal{U}\cap\mathbb{Z}^{m}}e(\boldsymbol{\theta}\cdot\mathbf{A}(\mathbf{z})).$ | 
+ | 
+For an integer $Q\geq 1$ , let
+ | 
+ $\mathfrak{M}_{N}^{(R)}(Q)=\bigcup_{\begin{subarray}{c}q\leq Q,\ \mathbf{a}\bmod q\\
+\gcd(q,a_{1},\ldots,a_{R})=1\end{subarray}}\left\{\boldsymbol{\theta}\in\mathbb{T}^{R}:\max_{j}\left\|\theta_{j}-\frac{a_{j}}{q}\right\|\leq QN^{-d}\right\}.$ | 
+ | 
+(5.1) | 
+Then
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{Rd-m}\int_{\mathbb{T}^{R}\setminus\mathfrak{M}_{N}^{(R)}(Q)}|E_{N}(\boldsymbol{\theta})|\,\mathrm{d}\boldsymbol{\theta}=0.$ | 
+ | 
+(5.2) | 
+Proof.
+Write $B_{0}=\mathcal{B}(\mathbf{A}_{d})$ and put
+ | 
+ $\rho=\frac{B_{0}}{RC_{d}}>R+1,\qquad\eta=\frac{1}{2R+4},\qquad L=N^{\eta}.$ | 
+ | 
+Let $\widetilde{\mathfrak{M}}_{N}$ denote the union in
+(5.1) with the real parameter $L$ in place of $Q$ .
+The argument of [6, Section 7], specialized to $R$ equations of
+the same degree $d$ , bounds the integral of the absolute value and gives
+some $\delta>0$ such that
+ | 
+ $\int_{\mathbb{T}^{R}\setminus\widetilde{\mathfrak{M}}_{N}}|E_{N}(\boldsymbol{\theta})|\,\mathrm{d}\boldsymbol{\theta}\ll N^{m-Rd-\delta}.$ | 
+ | 
+The extension to polynomials with lower-degree terms is recorded after
+Theorem 1.2 of [6].
+Define
+ | 
+ $S(q,\mathbf{a})=\sum_{\mathbf{z}\bmod q}e\bigl(\mathbf{a}\cdot\mathbf{A}(\mathbf{z})/q\bigr),\qquad I(\boldsymbol{\gamma})=\int_{\mathcal{U}}e\bigl(\boldsymbol{\gamma}\cdot\mathbf{A}_{d}(\mathbf{u})\bigr)\,\mathrm{d}\mathbf{u}.$ | 
+ | 
+In the equal-degree case, the parameter $s_{d}$ of [6] is
+ $RC_{d}/B_{0}=1/\rho$ . Thus [6, Lemmas 8.2 and 8.3] give, for
+ $\gcd(q,a_{1},\ldots,a_{R})=1$ and any $\epsilon>0$ ,
+ | 
+ $q^{-m}|S(q,\mathbf{a})|\ll_{\epsilon}q^{-\rho+\epsilon},\qquad|I(\boldsymbol{\gamma})|\ll_{\epsilon}(1+\|\boldsymbol{\gamma}\|_{\infty})^{-\rho+\epsilon}.$ | 
+ | 
+All constants here and below may depend on the fixed system and box,
+but are independent of $N$ , $q$ , $\mathbf{a}$ , and $Q$ .
+For $\boldsymbol{\theta}=\mathbf{a}/q+\boldsymbol{\beta}$ in one of the
+enlarged arcs, put $\boldsymbol{\gamma}=N^{d}\boldsymbol{\beta}$ .
+Splitting into residue classes modulo $q$ and comparing each resulting
+sum with its integral gives
+ | 
+ $\displaystyle E_{N}(\mathbf{a}/q+\boldsymbol{\beta})$ | 
+ $\displaystyle=q^{-m}S(q,\mathbf{a})\int_{N\mathcal{U}}e\bigl(\boldsymbol{\beta}\cdot\mathbf{A}(\mathbf{t})\bigr)\,\mathrm{d}\mathbf{t}+O\bigl(qN^{m-1}(1+\|\boldsymbol{\gamma}\|_{\infty})\bigr)$ | 
+ | 
+ | 
+ | 
+ $\displaystyle=N^{m}q^{-m}S(q,\mathbf{a})I(\boldsymbol{\gamma})+O\bigl(qN^{m-1}(1+\|\boldsymbol{\gamma}\|_{\infty})\bigr).$ | 
+ | 
+Indeed, uniformly for $\mathbf{u}\in\mathcal{U}$ ,
+ $N^{-d}\mathbf{A}(N\mathbf{u})=\mathbf{A}_{d}(\mathbf{u})+O(N^{-1})$ .
+The resulting change in the integral is
+ $O(N^{m-1}\|\boldsymbol{\gamma}\|_{\infty})$ , which is absorbed by the
+displayed error because $q^{-m}|S(q,\mathbf{a})|\leq 1$ .
+There are $O(L^{R+1})$ enlarged arcs, each of measure
+ $O(L^{R}N^{-Rd})$ . Consequently the integrated error, after
+multiplication by $N^{Rd-m}$ , is
+ | 
+ $O\bigl(N^{-1}L^{2R+3}\bigr)=O(N^{-\eta}).$ | 
+ | 
+Fix $0Q$ or $\|\boldsymbol{\gamma}\|_{\infty}>Q$ .
+The preceding expansion and the change of variables
+ $\boldsymbol{\gamma}=N^{d}\boldsymbol{\beta}$ therefore imply
+ | 
+ | 
+ $\displaystyle\quad\limsup_{N\to\infty}N^{Rd-m}\int_{\mathbb{T}^{R}\setminus\mathfrak{M}_{N}^{(R)}(Q)}|E_{N}(\boldsymbol{\theta})|\,\mathrm{d}\boldsymbol{\theta}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\ll_{\epsilon}\left(\sum_{q>Q}q^{R-\rho+\epsilon}\right)\int_{\mathbb{R}^{R}}(1+\|\boldsymbol{\gamma}\|_{\infty})^{-\rho+\epsilon}\,\mathrm{d}\boldsymbol{\gamma}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\qquad+\left(\sum_{q\geq 1}q^{R-\rho+\epsilon}\right)\int_{\|\boldsymbol{\gamma}\|_{\infty}>Q}(1+\|\boldsymbol{\gamma}\|_{\infty})^{-\rho+\epsilon}\,\mathrm{d}\boldsymbol{\gamma}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\ll_{\epsilon}Q^{R+1-\rho+\epsilon}+Q^{R-\rho+\epsilon}.$ | 
+ | 
+Both terms tend to zero as $Q\to\infty$ , proving
+(5.2).
+∎
+Lemma 5.2.
+With the notation of Theorem 1.6, define
+ | 
+ $\mathbf{Q}(\mathbf{u},\mathbf{v})=(\mathbf{F}(\mathbf{u}),\mathbf{F}(\mathbf{v}),P(\mathbf{u})-P(\mathbf{v})).$ | 
+ | 
+This is a system of $2r+1$ polynomials in $2n$ variables, and
+ | 
+ $\mathcal{B}(\mathbf{Q}_{d})=\min\{\mathcal{B}(\mathbf{G}),\,2\mathcal{B}(\mathbf{G},H)\}.$ | 
+ | 
+(5.3) | 
+Proof.
+Write $S=\operatorname{Crit}(\mathbf{G})$ and $S^{\prime}=\operatorname{Crit}(\mathbf{G},H)$ . The
+Jacobian of $\mathbf{Q}_{d}$ has block form
+ | 
+ $\begin{pmatrix}J_{\mathbf{G}}(\mathbf{u})&0\\
+0&J_{\mathbf{G}}(\mathbf{v})\\
+\nabla H(\mathbf{u})&-\nabla H(\mathbf{v})\end{pmatrix}.$ | 
+ | 
+If one of the first two blocks has deficient row rank, this matrix
+has deficient row rank. If both blocks have full row rank, the matrix
+has deficient row rank precisely when $\nabla H$ belongs to the
+corresponding row span at both points. Thus
+ | 
+ $\operatorname{Crit}(\mathbf{Q}_{d})=(S\times\mathbb{C}^{n})\cup(\mathbb{C}^{n}\times S)\cup(S^{\prime}\times S^{\prime}).$ | 
+ | 
+(5.4) | 
+Taking codimensions gives (5.3). For $r=0$ 
+the first two sets are empty and this is the rank-doubling
+identity (3.6) for $H(\mathbf{u})-H(\mathbf{v})$ .
+∎
+Proposition 5.3.
+Under the rank hypothesis of Theorem 1.6, put
+ | 
+ $S_{V,P,N}(\alpha)=\sum_{\mathbf{z}\in V_{N}}e(\alpha P(\mathbf{z})),\qquad h=n-rd.$ | 
+ | 
+For the scalar arcs (2.5), one has
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{d-2h}\int_{\mathfrak{m}_{N}(Q)}|S_{V,P,N}(\alpha)|^{2}\,\mathrm{d}\alpha=0.$ | 
+ | 
+(5.5) | 
+Proof.
+Let
+ | 
+ $\mathbf{Q}(\mathbf{u},\mathbf{v})=\bigl(\mathbf{F}(\mathbf{u}),\mathbf{F}(\mathbf{v}),P(\mathbf{u})-P(\mathbf{v})\bigr).$ | 
+ | 
+For $\boldsymbol{\beta},\boldsymbol{\gamma}\in\mathbb{T}^{r}$ 
+and $\alpha\in\mathbb{T}$ , define
+ | 
+ $E_{\mathbf{Q},N}(\boldsymbol{\beta},\boldsymbol{\gamma},\alpha)=\sum_{\mathbf{u},\mathbf{v}\in N\mathcal{R}\cap\mathbb{Z}^{n}}e\!\left(\boldsymbol{\beta}\cdot\mathbf{F}(\mathbf{u})+\boldsymbol{\gamma}\cdot\mathbf{F}(\mathbf{v})+\alpha\bigl(P(\mathbf{u})-P(\mathbf{v})\bigr)\right).$ | 
+ | 
+Then for every $\alpha\in\mathbb{T}$ ,
+ | 
+ $|S_{V,P,N}(\alpha)|^{2}=\int_{\mathbb{T}^{2r}}E_{\mathbf{Q},N}(\boldsymbol{\beta},\boldsymbol{\gamma},\alpha)\,\mathrm{d}\boldsymbol{\beta}\,\mathrm{d}\boldsymbol{\gamma}.$ | 
+ | 
+(5.6) | 
+If a vector belongs to $\mathfrak{M}_{N}^{(2r+1)}(Q)$ , its last coordinate
+belongs to $\mathfrak{M}_{N}(Q)$ . Therefore
+ | 
+ $\mathbb{T}^{2r}\times\mathfrak{m}_{N}(Q)\subseteq\mathbb{T}^{2r+1}\setminus\mathfrak{M}_{N}^{(2r+1)}(Q).$ | 
+ | 
+Integrating (5.6) and applying the triangle
+inequality yields
+ | 
+ $\int_{\mathfrak{m}_{N}(Q)}|S_{V,P,N}(\alpha)|^{2}\,\mathrm{d}\alpha\leq\int_{\mathbb{T}^{2r+1}\setminus\mathfrak{M}_{N}^{(2r+1)}(Q)}|E_{\mathbf{Q},N}(\boldsymbol{\theta})|\,\mathrm{d}\boldsymbol{\theta}.$ | 
+ | 
+(5.7) | 
+Use Lemma 5.2 and apply Lemma 5.1 with $m=2n$ and $R=2r+1$ . Since
+ $Rd-m=(2r+1)d-2n=d-2h$ , this proves
+(5.5).
+∎
+Proof of Theorem 1.6.
+Similar to Proposition 2.5, we establish the more general conclusion
+ | 
+ $\lim_{N\to\infty}\frac{1}{|V_{N}|}\sum_{\mathbf{z}\in V_{N}}b(P(\mathbf{z}))=0$ | 
+ | 
+(5.8) | 
+for every bounded $b:\mathbb{Z}\to\mathbb{C}$ having vanishing rational means in
+the sense of Definition 2.1. Then Theorem 1.6 follows by Corollary 2.3.
+Choose a fixed integer $C\geq 1$ with $|P(\mathbf{z})|\leq CN^{d}$ on
+ $N\mathcal{R}$ , and set
+ | 
+ $B_{N}(\alpha)=\sum_{|t|\leq CN^{d}}b(t)e(-t\alpha).$ | 
+ | 
+Then by Parseval’s formula, we have
+ | 
+ $\sum_{\mathbf{z}\in V_{N}}b(P(\mathbf{z}))=\int_{\mathbb{T}}S_{V,P,N}(\alpha)B_{N}(\alpha)\,\mathrm{d}\alpha,\qquad\|B_{N}\|_{2}\ll_{b}N^{d/2}.$ | 
+ | 
+(5.9) | 
+For every fixed $Q$ , vanishing rational means and partial summation,
+exactly as in (2.13)–(2.14), imply
+ | 
+ $\sup_{\alpha\in\mathfrak{M}_{N}(Q)}|B_{N}(\alpha)|=o_{Q}(N^{d}).$ | 
+ | 
+The estimates $|S_{V,P,N}|\leq|V_{N}|$ and
+ $|\mathfrak{M}_{N}(Q)|\ll_{Q}N^{-d}$ show that the major-arc
+contribution in (5.9), after division by $|V_{N}|$ , is $o_{Q}(1)$ .
+For the minor arcs, Cauchy–Schwarz and
+(1.18) give
+ | 
+ $\displaystyle\frac{1}{|V_{N}|}\left|\int_{\mathfrak{m}_{N}(Q)}S_{V,P,N}(\alpha)B_{N}(\alpha)\,\mathrm{d}\alpha\right|$ | 
+ $\displaystyle\ll_{b}\left(N^{d-2h}\int_{\mathfrak{m}_{N}(Q)}|S_{V,P,N}(\alpha)|^{2}\,\mathrm{d}\alpha\right)^{1/2}.$ | 
+ | 
+Then Proposition 5.3 implies
+(5.8), by first taking
+ $N\to\infty$ and then letting $Q\to\infty$ .
+∎
+6 Proof of Theorem 1.7
+Recall that $W_{d,N}(\alpha)=\sum_{t=1}^{N}e(\alpha t^{d})$ ,
+ $d\geq 2$ , and the major arcs $\mathfrak{M}_{N}(Q)$ and the minor arcs $\mathfrak{m}_{N}(Q)$ are defined by (2.5). Put $s=2K_{*}(d)$ and
+ | 
+ $M_{s}(N)=\int_{\mathbb{T}}|W_{d,N}(\alpha)|^{s}\,\mathrm{d}\alpha,\qquad T_{s}(N,Q)=\int_{\mathfrak{m}_{N}(Q)}|W_{d,N}(\alpha)|^{s}\,\mathrm{d}\alpha.$ | 
+ | 
+The estimates needed below are
+ | 
+ $M_{s}(N)\ll N^{s-d},\qquad\lim_{Q\to\infty}\limsup_{N\to\infty}N^{d-s}T_{s}(N,Q)=0.$ | 
+ | 
+(6.1) | 
+For $d=3$ the second assertion follows from
+Corollary 4.2, and for $d\geq 4$ it follows
+from Proposition 4.6. For $d=2$ , use
+Proposition 3.2 with
+ $P(t_{1},t_{2},t_{3})=t_{1}^{2}+t_{2}^{2}+t_{3}^{2}$ , whose Birch rank is $3>2$ ,
+and $|S_{P,N}(\alpha)|^{2}=|W_{2,N}(\alpha)|^{6}$ .
+In all cases, the first assertion follows from the second: for one
+sufficiently large fixed $Q$ , the minor contribution is
+ $O(N^{s-d})$ , while the trivial bound $|W_{d,N}|\leq N$ and
+ $|\mathfrak{M}_{N}(Q)|\ll_{Q}N^{-d}$ give the same bound for the major contribution.
+Lemma 6.1.
+Let $C$ be an integer $R\times L$ matrix, with columns
+ $\mathbf{c}_{1},\ldots,\mathbf{c}_{L}$ . Suppose there are $s$ pairwise
+disjoint sets $J_{1},\ldots,J_{s}$ of column indices, each of size $R$ ,
+such that every square matrix $C_{J_{b}}$ is invertible over $\mathbb{Q}$ , $1\leq b\leq s$ .
+Define
+ | 
+ $E_{C,N}(\boldsymbol{\theta})=\prod_{j=1}^{L}W_{d,N}(\mathbf{c}_{j}\cdot\boldsymbol{\theta}).$ | 
+ | 
+Then
+ | 
+ $\int_{\mathbb{T}^{R}}|E_{C,N}(\boldsymbol{\theta})|\,\mathrm{d}\boldsymbol{\theta}\ll_{C}N^{L-Rd},$ | 
+ | 
+(6.2) | 
+and, for the full fixed arcs (5.1),
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{Rd-L}\int_{\mathbb{T}^{R}\setminus\mathfrak{M}_{N}^{(R)}(Q)}|E_{C,N}(\boldsymbol{\theta})|\,\mathrm{d}\boldsymbol{\theta}=0.$ | 
+ | 
+(6.3) | 
+Proof.
+For $1\leq b\leq s$ , set
+ | 
+ $U_{b}(\boldsymbol{\theta})=\prod_{j\in J_{b}}|W_{d,N}(\mathbf{c}_{j}\cdot\boldsymbol{\theta})|.$ | 
+ | 
+The integer matrix $C_{J_{b}}^{\mathsf{T}}$ induces a surjective
+endomorphism of $\mathbb{T}^{R}$ and hence preserves normalized Haar measure.
+In particular, its determinant need not equal $\pm 1$ . Therefore
+ | 
+ $\int_{\mathbb{T}^{R}}U_{b}(\boldsymbol{\theta})^{s}\,\mathrm{d}\boldsymbol{\theta}=M_{s}(N)^{R}.$ | 
+ | 
+(6.4) | 
+Bound the $L-sR$ unselected Weyl factors by $N$ . Hölder’s
+inequality with $s$ factors, followed by
+(6.4) and (6.1),
+proves (6.2).
+Fix a block $J_{b}=\{j_{1},\ldots,j_{R}\}$ and define
+ | 
+ $L_{b}:\mathbb{T}^{R}\longrightarrow\mathbb{T}^{R},\qquad L_{b}(\boldsymbol{\theta})=C_{J_{b}}^{\,T}\boldsymbol{\theta}\pmod{\mathbb{Z}^{R}}.$ | 
+ | 
+Then
+ | 
+ $U_{b}(\boldsymbol{\theta})^{s}=\prod_{k=1}^{R}\left|W_{d,N}\bigl((L_{b}\boldsymbol{\theta})_{k}\bigr)\right|^{s}.$ | 
+ | 
+Notice that there is an increasing function $\Psi(Q)\ll_{C}(1+Q)^{R}$ with the
+following property for every block: if all the $R$ arguments
+ $\mathbf{c}_{j}\cdot\boldsymbol{\theta}$ belong to $\mathfrak{M}_{N}(Q)$ , then
+ $\boldsymbol{\theta}\in\mathfrak{M}_{N}^{(R)}(\Psi(Q))$ . In $D_{N}(Q)=\mathbb{T}^{R}\setminus\mathfrak{M}_{N}^{(R)}(\Psi(Q))$ , every point has at least one coordinate of $L_{b}\boldsymbol{\theta}$ in
+ $\mathfrak{m}_{N}(Q)$ . Thus
+ | 
+ $\mathbf{1}_{D_{N}(Q)}(\boldsymbol{\theta})\leq\sum_{\ell=1}^{R}\mathbf{1}_{\mathfrak{m}_{N}(Q)}\bigl((L_{b}\boldsymbol{\theta})_{\ell}\bigr).$ | 
+ | 
+It follows that
+ | 
+ $\displaystyle\int_{D_{N}(Q)}U_{b}(\boldsymbol{\theta})^{s}\,\,\mathrm{d}\boldsymbol{\theta}$ | 
+ $\displaystyle\leq\sum_{\ell=1}^{R}\int_{\mathbb{T}^{R}}\mathbf{1}_{\mathfrak{m}_{N}(Q)}\bigl((L_{b}\boldsymbol{\theta})_{\ell}\bigr)\prod_{k=1}^{R}\left|W_{d,N}\bigl((L_{b}\boldsymbol{\theta})_{k}\bigr)\right|^{s}\,\,\mathrm{d}\boldsymbol{\theta}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle=\sum_{\ell=1}^{R}\int_{\mathbb{T}^{R}}\mathbf{1}_{\mathfrak{m}_{N}(Q)}(\alpha_{\ell})\prod_{k=1}^{R}|W_{d,N}(\alpha_{k})|^{s}\,\,\mathrm{d}\boldsymbol{\alpha}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle=\sum_{\ell=1}^{R}\left(\int_{\mathfrak{m}_{N}(Q)}|W_{d,N}(\alpha)|^{s}\,\,\mathrm{d}\alpha\right)\left(\int_{\mathbb{T}}|W_{d,N}(\alpha)|^{s}\,\,\mathrm{d}\alpha\right)^{R-1}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle=R\,T_{s}(N,Q)M_{s}(N)^{R-1}.$ | 
+ | 
+Applying Hölder’s inequality yields
+ | 
+ $\displaystyle\int_{D_{N}(Q)}|E_{C,N}|\,\mathrm{d}\boldsymbol{\theta}$ | 
+ $\displaystyle\leq N^{L-sR}\prod_{b=1}^{s}\left(\int_{D_{N}(Q)}U_{b}^{s}\,\mathrm{d}\boldsymbol{\theta}\right)^{1/s}$ | 
+ | 
+ | 
+ | 
+ $\displaystyle\leq RN^{L-sR}T_{s}(N,Q)M_{s}(N)^{R-1}.$ | 
+ | 
+After multiplication by $N^{Rd-L}$ , the right side is
+ $O_{C}(N^{d-s}T_{s}(N,Q))$ . It tends to zero in the iterated-limit
+sense by (6.1). Finally, the complements
+of the fixed major arcs decrease as their parameter increases, so
+convergence along the parameters $\Psi(Q)$ implies
+(6.3).
+∎
+Proof of Theorem 1.7.
+Under the hypotheses of Theorem 1.7, by [27, Theorem 1.4 and Remark 1.6], we have
+ | 
+ $|V_{N}|=c_{V}N^{n-rd}+O(N^{n-rd-\delta}),\qquad c_{V}>0$ | 
+ | 
+(6.5) | 
+for some $\delta>0$ .
+Put $R=2r+1$ , $\kappa=K_{*}(d)$ , and $s=2\kappa$ . Consider
+ | 
+ $\mathbf{Q}(\mathbf{u},\mathbf{v})=(\mathbf{F}(\mathbf{u}),\mathbf{F}(\mathbf{v}),P(\mathbf{u})-P(\mathbf{v})).$ | 
+ | 
+This is a diagonal system in $2n$ variables. If $\mathbf{a}_{j}$ is
+the $j$ -th column of $A$ , the coefficient matrix $C$ of $\mathbf{Q}(\mathbf{u},\mathbf{v})$ has columns
+ | 
+ $\mathbf{u}_{j}=(\mathbf{a}_{j},0,\varepsilon_{j}),\qquad\mathbf{v}_{j}=(0,\mathbf{a}_{j},-\varepsilon_{j})\quad(1\leq j\leq n),$ | 
+ | 
+where the zeros denote $r$ -dimensional blocks.
+Partition $\kappa R$ original indices into $\kappa$ disjoint groups,
+each of the form $I\sqcup J$ with $|I|=r+1$ and $|J|=r$ .
+Each group gives two disjoint sets of $R$ columns of $C$ :
+ | 
+ $\{\mathbf{u}_{i}:i\in I\}\cup\{\mathbf{v}_{j}:j\in J\},\qquad\{\mathbf{v}_{i}:i\in I\}\cup\{\mathbf{u}_{j}:j\in J\}.$ | 
+ | 
+(6.6) | 
+Both sets are independent. For example, a linear functional
+ $(\boldsymbol{\beta},\boldsymbol{\gamma},\alpha)$ vanishing on the
+first set has $(\boldsymbol{\beta},\alpha)=0$ by invertibility of
+ $B_{I}$ , and then $\boldsymbol{\gamma}=0$ by invertibility of $A_{J}$ .
+The second set is treated with the two blocks interchanged. Thus
+ $C$ has $2\kappa=s$ pairwise disjoint invertible $R$ -column blocks.
+Apply Lemma 6.1 to the exponential sum of
+ $\mathbf{Q}$ . If
+ | 
+ $S_{V,P,N}(\alpha)=\sum_{\mathbf{z}\in V_{N}}e(\alpha P(\mathbf{z})),\qquad h=n-rd,$ | 
+ | 
+the orthogonality identity (5.6) and equation (5.7) give
+ | 
+ $\int_{\mathfrak{m}_{N}(Q)}|S_{V,P,N}(\alpha)|^{2}\,\mathrm{d}\alpha\leq\int_{\mathbb{T}^{R}\setminus\mathfrak{M}_{N}^{(R)}(Q)}|E_{C,N}(\boldsymbol{\theta})|\,\mathrm{d}\boldsymbol{\theta}.$ | 
+ | 
+Since $Rd-2n=d-2h$ , it follows that
+ | 
+ $\lim_{Q\to\infty}\limsup_{N\to\infty}N^{d-2h}\int_{\mathfrak{m}_{N}(Q)}|S_{V,P,N}(\alpha)|^{2}\,\mathrm{d}\alpha=0.$ | 
+ | 
+(6.7) | 
+Equation (6.5) gives $|V_{N}|\sim c_{V}N^{h}$ with
+ $c_{V}>0$ . The argument in the proof of
+Theorem 1.6 now applies, using
+(6.7) in place of
+(5.5), and (1.21) follows.
+∎
+Appendix A Appendix. Uniformity for the sum of digits of the Omega function
+Write $\mathbb{N}_{0}=\{0,1,2,\ldots\}$ . We first record two elementary
+averaging facts, including the passage from bounded test sequences to
+uniform estimates that is needed in Proposition 4.8.
+Lemma A.1.
+Let $v_{N}\in\ell^{1}(\mathbb{N}_{0})$ be real sequences. If
+ $\sum_{j\geq 0}v_{N}(j)c(j)\to 0$ for every bounded real sequence $c$ ,
+then $\|v_{N}\|_{1}\to 0$ .
+Proof.
+Testing on a single coordinate gives $v_{N}(j)\to 0$ for each $j$ .
+Suppose that $\|v_{N}\|_{1}\geq\varepsilon>0$ along a subsequence.
+Inductively choose indices $N_{i}$ from this subsequence and integers
+ $-1=M_{0}
+ | 
+ $\sum_{j\leq M_{i-1}}|v_{N_{i}}(j)|M_{i}}|v_{N_{i}}(j)| | 
+The first choice is possible by coordinate convergence and the second
+by summability. Define
+ $c(j)=\operatorname{sgn}(v_{N_{i}}(j))$ on
+ $M_{i-1}
+Lemma A.2.
+Let $\mu_{N}$ be probability mass functions on $\mathbb{N}_{0}$ , extended by zero
+to $\mathbb{Z}$ , and suppose that
+ | 
+ $\delta_{N}:=\sum_{j\in\mathbb{Z}}|\mu_{N}(j-1)-\mu_{N}(j)|\longrightarrow 0.$ | 
+ | 
+(A.1) | 
+For every uniquely ergodic system $(X,\nu,T)$ and $f\in C(X)$ ,
+ | 
+ $\sup_{y\in X}\left|\sum_{j\geq 0}\mu_{N}(j)f(T^{j}y)-\int_{X}f\,\mathrm{d}\nu\right|\longrightarrow 0.$ | 
+ | 
+Proof.
+Put $A_{N}f(y)=\sum_{j\geq 0}\mu_{N}(j)f(T^{j}y)$ .
+Reindexing the sum gives
+ | 
+ $\|A_{N}(f\circ T)-A_{N}f\|_{\infty}\leq\|f\|_{\infty}\delta_{N}.$ | 
+ | 
+For $H\geq 1$ , let $f_{H}=H^{-1}\sum_{i=0}^{H-1}f\circ T^{i}$ .
+Telescoping and the fact that $A_{N}$ is a contraction give
+ | 
+ $\|A_{N}f-\int_{X}f\,\mathrm{d}\nu\|_{\infty}\leq\frac{H-1}{2}\|f\|_{\infty}\delta_{N}+\|f_{H}-\int_{X}f\,\mathrm{d}\nu\|_{\infty}.$ | 
+ | 
+Unique ergodicity implies uniform convergence of $f_{H}$ to $\int_{X}f\,\mathrm{d}\nu$ .
+Let $N\to\infty$ for fixed $H$ , and then let $H\to\infty$ .
+∎
+Lemma A.3.
+For fixed integers $m\geq 1$ and $0\leq a
+ | 
+ $\rho_{N;m,a}(j)=\frac{1}{N}\#\{1\leq n\leq N:\Omega(mn+a)=j\},\qquad j\geq 0.$ | 
+ | 
+Extending these functions by zero to negative integers, one has
+ | 
+ $\sum_{j\in\mathbb{Z}}|\rho_{N;m,a}(j-1)-\rho_{N;m,a}(j)|\longrightarrow 0.$ | 
+ | 
+(A.2) | 
+Proof.
+We apply [3, Proposition 3.2], which requires a finitely
+generated multiplicative topological system, without any ergodicity
+assumption. Let $c:\mathbb{N}_{0}\to[-1,1]$ be arbitrary and extend it to $\mathbb{Z}$ .
+On
+ | 
+ $Y=[-1,1]^{\mathbb{Z}}\times(\mathbb{Z}/m\mathbb{Z})$ | 
+ | 
+let $\tau$ be the bilateral shift $(\tau u)_{j}=u_{j+1}$ and define
+ | 
+ $S_{n}(u,r)=(\tau^{\Omega(n)}u,nr),\qquad n\geq 1.$ | 
+ | 
+These continuous maps form a multiplicative action. There are only
+finitely many maps $S_{p}$ as $p$ ranges over the primes, since $S_{p}$ 
+depends only on $p\bmod m$ . For primes $p\equiv 1\pmod{m}$ the map is
+ $R=(\tau,\mathrm{id})$ , and
+ $\sum_{p\equiv 1\ (m)}p^{-1}=\infty$ by Dirichlet’s theorem.
+Take $u_{j}=c(j)$ , $y=(u,\overline{1})$ and
+ $g(v,r)=v_{-1}\mathbf{1}_{\{r=\overline{a}\}}$ .
+The cited proposition says that the averages of $g(RS_{n}y)$ and
+ $g(R^{2}S_{n}y)$ have difference tending to zero. In this system this is
+ | 
+ $\frac{1}{M}\sum_{\begin{subarray}{c}n\leq M\\
+n\equiv a\ (m)\end{subarray}}\bigl(c(\Omega(n)+1)-c(\Omega(n))\bigr)\longrightarrow 0.$ | 
+ | 
+Set $M=mN+a$ and discard the possible initial term $n=a$ .
+After multiplying by $M/N$ , it follows that
+ | 
+ $\sum_{j\geq 0}\bigl(\rho_{N;m,a}(j-1)-\rho_{N;m,a}(j)\bigr)c(j)=\frac{1}{N}\sum_{n=1}^{N}\bigl(c(\Omega(mn+a)+1)-c(\Omega(mn+a))\bigr)\longrightarrow 0.$ | 
+ | 
+Scaling permits any bounded real $c$ , so
+Lemma A.1 proves (A.2).
+∎
+Proposition A.4.
+Let $b\geq 2$ be an integer, and let $\mu_{N}$ be probability mass
+functions satisfying (A.1). For every uniquely
+ergodic system $(X,\nu,T)$ and $f\in C(X)$ ,
+ | 
+ $\sup_{x\in X}\left|\sum_{j\geq 0}\mu_{N}(j)f(T^{s_{b}(j)}x)-\int_{X}f\,\mathrm{d}\nu\right|\longrightarrow 0.$ | 
+ | 
+Proof.
+For $L\geq 1$ , let $\eta_{L}$ be the distribution of the sum of $L$ 
+independent uniform digits in $\{0,\ldots,b-1\}$ . Define
+ | 
+ $D_{L}f(y)=\frac{1}{b^{L}}\sum_{r=0}^{b^{L}-1}f(T^{s_{b}(r)}y)=\sum_{j}\eta_{L}(j)f(T^{j}y).$ | 
+ | 
+We first show that $\|\eta_{L}(\,\cdot-1)-\eta_{L}\|_{1}\to 0$ .
+The Fourier transform of one digit is
+ $\phi_{b}(t)=b^{-1}\sum_{r=0}^{b-1}e(rt)$ . For $|t|\leq 1/2$ ,
+ | 
+ $\displaystyle 1-|\phi_{b}(t)|^{2}$ | 
+ $\displaystyle=\frac{2}{b^{2}}\sum_{0\leq r | 
+ | 
+ | 
+ $\displaystyle\geq\frac{2(b-1)}{b^{2}}(1-\cos(2\pi t))\geq\frac{16(b-1)}{b^{2}}t^{2}.$ | 
+ | 
+Consequently $|\phi_{b}(t)|^{2L}\leq\exp(-c_{b}Lt^{2})$ for a constant
+ $c_{b}>0$ . Parseval’s identity gives
+ | 
+ $\|\eta_{L}(\,\cdot-1)-\eta_{L}\|_{2}^{2}=\int_{-1/2}^{1/2}|e(t)-1|^{2}|\phi_{b}(t)|^{2L}\,\mathrm{d}t\ll_{b}L^{-3/2}.$ | 
+ | 
+The difference is supported on at most $(b-1)L+2$ integers, so
+Cauchy–Schwarz gives
+ $\|\eta_{L}(\,\cdot-1)-\eta_{L}\|_{1}\ll_{b}L^{-1/4}$ .
+Lemma A.2 now implies
+ | 
+ $\|D_{L}f-\int_{X}f\,\mathrm{d}\nu\|_{\infty}\longrightarrow 0.$ | 
+ | 
+(A.3) | 
+Fix $L$ and put $B=b^{L}$ . Average $\mu_{N}$ on each consecutive block
+of length $B$ by setting
+ | 
+ $w_{N,v}=\sum_{r=0}^{B-1}\mu_{N}(Bv+r),\qquad\overline{\mu}_{N}(Bv+r)=\frac{w_{N,v}}{B}\quad(v\geq 0,\ 0\leq r | 
+For each block, comparison with the mean and telescoping yield
+ | 
+ $\sum_{r=0}^{B-1}\left|\mu_{N}(Bv+r)-\frac{w_{N,v}}{B}\right|\leq B\sum_{r=0}^{B-2}|\mu_{N}(Bv+r+1)-\mu_{N}(Bv+r)|.$ | 
+ | 
+Summing gives $\|\mu_{N}-\overline{\mu}_{N}\|_{1}\leq B\delta_{N}$ .
+Since $s_{b}(Bv+r)=s_{b}(v)+s_{b}(r)$ and $\sum_{v}w_{N,v}=1$ ,
+ | 
+ $\sum_{j\geq 0}\overline{\mu}_{N}(j)f(T^{s_{b}(j)}x)=\sum_{v\geq 0}w_{N,v}D_{L}f(T^{s_{b}(v)}x).$ | 
+ | 
+It follows that
+ | 
+ $\sup_{x\in X}\left|\sum_{j\geq 0}\mu_{N}(j)f(T^{s_{b}(j)}x)-\int_{X}f\,\mathrm{d}\nu\right|\leq b^{L}\|f\|_{\infty}\delta_{N}+\|D_{L}f-\int_{X}f\,\mathrm{d}\nu\|_{\infty}.$ | 
+ | 
+First let $N\to\infty$ with $L$ fixed and then let $L\to\infty$ ,
+using (A.3).
+∎
+Corollary A.5.
+For every integer base $b\geq 2$ , every $m\geq 1$ and $0\leq a
+ | 
+ $\lim_{N\to\infty}\sup_{x\in X}\left|\frac{1}{N}\sum_{n=1}^{N}f(T^{s_{b}(\Omega(mn+a))}x)-\int_{X}f\,\mathrm{d}\nu\right|=0.$ | 
+ | 
+In particular, for fixed $x$ , the bounded even sequence
+ $j\mapsto f(T^{s_{b}(\Omega(j))}x)-\int_{X}f\,\mathrm{d}\nu$ has vanishing rational
+means. Therefore Proposition 2.5 proves the
+digit-sum variant of (1.7) under the hypotheses
+of Theorem 1.1.
+Proof.
+Apply Proposition A.4 to
+ $\mu_{N}=\rho_{N;m,a}$ , using Lemma A.3. Lemma 2.2 then gives the asserted
+vanishing rational means.
+∎
+Acknowledgments
+We thank Zhi Qi for some interesting discussions and for sharing the preprint [16] with us. During the preparation of this manuscript, ChatGPT was used to explore some of the proof strategies and calculations. The authors take full responsibility for human verifications and the content.
+References
+[1]
+Francisco Araújo
+Sarnak’s Program for Erdős Sieves. Part II: Measure Systems and Applications, 2026.
+Preprint at arXiv: 2602.24034v1
+[2]
+Vitaly Bergelson, Michael Reilly, and Florian K. Richter.
+Weighted averages of arithmetic functions and applications to
+equidistribution and ergodic theory, 2026.
+Preprint at arXiv: 2604.07186.
+[3]
+V. Bergelson and F. K. Richter,
+Dynamical generalizations of the prime number theorem and disjointness
+of additive and multiplicative semigroup actions,
+Duke Math. J. 171 (2022), no. 15, 3133–3200.
+doi:10.1215/00127094-2022-0055.
+[4]
+B. J. Birch,
+Forms in many variables,
+Proc. Roy. Soc. London Ser. A 265 (1962), 245–263.
+doi:10.1098/rspa.1962.0007.
+[5]
+J. Bourgain,
+On the Vinogradov mean value,
+Proc. Steklov Inst. Math. 296 (2017), 30–40.
+arXiv:1601.08173.
+[6]
+T. D. Browning and D. R. Heath-Brown,
+Forms in many variables and differing degrees,
+J. Eur. Math. Soc. 19 (2017), no. 2, 357–394.
+doi:10.4171/JEMS/668.
+[7]
+J. Brüdern and T. D. Wooley,
+The asymptotic formulae in Waring’s problem for cubes,
+J. Reine Angew. Math. 647 (2010), 1–23.
+doi:10.1515/CRELLE.2010.071.
+[8]
+Diego Céspedes and Sebastián Donoso.
+Pointwise ergodic averages along the omega function in number fields.
+Bulletin of the London Mathematical Society, 58(8):e70450,
+2026.
+[9]
+Dimitrios Charamaras and Florian K. Richter.
+Asymptotic independence of $\Omega(n)$ and $\Omega(n+1)$ along
+logarithmic averages, 2026.
+Preprint at arXiv: 2412.17583v3.
+[10]
+S. Chowla.
+The Riemann hypothesis and Hilbert’s tenth problem.
+Norske Vid. Selsk. Forh. (Trondheim), 38:62–64, 1965.
+[11]
+Yijie Diao and Lena Wurzinger,
+Improved bounds in Birch’s theorem for forms in many variables, 2026.
+Preprint at arXiv:2609.00757.
+[12]
+S. Donoso, A. N. Le, J. Moreira, and W. Sun,
+Averages of completely multiplicative functions over the Gaussian
+integers—a dynamical approach,
+Trans. Amer. Math. Soc. 377 (2024), no. 10, 7081–7115.
+doi:10.1090/tran/9184.
+[13]
+H. A. Helfgott,
+The parity problem for reducible cubic forms,
+J. London Math. Soc.
+2 73 (2006), 415–435.
+[14]
+H. A. Helfgott,
+The parity problem for irreducible cubic forms,
+preprint at arXiv: 0501177v1.
+[15]
+L.-K. Hua,
+On Waring’s problem.
+Q. J. Math. 9 (1932), 199–202.
+[16]
+Z. Qi and C. Zheng,
+A criterion for equidistribution along the $\Omega$ function over
+polynomial sequences with applications,
+preprint (2026),
+arXiv:2607.25454.
+[17]
+Florian K. Richter.
+A new elementary proof of the Prime Number Theorem.
+Bull. Lond. Math. Soc., 53(5):1365–1375, 2021.
+[18]
+D. Schindler,
+A variant of Weyl’s inequality for systems of forms and applications,
+in Advances in the Theory of Numbers,
+Fields Institute Communications, vol. 77,
+Springer, New York, 2015, pp. 207–218.
+doi:10.1007/978-1-4939-3201-6_9.
+[19]
+J. T. Schwartz,
+Fast probabilistic algorithms for verification of polynomial identities,
+J. ACM 27 (1980), no. 4, 701–717.
+doi:10.1145/322217.322225.
+[20]
+R. C. Vaughan,
+On Waring’s problem for smaller exponents. II,
+Mathematika 33 (1986), no. 1, 6–22.
+doi:10.1112/S0025579300013838.
+[21]
+R. C. Vaughan,
+The Hardy–Littlewood Method, second edition,
+Cambridge Tracts in Mathematics, vol. 125,
+Cambridge University Press, Cambridge, 1997.
+[22]
+Harald Andrés Helfgott and Maksym Radziwiłł.
+Expansion, divisibility and parity, 2021.
+Preprint at arXiv:2103.06853v2.
+[23]
+Kaitlyn Loyd.
+A dynamical approach to the asymptotic behavior of the sequence
+ $\Omega(n)$ .
+Ergodic Theory Dynam. Systems, 43(11):3685–3706, 2023.
+[24]
+Kaisa Matomäki, Maksym Radziwiłł, and Terence Tao.
+An averaged form of Chowla’s conjecture.
+Algebra Number Theory, 9(9):2167–2196, 2015.
+doi:10.2140/ant.2015.9.2167.
+[25]
+OpenAI,
+Ordinary two-point correlations of multiplicative functions,
+manuscript dated September 24, 2026, 87 pp.
+OpenAI Math Release preprint.
+[26]
+Cédric Pilatte.
+Improved bounds for the two-point logarithmic chowla conjecture.
+J. Amer. Math. Soc., 2026.
+in press, doi:10.1090/jams/1084.
+[27]
+N. Rome and S. Yamagishi,
+Integral solutions to systems of diagonal equations,
+Pacific J. Math. 340 (2026), 179–198.
+doi: 10.2140/pjm.2026.340.179.
+[28]
+Terence Tao.
+The logarithmically averaged chowla and elliott conjectures for
+two-point correlations.
+Forum Math. Pi, 4:e8, 2016.
+[29]
+T. Tao and J. Teräväinen,
+The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Chowla and Elliott conjectures,
+Duke Math. J. 168 (2019), no. 11, 1977–2027.
+[30]
+J. Teräväinen,
+On the Liouville function at polynomial arguments,
+Amer. J. Math. 146 (2024), 1115–1167.
+[31]
+T. D. Wooley,
+Nested efficient congruencing and relatives of Vinogradov’s mean value
+theorem,
+Proc. Lond. Math. Soc. (3) 118 (2019), no. 4, 942–1016.
+arXiv:1708.01220.
+Theorem 14.4(i).
+[32]
+Biao Wang.
+On averages of completely multiplicative functions over co-prime
+integer pairs.
+Proc. R. Soc. Edinb. Sect. A, pages 1–14, 2025.
+in press, doi: 10.1017/prm.2025.10118.
+[33]
+Biao Wang and Shaoyun Yi.
+The prime number theorem over integers of power-free polynomial
+values.
+J. Number Theory, 283:216–229, 2026.
+[34]
+Biao Wang and Shaoyun Yi.
+Averaged dynamical generalizations of Chowla’s conjecture, 2026.
+Preprint at arXiv: 2609.14492v2.
+[35]
+Rongzhong Xiao.
+Some ergodic theorems involving omega function and their
+applications.
+Ergodic Theory Dynam. Systems, 46(4):1086–1105, 2026.
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+ L
+ A
+ T
+ E
+ xml
+ .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+Click the "Report Issue" (
+ ) button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+ We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+ About ·
+ Help ·
+ Contact ·
+ Subscribe ·
+ Copyright ·
+ Privacy ·
+ Accessibility ·
+ Operational Status (opens in new tab)
