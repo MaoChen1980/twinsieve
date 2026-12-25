@@ -18,6 +18,10 @@
 \[\|w\|_{U^{2,*}(I)}\le H^{1/4}\|w\|_{L^2(I)},\]
 且由 P222 的符号反例，\(H^{1/4}\) 阶最优。该正确上界带 \(H^{1/4}\) 损失，代入 \(w=d_2(\cdot+g)\) 给 \(H^{1/4}(\log X)^{3/2}\)，不能恢复 P216/P219。见 [`ROUND77-sharp-dual-gowers-bound.md`](docs/ROUND77-sharp-dual-gowers-bound.md)。
 
+**#78 更强且更初等的下界（P227）**：用 \(g_Y(n)=\sum_{d|n,d\le Y}1\le d_2(n)\)（\(Y=\sqrt H\)）替代 MRSTT 近似。对任意固定 \(\theta\in(0,1)\)、\(0<\rho<1\)，令 \(\delta=\theta\rho/2\)；则对所有充分大 X、\(X^\theta\le H\le X\)、一切 x∈[X,2X]、一切 \(1\le g\le X^\delta\)，
+\[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge (1-\rho)^2\frac{\theta^2}{4}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.\]
+令 \(\rho\to0\) 常数任意接近 \(\theta^2/(4\zeta(2))\)；较 P224 常数×4、\(\theta\) 扩到任意 <1、H 上界扩到 X。ρ=1/loglogX 给参数无关版。见 [`ROUND78-elementary-minorant-lower-bound.md`](docs/ROUND78-elementary-minorant-lower-bound.md) 与 [`docs/papers/short-interval-additive-divisor-minorant.md`](docs/papers/short-interval-additive-divisor-minorant.md)。
+
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
 **范围声明**：本项目覆盖孪生素数研究中的**计算 / 实验 / 筛法障碍量化**分支，**不是**解析数论全领域进展的综述；有界间隙（GPY / Maynard–Tao）、分布水平（BV / BFI / EH）、parity-breaking 与自守形式等主线未被系统覆盖。正确定位是「**孪生素数计算与筛法障碍的工程化现状**」这一分支的参考材料。
@@ -195,7 +199,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **257 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **258 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -321,6 +325,8 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND75-no-eta-cap.md`](docs/ROUND75-no-eta-cap.md) | #75 轮报：去掉 \(\eta\le1/20\) 表面上限，P224/P225 常数统一为 \(\theta^2/32\) |
 | [`docs/ROUND76-arbitrary-precision-constant.md`](docs/ROUND76-arbitrary-precision-constant.md) | #76 轮报：P224/P225 常数可任意接近 \(\theta^2/16\)（常数—移位范围权衡） |
 | [`docs/ROUND77-sharp-dual-gowers-bound.md`](docs/ROUND77-sharp-dual-gowers-bound.md) | #77 轮报：正确阶的对偶 Gowers 上界 P226（带 H^{1/4}，不恢复 P216） |
+| [`docs/papers/short-interval-additive-divisor-minorant.md`](docs/papers/short-interval-additive-divisor-minorant.md) | 新论文（英文，P227）：初等截断除子 minorant 的短区间加性除子下界 |
+| [`docs/ROUND78-elementary-minorant-lower-bound.md`](docs/ROUND78-elementary-minorant-lower-bound.md) | #78 轮报：P227——常数 θ²/4、θ<1、H≤X 的初等下界 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）

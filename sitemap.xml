@@ -21,6 +21,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-additive-divisor-minorant.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-fixed-shift-correlations.html</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
@@ -257,6 +262,11 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND77-sharp-dual-gowers-bound.md</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND78-elementary-minorant-lower-bound.md</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
