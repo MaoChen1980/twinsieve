@@ -84,9 +84,13 @@ where
 For (g=1) the constant is an exact leading constant for the
 truncated minorant. The proof combines truncated convolution minorants,
 CRT, Möbius inversion, Selberg–Delange asymptotics and absolute
-convergence of an Euler product. The case (k=\ell=2) recovers the
-sharp limiting constant of P227; (k=3,\ell=2) and (k=\ell=3)
-improve P229 and P230.</p>
+convergence of an Euler product. For (g=1) the case (k=\ell=2)
+recovers the sharp limiting constant of P227; for general (g), P227
+has the extra factor (\sigma_{-1}(g)) and is stronger there.
+The cases (k=3,\ell=2) and (k=\ell=3) improve P229 and P230.
+For shifts restricted to (1\le g\le X^{\varepsilon\theta}) with
+(0&lt;\varepsilon&lt;1/4), a gcd decomposition of the CRT main sum restores
+the arithmetic factor (\sigma_{-1}(g)) for every fixed (k,\ell\ge2).</p>
 <h2>1. Statement and minorants</h2>
 <p>For (k\ge2) and (Y\ge1), define
 [
@@ -234,7 +238,9 @@ Since (Y\ge X^{\theta/2}), we have
 <li>For (k=\ell=2), (r_{p,2}=1/p) and
    (C_{2,2}=1/\zeta(2)), so
    (c_{2,2}\theta^2=\theta^2/(4\zeta(2))), matching the limiting
-   constant of P227.</li>
+   constant of P227 at (g=1). For general (g\ge2), P227 has the
+   additional factor (\sigma_{-1}(g)&gt;1); P232 does not claim to
+   dominate it in that case.</li>
 <li>For (k=3,\ell=2), the constant is
    (c_{3,2}=\frac1{16}C_{3,2}) with
    (C_{3,2}=\prod_p(1-(2/p-1/p^2)/p)), improving P229's
@@ -249,6 +255,65 @@ Since (Y\ge X^{\theta/2}), we have
    Andrade–Smith [AS]; the present statement is the uniform
    short-interval version for every (g\ge1).</li>
 </ol>
+<h2>5. General shifts and the singular-series factor</h2>
+<p>For shifts (g) restricted to a smaller power range one can restore the
+arithmetic factor (\sigma_{-1}(g)).</p>
+<p><strong>Theorem 5.1.</strong> Fix (k,\ell\ge2), (0&lt;\theta&lt;1) and
+(0&lt;\varepsilon&lt;1/4), and put (\delta:=\varepsilon\theta). Then for
+all sufficiently large (X), all (X^\theta\le H\le X), all
+(x\in[X,2X]), and all (1\le g\le X^\delta),
+[
+ \sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g)
+ \ge
+ \left(c_{k,\ell}(1-2\varepsilon)^{k+\ell-2}\theta^{k+\ell-2}
+ \sigma_{-1}(g)-o(1)\right)
+ H(\log X)^{k+\ell-2}.
+ \tag{5.1}
+]
+Here (c_{k,\ell}) is the constant of (0.2). In particular, for
+(k=\ell=2) this recovers (up to the harmless loss
+((1-2\varepsilon)^2)) the singular-series factor (\sigma_{-1}(g))
+of P227, uniformly for all (g\le X^{\varepsilon\theta}). Since
+(\varepsilon&lt;1/4), this matches the P227 parameter
+(\rho=2\varepsilon&lt;1/2); the whole fixed-(\rho&lt;1) range of P227
+is not asserted here. Letting (\varepsilon\to0) recovers the sharp
+limiting constant and arbitrarily small subpower shift ranges.</p>
+<p><em>Proof.</em> Let (I=(x,x+H]), (Y=\sqrt H). In the CRT main sum of (3.1),
+partition pairs (a,b\le Y) with ((a,b)\mid g) according to
+((a,b)=d\mid g). Writing (a=da'), (b=db'), so ((a',b')=1), and
+using monotonicity of the divisor function in a prime exponent,
+[
+ d_{k-1}(da')\ge d_{k-1}(a'),\qquad
+ d_{\ell-1}(db')\ge d_{\ell-1}(b'),
+]
+the contribution of the pairs with gcd (d) is at least
+[
+ \frac1d\, S_{k,\ell}(Y/d).
+]
+Since (d\le g\le X^\delta=Y^{2\varepsilon}) and
+(\varepsilon&lt;1/4), we have (Y/d\ge Y^{1/2}\to\infty). The
+asymptotic of Lemma 2.2 is uniform for (Y^{1/2}\le Z\le Y), so
+[
+ S_{k,\ell}(Y/d)=
+ C_{k,\ell}A_k(Y/d)A_\ell(Y/d)(1+o(1)).
+]
+Moreover
+[
+ \log(Y/d)\ge(1-2\varepsilon)\log Y
+ \ge(1-2\varepsilon)\frac\theta2\log X.
+]
+Hence
+[
+ \sum_{d\mid g}\frac1d S_{k,\ell}(Y/d)
+ \ge
+ c_{k,\ell}(1-2\varepsilon)^{k+\ell-2}\theta^{k+\ell-2}
+ \sigma_{-1}(g)(\log X)^{k+\ell-2}H,
+]
+with the logarithmic power in the two (A)-factors included. Inserting
+this into the CRT bound (3.1) and absorbing the two (o)-terms proves
+(5.1). (\square)</p>
+<p>The bound remains one-sided; restoring (\sigma_{-1}(g)) does not
+produce a main term for the true correlation.</p>
 <h2>References</h2>
 <ul>
 <li>[AS] J. C. Andrade and K. Smith, <em>The additive divisor problem and minorants of divisor functions</em>, arXiv:1903.01566.</li>
