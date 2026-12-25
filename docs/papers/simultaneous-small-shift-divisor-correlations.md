@@ -6,24 +6,26 @@
 
 **2010 Mathematics Subject Classification:** 11N37 (primary); 11N25; 11P32 (context only).
 
-**Status:** unreviewed preprint, no DOI, no peer review. Companion Chinese round report: `docs/ROUND67-simultaneous-small-shifts.md`. The proof was checked by a fresh-context adversarial referee; the present version incorporates every mandatory presentation correction. The theorem is an unconditional positive theorem, not a proof of the twin prime conjecture.
+**Status:** unreviewed preprint, no DOI, no peer review. Companion Chinese round reports: `docs/ROUND67-simultaneous-small-shifts.md` and `docs/ROUND68-extremal-small-shift-divisor-correlations.md`. The theorem and its extremal corollary were checked by fresh-context adversarial referees; the present version incorporates their corrections. These are unconditional positive theorems, not a proof of the twin prime conjecture.
 
 ---
 
 ## Abstract
 
-Let \(d_2(n)=\sum_{d\mid n}1\). We prove a simultaneous-in-shift version of the short-interval divisor correlation theorem. For every fixed \(\varepsilon>0\) there exist constants \(\delta(\varepsilon)>0\) and \(\tau(\varepsilon)>0\) such that, for all sufficiently large \(X\), all \(H\) with
+Let \(d_2(n)=\sum_{d\mid n}1\). We prove a simultaneous-in-shift version of the short-interval divisor correlation theorem. For every fixed \(\varepsilon>0\) and every \(\kappa>0\) there exist constants \(\delta=\delta(\varepsilon,\kappa)>0\) and \(\tau=\tau(\varepsilon,\kappa)>0\) such that, for all sufficiently large \(X\), all \(H\) with
 \[
  X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon},
 \]
-and all \(x\in[X,2X]\) outside one exceptional set \(E=E(X,\varepsilon,H)\) of measure \(O_\varepsilon(X^{1-\tau})\), one has, **uniformly for every integer \(1\le g\le X^{\delta}\)**,
+and all \(x\in[X,2X]\) outside one exceptional set \(E=E(X,\varepsilon,\kappa,H)\) of measure \(O_{\varepsilon,\kappa}(X^{1-\tau})\), one has, **uniformly for every integer \(1\le g\le X^{\delta}\)**,
 \[
  \sum_{x<n\le x+H}d_2(n)d_2(n+g)
-   = \frac{\sigma_{-1}(g)}{\zeta(2)}\,H(\log X)^2\bigl(1+O(\varepsilon)\bigr),
+   = \frac{\sigma_{-1}(g)}{\zeta(2)}\,H(\log X)^2\bigl(1+O(\kappa)\bigr),
  \qquad \sigma_{-1}(g)=\sum_{d\mid g}\frac1d .
  \tag{0.1}
 \]
-The implied constant depends only on \(\varepsilon\), not on \(x,H\) or \(g\). In earlier fixed-shift work the exceptional set was allowed to depend on \(g\); here the union bound is absorbed by a power-saving shift range \(g\le X^\delta\). The proof combines (i) the quantitative \(U^2\)-discorrelation estimate for the Matomäki–Radziwiłł–Shao–Tao–Teräväinen divisor approximant, (ii) a dual-Gowers bound \( \|w\|_{U^{2,*}(I)}\ll \|w\|_{L^4(I)}\), (iii) a uniform version of the exact model–model Euler sum, and (iv) Shiu's second/fourth moment bounds in short intervals. All inputs are unconditional. No result here proves or disproves the twin prime conjecture.
+The proof produces an absolute implied constant in the last \(O(\kappa)\) error (equivalently, for every \(\kappa>0\) the relative error can be made at most \(\kappa\)). The constant is independent of \(x,H,g,X\). In earlier fixed-shift work the exceptional set was allowed to depend on \(g\); here the union bound is absorbed by a power-saving shift range \(g\le X^\delta\). The proof combines (i) the quantitative \(U^2\)-discorrelation estimate for the Matomäki–Radziwiłł–Shao–Tao–Teräväinen divisor approximant, (ii) a dual-Gowers bound \( \|w\|_{U^{2,*}(I)}\ll \|w\|_{L^4(I)}\), (iii) a uniform version of the exact model–model Euler sum, and (iv) Shiu's second/fourth moment bounds in short intervals. All inputs are unconditional. No result here proves or disproves the twin prime conjecture.
+
+As a quantitative consequence, we prove a two-sided asymptotic for the **maximal** correlation over all \(1\le g\le X^\delta\): it is asymptotic to \((e^\gamma/\zeta(2))H(\log X)^2\log\log X\), whereas the minimum is \((1/\zeta(2))H(\log X)^2\) and the average over shifts is \((1+o(1))H(\log X)^2\). Thus the uniform shift range sees the full extremal range of the singular series.
 
 ---
 
@@ -49,45 +51,59 @@ Two adjacent results frame the quantifiers. Pliego–Sun–Wang [PSW] prove an a
 
 ### 1.2 Main theorem
 
-**Theorem 1.1.** For every fixed \(0<\varepsilon<1/10\) there exist
-\(\delta=\delta(\varepsilon)>0\) and \(\tau=\tau(\varepsilon)>0\) such that,
+**Theorem 1.1.** For every fixed \(0<\varepsilon<1/10\) and every
+\(\kappa>0\) there exist
+\(\delta=\delta(\varepsilon,\kappa)>0\) and
+\(\tau=\tau(\varepsilon,\kappa)>0\) such that,
 for all sufficiently large \(X\), for every
 \[
  X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon},
 \]
 there is a set \(E\subset[X,2X]\) of Lebesgue measure
-\(O_\varepsilon(X^{1-\tau})\) with the following property: for every
+\(O_{\varepsilon,\kappa}(X^{1-\tau})\) with the following property: for every
 \(x\in[X,2X]\setminus E\) and every integer \(1\le g\le X^\delta\),
 \[
  \sum_{x<n\le x+H}d_2(n)d_2(n+g)
    =\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
-     \bigl(1+O(\varepsilon)\bigr).
+     \bigl(1+O(\kappa)\bigr).
  \tag{1.2}
 \]
-The implied constant is independent of \(x,H,g,X\); it depends only on
-\(\varepsilon\).
+The implied constant is absolute and independent of \(x,H,g,X\).
 
 The power \(\delta\) is qualitative: it depends on the unspecified positive
 exponent \(c(\varepsilon,\eta)\) in the quantitative \(U^2\) estimate (2.1).
 No explicit numerical value of \(c\) is needed.
 
-**Corollary 1.2 (large small-shift correlation).** Fix \(\varepsilon>0\) as
-in Theorem 1.1. There is a function \(g_X\le X^\delta\) such that, outside
-an exceptional set of measure \(O_\varepsilon(X^{1-\tau})\),
+**Theorem 1.2 (extremal and average small-shift correlations).** For every
+\(0<\varepsilon<1/10\) and every \(\kappa>0\) there exist
+\(\delta,\tau>0\) such that, for all sufficiently large \(X\), all
+\(X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}\), there is a set
+\(E\subset[X,2X]\) of measure \(O_{\varepsilon,\kappa}(X^{1-\tau})\) such
+that, for every \(x\in[X,2X]\setminus E\), writing
+\(A_g(x,H):=\sum_{x<n\le x+H}d_2(n)d_2(n+g)\),
 \[
- \max_{1\le g\le X^\delta}
- \sum_{x<n\le x+H} d_2(n)d_2(n+g)
- \ge
- \bigl(1-O(\varepsilon)\bigr)\frac{e^\gamma}{\zeta(2)}
- H(\log X)^2\log\log X .
+ \begin{aligned}
+ \min_{1\le g\le X^\delta} A_g(x,H)
+   &=\bigl(1+O(\kappa)\bigr)\frac{H(\log X)^2}{\zeta(2)},\\
+ \frac1{\lfloor X^\delta\rfloor}\sum_{g=1}^{\lfloor X^\delta\rfloor}A_g(x,H)
+   &=\bigl(1+O(\kappa)\bigr)H(\log X)^2,\\
+ \max_{1\le g\le X^\delta} A_g(x,H)
+   &=\bigl(1+O(\kappa)\bigr)\frac{e^\gamma}{\zeta(2)}
+     H(\log X)^2\log\log X .
+ \end{aligned}
  \tag{1.3}
 \]
-Indeed, take \(g_X\le X^\delta\) maximizing \(\sigma_{-1}(g)\) and use
-Gronwall's theorem \(\limsup_{m\to\infty}\sigma_{-1}(m)/(e^\gamma\log\log m)=1\).
-Since \(\varepsilon>0\) is arbitrary, letting \(X\to\infty\) and then
-\(\varepsilon\to0\) recovers the limiting coefficient \(e^\gamma/\zeta(2)\).
-This is an immediate corollary of the uniform theorem, not a separate novelty
-claim.
+The implied constants in the three \(O(\kappa)\) terms are absolute.
+The theorem is an immediate but sharp corollary of Theorem 1.1:
+Gronwall's theorem
+\(\limsup_{m\to\infty}\sigma_{-1}(m)/(e^\gamma\log\log m)=1\)
+gives \(\max_{g\le X^\delta}\sigma_{-1}(g)
+\sim e^\gamma\log\log(X^\delta)
+\sim e^\gamma\log\log X\), while
+\(\sigma_{-1}(g)\ge1=\sigma_{-1}(1)\). The average uses
+\(\sum_{g\le G}\sigma_{-1}(g)=\zeta(2)G+O(\log G)\). The parameter
+\(\kappa\) may be chosen arbitrarily small (at the cost of shrinking the
+power range \(\delta\)).
 
 ### 1.3 Scope
 
@@ -345,7 +361,7 @@ makes \(O_\eta(\sigma_0(g)/t)=o(1)\) uniform in \(g\le X^\delta\).
 
 ## 4. Proof of Theorem 1.1
 
-Let \(0<\varepsilon<1/10\). Choose
+Let \(0<\varepsilon<1/10\) and \(\kappa>0\). Choose
 \[
  \eta:=\frac{\varepsilon}{40}\quad\left(\le\frac1{20}\right),
  \tag{4.1}
@@ -354,7 +370,7 @@ let \(c=c(\varepsilon,\eta)>0\) be the exponent in (I1) for this \(\eta\),
 and put \(c_*:=\min(c,1/2)\). Define
 \[
  \delta:=\min\left\{
-   \frac{c_*}{8},\,\frac{\eta}{4},\,\frac{\varepsilon}{100}
+   \frac{c_*}{8},\,\frac{\eta}{4},\,\frac{\kappa}{100}
  \right\}>0,
  \qquad
  \tau:=\frac{c_*}{2}.
@@ -373,7 +389,7 @@ Translation preserves Lebesgue measure. From \(\delta<c_*/2\) and
 \[
  |E|\ll X^\delta+(1+X^\delta)|E_0|
        \ll X^\delta+X^{1-c+\delta}
-       =O_\varepsilon(X^{1-\tau}).
+       =O_{\varepsilon,\kappa}(X^{1-\tau}).
  \tag{4.4}
 \]
 
@@ -506,9 +522,52 @@ where the \(o(1)\) is uniform in \(g\le X^\delta\).
 ### 4.4 Conclusion
 
 Insert (4.7), (4.11) and (4.15) into (4.5). Since
-\(\delta\le\varepsilon/100\), all error terms are bounded by
-\(O(\varepsilon)H(\log X)^2\) for all sufficiently large \(X\). This proves
-(1.2), with one exceptional set \(E\) of measure (4.4). \(\square\)
+\(\delta\le\kappa/100\), the term \(O(\delta)\) is \(O(\kappa)\) with an
+absolute implied constant. The remaining \(o(1)\) terms in (4.7), (4.11),
+(4.15) and in the divisor-function bound (3.11) can be made at most
+\(\kappa\) by taking \(X\) sufficiently large (for the fixed
+\(\varepsilon,\kappa\)). Hence all error terms are bounded by
+\(C\kappa H(\log X)^2\) for some absolute \(C\), for all sufficiently large
+\(X\). This proves (1.2), with one exceptional set \(E\) of measure (4.4).
+\(\square\)
+
+### 4.5 Proof of Theorem 1.2
+
+Apply Theorem 1.1 with the same \(\varepsilon\) and with
+\(\kappa/4\) in place of \(\kappa\); let \(\delta,\tau,E\) be the resulting
+parameters. Then, for every \(x\in[X,2X]\setminus E\) and every
+\(1\le g\le G:=\lfloor X^\delta\rfloor\),
+\[
+ A_g(x,H)=C(g)H(\log X)^2\left(1+O(\kappa)\right),
+ \qquad C(g):=\frac{\sigma_{-1}(g)}{\zeta(2)}.
+ \tag{4.16}
+\]
+Since \(\sigma_{-1}(g)\ge1\) with equality at \(g=1\), we have
+\(\min_{g\le G}C(g)=1/\zeta(2)\). Taking the minimum in (4.16) gives the
+first assertion of (1.3).
+
+For the average, use
+\[
+ \sum_{g\le G}\sigma_{-1}(g)
+ =\sum_{d\le G}\frac1d\left\lfloor\frac Gd\right\rfloor
+ =G\sum_{d\le G}\frac1{d^2}+O(\log G)
+ =\zeta(2)G+O(\log G).
+\]
+Thus \(G^{-1}\sum_{g\le G}C(g)=1+O(\log G/G)\), and averaging (4.16)
+gives the second assertion.
+
+Finally, Gronwall's theorem gives
+\[
+ \max_{g\le G}\sigma_{-1}(g)
+ =(e^\gamma+o(1))\log\log G
+ =e^\gamma\log\log X\,(1+o(1)),
+ \qquad G=X^\delta,
+\]
+because \(\delta>0\) is fixed and
+\(\log\log G=\log\log(X^\delta)=\log\log X+O(1)\).
+Taking the maximum in (4.16) therefore
+gives the third assertion of (1.3). The same exceptional set \(E\) works
+for all three assertions. \(\square\)
 
 ---
 

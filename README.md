@@ -2,9 +2,17 @@
 
 **结论先行：孪生素数猜想既未被证明、也未被证伪。** 本项目不产出"证明"，产出的是让这个问题可计算、可复跑、可证伪性检验的工程底座。
 
-**最新进展（#67，2026-12-25）**：新增无条件正面定理 **P219**——对固定 \(\varepsilon>0\)，在 \(H\in[X^{1/3+\varepsilon},X^{1-\varepsilon}]\) 且除一个 \(O_\varepsilon(X^{1-\tau})\) 例外集外，**所有** \(1\le g\le X^{\delta(\varepsilon)}\) 同时满足
-\(\sum_{x<n\le x+H}d_2(n)d_2(n+g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+O(\varepsilon))\)。
-这是 P216 固定移位定理的“同时小移位”加强；英文论文见 [`docs/papers/simultaneous-small-shift-divisor-correlations.md`](docs/papers/simultaneous-small-shift-divisor-correlations.md)，轮报见 [`docs/ROUND67-simultaneous-small-shifts.md`](docs/ROUND67-simultaneous-small-shifts.md)。**它仍不证明孪生素数猜想。**
+**最新进展（#68，2026-12-25）**：无条件正面定理 **P219** 的双参数加强，并推出极值定理 **P220**——对固定 \(\varepsilon>0\)、任意 \(\kappa>0\)，在 \(H\in[X^{1/3+\varepsilon},X^{1-\varepsilon}]\) 且除一个 \(O_{\varepsilon,\kappa}(X^{1-\tau})\) 例外集外，**所有** \(1\le g\le X^{\delta(\varepsilon,\kappa)}\) 同时满足
+\[
+\sum_{x<n\le x+H}d_2(n)d_2(n+g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+O(\kappa)),
+\]
+且同一例外集外同时有
+\[
+\min_g A_g=(1+O(\kappa))\frac{H(\log X)^2}{\zeta(2)},\quad
+\frac1{\lfloor X^\delta\rfloor}\sum_{g\le\lfloor X^\delta\rfloor}A_g=(1+O(\kappa))H(\log X)^2,\quad
+\max_g A_g=(1+O(\kappa))\frac{e^\gamma}{\zeta(2)}H(\log X)^2\log\log X.
+\]
+这是 P216 固定移位定理的“同时小移位”加强及其极值推论；英文论文见 [`docs/papers/simultaneous-small-shift-divisor-correlations.md`](docs/papers/simultaneous-small-shift-divisor-correlations.md)，轮报见 [`docs/ROUND67-simultaneous-small-shifts.md`](docs/ROUND67-simultaneous-small-shifts.md) 与 [`docs/ROUND68-extremal-small-shift-divisor-correlations.md`](docs/ROUND68-extremal-small-shift-divisor-correlations.md)。**它仍不证明孪生素数猜想。**
 
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
@@ -183,7 +191,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **250 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **251 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -297,6 +305,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/papers/sieve-trap-antihallucination-benchmark.md`](docs/papers/sieve-trap-antihallucination-benchmark.md) | 论文（英文）：Sieve-Trap 反幻觉基准与评测管线的测量卫生（#44c 轮成稿） |
 | [`docs/papers/simultaneous-small-shift-divisor-correlations.md`](docs/papers/simultaneous-small-shift-divisor-correlations.md) | 论文（英文）：几乎处处短区间除子相关的**同时小移位**无条件定理（#67 轮成稿，P219） |
 | [`docs/ROUND67-simultaneous-small-shifts.md`](docs/ROUND67-simultaneous-small-shifts.md) | #67 轮报：P219 证明、独立 Referee 审计与新颖性定位 |
+| [`docs/ROUND68-extremal-small-shift-divisor-correlations.md`](docs/ROUND68-extremal-small-shift-divisor-correlations.md) | #68 轮报：P219 双参数加强、P220 极值/平均定理 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）
