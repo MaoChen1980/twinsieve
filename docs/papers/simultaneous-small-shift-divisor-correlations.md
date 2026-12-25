@@ -27,6 +27,8 @@ The proof produces an absolute implied constant in the last \(O(\kappa)\) error 
 
 As a quantitative consequence, we prove a two-sided asymptotic for the **maximal** correlation over all \(1\le g\le X^\delta\): it is asymptotic to \((e^\gamma/\zeta(2))H(\log X)^2\log\log X\), whereas the minimum is \((1/\zeta(2))H(\log X)^2\) and the average over shifts is \((1+o(1))H(\log X)^2\). Thus the uniform shift range sees the full extremal range of the singular series.
 
+The same proof gives an explicit rate-range trade-off. For example, for every \(0<\alpha<1\), the correlation formula holds uniformly for all \(1\le g\le \exp((\log X)^{1-\alpha})\) with relative error \(O_{\varepsilon,\alpha}((\log X)^{-\alpha})\); for every \(A>0\), it holds for all \(1\le g\le X^{1/(\log\log X)^A}\) with relative error \(O_{\varepsilon,A}((\log\log X)^{-A})\).
+
 ---
 
 ## 1. Introduction and statement
@@ -104,6 +106,37 @@ gives \(\max_{g\le X^\delta}\sigma_{-1}(g)
 \(\sum_{g\le G}\sigma_{-1}(g)=\zeta(2)G+O(\log G)\). The parameter
 \(\kappa\) may be chosen arbitrarily small (at the cost of shrinking the
 power range \(\delta\)).
+
+**Theorem 1.3 (rate-range trade-off).** Fix \(0<\varepsilon<1/10\), put
+\(\eta=\varepsilon/40\), let \(c=c(\varepsilon,\eta)>0\) be the exponent in
+(I1), and put \(c_*=\min(c,1/2)\). Then there is
+\(c_0=c_0(\varepsilon)>0\) such that the following holds. Let
+\(\delta:(1,\infty)\to(0,c_0]\) be any positive function with
+\(\delta(X)\to0\) as \(X\to\infty\), and put \(G(X)=X^{\delta(X)}\). For
+all sufficiently large \(X\), all
+\(X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}\), there is a set
+\(E\subset[X,2X]\) of measure \(O_\varepsilon(X^{1-c_*/2})\) such that,
+uniformly for \(x\in[X,2X]\setminus E\) and \(1\le g\le G(X)\),
+\[
+ A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
+ \left(1+O\bigl(\delta(X)\bigr)+O_\varepsilon\!\left(\frac1{\log X}\right)\right).
+ \tag{1.4}
+\]
+The implied constant in the \(O(\delta(X))\) term is absolute. In
+particular:
+\[
+ \begin{aligned}
+ 0<\alpha<1:\quad &G(X)=\exp\{(\log X)^{1-\alpha}\},\\
+ & A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
+   \left(1+O_{\varepsilon,\alpha}\!\left((\log X)^{-\alpha}\right)\right);\\[1mm]
+ A>0:\quad &G(X)=X^{1/(\log\log X)^A},\\
+ & A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
+   \left(1+O_{\varepsilon,A}\!\left((\log\log X)^{-A}\right)\right).
+ \end{aligned}
+ \tag{1.5}
+\]
+Thus the power-saving shift range of Theorem 1.1 can be traded for an
+arbitrary logarithmic or log-logarithmic error rate.
 
 ### 1.3 Scope
 
@@ -256,7 +289,8 @@ Let \(t=\log x\) with \(X\le x\le2X\), let \(0<\eta\le1/20\), and let
 \[
  S_g(t)=
  \frac{\sigma_{-1}(g)}{\zeta(2)}\,t^2
- \left(1+O(\delta)+O_\eta\!\left(\frac{\sigma_0(g)}{t}\right)\right).
+ \left(1+O(\delta)+O_\eta\!\left(\frac{\sigma_0(g)}{R}\right)
+ +O\!\left(\frac1t\right)\right).
  \tag{3.3}
 \]
 
@@ -346,7 +380,8 @@ It follows that
 \]
 Since \(R=X^\eta\) and \(\delta<\eta/2\), \(t^2/R=o(t)\). Dividing (3.9)
 by \(t^2\sigma_{-1}(g)/\zeta(2)\) and using
-\(\sigma_0(g)\ge\sigma_{-1}(g)\ge1\) yields (3.3). \(\square\)
+\(\sigma_0(g)\ge\sigma_{-1}(g)\ge1\) gives
+\(1+O(\delta)+O_\eta(\sigma_0(g)/R)+O(1/t)\), which is (3.3). \(\square\)
 
 Finally, the divisor-function bound
 \[
@@ -568,6 +603,46 @@ because \(\delta>0\) is fixed and
 Taking the maximum in (4.16) therefore
 gives the third assertion of (1.3). The same exceptional set \(E\) works
 for all three assertions. \(\square\)
+
+### 4.6 Proof of Theorem 1.3
+
+Put \(c_0:=\min(c_*/8,\eta/4)\). Let \(\delta_X=\delta(X)\le c_0\) with
+\(\delta_X\to0\), and repeat the decomposition (4.5) and the estimates
+(4.7), (4.11), (4.14)–(4.15) with \(\delta=\delta_X\). The union bound is
+unchanged:
+\[
+ |E|\ll X^{\delta_X}+X^{\delta_X}|E_0|
+ \le X^{\delta_X}+X^{1-c+\delta_X}
+ =O_\varepsilon(X^{1-c_*/2}),
+\]
+since \(\delta_X\le c_*/8\). The cross terms and the freezing error are
+\(o(H/\log X)\), as before and uniformly in \(g\le X^{\delta_X}\).
+
+The only new point is to bound the \(\sigma_0(g)\)-term in the refined
+model lemma (3.3). We use the elementary uniform bound
+\(\sigma_0(g)\le2\sqrt g\). Since \(g\le X^{\delta_X}\) and
+\(\delta_X\le c_0\le\eta/4\),
+\[
+ \sigma_0(g)\le2X^{\delta_X/2}\le2X^{\eta/8},
+ \qquad
+ \frac{\sigma_0(g)}{R}\le2X^{-7\eta/8}\le \frac1{\log X}
+\]
+for all sufficiently large \(X\). This bound does not require
+\(\delta_X\log X\to\infty\) and is uniform down to \(\delta_X\to0\);
+note that the divisor estimate \(\sigma_0(g)\le
+\exp(O(\log g/\log\log g))\) would not be uniform for very small \(g\).
+The \(O(1/t)\) in (3.3) is also \(\ll1/\log X\), and the CRT boundary term
+\(R^4=X^{4\eta}=o(H/\log X)\). The remaining non-absorbed model error is
+\(O(\delta_X)\) with an absolute implied constant. This proves (1.4).
+
+For the first line of (1.5), take \(\delta_X=(\log X)^{-\alpha}\) with
+\(0<\alpha<1\): then \(X^{\delta_X}=\exp((\log X)^{1-\alpha})\) and
+\(O(\delta_X)+O_\varepsilon(1/\log X)
+=O_{\varepsilon,\alpha}((\log X)^{-\alpha})\).
+For the second line take \(\delta_X=(\log\log X)^{-A}\), \(A>0\): then
+\(X^{\delta_X}=X^{1/(\log\log X)^A}\) and
+\(O(\delta_X)+O_\varepsilon(1/\log X)
+=O_{\varepsilon,A}((\log\log X)^{-A})\). \(\square\)
 
 ---
 
