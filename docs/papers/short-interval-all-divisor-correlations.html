@@ -156,8 +156,8 @@
         <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
       </div>
     </header>
-    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-statement-and-minorants">1. Statement and minorants</a></li><li class="level-2"><a href="#2-weighted-coprime-sums">2. Weighted coprime sums</a></li><li class="level-2"><a href="#3-proof-of-theorem-11">3. Proof of Theorem 1.1</a></li><li class="level-2"><a href="#4-corollaries-and-comparison">4. Corollaries and comparison</a></li><li class="level-2"><a href="#5-general-shifts-and-the-singular-series-factor">5. General shifts and the singular-series factor</a></li><li class="level-2"><a href="#6-identification-of-the-g1-constant-with-the-local-singular-series">6. Identification of the g=1 constant with the local singular series</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
-<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-25 (Round 83). Unconditional lower bounds for all fixed <span class="math-inline">\(k,\ell\ge2\)</span>, all shifts <span class="math-inline">\(g\ge1\)</span>. No unproved hypothesis. It does not prove any asymptotic formula or the twin prime conjecture.</p>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-statement-and-minorants">1. Statement and minorants</a></li><li class="level-2"><a href="#2-weighted-coprime-sums">2. Weighted coprime sums</a></li><li class="level-2"><a href="#3-proof-of-theorem-11">3. Proof of Theorem 1.1</a></li><li class="level-2"><a href="#4-corollaries-and-comparison">4. Corollaries and comparison</a></li><li class="level-2"><a href="#5-general-shifts-and-the-singular-series-factor">5. General shifts and the singular-series factor</a></li><li class="level-2"><a href="#6-identification-of-the-g1-constant-with-the-local-singular-series">6. Identification of the g=1 constant with the local singular series</a></li><li class="level-2"><a href="#7-the-averaged-constant-for-every-fixed-kellh">7. The averaged constant for every fixed (k,\ell,h)</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-25 (Round 83); §7 added 2026-12-26 (Round 91). Unconditional lower bounds for all fixed <span class="math-inline">\(k,\ell\ge2\)</span>, all shifts <span class="math-inline">\(g\ge1\)</span>; §7 evaluates the averaged constant for every fixed <span class="math-inline">\((k,\ell,h)\)</span> (average-quantifier only). No unproved hypothesis. It does not prove any asymptotic formula or the twin prime conjecture.</p>
 <section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>Let <span class="math-inline">\(d_k\)</span> denote the <span class="math-inline">\(k\)</span>-fold divisor function. For every fixed
 <span class="math-inline">\(k,\ell\ge2\)</span> and <span class="math-inline">\(0&lt;\theta&lt;1\)</span>, we prove that for all sufficiently
@@ -337,6 +337,191 @@ is <span class="math-inline">\(\mathfrak S_{k,\ell}(1)/(2^{K}(k-1)!(\ell-1)!)\)<
 <span class="math-inline">\(2^{-K}\)</span>-fraction of the expected singular-series main term. This
 uses only the local <span class="math-inline">\(p\)</span>-adic integral definition, not any external
 asymptotic theorem.</p>
+<h2 id="7-the-averaged-constant-for-every-fixed-kellh">7. The averaged constant for every fixed <span class="math-inline">\((k,\ell,h)\)</span><a class="heading-anchor" href="#7-the-averaged-constant-for-every-fixed-kellh" aria-label="Link to this section">#</a></h2>
+<p>Sections 5–6 identified the <span class="math-inline">\(g=1\)</span> constant of the truncated minorant with the local
+singular series. This section, added in Round 91 (2026-12-26), completes the picture on
+the <strong>averaged</strong> side: Pliego–Sun–Wang's averaged singular series (4.22), computed with
+the corrected coefficients of the round-89 misprint fix, evaluates <strong>in closed form</strong> to
+exactly the Walsh/MRT normalization. Provenance: Prover round 90
+(<code>tmp/round90/proof.md</code>, exact rational verification <code>tmp/round90/verify_constants.py</code>,
+55/55 checks, <code>python -I</code>, Fractions only) with an independent referee audit
+(<code>tmp/round90/audit.md</code>, verdict <strong>ACCEPT WITH CORRECTIONS</strong> — all corrections
+documentation-level, applied here); the referee re-derived every step by hand and
+re-verified everything in exact rational arithmetic with independently written code
+(1650-point master-identity grid, three independent <span class="math-inline">\(I\)</span>-routes including exact
+residue-class brute force, five closed-form residue spots, 16-row end-to-end check).</p>
+<p class="theorem"><strong>Theorem 7.1 (all-order averaged constant; ledger P238).</strong> Let <span class="math-inline">\(k,\ell\ge2\)</span> and
+<span class="math-inline">\(h\ge1\)</span> be fixed, and let <span class="math-inline">\(c_{h,k,\ell}\)</span> denote the constant of PSW's averaged
+asymptotic (4.22),</p>
+<div class="math-display">\[c_{h,k,\ell}=\sum_{q\ge1}c_q(h)\,A_k(q)\,A_\ell(q),\qquad A_k(q):=\sum_{q_0q_1=q}\frac{\mu(q_1)\,a_{k,q_0,q_1}}{q_0\varphi(q_1)},\]</div>
+<p>with <span class="math-inline">\(a_{k,q_0,q_1}\)</span> the leading coefficient of the residue-defined
+<span class="math-inline">\(P_{k,q_0,q_1}(x)=\operatorname{Res}_{s=1}x^sF_{k,q_0,q_1}(s)/s\)</span> (i.e. PSW's printed
+(4.18) <strong>corrected</strong> for the <span class="math-inline">\((n,q_1)=1\)</span> constraint). Then</p>
+<div class="math-display">\[c_{h,k,\ell}=\frac{\mathfrak S_{k,\ell}(h)}{\Gamma(k)\Gamma(\ell)},\qquad \mathfrak S_{k,\ell}(h):=\prod_p\Bigl(1-\frac1p\Bigr)^{k+\ell-2}I_{p,h},\qquad I_{p,h}=\int_{\mathbb Z_p}d_k\bigl(p^{v_p(u)}\bigr)\,d_\ell\bigl(p^{v_p(u+h)}\bigr)\,du,\]</div>
+<p>with <span class="math-inline">\(du\)</span> normalized Haar measure and <span class="math-inline">\(c_q(h)\)</span> the Ramanujan sum. This is,
+term by term, the explicit constant
+<span class="math-inline">\(C_{k,\ell,h}:=\Gamma(k)^{-1}\Gamma(\ell)^{-1}\prod_p\mathfrak S_{k,\ell,p}(h)\)</span>
+of the peer-reviewed MRT-II Theorem 1.1(i), and equals the leading coefficient
+predicted by MRT-I's display (11). Consequently:
+(i) <span class="math-inline">\(c_{h,2,2}=\sigma_{-1}(h)/\zeta(2)\)</span> for every <span class="math-inline">\(h\)</span> (Theorem 1.3 above, P237);
+(ii) <span class="math-inline">\(c_{k,\ell,1}=C_{k,\ell}/((k-1)!(\ell-1)!)\)</span> with <span class="math-inline">\(C_{k,\ell}=\prod_p(1-r_{p,k}r_{p,\ell})\)</span>
+(Proposition 6.1, P235); (iii) <span class="math-inline">\(c_{h,k,\ell}&gt;0\)</span> — analytically, since
+<span class="math-inline">\(I_{p,h}\ge\int 1\cdot1\,du=1\)</span> pointwise (<span class="math-inline">\(d_r(p^v)\ge1\)</span>) and
+<span class="math-inline">\(\prod_p|F_p(h)-1|&lt;\infty\)</span>.</p>
+<p><strong>Derivation summary.</strong> (a) The corrected coefficient is</p>
+<div class="math-display">\[a_{k,q_0,q_1}=(k-1)!^{-1}\prod_{p\mid q_0q_1}\Bigl(1-\frac1p\Bigr)^k \prod_{\substack{p\mid q_0,\ p\nmid q_1\\ p^i\|q_0}}\Bigl(\sum_{j\ge0}\frac{d_k(p^{i+j})}{p^j}\Bigr) \prod_{\substack{p\mid q_0q_1,\ p\mid q_1\\ p^i\|q_0}}d_k(p^i),\]</div>
+<p>forced by PSW's own residue definition (the printed (4.18) misprint drops the
+<span class="math-inline">\(p\mid q_1\)</span> slots; spot check <span class="math-inline">\(F_{2,3,3}(s)=2\zeta(s)^2(1-3^{-s})^2\Rightarrow8/9\)</span>,
+against <span class="math-inline">\(5/3=(4/9)(15/4)\)</span> from the printed formula — the round-91 corrected value of
+the <span class="math-inline">\(7/3\)</span> recorded at round 89; the misprint verdict itself is unchanged since
+<span class="math-inline">\(8/9\neq5/3\)</span>). (b) The global factor makes
+<span class="math-inline">\(A_k(q)=B_k(q)/(k-1)!\)</span> with <span class="math-inline">\(B_k\)</span> multiplicative — a <strong>non-multiplicativity trap</strong>:
+<span class="math-inline">\(A_k\)</span> itself is multiplicative only for <span class="math-inline">\(k=2\)</span> (otherwise <span class="math-inline">\((k-1)!^2=(k-1)!\)</span> would be
+forced; explicit counterexamples <span class="math-inline">\(A_3(4)=1/4\neq9/64=A_3(2)^2\)</span>,
+<span class="math-inline">\(A_4(9)=11/162\neq361/26244=A_4(3)^2\)</span>, <span class="math-inline">\(A_5(4)=13/384\neq25/16384\)</span>), so per-prime
+aggregation with <span class="math-inline">\(A\)</span> divides by <span class="math-inline">\(\Gamma(k)\Gamma(\ell)\)</span> once <strong>per prime</strong> and
+converges to the wrong constant; <span class="math-inline">\(B\)</span>-normalization is the only correct Euler object.
+(c) <strong>Crux identity:</strong> with <span class="math-inline">\(t=1/p\)</span>, <span class="math-inline">\(x=1-t\)</span>, <span class="math-inline">\(K=k+\ell-2\)</span>, <span class="math-inline">\(a=v_p(h)\)</span>,</p>
+<div class="math-display">\[F_p(h):=\sum_{e\ge0}c_{p^e}(h)\,B_k(p^e)\,B_\ell(p^e)=x^{K}\,I_{p,h},\]</div>
+<p>proved analytically (Tonelli <span class="math-inline">\(d_k(p^v)=\sum_{i\le v}d_{k-1}(p^i)\)</span>, the hockey-stick
+identity, and the coset measure
+<span class="math-inline">\(\mathrm{meas}\{v_p(u)\ge i,\ v_p(u+h)\ge j\}=t^{\max(i,j)}\mathbf 1_{\min(i,j)\le a}\)</span>)
+and machine-exact on a 1650-point grid (<span class="math-inline">\(k,\ell\in\{2,\dots,6\}\)</span>,
+<span class="math-inline">\(p\in\{2,3,5,7,11,13\}\)</span>, <span class="math-inline">\(a\le10\)</span>) with three independent routes for <span class="math-inline">\(I_{p,h}\)</span>,
+including an exact residue-class brute force over <span class="math-inline">\(\mathbb Z/p^N\)</span> (<span class="math-inline">\(N\le16\)</span>).
+(d) <span class="math-inline">\(|B_k(p^e)|\le C_k d_k(p^e)p^{-e}\)</span> gives absolute convergence and
+<span class="math-inline">\(c_{h,k,\ell}=(\Gamma(k)\Gamma(\ell))^{-1}\prod_pF_p(h)\)</span>.
+(e) <span class="math-inline">\(\mathfrak S_{k,\ell,p}(h):=\mathbb E[d_{k,p}(n)d_{\ell,p}(n+h)]/(\mathbb E d_{k,p}\cdot\mathbb E d_{\ell,p})\)</span>
+with <span class="math-inline">\(\mathbb E d_{k,p}=(1-1/p)^{1-k}\)</span> (MRT-I's own footnote) equals
+<span class="math-inline">\(x^KI_{p,h}=F_p(h)\)</span>: Walsh's, MRT-I's and the corrected PSW local factors are the
+same rational function.</p>
+<p><strong>Normalization dictionary (PSW ↔ Walsh ↔ MRT-I/II ↔ Ingham).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>object</th>
+<th>normalization site</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSW (4.22) <span class="math-inline">\(c_{h,k,\ell}\)</span></td>
+<td>multiplies <span class="math-inline">\(H_1(\log X)^{k+\ell-2}\)</span></td>
+<td><span class="math-inline">\(\mathfrak S_{k,\ell}(h)/(\Gamma(k)\Gamma(\ell))\)</span></td>
+</tr>
+<tr>
+<td>Walsh <span class="math-inline">\(\mathfrak S_{k,\ell}(h)\)</span> (Thm 1.1, smooth window, global)</td>
+<td>multiplies the windowed main term</td>
+<td><span class="math-inline">\(\prod_p(1-p^{-1})^{K}I_{p,h}\)</span></td>
+</tr>
+<tr>
+<td>MRT-I (11) predicted leading coefficient (heuristic)</td>
+<td><span class="math-inline">\(t^{k-1}/(k-1)!\cdot t^{\ell-1}/(\ell-1)!\cdot\prod\mathfrak S_p\)</span></td>
+<td><span class="math-inline">\(\mathfrak S_{k,\ell}(h)/(\Gamma(k)\Gamma(\ell))\)</span></td>
+</tr>
+<tr>
+<td>MRT-II Thm 1.1(i) <span class="math-inline">\(C_{k,\ell,h}\)</span> (published, <span class="math-inline">\(h\)</span>-averaged, global <span class="math-inline">\(n\)</span>-sum)</td>
+<td>multiplies <span class="math-inline">\(X(\log X)^K\)</span></td>
+<td><span class="math-inline">\(\Gamma(k)^{-1}\Gamma(\ell)^{-1}\prod_p\mathfrak S_{k,\ell,p}(h)\)</span> — same</td>
+</tr>
+<tr>
+<td>Ingham (MRT-I Remark 1.2), <span class="math-inline">\(k=\ell=2\)</span></td>
+<td><span class="math-inline">\(t^2\)</span> coefficient</td>
+<td><span class="math-inline">\((6/\pi^2)\sigma_{-1}(h)=\sigma_{-1}(h)/\zeta(2)\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\(g=1\)</span> truncated minorant constant (Prop 6.1)</td>
+<td><span class="math-inline">\(\mathfrak S_{k,\ell}(1)\)</span></td>
+<td><span class="math-inline">\(\mathfrak S_{k,\ell}(1)/(2^K\Gamma(k)\Gamma(\ell))\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Dictionary rule: <strong>PSW's averaged constant = the Walsh/MRT singular series ÷
+<span class="math-inline">\(\Gamma(k)\Gamma(\ell)\)</span></strong>; the <span class="math-inline">\(\Gamma\Gamma\)</span> is exactly the trace of the
+<span class="math-inline">\((\log X)^K\)</span> normalization (<span class="math-inline">\(d_k(n)\sim(\log n)^{k-1}/(k-1)!\)</span> on average).</p>
+<p><strong>Consequences.</strong></p>
+<ol>
+<li>
+<p><em>The averaged theory carries the full Walsh normalization — the <span class="math-inline">\(2^{-K}\)</span> gap is
+   the large-divisor tail, now identified on average.</em> The truncated-minorant constant
+   is a <span class="math-inline">\(2^{-K}\)</span>-fraction of <span class="math-inline">\(\mathfrak S_{k,\ell}(1)/(\Gamma(k)\Gamma(\ell))\)</span>;
+   Theorem 7.1 proves the latter is precisely what the averaged theory carries
+   (anchored to the peer-reviewed MRT-II normalization). On average, the Selberg
+   truncation loses exactly the large-divisor contribution (support constraint
+   <span class="math-inline">\((a,b)\le\sqrt H\)</span>), not any defect of the singular-series normalization. Recovering
+   the full constant pointwise would need the large-divisor cancellation — the same
+   Kloosterman/spectral barrier that sank the near-full-range pointwise claim — and
+   remains open.</p>
+</li>
+<li>
+<p><em>The <span class="math-inline">\(\sigma_{-1}\)</span> shift factor is a <span class="math-inline">\(k=\ell=2\)</span> special feature.</em> With
+   <span class="math-inline">\(\rho_p(a):=I_p(a)/I_p(0)\)</span> (exactly the ratio of Walsh local integrals):
+   <span class="math-inline">\(\rho_p(a)=1+t+\cdots+t^a\)</span> <strong>only</strong> for <span class="math-inline">\(k=\ell=2\)</span> (proved analytically there;
+   falsified exactly at <span class="math-inline">\((3,2),(3,3),(4,2),(2,3),(5,2)\)</span> for <span class="math-inline">\(p\in\{2,3,5\}\)</span>, <span class="math-inline">\(a\le5\)</span>;
+   e.g. <span class="math-inline">\(\rho_2(1)=9/5\neq3/2\)</span> at <span class="math-inline">\((k,\ell)=(3,2)\)</span>), while for <span class="math-inline">\(k+\ell&gt;4\)</span>, <span class="math-inline">\(\rho_p\)</span>
+   <strong>saturates per prime</strong> at an explicit <span class="math-inline">\(\rho_p(\infty)&lt;\infty\)</span> — far tamer than
+   <span class="math-inline">\(\sigma_{-1}(h)\)</span>, which grows like <span class="math-inline">\(\log\log h\)</span> (Gronwall). The P233-type
+   <span class="math-inline">\(\sigma_{-1}(g)\)</span> factor therefore does not persist at higher orders.</p>
+</li>
+</ol>
+<p>Exact saturation values at <span class="math-inline">\(p=2\)</span> (Newton-series closed form for <span class="math-inline">\(I(\infty)\)</span>, exact
+via forward differences; referee-confirmed):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><span class="math-inline">\((k,\ell)\)</span></th>
+<th><span class="math-inline">\(I_{2,1}\)</span></th>
+<th><span class="math-inline">\(I_{2,\infty}\)</span></th>
+<th><span class="math-inline">\(\rho_2(\infty)=I_{2,\infty}/I_{2,1}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline">\((2,2)\)</span></td>
+<td>3</td>
+<td>6</td>
+<td><span class="math-inline">\(2\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\((3,2)\)</span></td>
+<td>5</td>
+<td>16</td>
+<td><span class="math-inline">\(16/5\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\((3,3)\)</span></td>
+<td>7</td>
+<td>52</td>
+<td><span class="math-inline">\(52/7\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\((4,2)\)</span></td>
+<td>9</td>
+<td>40</td>
+<td><span class="math-inline">\(40/9\)</span></td>
+</tr>
+<tr>
+<td><span class="math-inline">\((5,5)\)</span></td>
+<td>31</td>
+<td>5136</td>
+<td><span class="math-inline">\(5136/31\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Limitations (what Theorem 7.1 does not prove).</strong> (1) Nothing pointwise in <span class="math-inline">\(x\)</span>: both PSW
+Theorem 1.2 and MRT-II Theorem 1.1(i) are averaged statements; the leading coefficient
+of PSW's Conjecture 1.1 at a fixed <span class="math-inline">\((x,h)\)</span> remains open, and MRT-I's (11) stays a
+heuristic for the pointwise polynomial. (2) Nothing for a fixed shift: PSW averages over
+<span class="math-inline">\(h\)</span>; only the constant <em>indexed</em> by a given <span class="math-inline">\(h\)</span> is evaluated. (3) Shape/range risk
+inherited from PSW arXiv:2503.02962v1 (unrefereed, one confirmed misprint in (4.18),
+corrected here per PSW's own residue definitions); if further §4 misprints exist, the
+averaged theorem behind <span class="math-inline">\(c_{h,k,\ell}\)</span> weakens — the constant evaluation itself
+survives, being definition-based. (4) The monotonicity/saturation of <span class="math-inline">\(\rho_p\)</span> are
+machine-verified facts on a grid (<span class="math-inline">\(k,\ell\le5\)</span>, <span class="math-inline">\(p\in\{2,3,5\}\)</span>, <span class="math-inline">\(a\le30\)</span>) plus an
+explicit analytic gap formula checked on that grid; a general-<span class="math-inline">\((k,\ell)\)</span> analytic
+proof of monotonicity is not written. (5) No prime, <span class="math-inline">\(\Lambda\)</span>, or twin-prime content;
+the near-full-range pointwise claim stays withdrawn.</p>
 <h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[AS] J. C. Andrade and K. Smith, <em>The additive divisor problem and minorants of divisor functions</em>, arXiv:1903.01566.</li>
@@ -344,6 +529,10 @@ asymptotic theorem.</p>
 <li>[P229] Twinsieve project, <code>docs/papers/short-interval-higher-divisor-minorant.md</code>.</li>
 <li>[P230/P231] Twinsieve project, <code>docs/papers/short-interval-triple-divisor-lower-bound.md</code>.</li>
 <li>[W] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>, arXiv:2610.40439v2 (preprint, 12 Nov 2026), Theorem 1.1 and local singular series (1.2).</li>
+<li>[PSW] J. Pliego, Y.-C. Sun, M. Wang, <em>Local divisor correlations in almost all short intervals</em>, arXiv:2503.02962v1 (<strong>unrefereed preprint</strong>; Theorem 1.2, (4.16)–(4.22), and the (4.18) misprint documented at round 89) — used for the averaged theorem's shape/range and the constant's definition only; the constant evaluation of §7 uses PSW's residue definitions, not its proof.</li>
+<li>[MRT1] M. Matomäki, M. Radziwiłł, T. Tao, <em>An average rate of change estimate for multiplicative functions</em>, arXiv:1707.01315; Remark 1.2 (Ingham), display (11), and the <span class="math-inline">\(\mathfrak S_{k,l,p}\)</span> definition.</li>
+<li>[MRT2] M. Matomäki, M. Radziwiłł, T. Tao, <em>Correlations of the von Mangoldt and higher divisor functions I</em>, Math. Ann. (2019), arXiv:1712.08840; Theorem 1.1(i) with <span class="math-inline">\(C_{k,l,h}:=\Gamma(k)^{-1}\Gamma(l)^{-1}\prod_p\mathfrak S_{k,l,p}(h)\)</span> (peer-reviewed anchor for §7).</li>
+<li>[R91] Independent referee audit of Theorem 7.1 (2026-12-26, ACCEPT WITH CORRECTIONS, all corrections documentation-level): <code>tmp/round90/audit.md</code>; Prover derivation <code>tmp/round90/proof.md</code> + exact-rational verification <code>tmp/round90/verify_constants.py</code> (55/55, <code>python -I</code>, Fractions only).</li>
 </ul></article></div></main>
     <footer>
       <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-all-divisor-correlations.md">docs/papers/short-interval-all-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>

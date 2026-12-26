@@ -1,5 +1,14 @@
 # Referee audit — Round 89, P237 (averaged middle-range divisor correlations)
 
+> **ROUND91 note (number correction; verdict unchanged):** this audit's two occurrences of
+> "printed 7/3" (lines 83 and 192 below) carry a wrong value. The correct printed-(4.18)
+> counterexample value at (k,q0,q1)=(2,3,3) is **5/3 = (4/9)(15/4)**, since
+> Σ_{j≥0}d(3^{1+j})/3^j = Σ_{j≥0}(j+2)/3^j = 15/4 (not 21/4, which corresponds to
+> Σ(j+3)/3^j — an off-by-one in the divisor value d(3^{j+1}) = j+2). The misprint verdict
+> is unaffected either way (residue-forced 8/9 ≠ 5/3 ≠ 7/3). Per round-91 policy the body
+> below is left as the historical record; the number has been corrected in every live
+> document (see docs/ROUND91-psw-all-order-averaged-constant.md, correction sweep C3).
+
 ## VERDICT: ACCEPT WITH CORRECTIONS
 
 P237's main statement is correct as written, and its constant is now **proved directly**

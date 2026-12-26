@@ -425,7 +425,13 @@ forced by PSW's own definition
  \prod_{\substack{p\mid q_0q_1,\ p\mid q_1\\ p^i\|q_0}}d_k(p^i).
 \]
 (Check: \(F_{2,3,3}(s)=2\zeta(s)^2(1-3^{-s})^2\) has leading coefficient
-\(8/9\), against \(7/3\) from the printed (4.18).) With this correction —
+\(8/9\), against \(5/3=(4/9)(15/4)\) from the printed (4.18) — the value \(7/3\) recorded
+at round 89 mis-evaluated \(\sum_{j\ge0}d(3^{1+j})/3^j\) as \(21/4\) (the correct sum is
+\(15/4\); corrected in the round-91 sweep, misprint verdict unchanged since
+\(8/9\neq5/3\)). The all-order analogue of this constant evaluation — PSW's averaged
+singular series \(c_{h,k,\ell}\) in closed form at every fixed \((k,\ell,h)\) — is
+Theorem 7.1 of the companion paper
+`docs/papers/short-interval-all-divisor-correlations.md` (§7).) With this correction —
 which is the constant PSW's proof actually produces, since their argument
 evaluates the residue-defined \(P\) — the sums in their (4.22) satisfy
 \(A_2(q):=\sum_{q_0q_1=q}\mu(q_1)a_{2,q_0,q_1}/(q_0\varphi(q_1))=1/q\)

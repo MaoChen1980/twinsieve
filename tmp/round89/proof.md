@@ -81,8 +81,9 @@ product ignores the constraint (n,q1)=1 in F_{k,q0,q1}. The leading coefficient 
 PSW's own definition P_{k,q0,q1} = Res_{s=1} x^sF_{k,q0,q1}(s)/s is
 a_{k,q0,q1} = (k−1)!⁻¹ ∏_{p|q0q1}(1−1/p)^k ∏_{p|q0, p∤q1, p^i||q0}(Σ_{j≥0}d_k(p^{i+j})/p^j)
 ∏_{p|q0q1, p|q1, p^i||q0} d_k(p^i)
-(check: F_{2,3,3}(s) = 2ζ(s)²(1−3^{−s})² gives leading coefficient 8/9, vs 7/3 from the
-printed (4.18)). With this correction — which is the constant PSW's proof actually
+(check: F_{2,3,3}(s) = 2ζ(s)²(1−3^{−s})² gives leading coefficient 8/9, vs 5/3 from the
+printed (4.18) — value corrected 7/3 → 5/3 in round 91: Σ_{j≥0}d(3^{1+j})/3^j = 15/4,
+not 21/4). With this correction — which is the constant PSW's proof actually
 produces, since their argument evaluates the residue-defined P — the sums in (4.22)
 satisfy A₂(q) := Σ_{q0q1=q} μ(q1)a_{2,q0,q1}/(q0φ(q1)) = 1/q exactly, whence
 c_{g,2,2} = Σ_{q≥1} c_q(g)/q² = σ_{−1}(g)/ζ(2) (classical Ramanujan-sum identity
@@ -174,7 +175,7 @@ optics paper). Full log: sources/failed-leads.md.
 5. **Constant (proved directly).** PSW's printed (4.18) contains a misprint: its second
    product ignores the constraint (n,q1)=1 in F_{k,q0,q1}; the leading coefficient forced
    by PSW's own residue definition is d_k(p^i)(1−1/p)^k in the p|q1 slots (counterexample
-   (k,q0,q1)=(2,3,3): true 8/9 vs printed 7/3). With this correction — the constant PSW's
+   (k,q0,q1)=(2,3,3): true 8/9 vs printed 5/3). With this correction — the constant PSW's
    proof actually produces — A₂(q) = 1/q exactly and
    c_{g,2,2} = Σ_q c_q(g)/q² = σ_{−1}(g)/ζ(2) (Ramanujan-sum identity at s = 2); exact
    rational verification in audit.md §2(c) (local identity a ≤ 20 at eleven primes; full
