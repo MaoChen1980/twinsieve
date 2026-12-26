@@ -140,6 +140,18 @@ def test_index_and_sitemap_link_html_not_md():
     assert (BASE + "docs/REPORT.html") in idx, "index.html 未链到 docs/REPORT.html"
     assert "api.github.com/repos/MaoChen1980/twinsieve/contents/docs/papers" not in idx, \
         "index.html 不得用无排序的运行时 GitHub API 追加论文"
+    assert "tex-chtml.js" in idx and "window.MathJax" in idx, \
+        "index.html 必须为论文标题和摘要提供 MathJax 公式渲染"
+    assert '<span class="math-inline">\\(Q_C\\)</span>' in idx, \
+        "首页论文卡片中的 TeX 必须进入 MathJax，不得显示原始反斜杠"
+    summaries = re.findall(r'<p class="paper-summary">(.*?)</p>', idx, re.S)
+    assert len(summaries) == _paper_count(), "每篇论文都必须有可阅读的首页摘要"
+    for summary in summaries:
+        visible_without_math = re.sub(
+            r'<span class="math-inline">.*?</span>', "", summary, flags=re.S
+        )
+        assert "\\(" not in visible_without_math and "\\[" not in visible_without_math, \
+            "首页摘要不得残留未处理的 TeX 定界符"
 
     root = ET.fromstring(sm)
     locs = [node.text for node in root.findall("sm:url/sm:loc", SITEMAP_NS)]

@@ -58,6 +58,21 @@ Doc.__new__.__defaults__ = ("", 0, False)
 MD_EXTENSIONS = ["tables", "fenced_code", "sane_lists", "md_in_html"]
 
 MATHJAX_URL = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+MATHJAX_SCRIPT = """<script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\\\(', '\\\\)'], ['$', '$']],
+        displayMath: [['\\\\[', '\\\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>"""
 
 REPORT_REL = "docs/REPORT.md"
 PAPER_ORDER_REL = "docs/papers/paper-order.json"
@@ -100,6 +115,7 @@ TEMPLATE = """<!DOCTYPE html>
   <script type="application/ld+json">
 %(JSONLD)s
   </script>
+%(MATHJAX_SCRIPT)s
   <style>
     body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
     header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
@@ -114,6 +130,11 @@ TEMPLATE = """<!DOCTYPE html>
     .retracted-label { color: #b42318; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.25rem; }
     .retracted-paper { border-color: #f1b4ad; background: #fff7f6; }
     .meta { color: #57606a; font-size: 0.88rem; margin-bottom: 0.4rem; }
+    .paper-summary { line-height: 1.65; overflow-wrap: anywhere; }
+    .paper-summary .math-inline { display: inline-block; max-width: 100%%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+    .paper-summary mjx-container { max-width: 100%%; overflow-x: auto; overflow-y: hidden; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%%; }
     table { border-collapse: collapse; font-size: 0.95rem; }
     td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
   </style>
@@ -186,21 +207,7 @@ DOC_TEMPLATE = """<!DOCTYPE html>
   <script type="application/ld+json">
 %(JSONLD)s
   </script>
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['\\\\(', '\\\\)'], ['$', '$']],
-        displayMath: [['\\\\[', '\\\\]'], ['$$', '$$']],
-        processEscapes: true,
-        tags: 'ams'
-      },
-      chtml: { scale: 1 },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-      }
-    };
-  </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+%(MATHJAX_SCRIPT)s
   <style>
     :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
     * { box-sizing: border-box; }
@@ -621,7 +628,44 @@ def _document_abstract(lines):
 def _shorten(text, limit=320):
     if len(text) <= limit:
         return text
-    shortened = text[:limit - 1].rsplit(" ", 1)[0]
+    # Never cut through a TeX expression. If one starts before the limit and
+    # extends beyond it, omit the whole expression from this short summary.
+    math_pattern = re.compile(
+        r"\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$|(?<!\\)\$(?!\$)(?:\\.|[^$])+\$"
+    )
+    ranges = [match.span() for match in math_pattern.finditer(text)]
+
+    def inside_math(position):
+        return any(start < position < end for start, end in ranges)
+
+    safe_positions = [
+        position for position in range(1, len(text) + 1)
+        if not inside_math(position) and text[position - 1].isspace()
+    ]
+    before_limit = [position for position in safe_positions if position <= limit - 1]
+    if before_limit:
+        cut = max(before_limit)
+    else:
+        spanning = next(
+            ((start, end) for start, end in ranges if start < limit - 1 < end),
+            None,
+        )
+        if spanning:
+            cut = spanning[1]
+            following = [
+                position for position in safe_positions
+                if cut < position <= min(len(text), cut + 80)
+            ]
+            if following:
+                cut = max(following)
+        else:
+            cut = min(limit - 1, len(text))
+            while cut > 0 and inside_math(cut):
+                cut -= 1
+    shortened = text[:cut].rstrip(" ,;:")
+    # Drop any malformed/truncated opener rather than displaying broken TeX.
+    shortened = re.sub(r"\\\[[^\]]*$", "", shortened)
+    shortened = re.sub(r"\\\([^)]*$", "", shortened)
     return shortened.rstrip(" ,;:") + "…"
 
 
@@ -800,6 +844,18 @@ def _restore_math(body_html, protected):
     return body_html
 
 
+def _render_inline_math_text(text):
+    """Escape plain text and render all TeX spans as compact inline math."""
+    protected = {}
+    text = _protect_math_spans(text, protected)
+    rendered = html.escape(text, quote=False)
+    for token, (_, tex) in protected.items():
+        escaped = html.escape(tex, quote=False)
+        replacement = '<span class="math-inline">\\(' + escaped + '\\)</span>'
+        rendered = rendered.replace(token, replacement)
+    return "\n".join(line.rstrip() for line in rendered.splitlines())
+
+
 def _plain_heading_text(content):
     plain = html.unescape(re.sub(r"<[^>]+>", "", content))
     plain = re.sub(r"\\\(|\\\)|\\\[|\\\]|\$", "", plain)
@@ -957,6 +1013,7 @@ def render_doc_page(doc):
         "STATUS": status,
         "RETRACTION_NOTICE": retraction_notice,
         "JSONLD": _jsonld_text(ld),
+        "MATHJAX_SCRIPT": MATHJAX_SCRIPT,
         "BODY": doc.body_html,
         "SRC_REL": doc.src_rel,
         "SRC_URL": _source_url(doc.src_rel),
@@ -1079,11 +1136,11 @@ def _render_index(papers, report, root_lastmod):
         cards.append(
             '    <div class="' + card_class + '">\n'
             + label
-            + '      <h3><a href="' + _attr(url) + '">' + sx.escape(doc.title) + '</a></h3>\n'
+            + '      <h3><a href="' + _attr(url) + '">' + _render_inline_math_text(doc.title) + '</a></h3>\n'
             + '      <div class="meta">Mao Chen &bull; ' + doc.date
             + ' &bull; ' + work_status.lower() + ' &bull; <a href="' + _attr(_source_url(doc.src_rel))
             + '">on GitHub</a></div>\n'
-            + '      <p>' + sx.escape(doc.abstract) + '</p>\n'
+            + '      <p class="paper-summary">' + _render_inline_math_text(doc.abstract) + '</p>\n'
             + '    </div>\n'
         )
         articles.append({
@@ -1116,6 +1173,7 @@ def _render_index(papers, report, root_lastmod):
     ctx = {
         "BASE": BASE,
         "REPO": REPO,
+        "MATHJAX_SCRIPT": MATHJAX_SCRIPT,
         "REPORT_LINK": report_link,
         "REPRODUCE_LINK": reproduce_link,
         "ROUND_REPORT_LINK": round_link,

@@ -66,6 +66,8 @@ def build_site(root, output):
         index = handle.read()
     with open(sitemap_path, encoding="utf-8") as handle:
         sitemap = handle.read()
+    if "tex-chtml.js" not in index or "window.MathJax" not in index:
+        raise RuntimeError("The homepage must include MathJax for paper summaries.")
 
     missing = []
     for source in paper_sources:
