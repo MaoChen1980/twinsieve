@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/C6bBwuU8kxKsshik+nFFgstHnGQ</id>
+  <title>arXiv Query: search_query=abs:"additive divisor" AND abs:"short interval"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T04:45:29Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22additive+divisor%22+AND+abs:%22short+interval%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1501.01769v1</id>
+    <title>Some problems in analytic number theory for polynomials over a finite field</title>
+    <updated>2015-01-08T09:03:46Z</updated>
+    <link href="https://arxiv.org/abs/1501.01769v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1501.01769v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The lecture, given at the ICM 2014 in Seoul, explores several problems of analytic number theory in the context of function fields over a finite field, where they can be approached by methods different than those of traditional analytic number theory. The resulting theorems can be used to check existing conjectures over the integers, and to generate new ones. Among the problems discussed are: Counting primes in short intervals and in arithmetic progressions; Chowla's conjecture on the autocorrelation of the Mobius function; and the additive divisor problem.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-01-08T09:03:46Z</published>
+    <arxiv:comment>Minor fixes and updated references over the published version of the ICM 2014 proceedings</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Zeev Rudnick</name>
+    </author>
+  </entry>
+</feed>
