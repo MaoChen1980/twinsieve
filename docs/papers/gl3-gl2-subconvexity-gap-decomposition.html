@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decomposing the GL(3)-uniform GL(2) subconvexity gap, and the sign-critical θ-budget of the balanced ternary sieve — Twinsieve</title>
+  <meta name="description" content="After the generalized Ramanujan conjecture was removed from the critical path of the balanced ternary sieve (rounds 46/66; P190/P193/P193.1), three gap-shaped missing theorems α, β, γ remained. This paper attacks β and α and prices the resulting \(\theta\)-budget. Theorem 1 (four-layer decomposition of gap β). The…">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/gl3-gl2-subconvexity-gap-decomposition.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml when papers change).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="Decomposing the GL(3)-uniform GL(2) subconvexity gap, and the sign-critical θ-budget of the balanced ternary sieve">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-26">
+  <meta name="citation_abstract" content="After the generalized Ramanujan conjecture was removed from the critical path of the balanced ternary sieve (rounds 46/66; P190/P193/P193.1), three gap-shaped missing theorems α, β, γ remained. This paper attacks β and α and prices the resulting \(\theta\)-budget. Theorem 1 (four-layer decomposition of gap β). The…">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/gl3-gl2-subconvexity-gap-decomposition.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Decomposing the GL(3)-uniform GL(2) subconvexity gap, and the sign-critical θ-budget of the balanced ternary sieve",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/gl3-gl2-subconvexity-gap-decomposition.html",
+  "description": "After the generalized Ramanujan conjecture was removed from the critical path of the balanced ternary sieve (rounds 46/66; P190/P193/P193.1), three gap-shaped missing theorems α, β, γ remained. This paper attacks β and α and prices the resulting \\(\\theta\\)-budget. Theorem 1 (four-layer decomposition of gap β). The…",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+<script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Decomposing the GL(3)-uniform GL(2) subconvexity gap, and the sign-critical θ-budget of the balanced ternary sieve</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-26</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/gl3-gl2-subconvexity-gap-decomposition.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
+
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-the-three-gaps-verified-transcription">1. The three gaps (verified transcription)</a></li><li class="level-2"><a href="#2-theorem-1-where-pi-fixed-enters-layer-table">2. Theorem 1: where &quot;\pi fixed&quot; enters (layer table)</a></li><li class="level-2"><a href="#3-lemma-3-composite-moduli-the-kloosterman-layer-is-blind-and-the-relocated-α-blockers">3. Lemma 3 (composite moduli: the Kloosterman layer is blind) and the relocated α blockers</a></li><li class="level-2"><a href="#4-theorem-5-the-θ-budget-at-the-fkm-point-is-sign-critical">4. Theorem 5 (the θ-budget at the FKM point is sign-critical)</a></li><li class="level-2"><a href="#5-consequences-for-the-twin-prime-conjecture">5. Consequences for the twin prime conjecture</a></li><li class="level-2"><a href="#6-verification-record">6. Verification record</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong></p>
+<p><em>Independent researcher.</em></p>
+<p>December 2026</p>
+<p><em>Status: round 101 tool-attack program, direction 4. Prover-level results; external anchors live-verified 2026-12-27 (arXiv API, small XML, V1–V8 below); exact-arithmetic consistency checks in <code>tmp/round101/check_tool04.py</code> (7 PASS / 1 deliberate FLAG). Full audit trail in <code>tmp/round101/tool04-gl3-gl2-subconvexity.md</code>. Referee pass pending.</em></p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>After the generalized Ramanujan conjecture was removed from the critical path of the balanced ternary sieve (rounds 46/66; P190/P193/P193.1), three gap-shaped missing theorems α, β, γ remained. This paper attacks β and α and prices the resulting <span class="math-inline">\(\theta\)</span>-budget. <strong>Theorem 1 (four-layer decomposition of gap β).</strong> The condition "<span class="math-inline">\(\pi\)</span> fixed" in the Han preprint [Han] enters at four layers: L1 — sup-level Rankin–Selberg coefficient uniformity (family-average level is published [Bru]; sup-level unlocated); L2 — uniform assembly of the Whittaker kernel (transition behavior published [BT]; the assembly lemma is not); L3 — balanced-length moment inflation <span class="math-inline">\(\delta_3/3\)</span> (outside β: no subconvexity technique removes it); L4 — purely archimedean (closed by Han's scale-invariant variant, verbatim). Under <strong>H1</strong> (sup-level <span class="math-inline">\(L(1,\pi\times\tilde\pi)\ll_\varepsilon C(\pi)^\varepsilon\)</span>) and <strong>H2</strong> (L-W assembly: Stade-type formulas + [BT] transition bounds + H1 normalization ⇒ a uniform Whittaker kernel), the Han machine yields the required shape <span class="math-inline">\(L(1/2,\pi\otimes f)\ll_\varepsilon Q^B K^{9/7+\varepsilon}\)</span> with explicit finite <span class="math-inline">\(B\)</span>; whether <span class="math-inline">\(B=0\)</span> is decidable only from the full text (the <span class="math-inline">\(\ll_{\pi,\varepsilon}\)</span> constant has no public tracking — ledger item ⑥). <strong>Proposition 2 (averaging escape).</strong> If the α-side spectral expansion is arranged as a GL(3) <em>family average</em> — permissible because the published tools [Bru] (family-average local data, <span class="math-inline">\(m,n\le4\)</span>) and [You] (SL<span class="math-inline">\(_3\)</span> spectral large sieve; GL<span class="math-inline">\(_3\)</span> Kloosterman bilinear forms) are average-level — the required uniformity drops from sup to average and β collapses to the single L2 assembly layer. β's difficulty is therefore not an absolute quantity but is <em>determined by the expansion-shape choice of α</em>; corroborating: KMS fixes the GL(2) side while doing GL(3)-aspect, Han the reverse — no published result is uniform on both sides simultaneously. <strong>Lemma 3 (the Kloosterman layer is blind to composite moduli).</strong> With <span class="math-inline">\((q_1,q_2)=1\)</span>, <span class="math-inline">\(N=q_1q_2\)</span>, <span class="math-inline">\(c_1=q_2^{-1}\bmod q_1\)</span>, <span class="math-inline">\(c_2=q_1^{-1}\bmod q_2\)</span>, normalized <span class="math-inline">\(Kl_2(a;q)=(1/q)\sum_{xy\equiv a(q)}e_q(x+y)\)</span>:
+<span class="math-inline">\(Kl_2(a;N)=Kl_2(ac_1^2\bmod q_1;q_1)\cdot Kl_2(ac_2^2\bmod q_2;q_2)\)</span> — the naive untwisted factorization is <em>false</em> (witness <span class="math-inline">\((q_1,q_2,a)=(3,5,1)\)</span>, machine-checked); and the Weil mass <span class="math-inline">\(|Kl_2(a;q)|\ll_\varepsilon q^{-1/2+\varepsilon}(a,q)^{1/2}\)</span> survives composite moduli. Hence "Deligne free" extends to "Weil free, composite moduli included", and the real α blocking points relocate to: (i) the well-factorable weight decomposition across composite-modulus chains, and (ii) a new <strong>open proposition (multi-band oscillatory integrals)</strong>: after local <span class="math-inline">\(\delta\)</span>-symbols and two Poissons, the dual phase acquires multiple stationary bands indexed by the factor structure of a balanced composite modulus <span class="math-inline">\(q\le x^\theta\)</span>; a uniform power-saving bound over the joint dual range has no published coverage and no known <span class="math-inline">\(\Omega\)</span>-barrier — its refutation would be a new method-class obstruction. A graded attack path is given (level 1: single-large-factor composite moduli, reducible to single-band plus <span class="math-inline">\((q/q')^{O(1)}\)</span> loss). <strong>Theorem 5 (θ-pricing; sign-critical).</strong> At the FKM point <span class="math-inline">\(\theta=1/2+1/46\)</span> (verified verbatim: "exponent of distribution … prime moduli is at least 1/2+1/46"), the budget <span class="math-inline">\(\Delta=\sigma_0-\delta_3/3\)</span> with <span class="math-inline">\(\sigma_0=c_{\mathrm{tr}}\cdot s\cdot\kappa\)</span>, <span class="math-inline">\(s=3/2-(\text{subconvexity exponent})\)</span>, <span class="math-inline">\(\kappa=2\theta-1/3\)</span>, is sign-critical in three inputs: (a) with the published-level exponent 27/20 the budget cannot flip positive at any transfer efficiency <span class="math-inline">\(c_{\mathrm{tr}}\le1\)</span> (<span class="math-inline">\(c_{\mathrm{tr}}^\ast=1150/1029&gt;1\)</span>); only the preprint-level exponent 9/7 with <span class="math-inline">\(c_{\mathrm{tr}}&gt;115/147\approx0.78\)</span> flips, and only under the formula reading <span class="math-inline">\(\kappa=49/69\)</span> of the internal inconsistency <strong>E-101</strong> in the round-66 budget table (formula <span class="math-inline">\(\kappa=49/69\)</span> vs. parenthetical <span class="math-inline">\(\kappa=26/69\)</span>, differing by an <span class="math-inline">\(x^{1/3}\)</span> — E-101 is itself sign-critical: under the parenthetical reading even the preprint exponent cannot flip); (b) the GL(3) parameter deficit <span class="math-inline">\(\delta_3\)</span> is UNVERIFIED at first hand (folklore <span class="math-inline">\(5/14\)</span>); feeding the GL(2) bounds 7/64 [KS] or 5/34 [KSh, verified first-hand: Ann. of Math. 155 (2002), 837–893] into <span class="math-inline">\(\delta_3\)</span> is a category error which happens to flip the whole table positive — the ledger's "<span class="math-inline">\(\delta_3=\delta_{KS}\)</span>" naming carries this risk, and no "budget flips" conclusion may be booked before <span class="math-inline">\(\delta_3\)</span>'s first-hand value is settled. Net: β is necessary but not sufficient for moving θ; the θ-move is currently priced as (preprint-level subconvexity) ∧ (E-101 resolved to the formula reading) ∧ (<span class="math-inline">\(c_{\mathrm{tr}}&gt;0.78\)</span>) ∧ (<span class="math-inline">\(\delta_3=5/14\)</span> verified) — four auditable conditions, three of them cheap to settle.</p>
+</section><h2 id="1-the-three-gaps-verified-transcription">1. The three gaps (verified transcription)<a class="heading-anchor" href="#1-the-three-gaps-verified-transcription" aria-label="Link to this section">#</a></h2>
+<p>Ledger P190 [R:4055]: the new blockers are <strong>α</strong> — sieve-aspect balanced ternary spectral theory (well-factorization + composite moduli + shift pairing, no published coverage) — <strong>β</strong> — GL(3)-parameter-uniform GL(2)-spectral subconvexity (Han preprint fixes <span class="math-inline">\(\pi\)</span>) — <strong>γ</strong> — Λ-weight boundary (P192.1, GUE-pair-correlation-level input; untouched here). P193 [R:4058] fixes the literature chain Huang–Xu ANT 17 (2023) 1715–1752 [HX] + KMS [KMS] + Han [Han] + Blomer–Khan; P193.1 delivered the α requirement shape (three-part spec + four structural differences from FKM) and the β gap formula <span class="math-inline">\(T(x)\asymp x^{2\theta-1/3}\)</span>, <span class="math-inline">\(\sup_{\pi\in\Pi(q)}C(\pi)\ll q^0\)</span>, <span class="math-inline">\(\Delta=\sigma_0-\delta_3/3\)</span>.</p>
+<h2 id="2-theorem-1-where-pi-fixed-enters-layer-table">2. Theorem 1: where "<span class="math-inline">\(\pi\)</span> fixed" enters (layer table)<a class="heading-anchor" href="#2-theorem-1-where-pi-fixed-enters-layer-table" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>layer</th>
+<th>entry of <span class="math-inline">\(\pi\)</span>-dependence</th>
+<th>uniform substitute</th>
+<th>published status (live-checked)</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1</strong> coefficient quality</td>
+<td><span class="math-inline">\(\sum_{n\le N}\lvert\lambda_\pi(n)\rvert^2\ll NC(\pi)^\varepsilon\)</span> sup-level, behind it <span class="math-inline">\(L(1,\pi\times\tilde\pi)\ll_\varepsilon C(\pi)^\varepsilon\)</span></td>
+<td>GL(n) uniform coefficient bounds + RS L¹</td>
+<td>family <strong>average</strong> published [Bru]; <strong>sup-<span class="math-inline">\(\varepsilon\)</span> unlocated</strong></td>
+<td>gap β₁ (assumption H1)</td>
+</tr>
+<tr>
+<td><strong>L2</strong> Voronoi/Whittaker kernel</td>
+<td>dual-kernel phase carries <span class="math-inline">\(t_\pi\)</span></td>
+<td>Whittaker transition uniform bounds + normalization</td>
+<td>transition behavior published [BT]; <strong>assembly unpublished</strong></td>
+<td>gap β₂ (lemma L-W)</td>
+</tr>
+<tr>
+<td><strong>L3</strong> balanced-length moment inflation</td>
+<td>Type-III error ledger consumes toward-Ramanujan deficit linearly [R45]</td>
+<td>none by subconvexity</td>
+<td>independent of Han's argument</td>
+<td><strong>outside β</strong></td>
+</tr>
+<tr>
+<td><strong>L4</strong> archimedean</td>
+<td>Poisson/stationary phase/SL(2,Z) parametrization</td>
+<td>Han's scale-invariant variant (verbatim)</td>
+<td>closed</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conditional reduction.</strong> Under H1 + H2, the Han machine (scale-invariant δ-method, bilinear form estimate for nonzero frequencies, SL(2,Z) parametrization, 2D oscillatory integrals — all verbatim in [Han]) yields the required uniformity with explicit finite <span class="math-inline">\(B=B(H1)\)</span>. If H1 only has convexity level, <span class="math-inline">\(B\ge c&gt;0\)</span> and the α side must absorb <span class="math-inline">\(Q^B\)</span>.</p>
+<p class="theorem"><strong>Proposition 2 (averaging escape).</strong> As in the abstract. The two aspect-papers each fixing the <em>opposite</em> side ([KMS] fixes <span class="math-inline">\(f\)</span>, [Han] fixes <span class="math-inline">\(\pi\)</span>) makes the sup-requirement look unavoidable — but the α-side expansion need not be pointwise in <span class="math-inline">\(\pi\)</span>; arranged as a GL(3) family average it consumes [Bru]+[You] and β reduces to L2. Whether the reorganization respects the inclusion–exclusion structure of the sieve-aspect Type-III spec is untested — this is the precise meeting point of α and β ("α meets β here", ROUND66:110, now sharpened).</p>
+<h2 id="3-lemma-3-composite-moduli-the-kloosterman-layer-is-blind-and-the-relocated-α-blockers">3. Lemma 3 (composite moduli: the Kloosterman layer is blind) and the relocated α blockers<a class="heading-anchor" href="#3-lemma-3-composite-moduli-the-kloosterman-layer-is-blind-and-the-relocated-α-blockers" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Lemma 3.</strong> (1) <span class="math-inline">\(\delta_N(m-b)=\delta_{q_1}(m-b)\delta_{q_2}(m-b)\)</span> (per prime power). (2) <span class="math-inline">\(Kl_2(a;N)=Kl_2(ac_1^2;q_1)\,Kl_2(ac_2^2;q_2)\)</span> — proof by CRT idempotents <span class="math-inline">\(u=q_2(q_2^{-1}\bmod q_1)\)</span>, <span class="math-inline">\(v=q_1(q_1^{-1}\bmod q_2)\)</span>, <span class="math-inline">\(x=x_1u+x_2v\)</span>, <span class="math-inline">\(u/N=(q_2^{-1}\bmod q_1)/q_1\)</span>, then the twist <span class="math-inline">\(x\mapsto\bar c x'\)</span> turns the condition into <span class="math-inline">\(x'y'\equiv ac^2\)</span>. The naive product formula fails: witness <span class="math-inline">\((3,5,1)\)</span> (machine-checked guard — the author's own first draft was caught by this check). (3) <span class="math-inline">\(|Kl_2(a;q)|\ll_\varepsilon q^{-1/2+\varepsilon}(a,q)^{1/2}\)</span> for all composite <span class="math-inline">\(q\)</span>. <span class="math-inline">\(\square\)</span></p>
+<p><strong>Consequence.</strong> Cancellation mass survives arbitrary composite moduli; "降维不免费" (dimension-drop is not free) localizes exactly at (i) the Type I/II decomposition of well-factorable weights on composite-modulus chains, and (ii) the open multi-band proposition: for <span class="math-inline">\(\psi_1,\psi_2\)</span> of scale <span class="math-inline">\(x^{1/3}\)</span> and <span class="math-inline">\(q\le x^\theta\)</span> with at least two comparable prime-power factors, a uniform power-saving bound for the resulting multi-band oscillatory integrals has no published coverage (Han's machine covers a single modulus band; prime moduli [FKM] and single-large-factor composites each have one main band) and no known <span class="math-inline">\(\Omega\)</span>-barrier. <strong>Graded path:</strong> level 0 prime moduli (FKM, published); level 1 single-large-factor <span class="math-inline">\(q=p^kq'\)</span>, <span class="math-inline">\(q'\le q^{1/2}\)</span> — conjecture: band structure collapses to single band + <span class="math-inline">\((q/q')^{O(1)}\)</span> loss (attackable by term-wise comparison with FKM); level 2 fully balanced composites (the proposition proper).</p>
+<h2 id="4-theorem-5-the-θ-budget-at-the-fkm-point-is-sign-critical">4. Theorem 5 (the θ-budget at the FKM point is sign-critical)<a class="heading-anchor" href="#4-theorem-5-the-θ-budget-at-the-fkm-point-is-sign-critical" aria-label="Link to this section">#</a></h2>
+<p>Notation: <span class="math-inline">\(\kappa=2\theta-1/3\)</span>; at <span class="math-inline">\(\theta=1/2+1/46\)</span>: formula reading <span class="math-inline">\(\kappa=49/69\approx0.7101\)</span>, parenthetical reading <span class="math-inline">\(\kappa=26/69\approx0.3768\)</span>. <span class="math-inline">\(s_{\mathrm{han}}=3/14\)</span> (exponent 9/7), <span class="math-inline">\(s_{\mathrm{huang}}=3/20\)</span> (exponent 27/20). Exact-fraction sign table (<span class="math-inline">\(\Delta=s\kappa-\delta_3/3\)</span> at <span class="math-inline">\(c_{\mathrm{tr}}=1\)</span>):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><span class="math-inline">\(\delta_3\)</span></th>
+<th>κ reading</th>
+<th>exponent</th>
+<th><span class="math-inline">\(\Delta\)</span></th>
+<th>sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5/14 (folklore, <strong>UNVERIFIED</strong>)</td>
+<td>formula</td>
+<td>Han 9/7</td>
+<td><span class="math-inline">\(16/483=+0.0331\)</span></td>
+<td>flips</td>
+</tr>
+<tr>
+<td>5/14</td>
+<td>formula</td>
+<td>Huang 27/20</td>
+<td><span class="math-inline">\(-121/9660=-0.0125\)</span></td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>5/14</td>
+<td>parenthetical</td>
+<td>any</td>
+<td>negative</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>7/64 [KS] (<strong>GL(2)</strong> — category error)</td>
+<td>any</td>
+<td>any</td>
+<td><span class="math-inline">\(+0.0201\ldots+0.1157\)</span></td>
+<td>spuriously all-flip</td>
+</tr>
+<tr>
+<td>5/34 [KSh] (<strong>GL(2)</strong> — category error)</td>
+<td>any</td>
+<td>any</td>
+<td><span class="math-inline">\(+0.0075\ldots+0.1032\)</span></td>
+<td>spuriously all-flip</td>
+</tr>
+</tbody>
+</table></div>
+<p>Transfer-efficiency thresholds <span class="math-inline">\(c_{\mathrm{tr}}^\ast=\delta_3/(3s\kappa)\)</span>: Han+formula+5/14 → <span class="math-inline">\(115/147\approx0.78\)</span> (attainable); Huang+formula+5/14 → <span class="math-inline">\(1150/1029\approx1.118\)</span> (unattainable at <span class="math-inline">\(c_{\mathrm{tr}}\le1\)</span>); parenthetical κ → all <span class="math-inline">\(&gt;1\)</span>.</p>
+<p><strong>E-101 (erratum candidate).</strong> ROUND66:67's formula <span class="math-inline">\(\kappa=2\theta-1/3\)</span> and its parenthetical <span class="math-inline">\(x^{1/3+2\eta}\)</span> disagree by <span class="math-inline">\(x^{1/3}\)</span>; the ledger self-notes "exact pairing to be settled" but does not flag the disagreement as sign-critical. Resolution requires re-deriving the band formula <span class="math-inline">\(4\pi\sqrt{Nk}/q\)</span> with the correct dual length.</p>
+<p><strong>Conclusion chain.</strong> (1) β closing alone does not move θ (L3's <span class="math-inline">\(\delta_3/3\)</span> survives; α must deliver <span class="math-inline">\(\sigma(\theta)\)</span> and <span class="math-inline">\(c_{\mathrm{tr}}\)</span> must be large). (2) At published-level exponents the budget cannot flip at the FKM point under either κ reading — consistent with the round-45 ledger "error ≥ main term", and now with the quantitative shape pinned: unless the <span class="math-inline">\(f\)</span>-aspect subconvexity reaches the 9/7 level, θ cannot pass <span class="math-inline">\(1/2+1/46\)</span>. (3) At preprint-level exponents the flip condition is <span class="math-inline">\(c_{\mathrm{tr}}&gt;0.78\)</span> (with <span class="math-inline">\(\delta_3=5/14\)</span>) — a quantitative demand on α's expansion efficiency, feedable into the <span class="math-inline">\(\sigma(\theta)\)</span> sign-change point. (4) <span class="math-inline">\(\delta_3\)</span>'s value is sign-critical and UNVERIFIED; no budget-flip conclusion may be booked before first-hand verification.</p>
+<h2 id="5-consequences-for-the-twin-prime-conjecture">5. Consequences for the twin prime conjecture<a class="heading-anchor" href="#5-consequences-for-the-twin-prime-conjecture" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>If the tool is built</strong> (α+β closed, δ₃ handled): the sieve-aspect Type-III discrepancy reaches sub-power error at <span class="math-inline">\(\theta\ge1/2+1/46\)</span>-equivalent ⇒ the third-order inclusion–exclusion error drops to sub-power for the first time ⇒ the short-interval twin upper-bound sieve depth tightens one notch per θ-notch from the current lock <span class="math-inline">\(x^{0.2344}\)</span> toward the parity floor <span class="math-inline">\(x^{1/2}\)</span>.</li>
+<li><strong>It does not prove TPC</strong>: the γ gap (Λ weights, GUE-level, P192) is untouched — the ΛΛ main-term channel stays dead; and the project's own C4/C5 lock (perfect equidistribution still sifts only to <span class="math-inline">\(x^{0.2344}&lt;x^{1/2}\)</span>) shows equidistribution mass is not the bottleneck itself — this tool improves the available modulus level; the parity barrier survives inside the sieve-weight cone.</li>
+<li><strong>If the tool is proved impossible</strong> (an <span class="math-inline">\(\Omega\)</span>-barrier for the multi-band proposition, or L-W assembly failure): P190/P193 upgrade to a method-class obstruction in the P242 format, and the ledger gains a negative pricing "θ_avail(sieve aspect) &lt; 1/2⁺ on the spectral-reciprocity channel" — structural information pushing the TPC critical path off the spectral channel.</li>
+<li><strong>Either way</strong>, the investment decision is now arithmetic, not impression: settle the four cheap auditable items first (Han full text; <span class="math-inline">\(\delta_3\)</span> first-hand; E-101; multi-band level 1) before any large β₂ investment.</li>
+</ul>
+<h2 id="6-verification-record">6. Verification record<a class="heading-anchor" href="#6-verification-record" aria-label="Link to this section">#</a></h2>
+<p>Live arXiv checks (2026-12-27, small XML, archived in <code>tmp/round101/arxiv_*.xml</code>): <strong>V1</strong> Han arXiv:2612.09870v1 — "let π be a fixed Hecke–Maass cusp form for SL(3,Z)", <span class="math-inline">\(L(1/2,\pi\otimes f)\ll_{\pi,\varepsilon}k^{9/7+\varepsilon}\)</span> "improving upon the exponent 27/20 obtained by Huang", scale-invariant Heath-Brown δ variant, uniformity claimed only in GL(2) spectral/t-aspects; <strong>V2</strong> KMS arXiv:2006.07819v3 — degenerate window <span class="math-inline">\(|t_3-t_2|\asymp T^{1-\xi}\)</span>, <span class="math-inline">\(\ll_{f,\varepsilon}\)</span> (fixes the GL(2) side); <strong>V3</strong> Huang–Xu arXiv:2103.11361v2 = ANT 17 (2023) 1715–1752; <strong>V4</strong> FKM arXiv:1304.3199v2 = Mathematika 61 (2015) 121–144 — "prime moduli … at least 1/2+1/46", fixed-class average "1/2+1/34"; <strong>V5</strong> Kim–Shahidi arXiv:math/0409607 = Ann. of Math. 155 (2002), 837–893, 5/34 for GL₂ first-hand (new anchor); GL(3)-side folklore 5/14 UNVERIFIED; <strong>V6</strong> Brumley arXiv:math/0510089 — family-average local data + RS convexity for <span class="math-inline">\(m,n\le4\)</span>; <strong>V7</strong> Brumley–Templier arXiv:1411.4317v4 — Jacquet–Whittaker transition behavior; <strong>V8</strong> Young arXiv:2102.02796v1 / 1505.02150v4 — SL₃ spectral large sieve / GL₃ Kloosterman bilinear forms. Machine consistency checks: <code>tmp/round101/check_tool04.py</code> (7 PASS / 1 deliberate FLAG = E-101 probe), exact unit-root arithmetic for Lemma 3, exact fractions for the sign table. Precision caveat inherited from ROUND46: Han localization is structural (abstract + mechanism level), not line-by-line; O5 remains open until the full text is parsed.</p>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
+<p>[Han] arXiv:2612.09870. [HX] arXiv:2103.11361 = ANT 17 (2023) 1715–1752. [KMS] arXiv:2006.07819. [FKM] arXiv:1304.3199 = Mathematika 61 (2015) 121–144. [KS] Kim–Sarnak, appendix to Kim, Ann. of Math. 150 (2003) (GL(2) 7/64; folklore status per repo). [KSh] Kim–Shahidi, Ann. of Math. 155 (2002) 837–893. [Bru] Brumley, arXiv:math/0510089. [BT] Brumley–Templier, arXiv:1411.4317. [You] Young, arXiv:2102.02796, arXiv:1505.02150. — Ledger rows: <code>docs/REPORT.md</code> P190 (:4055), P193 (:4058), P190.1 (:4221), C-35 (:4436); <code>docs/ROUND66-theta-budget-pricing.md</code> (E-101 source); <code>docs/ROUND45-bridge-audits.md</code>; <code>docs/ROUND46-archimedean-bridges.md</code>. — Companion: <code>docs/papers/uniformity-gate-bridge-audits.md</code>, <code>docs/papers/short-interval-triple-divisor-lower-bound.md</code>. — Round-101 audit trail: <code>tmp/round101/tool04-gl3-gl2-subconvexity.md</code>, <code>tmp/round101/check_tool04.py</code>.</p></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/gl3-gl2-subconvexity-gap-decomposition.md">docs/papers/gl3-gl2-subconvexity-gap-decomposition.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
+</body>
+</html>

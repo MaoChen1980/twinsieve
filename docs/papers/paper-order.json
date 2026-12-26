@@ -37,6 +37,12 @@
     "docs/papers/exact-rational-maynard-tao-certificates.md": {
       "added-at": "2026-12-25T18:34:43Z"
     },
+    "docs/papers/gl3-gl2-subconvexity-gap-decomposition.md": {
+      "added-at": "2026-12-26T18:43:53Z"
+    },
+    "docs/papers/m2c-tight-prime-existence.md": {
+      "added-at": "2026-12-26T18:43:53Z"
+    },
     "docs/papers/mobius-reduction-fourfold-divisor-correlations.md": {
       "added-at": "2026-12-26T03:29:49Z"
     },
@@ -55,8 +61,14 @@
     "docs/papers/parity-device-reach-and-blind-spot.md": {
       "added-at": "2026-12-23T19:30:23Z"
     },
+    "docs/papers/phase-sensitive-sieve-obstruction.md": {
+      "added-at": "2026-12-26T18:43:53Z"
+    },
     "docs/papers/quadratic-divisor-prime-detector.md": {
       "added-at": "2026-12-26T03:17:58Z"
+    },
+    "docs/papers/selberg-span-escape-pricing.md": {
+      "added-at": "2026-12-26T18:43:53Z"
     },
     "docs/papers/short-interval-additive-divisor-minorant.md": {
       "added-at": "2026-12-25T11:43:30Z"

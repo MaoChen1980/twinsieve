@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The exact price of a sieve escape: a Schur-complement identity, the full divisibility span, and the twin-scale divisor gap — Twinsieve</title>
+  <meta name="description" content="The falsification of &quot;smooth divisor-type upper-bound sieve weights \(\Lambda^\sharp\) evaluated by Kuznetsov spectral means improve the twin-prime upper-bound constant independently of \(\theta\)&quot; (P194) carried an explicit scope clause: non-Selberg weight systems whose constants depend directly on spectral data are…">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/selberg-span-escape-pricing.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml when papers change).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="The exact price of a sieve escape: a Schur-complement identity, the full divisibility span, and the twin-scale divisor gap">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-26">
+  <meta name="citation_abstract" content="The falsification of &quot;smooth divisor-type upper-bound sieve weights \(\Lambda^\sharp\) evaluated by Kuznetsov spectral means improve the twin-prime upper-bound constant independently of \(\theta\)&quot; (P194) carried an explicit scope clause: non-Selberg weight systems whose constants depend directly on spectral data are…">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/selberg-span-escape-pricing.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The exact price of a sieve escape: a Schur-complement identity, the full divisibility span, and the twin-scale divisor gap",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/selberg-span-escape-pricing.html",
+  "description": "The falsification of \"smooth divisor-type upper-bound sieve weights \\(\\Lambda^\\sharp\\) evaluated by Kuznetsov spectral means improve the twin-prime upper-bound constant independently of \\(\\theta\\)\" (P194) carried an explicit scope clause: non-Selberg weight systems whose constants depend directly on spectral data are…",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+<script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>The exact price of a sieve escape: a Schur-complement identity, the full divisibility span, and the twin-scale divisor gap</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-26</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/selberg-span-escape-pricing.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
+
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-setup">1. Setup</a></li><li class="level-2"><a href="#2-theorem-1-the-quadratic-form-and-the-four-uses-of-residue-class-dependence">2. Theorem 1 (the quadratic form and the four uses of residue-class dependence)</a></li><li class="level-2"><a href="#3-theorem-2-type-ii-coupling-and-the-exact-schur-escape-identity">3. Theorem 2 (Type-II coupling and the exact Schur escape identity)</a></li><li class="level-2"><a href="#4-theorem-3-range-sharpening-the-span-is-the-extent-of-selberg-type">4. Theorem 3 (range sharpening: the span is the extent of &quot;Selberg type&quot;)</a></li><li class="level-2"><a href="#5-theorem-4-twin-scale-perfection-lemma">5. Theorem 4 (twin-scale perfection lemma)</a></li><li class="level-2"><a href="#6-gap-t101-named-the-twin-scale-type-ii-expectation-is-a-parity-breaking-input">6. Gap-T101 (named): the twin-scale Type-II expectation is a parity-breaking input</a></li><li class="level-2"><a href="#7-the-p194-exemption-clause-audited">7. The P194 exemption clause, audited</a></li><li class="level-2"><a href="#8-consequences-for-the-twin-prime-conjecture">8. Consequences for the twin prime conjecture</a></li><li class="level-2"><a href="#9-verification-record">9. Verification record</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong></p>
+<p><em>Independent researcher.</em></p>
+<p>December 2026</p>
+<p><em>Status: round 101 tool-attack program, direction 2. Prover-level results; all identity claims machine-verified in exact rational arithmetic; external anchors live-verified 2026-12-27 (Lichtman arXiv:2109.02851v2: API + full text). Full audit trail in <code>tmp/round101/tool02-non-selberg-weights.md</code>. Referee pass pending.</em></p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>The falsification of "smooth divisor-type upper-bound sieve weights <span class="math-inline">\(\Lambda^\sharp\)</span> evaluated by Kuznetsov spectral means improve the twin-prime upper-bound constant independently of <span class="math-inline">\(\theta\)</span>" (P194) carried an explicit scope clause: <em>non-Selberg weight systems whose constants depend directly on spectral data are not covered</em>. That clause is the only escape hatch from the structural lower bound <span class="math-inline">\(C\ge 2/\theta\ge 2\)</span> (J4) on the twin sieve constant. This paper converts the escape hatch from an omission into a priced mechanism. <strong>Theorem 1 (four uses of residue-class dependence).</strong> Selberg upper-bound sieving on the twin sequence <span class="math-inline">\(u=n(n+2)\)</span> is quadratic-form minimization over the divisibility span <span class="math-inline">\(\Lambda(n)=\sum_{d\mid u,\,d&lt;D}\lambda_d\)</span>: the square lemma <span class="math-inline">\(\Lambda(n)^2\ge 1_{S_z}\)</span> (valid iff <span class="math-inline">\(D\le z\)</span>), the main term <span class="math-inline">\(x\,Q(\lambda)\)</span> with <span class="math-inline">\(Q(\lambda)=\sum_{d,e&lt;D}\lambda_d\lambda_e\,g([d,e])\)</span> depending on the sequence only through the density <span class="math-inline">\(g=\rho/\varphi\)</span>, the Euler–Lagrange system <span class="math-inline">\(\sum_e g([d,e])\lambda_e=0\)</span> with exact minimum <span class="math-inline">\(1/(G^{-1})_{00}\)</span>, and the remainder budget capping <span class="math-inline">\(D\le x^\theta\)</span>. The four places where "weights depend on residue classes only" enters are itemized (U1–U4); within the span the constant is one-dimensional in <span class="math-inline">\((g,s=\log D/\log z)\)</span> and spectral data enters only through <span class="math-inline">\(\theta\)</span> — the mechanical origin of J4 and of the P194 <span class="math-inline">\(\theta\)</span>-transport law. <strong>Corollary (range sharpening).</strong> The effective extent of "Selberg type" in P194's scope clause is the <em>full divisibility span</em>: any support <span class="math-inline">\(D\le\min(z,x^\theta)\)</span>, any constraint on <span class="math-inline">\(\lambda\)</span> (including well-factorable/Lichtman weights), is in scope; support extension never escapes. <strong>Theorem 2 (exact escape pricing).</strong> Adjoining Type-II factorization-profile functions <span class="math-inline">\(V\)</span> (the <span class="math-inline">\(\nu_B\)</span> operator of X4 is the prototype) with coefficients <span class="math-inline">\(c\)</span>, the coupled main term <span class="math-inline">\(\Phi(\lambda,c)=\lambda^\mathsf{T}G\lambda+2\lambda^\mathsf{T}\Gamma c+c^\mathsf{T}\Sigma c\)</span> satisfies the exact identity</p>
+<div class="math-display">\[\min\Phi=\frac{1}{(G^{-1})_{00}+\kappa},\qquad \kappa=(G^{-1}\Gamma)^\mathsf{T}\bigl(\Sigma-\Gamma^\mathsf{T}G^{-1}\Gamma\bigr)^{-1}(G^{-1}\Gamma)\ \ge\ 0,\]</div>
+<p>with <span class="math-inline">\(\Sigma-\Gamma^\mathsf{T}G^{-1}\Gamma\)</span> the <span class="math-inline">\(L^2\)</span> residual Gram of the Type-II functions against the divisibility span: <em>the escape is priced as coupling strength × inverse new information</em>, and <span class="math-inline">\(\kappa&gt;0\)</span> iff the <span class="math-inline">\(V\)</span>'s leave the span with nonzero coupling. Small-box <span class="math-inline">\(\nu_B\)</span> weights (box elements <span class="math-inline">\(\le z\)</span>) degenerate into the span exactly — residual <span class="math-inline">\(=0\)</span>, machine-verified — so the naive escape is dead; escape must be sought at scales <span class="math-inline">\(\gg z\)</span>. <strong>Theorem 3 (twin-scale perfection).</strong> <span class="math-inline">\(d=n+a\mid n(n+2)\iff n+a\mid a(a-2)\)</span>; hence for <span class="math-inline">\(|a|\le A\)</span> with <span class="math-inline">\(a\notin\{0,2\}\)</span> and <span class="math-inline">\(n&gt;A^2+3A\)</span> no <span class="math-inline">\(n+a\ne n,n+2\)</span> in the window divides <span class="math-inline">\(n(n+2)\)</span> — at twin scale (<span class="math-inline">\(A=2\)</span>, <span class="math-inline">\(n\ge11\)</span>, verified) the <span class="math-inline">\(\nu_B\)</span> detector reads the twin structure itself without noise, and at that scale the coupled Gram entries are expectations of <em>mid-range divisor events on the <span class="math-inline">\(z\)</span>-rough set at <span class="math-inline">\(\sqrt x\)</span> scale</em>. <strong>Gap-T101 (named).</strong> Converting the combinatorial certificate (<span class="math-inline">\(\nu_B\ge2\Rightarrow\Omega\ge3\)</span>, distribution-free) into a constant gain requires main-term-precision (<span class="math-inline">\(o(1/\log^2x)\)</span>) asymptotics for those mid-range divisor events — magnitude results (Ford-type) exist, precision does not; the input is parity-breaking-strength, and until it is supplied the escaped constant <span class="math-inline">\(C_{\mathrm{new}}=1/((G^{-1})_{00}+\kappa)\)</span> is not evaluable and no new constant is claimed. Lichtman's <span class="math-inline">\(\pi_2(x)\lesssim 3.29956\,\Pi(x)\)</span> at distribution level <span class="math-inline">\(x^{10/17}\)</span> is independently verified (arXiv API + v2 full text, Theorem 1.2 verbatim). Consequence for the twin prime conjecture: this channel is the unique one on which both sides are still open — if Gap-T101 is ever proved, the lower-bound sieve can down-weight <span class="math-inline">\(\Omega\ge3\)</span> survivors at depth <span class="math-inline">\(z=x^{1/2}\)</span> while retaining twin pairs, reducing a TPC proof to one distribution input; if instead a span-extended blindness theorem (a J1-type result covering factorization-profile weights) is proved, the channel is closed permanently and the obstruction itself is a structural theorem.</p>
+</section><h2 id="1-setup">1. Setup<a class="heading-anchor" href="#1-setup" aria-label="Link to this section">#</a></h2>
+<p>Sieve the twin sequence <span class="math-inline">\(A=\{u=n(n+2):n\le x\}\)</span>, <span class="math-inline">\(A_d=\#\{n\le x:d\mid u\}\)</span>, sifting level <span class="math-inline">\(z\)</span>, <span class="math-inline">\(P(z)=\prod_{p&lt;z}p\)</span>, <span class="math-inline">\(S_z=\{n\le x:(u,P(z))=1\}\)</span>, density <span class="math-inline">\(g(d)=\rho(d)/d\)</span> with <span class="math-inline">\(\rho(d)=\#\{a\bmod d:d\mid a(a+2)\}\)</span> multiplicative, <span class="math-inline">\(\rho(p)=2\)</span> for odd <span class="math-inline">\(p\)</span>, <span class="math-inline">\(\rho(2)=1\)</span>. The divisibility span is the set of weights <span class="math-inline">\(\Lambda(n)=\sum_{d\mid u,\,d&lt;D}\lambda_d\)</span> with <span class="math-inline">\(\lambda\in\mathbb R\)</span>, <span class="math-inline">\(\lambda_1=1\)</span>. Throughout, "Selberg type" means: weights in this span, assembled by the square mechanism, with main term evaluated by density and remainder budgeted by level of distribution.</p>
+<h2 id="2-theorem-1-the-quadratic-form-and-the-four-uses-of-residue-class-dependence">2. Theorem 1 (the quadratic form and the four uses of residue-class dependence)<a class="heading-anchor" href="#2-theorem-1-the-quadratic-form-and-the-four-uses-of-residue-class-dependence" aria-label="Link to this section">#</a></h2>
+<p><strong>(a) Square lemma.</strong> If <span class="math-inline">\(D\le z\)</span> then <span class="math-inline">\(\Lambda(n)^2\ge 1_{S_z}(n)\)</span> pointwise: a sifted <span class="math-inline">\(u\)</span> has no nontrivial divisor below <span class="math-inline">\(z\)</span>, hence <span class="math-inline">\(\Lambda(n)=\lambda_1=1\)</span>. The constraint <span class="math-inline">\(D\le z\)</span> is structural — for <span class="math-inline">\(D&gt;z\)</span> the pointwise majorization fails. <em>(b) Main-term rigidity.</em> <span class="math-inline">\(\sum_n\Lambda(n)^2=x\,Q(\lambda)+\sum_{d,e}\lambda_d\lambda_e r_{d,e}\)</span> with <span class="math-inline">\(Q(\lambda)=\sum_{d,e&lt;D}\lambda_d\lambda_e g([d,e])\)</span>; the identity <span class="math-inline">\(g([d,e])\,g((d,e))=g(d)\,g(e)\)</span> (exact, multiplicativity) makes <span class="math-inline">\(Q\)</span> depend on the sequence only through <span class="math-inline">\(g\)</span>: residue-class geometry does not enter. Machine check: the identity on a 12×12 grid and period-sampled Grams (periods 60, 2310) equal the density Gram entrywise, in exact rationals. <em>(c)</em> Minimizing <span class="math-inline">\(Q\)</span> under <span class="math-inline">\(\lambda_1=1\)</span>: the Gram matrix <span class="math-inline">\(G=(g([d,e]))_{d,e&lt;D}\)</span> is positive definite and <span class="math-inline">\(\min Q=1/(G^{-1})_{00}\)</span> exactly. <em>(d) One-dimensionalization.</em> For multiplicative <span class="math-inline">\(g\)</span> of dimension <span class="math-inline">\(\kappa\)</span>, <span class="math-inline">\(\sum_{d&lt;D}g(d)\asymp(\log D)^\kappa\)</span>: the minimum depends only on <span class="math-inline">\((\kappa,s)\)</span>, and the remainder budget <span class="math-inline">\(|r_{d,e}|\)</span> for <span class="math-inline">\([d,e]\lesssim D^2\)</span> caps <span class="math-inline">\(D\le x^\theta\)</span>, whence <span class="math-inline">\(s=\log D/\log z\le 2\theta\)</span> at <span class="math-inline">\(z=x^{1/2}\)</span> — the mechanical origin of <span class="math-inline">\(C\le 2/\theta\)</span> and of the <span class="math-inline">\(\theta\)</span>-transport law.</p>
+<p><strong>The four uses (escape-hatch localization).</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>place</th>
+<th>content</th>
+<th>replaceable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>weight ansatz <span class="math-inline">\(\Lambda=\sum\lambda_d 1_{d\mid\cdot}\)</span></td>
+<td>the span itself</td>
+<td><strong>yes — the hatch</strong></td>
+</tr>
+<tr>
+<td>U2</td>
+<td>square mechanism <span class="math-inline">\(\Lambda^2\ge 1_{S_z}\)</span></td>
+<td>sign-free; costs <span class="math-inline">\(D\le z\)</span></td>
+<td>keepable for any <span class="math-inline">\(w\)</span> with <span class="math-inline">\(w=\pm1\)</span> on <span class="math-inline">\(S_z\)</span></td>
+</tr>
+<tr>
+<td>U3</td>
+<td>density substitution <span class="math-inline">\(A_{[d,e]}=xg([d,e])+r\)</span></td>
+<td>makes <span class="math-inline">\(Q\)</span> residue-blind</td>
+<td>not within U1</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>remainder budget <span class="math-inline">\(\sum\lvert r\rvert\)</span></td>
+<td>level-of-distribution input caps <span class="math-inline">\(\theta\)</span></td>
+<td>the classical home of spectral methods (errors only, never constants)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-theorem-2-type-ii-coupling-and-the-exact-schur-escape-identity">3. Theorem 2 (Type-II coupling and the exact Schur escape identity)<a class="heading-anchor" href="#3-theorem-2-type-ii-coupling-and-the-exact-schur-escape-identity" aria-label="Link to this section">#</a></h2>
+<p>Adjoin Type-II functions <span class="math-inline">\(V\)</span> (box counts / factorization profiles; <span class="math-inline">\(\nu_B\)</span> of X4 is the prototype) with coefficients <span class="math-inline">\(c\)</span>, weight <span class="math-inline">\(w=\Lambda+\sum_V c_V V\)</span>, square mechanism retained (any <span class="math-inline">\(w\)</span> equal to <span class="math-inline">\(\pm1\)</span> on <span class="math-inline">\(S_z\)</span> majorizes). The coupled main term is</p>
+<div class="math-display">\[\Phi(\lambda,c)=\lambda^\mathsf{T}G\lambda+2\lambda^\mathsf{T}\Gamma c+c^\mathsf{T}\Sigma c,\qquad \Gamma[d][V]=\langle 1_{d\mid\cdot},V\rangle,\quad \Sigma[V][V']=\langle V,V'\rangle,\]</div>
+<p>the Gram entries being shifted-divisor and Type-I/II sums whose delta-method decomposition carries the Kloosterman/Kuznetsov spectral kernel <span class="math-inline">\(K(n,m)\)</span> — <em>spectral data enters the constant through the Gram entries, never through pointwise phases</em> (the pointwise route was mined out by X1: it lies in the multiplicative closure).</p>
+<p class="theorem"><strong>Theorem 2 (Schur escape identity).</strong> With <span class="math-inline">\(\widehat G=\begin{pmatrix}G&amp;\Gamma\\ \Gamma^\mathsf{T}&amp;\Sigma\end{pmatrix}\)</span> positive definite,</p>
+<div class="math-display">\[\min\Phi=\frac{1}{(\widehat G^{-1})_{00}}=\frac{1}{(G^{-1})_{00}+\kappa},\qquad \kappa=(G^{-1}\Gamma)^\mathsf{T}(\Sigma-\Gamma^\mathsf{T}G^{-1}\Gamma)^{-1}(G^{-1}\Gamma)\ge 0,\]</div>
+<p><span class="math-inline">\(\Sigma-\Gamma^\mathsf{T}G^{-1}\Gamma\)</span> being the <span class="math-inline">\(L^2\)</span> residual Gram of the <span class="math-inline">\(V\)</span>'s against the span. <span class="math-inline">\(\kappa&gt;0\)</span> iff some <span class="math-inline">\(V\notin\operatorname{span}\)</span> couples nonzero. <em>The escape is priced: constant gain = coupling × inverse new information.</em> <span class="math-inline">\(\square\)</span></p>
+<p><em>Machine verification</em> (exact rationals, period 2310, span <span class="math-inline">\(\{1,2,3,5,6\}\)</span> + boxes <span class="math-inline">\(\{7,11\}\)</span>): residual Gram <span class="math-inline">\(=\mathrm{diag}(10/49,\,18/121)\)</span>; <span class="math-inline">\(\kappa=28/45\)</span> matching <span class="math-inline">\((\widehat G^{-1})_{00}=328/45=20/3+28/45\)</span> digit-for-digit; <span class="math-inline">\(\min_{\mathrm{Selberg}}=3/20\to\min_{\mathrm{ext}}=45/328\)</span>, exact gain <span class="math-inline">\(21/1640\)</span>; pointwise majorization at <span class="math-inline">\(z=13\)</span> with zero violations. <em>Reading guard:</em> boxes <span class="math-inline">\(\{7,11\}\)</span> carry divisibility indicators at moduli beyond <span class="math-inline">\(D\)</span> — this instance demonstrates <em>support extension, still inside the span</em>; its gain is the standard depth gain, <span class="math-inline">\(s\le 2\theta\)</span>-capped. A genuine escape requires <span class="math-inline">\(V\)</span> outside the divisibility span at <em>all</em> scales.</p>
+<h2 id="4-theorem-3-range-sharpening-the-span-is-the-extent-of-selberg-type">4. Theorem 3 (range sharpening: the span is the extent of "Selberg type")<a class="heading-anchor" href="#4-theorem-3-range-sharpening-the-span-is-the-extent-of-selberg-type" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Theorem 3.</strong> Every major-assembly <span class="math-inline">\(w(n)=\sum_{d\mid u,\,d\le D}\lambda_d\)</span> — arbitrary real <span class="math-inline">\(\lambda\)</span>, any <span class="math-inline">\(D\le\min(z,x^\theta)\)</span>, any factorization constraint on <span class="math-inline">\(\lambda\)</span> — has constant <span class="math-inline">\(=\Phi(g,s)\)</span>, one-dimensional; spectral/<span class="math-inline">\(\eta\)</span> data enters only through <span class="math-inline">\(\theta\)</span>. Small-box <span class="math-inline">\(\nu_B\)</span> weights (box elements <span class="math-inline">\(\le z\)</span>) lie in the span exactly — e.g. <span class="math-inline">\(1_{4\mid n(n+2)}\equiv 1_{2\mid n(n+2)}\)</span> — with residual Gram <span class="math-inline">\(=0\)</span> (machine-verified) and zero escape. <span class="math-inline">\(\square\)</span></p>
+<p>Consequence: P194's "non-Selberg-type weight systems", to have content, must leave the divisibility span <em>as such</em>; well-factorable/Lichtman weights (strong factorization properties are still divisibility-span data) do not escape — consistent with their historical classification as level-raising, not constant-lowering.</p>
+<h2 id="5-theorem-4-twin-scale-perfection-lemma">5. Theorem 4 (twin-scale perfection lemma)<a class="heading-anchor" href="#5-theorem-4-twin-scale-perfection-lemma" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Lemma.</strong> For integers <span class="math-inline">\(n\)</span> and <span class="math-inline">\(a\ne0,-2\)</span>: <span class="math-inline">\(d=n+a\mid n(n+2)\iff n+a\mid a(a-2)\)</span>, since <span class="math-inline">\(n(n+2)=(n+a)(n+2-a)+a(a-2)\)</span>. <span class="math-inline">\(\square\)</span></p>
+<p class="theorem"><strong>Corollary (twin-scale perfection).</strong> For <span class="math-inline">\(|a|\le A\)</span>, <span class="math-inline">\(a\notin\{0,2\}\)</span>, and <span class="math-inline">\(n&gt;A^2+3A\)</span> (so that <span class="math-inline">\(n-A&gt;A^2+2A\ge|a(a-2)|\)</span>), the divisors of <span class="math-inline">\(n(n+2)\)</span> in <span class="math-inline">\([n-A,n+A]\)</span> are exactly <span class="math-inline">\(\{n,n+2\}\)</span>. Verified instance: <span class="math-inline">\(A=2\)</span>, <span class="math-inline">\(n\ge11\)</span>. <em>(The sufficient bound <span class="math-inline">\(n&gt;A^2+3A\)</span> corrects the round-file's <span class="math-inline">\(n&gt;A^2+A\)</span>; at <span class="math-inline">\(n=A^2+3A\)</span> the divisor <span class="math-inline">\(n-A=A^2+2A\)</span> is a genuine counterexample, e.g. <span class="math-inline">\(A=2,n=10\)</span>: <span class="math-inline">\(8\mid120\)</span>.)</em></p>
+<p>At twin scale the Type-II detector's reading equals the twin structure itself, noiselessly: the certificate direction (<span class="math-inline">\(\nu_B\ge2\Rightarrow 3\le\Omega(u)\le t+1\)</span>, distribution-free, X6/X7) separates twin pairs from all non-twin survivors pointwise at <span class="math-inline">\(z=x^{1/2}\)</span> depth. What it cannot do unaided is convert into a constant: the coupled Gram entries <span class="math-inline">\(\Gamma,\Sigma\)</span> at that scale are expectations of mid-range divisor events on the <span class="math-inline">\(z\)</span>-rough ensemble — precisely the parity-split computation.</p>
+<h2 id="6-gap-t101-named-the-twin-scale-type-ii-expectation-is-a-parity-breaking-input">6. Gap-T101 (named): the twin-scale Type-II expectation is a parity-breaking input<a class="heading-anchor" href="#6-gap-t101-named-the-twin-scale-type-ii-expectation-is-a-parity-breaking-input" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Definition (Gap-T101).</strong> Prove, for <span class="math-inline">\(z=x^{1/2+o(1)}\)</span> and <span class="math-inline">\(z\)</span>-rough survivors <span class="math-inline">\(u=n(n+2)\)</span>, <span class="math-inline">\(n\in[x,2x]\)</span>:</p>
+<div class="math-display">\[\sum_n \mathbf 1\{\exists\text{ nontrivial factorization }u=m_1n_1,\ m_1\in[x^{1/2-\delta},x^{1/2+\delta}]\cdot B\} =(\text{main term})(1+o(1/\log^2 x))\]</div>
+<p>— a <em>precision</em> estimate; magnitude is known (Ford-type distribution theorems), precision is not.</p>
+<p>Status of the surrounding mechanism: (i) small-box degeneracy — proved (Theorem 3); (ii) combinatorial certificate — proved, distribution-free; (iii) expectation conversion — blocked exactly by Gap-T101: the strongest published shifted-divisor tools reach power-saving asymptotics only down to <span class="math-inline">\(x^{8/9+\varepsilon}\)</span>-type ranges [Top], and no main-term asymptotic for <span class="math-inline">\(\sqrt x\)</span>-scale mid-range divisor counts exists. The window-scale spectral gate ML-B1′/O-E is a <em>sibling</em> input (windowed spectral sums ≠ rough-set mid-range divisor asymptotics); success of one does not imply the other — the interface is registered, not conflated.</p>
+<p><em>Reverse check (P194 coverage).</em> Inside the span: covered, no escape (Theorem 3). Outside the span: exempt in form, but <span class="math-inline">\(C_{\mathrm{new}}=1/((G^{-1})_{00}+\kappa(\Gamma,\Sigma))\)</span> with twin-scale <span class="math-inline">\(\Gamma,\Sigma\)</span> = Gap-T101 input ⇒ not evaluable today; whether it beats <span class="math-inline">\(2/\theta\)</span> is undecidable with current tools. <strong>No new constant is proved.</strong></p>
+<h2 id="7-the-p194-exemption-clause-audited">7. The P194 exemption clause, audited<a class="heading-anchor" href="#7-the-p194-exemption-clause-audited" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>clause</th>
+<th>status after this paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"non-Selberg weight systems with constants depending on spectral data not excluded"</td>
+<td>holds in form; the escape-hatch existence is constructive (Theorem 2 weights), its computability is blocked (Gap-T101); "non-Selberg type" is now decidable via the span characterization (Theorem 3)</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\theta\)</span>-transport law</td>
+<td>strict inside the span (Theorem 3 extension); outside the span, the expectation input is itself a <span class="math-inline">\(\theta_2=1/2\)</span>-type distribution problem — escape, if real, is priced in another <span class="math-inline">\(\theta\)</span>-type resource, not in the one-dimensional <span class="math-inline">\(s\)</span></td>
+</tr>
+<tr>
+<td>pointwise majorization <span class="math-inline">\(\Lambda\le\Lambda^\sharp\)</span></td>
+<td>preserved (square mechanism on any <span class="math-inline">\(w=\pm1\)</span> on <span class="math-inline">\(S_z\)</span>)</td>
+</tr>
+<tr>
+<td>interface with X4</td>
+<td><span class="math-inline">\(\nu_B\)</span> is the first usable new generator, one-way: certificate free and pointwise, expectation blocked by Gap-T101; Y1's conditional <span class="math-inline">\(\alpha\)</span>-deduction is the combinatorial ancestor of <span class="math-inline">\(\kappa\)</span></td>
+</tr>
+<tr>
+<td>interface with X1/X5, J1/J3</td>
+<td>pointwise phase coupling mined out (multiplicative closure); residue-blindness of U3/U4 is the analytic face of J1; Gap-T101 is the precision form of J3's reverse half</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verdict on the hatch: formally open, substantively unliquidated.</strong> This is the unique direction on the parity barrier (O-C) with both sides unsealed: a J1-type span-extended blindness theorem would seal it from below; Gap-T101 would open it from above.</p>
+<h2 id="8-consequences-for-the-twin-prime-conjecture">8. Consequences for the twin prime conjecture<a class="heading-anchor" href="#8-consequences-for-the-twin-prime-conjecture" aria-label="Link to this section">#</a></h2>
+<p>This paper builds a <em>pricing machine</em>, not a proof. If <strong>Gap-T101</strong> is ever proved:</p>
+<ul>
+<li><strong>Upper-bound side.</strong> <span class="math-inline">\(C_{\mathrm{new}}=1/((G^{-1})_{00}+\kappa)\)</span>-type non-Selberg systems become computable; the twin constant lowers along the "spectral data enters the constant directly" channel, and the HL value 1.0 is no longer structurally blocked by the factor-2 gap (that block is proved only inside the span).</li>
+<li><strong>Lower-bound side (the load-bearing direction for TPC).</strong> The same input lets the lower-bound sieve, at depth <span class="math-inline">\(z=x^{1/2}\)</span>, down-weight <span class="math-inline">\(\Omega\ge3\)</span> survivors via the free <span class="math-inline">\(\nu_B\)</span> certificate while retaining <span class="math-inline">\(\Omega=2\)</span> survivors (= twin pairs, by Theorem 4); if the down-weighting error enters the remainder, a lower bound <span class="math-inline">\(\pi_2(x)\gg 2C_2x/(\log x)^2(1+o(1))\)</span> becomes provable — the TPC proof path reduces to a single distribution input.</li>
+<li><strong>Reverse closure.</strong> If instead a span-extended version of the blindness theorem J1 is proved ("every expectation-computable weight system, Type-II included, has twin constant <span class="math-inline">\(\ge2\)</span>"), the channel is sealed and the sealing is itself a structural theorem. Neither has happened; both are now precisely stated targets.</li>
+</ul>
+<h2 id="9-verification-record">9. Verification record<a class="heading-anchor" href="#9-verification-record" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>All identity claims machine-verified in exact rational arithmetic (python <code>-I</code>, stdin-inline Fractions; no persistent scripts, no <code>tests/</code> modification): density algebra 12×12; Selberg toy system (<span class="math-inline">\(z=7\)</span>, span <span class="math-inline">\(\{1,2,3,5,6\}\)</span>): <span class="math-inline">\(\lambda^\ast=(1,-9/10,-9/10,-1/4,9/10)\)</span>, <span class="math-inline">\(\min=3/20\)</span> with period-30 sampled expectation equal exactly; extended class (boxes <span class="math-inline">\(\{7,11\}\)</span>, period 2310): <span class="math-inline">\(\min=45/328\)</span>, gain <span class="math-inline">\(21/1640\)</span>, <span class="math-inline">\(\kappa=28/45\)</span> digit-matching the joint inverse; small-box degeneracy residual <span class="math-inline">\(=0\)</span>; window-lemma instance <span class="math-inline">\(A=2\)</span>, <span class="math-inline">\(n\ge11\)</span>.</li>
+<li>External anchor live-verified (2026-12-27): Lichtman arXiv:2109.02851v2 — API metadata + full-text PDF (437,189 B, streamed zlib parse): Theorem 1.2 verbatim <span class="math-inline">\(\pi_2(x)\lesssim 3.29956\,\Pi(x)\)</span>, level <span class="math-inline">\(x^{10/17}\)</span>, "2.94% refinement" over Wu's 3.39951; arithmetic re-checks <span class="math-inline">\(17/5=3.4\ge3.29956\)</span> and <span class="math-inline">\(1/\beta_2=10^{20}/426645028414864191641\approx0.23439\)</span>.</li>
+<li>Ledger anchors: <code>docs/REPORT.md</code> J4 (:3844), P194 (:4059), C-36 (:4437), <span class="math-inline">\(\beta_2\)</span> first-hand values (:3758, :4290), X4 (:3980), X1/X6/X7/Y1 (:1954, :2038), O-C/O-E per <code>docs/LEDGER-COVERAGE-MAP.md</code> :16, :22, :76, :90.</li>
+<li>No numeric experiments are used as evidence; all quoted numbers are exact rationals.</li>
+</ul>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
+<p>[Licht] J. D. Lichtman, <em>A modification of the linear sieve, and the count of twin primes</em>, arXiv:2109.02851v2; Alg. Number Th. 19:1 (2025) (journal ref per repo round-47 capture; not load-bearing here). — [Top] B. Topacogullari, QJM 2016 (repo anchor). — Ledger rows as cited in §9. — Companion papers: <em>Operator-cluster boundary audit</em> (<code>docs/papers/operator-cluster-boundary-audit.md</code>), <em>Sieve trap anti-hallucination benchmark</em> (<code>docs/papers/sieve-trap-antihallucination-benchmark.md</code>). — Round-101 audit trail: <code>tmp/round101/tool02-non-selberg-weights.md</code>.</p></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/selberg-span-escape-pricing.md">docs/papers/selberg-span-escape-pricing.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
+</body>
+</html>
