@@ -7,14 +7,14 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-additive-divisor-minorant.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
-       (automated by .github/workflows/update-site.yml on every push to main).
+       (automated by .github/workflows/update-site.yml when papers change).
        Edit the template inside tools/update_site.py, never this file. -->
 
   <!-- Google Scholar: full citation metadata for this document -->
   <meta name="citation_title" content="An elementary short-interval lower bound for additive divisor correlations">
   <meta name="citation_author" content="Chen, Mao">
   <meta name="citation_publication_date" content="2026-12-25">
-  <meta name="citation_abstract" content="Let \(d_2(n)=\sum_{d\mid n}1\). We prove an elementary, completely unconditional lower bound for the shifted additive divisor correlation in short intervals. For every fixed \(\theta\in(0,1)\) and \(0&lt;\rho&lt;1\), putting">
+  <meta name="citation_abstract" content="Let \(d_2(n)=\sum_{d\mid n}1\). We prove an elementary, completely unconditional lower bound for the shifted additive divisor correlation in short intervals. For every fixed \(\theta\in(0,1)\) and \(0&lt;\rho&lt;1\), putting \[ \delta:=\frac{\theta\rho}{2} \] one has, for all sufficiently large \(X\), all \[ X^\theta\le…">
   <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-additive-divisor-minorant.html">
   <meta name="citation_language" content="en">
 
@@ -28,8 +28,9 @@
     "name": "Mao Chen"
   },
   "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
   "url": "https://maochen1980.github.io/twinsieve/docs/papers/short-interval-additive-divisor-minorant.html",
-  "description": "Let \\(d_2(n)=\\sum_{d\\mid n}1\\). We prove an elementary, completely unconditional lower bound for the shifted additive divisor correlation in short intervals. For every fixed \\(\\theta\\in(0,1)\\) and \\(0<\\rho<1\\), putting",
+  "description": "Let \\(d_2(n)=\\sum_{d\\mid n}1\\). We prove an elementary, completely unconditional lower bound for the shifted additive divisor correlation in short intervals. For every fixed \\(\\theta\\in(0,1)\\) and \\(0\u003c\\rho\u003c1\\), putting \\[ \\delta:=\\frac{\\theta\\rho}{2} \\] one has, for all sufficiently large \\(X\\), all \\[ X^\\theta\\le…",
   "language": "en",
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
@@ -51,13 +52,19 @@
     <h1>An elementary short-interval lower bound for additive divisor correlations</h1>
     <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
     <div class="warn">
+
       <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
     </div>
   </header>
   <main>
 <h1>An elementary short-interval lower bound for additive divisor correlations</h1>
 <p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-25 (Rounds 78–79). Unconditional short-interval lower bound for the true divisor function, plus a matching upper bound in long intervals. Does not prove or disprove the twin prime conjecture.</p>
+<p><strong>Status:</strong> unreviewed research note, 2026-12-25 (Rounds 78–79; corrected in Round 88). Unconditional short-interval lower bound for the true divisor function, plus a two-sided asymptotic in near-full intervals. Does not prove or disprove the twin prime conjecture.</p>
+<p><strong>Erratum (Round 88).</strong> The range (H\ge X^{1/2+\delta}) in the previous Theorem 1.2 is not justified. With (Y=2\sqrt X), the CRT error in (3.8) is (O(X)), and
+[
+ \frac{X}{H(\log X)^2}\le \frac{X^{1/2-\delta}}{(\log X)^2},
+]
+which grows, rather than decays, as (X\to\infty). Thus the old Theorem 1.2 is withdrawn as stated. The corrected result, Theorem 1.2' below, uses the range (H\ge X/(\log X)^{2-\eta}); in that range the same error is (O((\log X)^{-\eta})).</p>
 <h2>Abstract</h2>
 <p>Let (d_2(n)=\sum_{d\mid n}1). We prove an elementary, completely unconditional lower bound for the shifted additive divisor correlation in short intervals. For every fixed (\theta\in(0,1)) and (0&lt;\rho&lt;1), putting
 [
@@ -91,15 +98,17 @@ estimate
 ]
 The method is a short-interval analogue of the minorant lower-bound method
 of Andrade–Smith [AS], who treated the long-range problem (\sum_{n\le x}).</p>
-<p>The same minorant also gives a matching <strong>upper</strong> bound
+<p>The same divisor-pairing argument (with two different cutoffs) gives a two-sided asymptotic
 [
  \sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)
- \le \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
- \left(1+O_\delta!\left(\frac1{\log X}\right)\right)
+ = \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
+ \left(1+O_\eta!\left(\frac1{(\log X)^\eta}\right)\right)
 ]
-for all (X^{1/2+\delta}\le H\le X), every (x\in[X,2X]) and every
-(1\le g\le X). This upper bound is not available from the lower-bound
-argument alone; it uses (d_2\le2g_Y) with (Y=2\sqrt X).</p>
+for every fixed (0&lt;\eta&lt;1), all
+(X/(\log X)^{2-\eta}\le H\le X), every (x\in[X,2X]) and every
+(1\le g\le X). This is a near-full-interval statement. It does not cover
+(H=X^{1/2+\delta}) with fixed (\delta&gt;0), and the former claim in that
+range is withdrawn.</p>
 <h2>1. Statement</h2>
 <p>For an integer (Y\ge1), define the divisor minorant
 [
@@ -147,20 +156,23 @@ all (X^\theta\le H\le X), all (x\in[X,2X]) and all
  \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
 \tag{1.4}
 ]</p>
-<p><strong>Theorem 1.2 (an upper bound of the expected order in long intervals).</strong>
-For every fixed (0&lt;\delta&lt;1/2), all sufficiently large (X), all
-(x\in[X,2X]), all (X^{1/2+\delta}\le H\le X), and all integers
-(1\le g\le X),
+<p><strong>Theorem 1.2' (corrected near-full-interval asymptotic).</strong>
+For every fixed (0&lt;\eta&lt;1), all sufficiently large (X), all
+(x\in[X,2X]), all
 [
- \sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)
- \le \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
- \left(1+O_\delta!\left(\frac1{\log X}\right)\right).
- \tag{1.5}
+ \frac{X}{(\log X)^{2-\eta}}\le H\le X,
 ]
-The implied constant is independent of (x,H,g). This gives an upper
-bound matching the conjectured leading constant, but only for long
-intervals (H\ge X^{1/2+\delta}); it is not a pointwise asymptotic
-for (d_2).</p>
+and all integers (1\le g\le X),
+[
+ \sum_{x<n\le x+H}d_2(n)d_2(n+g)
+ = \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
+ \left(1+O_\eta\!\left(\frac1{(\log X)^\eta}\right)\right).
+ \tag{1.5'}
+\]
+The implied constant is independent of \(x,H,g\). This is an asymptotic
+formula for the true shifted correlation, but only for intervals of length
+at least \(X/(\log X)^{2-\eta}\). It does not assert anything for
+\(H=X^{1/2+\delta}\) with fixed \(\delta>0).</p>
 <h2>2. The coprime harmonic sum</h2>
 <p>For (Z\ge1), put
 [
@@ -246,51 +258,92 @@ Here we used (Y^2=H). Since
 ]
 the last two terms are (o(H(\log X)^2)), uniformly in
 (x,g,H). This proves (1.2).</p>
-<h3>3.1 Proof of the upper bound (Theorem 1.2)</h3>
-<p>Put (Y:=2\sqrt X). For every (m\le Y^2=4X),
+<h3>3.1 Proof of the corrected theorem (Theorem 1.2')</h3>
+<p>Set
 [
- d_2(m)\le2g_Y(m).
+ D_-:=\sqrt X,\qquad D_+:=2\sqrt X.
  \tag{3.7}
 ]
-Indeed, divisors (d\le Y) are counted by (g_Y(m)); the remaining
-divisors (d&gt;Y) map injectively to (m/d&lt;m/Y\le Y), and their number
-is at most (g_Y(m)).</p>
-<p>On the range (x\le2X), (H\le X), (g\le X), every (n\in I) and
-(n+g) is at most (4X=Y^2). Therefore
+For (n\in I=(x,x+H]) with (x\ge X), both (n) and (n+g) exceed
+(X), so every divisor (d\le D_-) of either number is strictly below
+its square root. Pairing (d) with (m/d) shows
 [
- \sum_{I}d_2(n)d_2(n+g)
- \le4\sum_{I}g_Y(n)g_Y(n+g)
- =4H\,T_g(Y)+O(Y^2),
+ d_2(m)\ge2g_{D_-}(m)\qquad(m=n\text{ or }n+g).
+]
+On the other hand, (n+g\le4X=D_+^2). Divisors (d&gt;D_+) map injectively
+to (m/d\le D_+), so
+[
+ d_2(m)\le2g_{D_+}(m)\qquad(m=n\text{ or }n+g).
+]
+Consequently,
+[
+ 4g_{D_-}(n)g_{D_-}(n+g)
+ \le d_2(n)d_2(n+g)
+ \le4g_{D_+}(n)g_{D_+}(n+g).
  \tag{3.8}
-]
-where (T_g(Y)) is as in (3.4) and the CRT estimate (3.3) gives the
-last equality. From (2.1), for every (d\ge1),
+]</p>
+<p>For (D\in[D_-,D_+]) and (g\le X), the CRT identity (3.3) gives
 [
- S(Y/d)\le \frac{(\log(Y/d))^2}{\zeta(2)}
-            +C(1+\log(Y/d))
-]
-when (d\le Y), while (S(Y/d)=0) for (d&gt;Y). Hence
-[
- T_g(Y)\le \frac{\sigma_{-1}(g)}{\zeta(2)}(\log Y)^2
-           +C\sigma_{-1}(g)(1+\log Y).
+ \sum_{I}g_D(n)g_D(n+g)=H\,T_g(D)+O(D^2),
+ \qquad
+ T_g(D)=\sum_{d\mid g}\frac1d S(D/d).
  \tag{3.9}
 ]
-Since (\log Y=\tfrac12\log X+\log2), the main term in (3.8) is
+The error is (O(X)). We evaluate (T_g(D)) uniformly in
+(D_-\le D\le D_+). Put (L_d:=\log(D/d)). By (2.2), for (d\le D),
 [
- 4H(\log Y)^2=\bigl(\log X+O(1)\bigr)^2 H
- =H(\log X)^2\bigl(1+O(1/\log X)\bigr).
+ S(D/d)=\frac{L_d^2}{\zeta(2)}+O(1+L_d),
 ]
-The error in (3.9) contributes (O(\sigma_{-1}(g)H(1+\log X))), and
-(O(Y^2)=O(X)). Dividing by
-(\sigma_{-1}(g)H(\log X)^2/\zeta(2)) gives
+while (S(D/d)=0) for (d&gt;D). Hence
 [
- O!\left(\frac1{\log X}\right)
- +O!\left(\frac{X}{\sigma_{-1}(g)H(\log X)^2}\right).
+ T_g(D)=\frac1{\zeta(2)}
+ \sum_{\substack{d\mid g\d\le D}}\frac{L_d^2}{d}
+ +O\bigl(\sigma_{-1}(g)(1+\log X)\bigr).
+ \tag{3.10}
 ]
-The first term is absorbed into (O(1/\log X)). Since
-(\sigma_{-1}(g)\ge1) and (H\ge X^{1/2+\delta}), the second is
-(O(X^{-1/2-\delta}/\log^2X)=O(1/\log X)) for large (X). This proves
-(1.5), uniformly in (g\le X). (\square)</p>
+The sum is at most ((\log D)^2\sigma_{-1}(g)). Fix an absolute
+constant (C) such that (\tau(g)\le\exp(C\log X/\log\log X)) for
+(g\le X). For the lower bound, choose (K&gt;2C) and put
+(\delta:=K/\log\log X). If
+(d\le D^\delta), then (L_d\ge(1-\delta)\log D). Moreover,
+[
+ \sum_{\substack{d\mid g\d&gt;D^\delta}}\frac1d
+ \le\frac{\tau(g)}{D^\delta}=o(1),
+]
+because (\log D\ge\tfrac12\log X), (\log\tau(g)\le
+C\log X/\log\log X), and (K&gt;2C). Therefore
+[
+\begin{aligned}
+ \sum_{\substack{d\mid g\d\le D}}\frac{L_d^2}{d}
+ &amp;\ge(1-\delta)^2(\log D)^2
+   \sum_{\substack{d\mid g\d\le D^\delta}}\frac1d\
+ &amp;=(1-o(1))(\log D)^2\sigma_{-1}(g).
+\end{aligned}
+]
+Combining the upper and lower bounds, uniformly for
+(D_-\le D\le D_+) and (g\le X),
+[
+ T_g(D)=\frac{\sigma_{-1}(g)}{\zeta(2)}(\log D)^2(1+o(1))
+ +O\bigl(\sigma_{-1}(g)\log X\bigr).
+ \tag{3.11}
+]
+Since (\log D=\tfrac12\log X+O(1)),
+[
+ 4(\log D)^2=(\log X)^2(1+O(1/\log X)).
+]
+Inserting (3.11) into (3.9), with (D=D_-) for the lower bound and
+(D=D_+) for the upper bound, yields
+[
+ \sum_{I}d_2(n)d_2(n+g)
+ =\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+o(1))
+ +O(X).
+]
+Finally, (H\ge X/(\log X)^{2-\eta}) implies
+[
+ \frac{X}{H(\log X)^2}\le(\log X)^{\eta-2}.
+]
+Since (0&lt;\eta&lt;1), this is (O_\eta((\log X)^{-\eta})). This proves
+(1.5'), uniformly in (g\le X). (\square)</p>
 <h2>4. Comparison with previous bounds and literature</h2>
 <ol>
 <li>The earlier model-based lower bound P224 gave
@@ -304,12 +357,17 @@ The first term is absorbed into (O(1/\log X)). Since
    particular their Corollary 1.5 yields full-range lower bounds. The
    present theorem concerns arbitrary short intervals and uniform
    polynomial shift ranges, and uses the fixed-cutoff minorant (g_Y).</li>
-<li>The bound is only one-sided. It gives no upper bound and no asymptotic
-   equality; it does not approach the twin-prime problem.</li>
-<li>The constant (\theta^2/4) is the natural limit of the cutoff
-   argument: the mean of (g_Y) is about (\log Y=\frac12\log X), so
-   its square gives (1/4); taking (Y&gt;H^{1/2}) causes a CRT error
-   (Y^2\gg H), which would dominate the main term.</li>
+<li>The short-interval lower bound (1.2) is one-sided. The corrected
+   Theorem 1.2' is a two-sided asymptotic, but only for near-full
+   intervals (H\ge X/(\log X)^{2-\eta}). Neither result approaches the
+   twin-prime problem.</li>
+<li>The constant (\theta^2/4) is the natural limit of the minorant
+   argument with (Y=H^{1/2}): the mean of (g_Y) is about
+   (\log Y=\frac12\log X), so its square gives (1/4). Taking
+   (Y&gt;H^{1/2}) makes the CRT error (Y^2) dominate for fixed
+   (H=X^\theta) with (\theta&lt;1). The corrected Theorem 1.2' uses
+   the two cutoffs (D_-=\sqrt X) and (D_+=2\sqrt X), which is
+   legitimate only in the near-full range where (X=o(H(\log X)^2)).</li>
 </ol>
 <h2>References</h2>
 <ul>

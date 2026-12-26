@@ -18,10 +18,10 @@ keywords:
   - reproducibility
 preferred-citation:
   type: article
-  title: "Auditable AI4Math: Adversarial Verification, Mutation-Guarded Ledgers, and Measurement Hygiene in Analytic Number Theory"
+  title: "No global finite polynomial prime detector"
   authors:
     - family-names: "Chen"
       given-names: "Mao"
   year: 2026
-  url: "https://maochen1980.github.io/twinsieve/docs/papers/auditable-ai4math-engineering-methodology.md"
-  notes: "Preprint (unreviewed); the preferred-citation entry follows the newest preprint in docs/papers/."
+  url: "https://maochen1980.github.io/twinsieve/docs/papers/no-global-polynomial-prime-detector.html"
+  notes: "Preprint (unreviewed); automatically updated to the newest non-retracted preprint in docs/papers/."

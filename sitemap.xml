@@ -2,41 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maochen1980.github.io/twinsieve/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/auditable-ai4math-engineering-methodology.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/no-global-polynomial-prime-detector.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/dual-gowers-counterexample.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/mobius-reduction-fourfold-divisor-correlations.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/model-divisor-correlation-short-intervals.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/alpoge-transplant-profile-obstruction.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-additive-divisor-minorant.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/unique-quadratic-prime-detector.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/quadratic-divisor-prime-detector.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/algebraic-complexity-divisor-detectors.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/divisor-moment-parity-detectors.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/exact-rational-maynard-tao-certificates.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/exact-active-set-hybrid-support.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-all-divisor-correlations.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-fixed-shift-correlations.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-higher-divisor-minorant.html</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
@@ -46,37 +61,32 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/simultaneous-small-shift-divisor-correlations.html</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-higher-divisor-minorant.html</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/Verification Discipline.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-additive-divisor-minorant.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/archimedean-gate-and-reciprocity.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/model-divisor-correlation-short-intervals.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/constructive-archimedean-bridges.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/dual-gowers-counterexample.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/auditable-ai4math-engineering-methodology.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/operator-cluster-boundary-audit.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.html</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/singular-series-calculus.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
@@ -86,7 +96,17 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maochen1980.github.io/twinsieve/docs/papers/singular-series-calculus.html</loc>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/operator-cluster-boundary-audit.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/constructive-archimedean-bridges.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/archimedean-gate-and-reciprocity.html</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
@@ -97,7 +117,32 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/parity-device-reach-and-blind-spot.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/multibox-buchstab-optimizer.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/Verification%20Discipline.html</loc>
     <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/simultaneous-small-shift-divisor-correlations.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/short-interval-fixed-shift-correlations.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -112,12 +157,12 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/CITATION.cff</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND45-bridge-audits.md</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -182,12 +227,12 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND58-lmm-check.md</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND59-cross-term-and-triage.md</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -322,6 +367,21 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND86-max-shift-singular-series.md</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND87-local-singular-series-identification.md</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND88-p228-erratum-nearfull-asymptotic.md</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND89-fixed-shift-block.md</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>

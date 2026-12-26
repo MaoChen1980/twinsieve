@@ -1,52 +1,149 @@
-name: update-site
+name: update-latest-papers
 
-# Auto-update the site whenever papers or documents change:
-# regenerate index.html (paper cards, newest first) and sitemap.xml from
-# docs/papers/*.md, then push the regenerated files back to main.
-# GitHub Pages serves the repo root, so the new landing page goes live
-# automatically after this commit.
-
+# Paper Markdown is the content source of truth; paper-order.json preserves
+# first-seen ordering. Generated HTML is excluded from push paths, and the bot
+# commit also uses [skip ci], so regeneration cannot trigger an update loop.
 on:
   push:
     branches: [main]
     paths:
-      - 'docs/papers/**'
-      - 'docs/*.md'
+      - 'docs/papers/*.md'
+      - 'docs/papers/paper-order.json'
+      - 'docs/REPORT.md'
+      - 'docs/ROUND*.md'
+      - 'docs/REPRODUCE.md'
       - 'tools/update_site.py'
+      - '.github/workflows/update-site.yml'
+  schedule:
+    # 09:23 Asia/Shanghai every day; a recovery run that is a no-op when clean.
+    - cron: '23 1 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-site
-  cancel-in-progress: true
+  group: update-site-main
+  cancel-in-progress: false
 
 jobs:
   regenerate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the complete paper history
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
-      - name: Install markdown renderer
-        run: pip install markdown
+      - name: Install the site renderer and validators
+        run: python -m pip install Markdown==3.10.2 PyYAML==6.0.3 pytest==9.0.3
 
-      - name: Regenerate index.html and sitemap.xml
+      - name: Regenerate papers, index, sitemap, robots, and CITATION
         run: python tools/update_site.py
 
-      - name: Commit regenerated files (skip if unchanged)
+      - name: Validate generated files
         run: |
+          python tools/update_site.py --check
+          python -m pytest tests/test_site_guard.py -q
+          python - <<'PY'
+          import pathlib
+          import yaml
+
+          class UniqueKeyLoader(yaml.SafeLoader):
+              pass
+
+          def construct_mapping(loader, node, deep=False):
+              keys = set()
+              for key_node, _ in node.value:
+                  key = loader.construct_object(key_node, deep=deep)
+                  if key in keys:
+                      raise ValueError("duplicate YAML key: %r" % key)
+                  keys.add(key)
+              return super(UniqueKeyLoader, loader).construct_mapping(node, deep=deep)
+
+          UniqueKeyLoader.add_constructor(
+              yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_mapping
+          )
+          citation = yaml.load(
+              pathlib.Path("CITATION.cff").read_text(encoding="utf-8"),
+              Loader=UniqueKeyLoader,
+          )
+          assert citation["cff-version"] == "1.2.0"
+          preferred = citation["preferred-citation"]
+          assert preferred["title"]
+          assert preferred["url"].endswith(".html")
+          assert isinstance(preferred["year"], int)
+          print("CITATION.cff YAML and preferred-citation are valid.")
+          PY
+
+      - name: Commit and publish all generated files
+        shell: bash
+        run: |
+          set -euo pipefail
           git config user.name "twinsieve-site-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html sitemap.xml 'docs/papers/*.html' docs/REPORT.html
-          if git diff --cached --quiet; then
-            echo "No changes to site files."
-          else
-            git commit -m "site: regenerate index.html and sitemap.xml from docs/papers [skip ci]"
-            git pull --rebase origin main
-            git push
-          fi
+
+          generated_paths=(index.html sitemap.xml robots.txt CITATION.cff docs/papers docs/REPORT.html)
+
+          commit_generated() {
+            git add -A -- "${generated_paths[@]}"
+            if git diff --cached --quiet; then
+              return 1
+            fi
+            git commit -m "site: update latest papers and citation metadata [skip ci]"
+            if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
+              echo "ERROR: the generator left uncommitted changes:" >&2
+              git status --short
+              return 2
+            fi
+          }
+
+          rc=0
+          commit_generated || rc=$?
+          case "$rc" in
+            0) ;;
+            1)
+              echo "No generated changes; nothing to publish."
+              exit 0
+              ;;
+            *)
+              echo "ERROR: could not commit generated files (status $rc)." >&2
+              exit "$rc"
+              ;;
+          esac
+
+          # Never force-push. If main advanced while this job was running,
+          # rebuild from the new tip and retry; this also avoids rebasing
+          # generated HTML against concurrently added papers.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "main advanced before push; rebuilding from its new tip (attempt $attempt)." >&2
+            git fetch origin main
+            git reset --hard origin/main
+            python tools/update_site.py
+            python tools/update_site.py --check
+            rc=0
+            commit_generated || rc=$?
+            case "$rc" in
+              0) ;;
+              1)
+                echo "The new main is already up to date."
+                exit 0
+                ;;
+              *)
+                echo "ERROR: could not commit regenerated files (status $rc)." >&2
+                exit "$rc"
+                ;;
+            esac
+          done
+
+          echo "ERROR: could not publish after three concurrent updates." >&2
+          exit 1

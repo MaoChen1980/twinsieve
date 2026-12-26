@@ -7,14 +7,14 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-all-divisor-correlations.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
-       (automated by .github/workflows/update-site.yml on every push to main).
+       (automated by .github/workflows/update-site.yml when papers change).
        Edit the template inside tools/update_site.py, never this file. -->
 
   <!-- Google Scholar: full citation metadata for this document -->
   <meta name="citation_title" content="Short-interval lower bounds for all fixed-order shifted divisor correlations">
   <meta name="citation_author" content="Chen, Mao">
   <meta name="citation_publication_date" content="2026-12-25">
-  <meta name="citation_abstract" content="Let \(d_k\) denote the \(k\)-fold divisor function. For every fixed">
+  <meta name="citation_abstract" content="Let \(d_k\) denote the \(k\)-fold divisor function. For every fixed \(k,\ell\ge2\) and \(0&lt;\theta&lt;1\), we prove that for all sufficiently large \(X\), all \[ X^\theta\le H\le X, \] all \(x\in[X,2X]\), and every integer \(g\ge1\), \[ \sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g) \ge c_{k,\ell}\,\theta^{k+\ell-2} H(\log…">
   <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-all-divisor-correlations.html">
   <meta name="citation_language" content="en">
 
@@ -28,8 +28,9 @@
     "name": "Mao Chen"
   },
   "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
   "url": "https://maochen1980.github.io/twinsieve/docs/papers/short-interval-all-divisor-correlations.html",
-  "description": "Let \\(d_k\\) denote the \\(k\\)-fold divisor function. For every fixed",
+  "description": "Let \\(d_k\\) denote the \\(k\\)-fold divisor function. For every fixed \\(k,\\ell\\ge2\\) and \\(0\u003c\\theta\u003c1\\), we prove that for all sufficiently large \\(X\\), all \\[ X^\\theta\\le H\\le X, \\] all \\(x\\in[X,2X]\\), and every integer \\(g\\ge1\\), \\[ \\sum_{x\u003cn\\le x+H}d_k(n)d_\\ell(n+g) \\ge c_{k,\\ell}\\,\\theta^{k+\\ell-2} H(\\log…",
   "language": "en",
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
@@ -51,6 +52,7 @@
     <h1>Short-interval lower bounds for all fixed-order shifted divisor correlations</h1>
     <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
     <div class="warn">
+
       <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
     </div>
   </header>
@@ -327,12 +329,62 @@ hypotheses and notation of Theorem 5.1,
 and use Gronwall's theorem
 (\max_{1\le g\le G}\sigma_{-1}(g)=(e^\gamma+o(1))\log\log G)
 with (G=X^\delta). (\square)</p>
+<h2>6. Identification of the (g=1) constant with the local singular series</h2>
+<p>Let, for (h=1) and (k,\ell\ge2),
+[
+ \mathfrak S_{k,\ell}(1):=
+ \prod_p(1-p^{-1})^{k+\ell-2}
+ \int_{\mathbb Z_p}d_k(p^{v_p(u)})d_\ell(p^{v_p(u+1)})\,du,
+ \tag{6.1}
+]
+where (du) is normalized Haar measure. This is the local singular series at
+shift (1) (in the normalisation of Walsh's preprint [W]).</p>
+<p><strong>Proposition 6.1.</strong> For every fixed (k,\ell\ge2),
+[
+ \mathfrak S_{k,\ell}(1)
+ =\prod_p(1-r_{p,k}r_{p,\ell})=C_{k,\ell}.
+ \tag{6.2}
+]</p>
+<p><em>Proof.</em> Fix (p) and write (x=1-1/p). By the ultrametric partition of
+(\mathbb Z_p),
+[
+ \begin{aligned}
+ I_{p}&amp;:=\int_{\mathbb Z_p}d_k(p^{v_p(u)})d_\ell(p^{v_p(u+1)})\,du\
+ &amp;=\sum_{a\ge1}d_k(p^a)p^{-a}x
+   +(1-2/p)
+   +\sum_{b\ge1}d_\ell(p^b)p^{-b}x.
+ \end{aligned}
+]
+Here the first sum is (u) divisible by (p), the second is (u) a
+unit with (p\mid u+1), and the middle term is (u\not\equiv0,-1\pmod p).
+Since (d_k(p^a)=\binom{a+k-1}{k-1}) and
+[
+ \sum_{a\ge0}\binom{a+k-1}{k-1}p^{-a}=(1-1/p)^{-k},
+]
+the first sum equals (x(x^{-k}-1)=x^{1-k}-x), and the second equals
+(x^{1-\ell}-x). Therefore, using (1-2/p=2x-1),
+[
+ I_p=x^{1-k}+x^{1-\ell}-1.
+]
+Multiplication by (x^{k+\ell-2}) gives
+[
+ x^{k+\ell-2}I_p=x^{\ell-1}+x^{k-1}-x^{k+\ell-2}
+ =1-(1-x^{k-1})(1-x^{\ell-1})
+ =1-r_{p,k}r_{p,\ell}.
+]
+Taking the product over (p) gives (6.2). (\square)</p>
+<p>Consequently, at (g=1) the <strong>exact leading constant of the truncated minorant</strong>
+is (\mathfrak S_{k,\ell}(1)/(2^{K}(k-1)!(\ell-1)!)), i.e. a
+(2^{-K})-fraction of the expected singular-series main term. This
+uses only the local (p)-adic integral definition, not any external
+asymptotic theorem.</p>
 <h2>References</h2>
 <ul>
 <li>[AS] J. C. Andrade and K. Smith, <em>The additive divisor problem and minorants of divisor functions</em>, arXiv:1903.01566.</li>
 <li>[P227] Twinsieve project, <code>docs/papers/short-interval-additive-divisor-minorant.md</code>.</li>
 <li>[P229] Twinsieve project, <code>docs/papers/short-interval-higher-divisor-minorant.md</code>.</li>
 <li>[P230/P231] Twinsieve project, <code>docs/papers/short-interval-triple-divisor-lower-bound.md</code>.</li>
+<li>[W] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>, arXiv:2610.40439v2 (preprint, 12 Nov 2026), Theorem 1.1 and local singular series (1.2).</li>
 </ul>
   </main>
   <footer>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/alpoge-transplant-profile-obstruction.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml when papers change).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-26">
+  <meta name="citation_abstract" content="The Alpöge–Claude proof of the Riemann hypothesis compares an upper and a lower bound for the covolume of a lattice of automorphic forms; the lower bound comes from arithmetic integrality and is independent of the quantity being estimated. For a prime-pair problem the analogous scheme would attach to each twin prime…">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/alpoge-transplant-profile-obstruction.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/alpoge-transplant-profile-obstruction.html",
+  "description": "The Alpöge–Claude proof of the Riemann hypothesis compares an upper and a lower bound for the covolume of a lattice of automorphic forms; the lower bound comes from arithmetic integrality and is independent of the quantity being estimated. For a prime-pair problem the analogous scheme would attach to each twin prime…",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-26 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants</h1>
+<p><strong>Twinsieve Working Group</strong></p>
+<p><strong>Status:</strong> unreviewed research note, 2026-12-26. This note proves a
+structural obstruction to transplanting the Alpöge lattice/covolume method
+to twin primes using divisor-moment coordinates. It does not prove the
+twin-prime conjecture and gives no new (H_1) bound.</p>
+<h2>Abstract</h2>
+<p>The Alpöge–Claude proof of the Riemann hypothesis compares an upper and a
+lower bound for the covolume of a lattice of automorphic forms; the lower
+bound comes from arithmetic integrality and is independent of the quantity
+being estimated. For a prime-pair problem the analogous scheme would attach
+to each twin prime pair ((p,p+2)) a coordinate vector (v(p)\in\mathbb R^R),
+form a Gram matrix, and deduce information from its determinant.</p>
+<p>We prove that the entire natural class of coordinates furnished by divisor
+functions fails at the first step. If (\Psi) is any arithmetic function
+which depends only on the prime-factorisation profile (\lambda(n)), then
+(\Psi(p)) takes one and the same value for every prime (p). Consequently
+every coordinate vector built from (\Psi), or from products
+(\Psi(n)\Psi'(n+2)), or from arbitrary polynomial combinations of divisor
+functions, is <strong>constant</strong> on the set of twin prime pairs; the associated
+Gram matrix has rank at most (1) and vanishing determinant for (R\ge2).
+In particular no covolume/lattice argument of Alpöge type can be built from
+the divisor-moment detectors of [D26, Q26, U26], nor from the shifted divisor
+correlations (d_{k_1}(n)\cdots d_{k_r}(n+2)) evaluated by Walsh-type
+theorems. We also isolate, in an exact statement, what a successful
+transplant would require: coordinates which genuinely vary among primes and
+whose Gram matrix admits a lower bound independent of the twin-prime count.</p>
+<h2>1. The Alpöge-type scheme</h2>
+<p>We abstract the part of the Alpöge argument that a prime-pair transplant
+would have to reproduce. One has a finite collection of objects attached to
+the pairs one wishes to count, a matrix measuring their "size", and two
+inequalities:</p>
+<ul>
+<li>a lower bound on a size or covolume, coming from arithmetic integrality
+  and <strong>independent</strong> of the number of objects;</li>
+<li>an upper bound obtained by counting how many objects can be small.</li>
+</ul>
+<p>In the Alpöge setting the arithmetic input is the product formula and the
+divisibility of theta-lift entries. In a prime-pair setting the objects would
+be twin prime pairs, and the arithmetic input would have to be something else.</p>
+<p>Concretely, let (\mathcal P_x) be a set of prime pairs and let
+[
+ v:\ \mathcal P_x\to\mathbb R^R,\qquad
+ G=\sum_{(p,p+2)\in\mathcal P_x}v(p)v(p)^{\mathsf T}.
+ \tag{1.1}
+]
+For such a construction to be non-degenerate one needs at least that (v) is
+not constant on (\mathcal P_x); otherwise (G=|\mathcal P_x|\,v_0v_0^{\mathsf T})
+has rank (1) and no determinant information beyond the cardinality.</p>
+<h2>2. Profile constancy</h2>
+<p>For (n\ge2) write (n=\prod_i p_i^{\lambda_i}) and let
+(\lambda(n)=(\lambda_1,\dots,\lambda_\ell)) be the profile of (n) (the
+multiset of exponents). Recall the divisor polynomial
+[
+ d_s(n)=\prod_i\binom{s+\lambda_i-1}{\lambda_i},
+ \qquad d_k(n)=d_k(n)\ \text{for }k\in\mathbb N.
+ \tag{2.1}
+]</p>
+<p><strong>Theorem 2.1 (profile constancy).</strong> Let (\Psi) be an arithmetic function
+such that (\Psi(n)=\psi(\lambda(n))) for some function (\psi) of the
+profile. Then
+[
+ \Psi(p)=\psi\bigl((1)\bigr)\qquad\text{for every prime }p.
+ \tag{2.2}
+]
+Consequently, for any finite family (\Psi_1,\dots,\Psi_R) of such
+functions the vector ((\Psi_1(p),\dots,\Psi_R(p))) is independent of the
+prime (p).</p>
+<p><em>Proof.</em> A prime (p) has the single prime factor (p^1), hence profile
+(\lambda(p)=(1)). Therefore (\Psi(p)=\psi((1))) for every prime (p).
+(\square)</p>
+<p><strong>Theorem 2.2 (divisor-moment coordinates are constant on twin pairs).</strong>
+Let (F_1,\dots,F_R) be polynomials (in any number of variables) and let
+[
+ \Psi_i(n,n+2)=F_i\bigl(d_{k_1}(n),\dots,d_{k_r}(n),\,
+                    d_{l_1}(n+2),\dots,d_{l_s}(n+2)\bigr).
+ \tag{2.3}
+]
+Then for every twin prime pair ((p,p+2)) the vector
+((\Psi_1(p,p+2),\dots,\Psi_R(p,p+2))) is one and the same vector. Hence the
+matrix (1.1) formed from these coordinates satisfies
+[
+ G=|\mathcal P_x|\,v_0v_0^{\mathsf T},
+ \qquad \operatorname{rank}G\le1,
+ \qquad \det G=0\ \text{if }R\ge2.
+ \tag{2.4}
+]</p>
+<p><em>Proof.</em> If (p) is prime then (d_k(p)=k) for every (k), since
+(d_k(p)=\binom{k+1-1}{1}=k). Similarly (d_l(p+2)=l) when (p+2) is
+prime. Thus every divisor function appearing in (2.3) takes a value depending
+only on its index, not on (p), and the same is true for (F_i). Hence the
+coordinate vector is constant on twin pairs, and (2.4) follows. (\square)</p>
+<p>Theorem 2.2 applies to any polynomial combination of divisor functions, and
+also to any function of the form (\psi(\lambda(n),\lambda(n+2))): for a
+twin pair both profiles equal ((1)).</p>
+<p><strong>Corollary 2.3.</strong> The detectors constructed in [D26, Q26, U26] cannot be
+used as coordinates in an Alpöge-type transplant. Indeed (Q_C(n)),
+(L_C(n)=\mu(n)), (M_C(n)=[s]d_s(n)) and every polynomial combination of
+them depend only on the profile, so by Theorem 2.2 the corresponding
+coordinate vectors are constant on twin prime pairs.</p>
+<h2>3. What the obstruction excludes, and what it does not</h2>
+<p>Theorem 2.2 covers in particular the whole class of shifted divisor
+correlations
+[
+ d_{k_1}(n)\cdots d_{k_r}(n)\,d_{l_1}(n+2)\cdots d_{l_s}(n+2),
+ \tag{3.1}
+]
+which is exactly the class evaluated by Walsh's theorem and its variants.
+Since each factor equals a fixed number (k_i) or (l_j) on a twin pair,
+every such monomial is constant on (\mathcal P_x). Thus the natural
+analytic objects of the divisor-correlation theory are precisely the wrong
+coordinates for a lattice/covolume transplant: they are constant where they
+would need to vary.</p>
+<p>The theorem does <strong>not</strong> say that every Alpöge-type transplant is impossible.
+It says that no transplant can be built from coordinates determined by the
+prime-factorisation profiles, which includes all divisor-function and
+divisor-moment coordinates. Coordinates which genuinely vary among primes —
+for instance functions of (p) modulo a modulus, Dirichlet characters at
+(p), or other arithmetic data of (p) itself — are not covered.</p>
+<p><strong>Proposition 3.1 (a finite-set version).</strong> Suppose (v(p)) takes values in a
+finite set (S\subset\mathbb R^R) with (|S|=s), on all primes. Put
+(N_t=#{(p,p+2)\in\mathcal P_x:v(p)=t}). Then
+[
+ G=\sum_{t\in S}N_t\,tt^{\mathsf T},
+ \tag{3.2}
+]
+so (G) is determined by the (s) integers (N_t), and every quantity
+computed from (G) is a function of these counts alone.</p>
+<p><em>Proof.</em> Group the sum (1.1) according to the value of (v(p)). (\square)</p>
+<p>Thus, if (v) takes finitely many values, the Gram matrix carries no
+information beyond the distribution of the twin pairs among the finitely many
+values. This is the precise sense in which a lower bound "independent of the
+twin-prime count" cannot be extracted from such a (G) alone.</p>
+<h2>4. What a successful transplant would require</h2>
+<p>Combining the above, an Alpöge-type scheme for twin primes would need a
+coordinate vector (v(p)\in\mathbb R^R), (R\ge2), such that</p>
+<ol>
+<li>(v(p)) is not constant on twin prime pairs, and in fact the values
+   (v(p)) separate a positive proportion of the pairs (otherwise the rank
+   of (G) is smaller than (R));</li>
+<li>there is an arithmetic lower bound on the size or determinant of (G)
+   which is <strong>independent</strong> of the number of twin pairs and is not reduced to
+   the finitely many counts in (3.2);</li>
+<li>an upper bound is obtained by a "short vectors" or counting argument.</li>
+</ol>
+<p>Condition 1 fails maximally for every coordinate system built from divisor
+functions: the vector is literally constant. This identifies, as a concrete
+structural gap, what must be supplied before the Alpöge analogy can be pushed
+further: coordinates depending on arithmetic data of the primes themselves,
+together with a genuinely independent arithmetic lower bound for their Gram
+matrix.</p>
+<h2>5. Summary</h2>
+<ul>
+<li>Any function depending only on the prime-factorisation profile is constant
+  on primes, because every prime has profile ((1)).</li>
+<li>Every polynomial combination of divisor functions
+  (d_k(n),d_l(n+2)) is therefore constant on twin prime pairs; so is every
+  shifted divisor correlation evaluated by Walsh-type theorems.</li>
+<li>Consequently the Gram matrix attached to such coordinates has rank at most
+  (1), and no covolume/lattice argument of Alpöge type can be built from
+  them.</li>
+<li>The obstruction is structural and exact, not a matter of insufficient
+  analytic estimates. It does not rule out coordinates depending on the
+  primes themselves (characters, residue data, or other arithmetic invariants),
+  which are precisely what a successful transplant would have to introduce.</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li>[D26] Twinsieve Working Group, <em>Divisor-moment parity detectors: squarefree
+  interpolation, prime-power obstruction, and a sieve-constant barrier</em>,
+  this repository (2026).</li>
+<li>[Q26] Twinsieve Working Group, <em>A quadratic prime detector in divisor
+  functions on every bounded-(\Omega) layer</em>, this repository (2026).</li>
+<li>[U26] Twinsieve Working Group, <em>Uniqueness of the quadratic divisor prime
+  detector on every bounded-(\Omega) layer</em>, this repository (2026).</li>
+<li>[W26] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>,
+  arXiv:2610.40439v2 (preprint, 2026), Theorem 1.1.</li>
+</ul>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/alpoge-transplant-profile-obstruction.md">docs/papers/alpoge-transplant-profile-obstruction.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>

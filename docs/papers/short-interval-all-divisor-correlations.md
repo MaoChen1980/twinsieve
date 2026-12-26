@@ -296,9 +296,64 @@ and use Gronwall's theorem
 \(\max_{1\le g\le G}\sigma_{-1}(g)=(e^\gamma+o(1))\log\log G\)
 with \(G=X^\delta\). \(\square\)
 
+## 6. Identification of the \(g=1\) constant with the local singular series
+
+Let, for \(h=1\) and \(k,\ell\ge2\),
+\[
+ \mathfrak S_{k,\ell}(1):=
+ \prod_p(1-p^{-1})^{k+\ell-2}
+ \int_{\mathbb Z_p}d_k(p^{v_p(u)})d_\ell(p^{v_p(u+1)})\,du,
+ \tag{6.1}
+\]
+where \(du\) is normalized Haar measure. This is the local singular series at
+shift \(1\) (in the normalisation of Walsh's preprint [W]).
+
+**Proposition 6.1.** For every fixed \(k,\ell\ge2\),
+\[
+ \mathfrak S_{k,\ell}(1)
+ =\prod_p(1-r_{p,k}r_{p,\ell})=C_{k,\ell}.
+ \tag{6.2}
+\]
+
+*Proof.* Fix \(p\) and write \(x=1-1/p\). By the ultrametric partition of
+\(\mathbb Z_p\),
+\[
+ \begin{aligned}
+ I_{p}&:=\int_{\mathbb Z_p}d_k(p^{v_p(u)})d_\ell(p^{v_p(u+1)})\,du\\
+ &=\sum_{a\ge1}d_k(p^a)p^{-a}x
+   +(1-2/p)
+   +\sum_{b\ge1}d_\ell(p^b)p^{-b}x.
+ \end{aligned}
+\]
+Here the first sum is \(u\) divisible by \(p\), the second is \(u\) a
+unit with \(p\mid u+1\), and the middle term is \(u\not\equiv0,-1\pmod p\).
+Since \(d_k(p^a)=\binom{a+k-1}{k-1}\) and
+\[
+ \sum_{a\ge0}\binom{a+k-1}{k-1}p^{-a}=(1-1/p)^{-k},
+\]
+the first sum equals \(x(x^{-k}-1)=x^{1-k}-x\), and the second equals
+\(x^{1-\ell}-x\). Therefore, using \(1-2/p=2x-1\),
+\[
+ I_p=x^{1-k}+x^{1-\ell}-1.
+\]
+Multiplication by \(x^{k+\ell-2}\) gives
+\[
+ x^{k+\ell-2}I_p=x^{\ell-1}+x^{k-1}-x^{k+\ell-2}
+ =1-(1-x^{k-1})(1-x^{\ell-1})
+ =1-r_{p,k}r_{p,\ell}.
+\]
+Taking the product over \(p\) gives (6.2). \(\square\)
+
+Consequently, at \(g=1\) the **exact leading constant of the truncated minorant**
+is \(\mathfrak S_{k,\ell}(1)/(2^{K}(k-1)!(\ell-1)!)\), i.e. a
+\(2^{-K}\)-fraction of the expected singular-series main term. This
+uses only the local \(p\)-adic integral definition, not any external
+asymptotic theorem.
+
 ## References
 
 - [AS] J. C. Andrade and K. Smith, *The additive divisor problem and minorants of divisor functions*, arXiv:1903.01566.
 - [P227] Twinsieve project, `docs/papers/short-interval-additive-divisor-minorant.md`.
 - [P229] Twinsieve project, `docs/papers/short-interval-higher-divisor-minorant.md`.
 - [P230/P231] Twinsieve project, `docs/papers/short-interval-triple-divisor-lower-bound.md`.
+- [W] M. N. Walsh, *Shifted convolutions of divisor functions*, arXiv:2610.40439v2 (preprint, 12 Nov 2026), Theorem 1.1 and local singular series (1.2).

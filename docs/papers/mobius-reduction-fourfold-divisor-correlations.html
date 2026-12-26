@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions — Twinsieve</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/mobius-reduction-fourfold-divisor-correlations.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml when papers change).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-26">
+  <meta name="citation_abstract" content="A natural analytic object produced by the quadratic prime detector of [Q26] is the fourfold divisor correlation \[ S(x)=\sum_n\Phi(n/x)\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h), \qquad h\ne0, \] which is outside the scope of Walsh's theorem [W26] for shifted convolutions of two divisor functions. We prove an…">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/mobius-reduction-fourfold-divisor-correlations.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/mobius-reduction-fourfold-divisor-correlations.html",
+  "description": "A natural analytic object produced by the quadratic prime detector of [Q26] is the fourfold divisor correlation \\[ S(x)=\\sum_n\\Phi(n/x)\\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h), \\qquad h\\ne0, \\] which is outside the scope of Walsh's theorem [W26] for shifted convolutions of two divisor functions. We prove an…",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.95rem; }
+    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
+    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
+    <h1>A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions</h1>
+    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-26 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
+    <div class="warn">
+
+      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+    </div>
+  </header>
+  <main>
+<h1>A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions</h1>
+<p><strong>Twinsieve Working Group</strong></p>
+<p><strong>Status:</strong> unreviewed research note, 2026-12-26. This note proves an exact
+structural reduction for fourfold divisor correlations. It does not prove the
+twin-prime conjecture and gives no new (H_1) bound.</p>
+<h2>Abstract</h2>
+<p>A natural analytic object produced by the quadratic prime detector of [Q26]
+is the fourfold divisor correlation
+[
+ S(x)=\sum_n\Phi(n/x)\,
+ d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h),
+ \qquad h\ne0,
+]
+which is outside the scope of Walsh's theorem [W26] for shifted convolutions
+of two divisor functions. We prove an exact reduction: every such fourfold
+correlation is a sum over pairs of square moduli of <strong>bilinear</strong> correlations
+of Selberg–Delange type multiplicative functions restricted to arithmetic
+progressions. The key identity is a Möbius inversion,
+[
+ d_{k_1}(n)d_{k_2}(n)=\sum_{m^2\mid n}\mu(m)\,h_{k_1,k_2}(n/m^2),
+]
+where (h_{k_1,k_2}) is multiplicative with Dirichlet series
+(\zeta(s)^{k_1+k_2}\zeta(2s)G(s)), (G) absolutely convergent for
+(\sigma&gt;1) and nonzero for (\sigma&gt;0). Consequently an arithmetic-progression
+uniform Walsh-type theorem for bilinear correlations of this family would
+yield the fourfold asymptotic. We also record the precise form of the
+remaining gap and verify all identities by exact computation.</p>
+<h2>1. The object and its role</h2>
+<p>Fix integers (k_1,k_2,l_1,l_2\ge1), a nonzero integer (h), and
+(\Phi\in C_c^\infty((0,\infty))). Put
+[
+ S(x)=\sum_{n\ge1}\Phi(n/x)\,
+ d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h).
+ \tag{1.1}
+]
+Since (d_k\ge1) and (\Phi) has compact support, (S(x)) is a finite sum.
+The interest of (1.1) for the twin-prime problem is that the layer-restricted
+quadratic detector of [Q26] expands into a linear combination of such
+correlations, one for each quadruple ((k_1,k_2,l_1,l_2)\le C). Evaluating
+(1.1) is therefore the analytic step that the detector framework requires;
+Walsh's theorem [W26, Theorem 1.1] covers only the two-factor case
+(d_k(n)d_l(n+h)).</p>
+<p>Throughout, (\mu) is the Möbius function and all sums over (m,m') range
+over positive integers.</p>
+<h2>2. The Euler factor of a product of two divisor functions</h2>
+<p>For (a\ge0) and (k\ge1) write (\binom{k+a-1}{a}) for the usual
+binomial coefficient, and for (x) in the open unit disc put
+[
+ R_{k_1,k_2}(x)=\sum_{a\ge0}\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}x^a.
+ \tag{2.1}
+]</p>
+<p><strong>Lemma 2.1.</strong> For all (k_1,k_2\ge1),
+[
+ R_{k_1,k_2}(x)\,(1-x)^{k_1+k_2}\quad\text{is a polynomial in }x,
+ \tag{2.2}
+]
+with value (1) at (x=0).</p>
+<p><em>Proof.</em> First,
+[
+ \binom{k+a-1}{a}=\frac{(a+1)(a+2)\cdots(a+k-1)}{(k-1)!}
+ \tag{2.3}
+]
+is a polynomial in (a) of degree (k-1) (equal to (1) when (k=1)). Hence
+(P(a):=\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}) is a polynomial in (a) of
+degree (k_1+k_2-2). It is classical that for any polynomial (P) of degree
+(m), (\sum_{a\ge0}P(a)x^a=N(x)/(1-x)^{m+1}) with (N) a polynomial;
+applying this with (m=k_1+k_2-2) gives
+(R_{k_1,k_2}(x)=N(x)/(1-x)^{k_1+k_2-1}), so multiplying by
+((1-x)^{k_1+k_2}) yields the polynomial (N(x)(1-x)). At (x=0) the
+series (2.1) begins (1+\cdots) and ((1-x)^{k_1+k_2}=1+\cdots), so the
+value is (1). (\square)</p>
+<p>For example, (R_{2,2}(x)(1-x)^4=1-x^2) and (R_{2,3}(x)(1-x)^5=1+x-2x^2).</p>
+<p><strong>Lemma 2.2.</strong> Let (g(n)=d_{k_1}(n)d_{k_2}(n)). Then (g) is multiplicative
+and its Dirichlet series is
+[
+ G(s)=\sum_{n\ge1}\frac{g(n)}{n^s}
+     =\prod_pR_{k_1,k_2}(p^{-s}).
+ \tag{2.4}
+]
+Consequently
+[
+ G(s)=\zeta(s)^{k_1+k_2}\,\mathcal G(s),
+ \qquad \mathcal G(s)=\prod_pP(p^{-s}),
+ \tag{2.5}
+]
+where (P(x)=R_{k_1,k_2}(x)(1-x)^{k_1+k_2}) is the polynomial of Lemma 2.1
+with (P(0)=1). The product (\mathcal G(s)) converges absolutely for
+(\sigma&gt;1), is analytic and nonzero for (\sigma&gt;0) apart from at most
+finitely many possible zeros.</p>
+<p><em>Proof.</em> Multiplicativity of (g) is clear, and for a prime (p)
+(g(p^a)=\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}), so the Euler factor of (G)
+is (2.1) with (x=p^{-s}). By Lemma 2.1,
+(R_{k_1,k_2}(p^{-s})=P(p^{-s})/(1-p^{-s})^{k_1+k_2}), and
+((1-p^{-s})^{-(k_1+k_2)}) is the Euler factor of (\zeta(s)^{k_1+k_2}).
+Since (P) is a polynomial with (P(0)=1), we have
+(P(p^{-s})=1+O(p^{-\sigma})), so (\prod_pP(p^{-s})) converges absolutely
+for (\sigma&gt;1); and (P(p^{-s})\ne0) for all but finitely many primes
+when (\sigma&gt;0), because (P(x)\to P(0)=1) as (x\to0). (\square)</p>
+<h2>3. Möbius inversion</h2>
+<p><strong>Proposition 3.1.</strong> Let (g) be a multiplicative arithmetic function with
+Dirichlet series (G(s)), and let (h) be the multiplicative function whose
+Dirichlet series is (H(s)=G(s)\zeta(2s)). Then for every (n\ge1),
+[
+ g(n)=\sum_{m^2\mid n}\mu(m)\,h(n/m^2).
+ \tag{3.1}
+]
+Conversely this identity determines (h) uniquely.</p>
+<p><em>Proof.</em> The right-hand side has Dirichlet series
+[
+ \Bigl(\sum_m\frac{\mu(m)}{m^{2s}}\Bigr)H(s)
+ =\frac{1}{\zeta(2s)}G(s)\zeta(2s)=G(s),
+]
+and both sides are multiplicative, so they agree coefficient by coefficient.
+(\square)</p>
+<p>Applying this to (g=d_{k_1}d_{k_2}) gives the promised identity.</p>
+<p><strong>Theorem 3.2.</strong> Put
+[
+ h=h_{k_1,k_2},
+ \qquad
+ \sum_{n\ge1}\frac{h(n)}{n^s}
+ =G(s)\zeta(2s)
+ =\zeta(s)^{k_1+k_2}\zeta(2s)\,\mathcal G(s),
+ \tag{3.2}
+]
+with (G,\mathcal G) as in Lemma 2.2. Then (h) is multiplicative and
+[
+ \boxed{\ d_{k_1}(n)d_{k_2}(n)=\sum_{m^2\mid n}\mu(m)\,h(n/m^2)\ }
+ \qquad(n\ge1).
+ \tag{3.3}
+]</p>
+<p><em>Proof.</em> Immediate from Proposition 3.1 and Lemma 2.2. (\square)</p>
+<p>For instance (h_{2,2}=d_4), and (3.3) is the familiar identity
+(\tau(n)^2=\sum_{m^2\mid n}\mu(m)d_4(n/m^2)).</p>
+<h2>4. The reduction theorem</h2>
+<p><strong>Theorem 4.1.</strong> Let (h=h_{k_1,k_2}) and (h'=h_{l_1,l_2}) be as in
+Theorem 3.2. Then for every (x&gt;0),
+[
+ S(x)=\sum_{m,m'\ge1}\mu(m)\mu(m')
+ \sum_{\substack{n\ge1\ m^2\mid n,\ m'^2\mid(n+h)}}
+ \Phi(n/x)\,h(n/m^2)\,h'\bigl((n+h)/m'^2\bigr).
+ \tag{4.1}
+]
+The inner sum is empty unless (\gcd(m,m')^2\mid h); when it is nonempty it
+runs over a single arithmetic progression (n\equiv a\bmod\operatorname{lcm}(m^2,m'^2)),
+and the summand is a product of one value of (h) and one of (h').</p>
+<p><em>Proof.</em> Insert (3.3) for (n) and for (n+h) into (1.1) and interchange
+the order of summation; all sums are finite because (\Phi) has compact
+support. The congruence conditions (n\equiv0\pmod{m^2}) and
+(n\equiv-h\pmod{m'^2}) are compatible exactly when
+(\gcd(m^2,m'^2)\mid h), i.e. (\gcd(m,m')^2\mid h), in which case their
+solution set is a single class modulo (\operatorname{lcm}(m^2,m'^2)).
+(\square)</p>
+<h2>5. What this buys, and what remains</h2>
+<p><strong>Corollary 5.1.</strong> Suppose that for all multiplicative (f,f') whose
+Dirichlet series are of the form
+(\zeta(s)^{A}\zeta(2s)\mathcal G_f(s)) with (A&gt;0) and (\mathcal G_f)
+absolutely convergent for (\sigma&gt;1) and nonzero for (\sigma&gt;0), the
+following arithmetic-progression uniform shifted-correlation estimate holds:
+for every fixed (\theta&gt;0), every (q\le x^\theta), every admissible class
+(a\bmod q), and every (\Phi\in C_c^\infty((0,\infty))),
+[
+ \sum_{\substack{n\ge1\ n\equiv a\bmod q}}
+ \Phi(n/x)f(n)f'(n+h)
+ =\mathfrak M(q,a)\,x(\log x)^{A+A'-2}\int_0^\infty\Phi
+ +O\bigl(x(\log x)^{A+A'-2-\eta}\bigr)
+ \tag{5.1}
+]
+with (\eta&gt;0) independent of the indicated data and with the errors
+summable in the quadratic form appearing in (4.1). Then
+[
+ S(x)=c_{k_1,k_2,l_1,l_2}\,x(\log x)^{k_1+k_2+l_1+l_2-2}
+ \int_0^\infty\Phi+o\bigl(x(\log x)^{k_1+k_2+l_1+l_2-2}\bigr)
+ \tag{5.2}
+]
+with (c_{k_1,k_2,l_1,l_2}) an explicit product of Euler factors determined by
+the local densities of the two functions.</p>
+<p>The corollary records the shape of a sufficient input. We do <strong>not</strong> prove
+(5.1), and we do not prove (5.2); the point of Theorem 4.1 is that the
+fourfold problem is exactly the arithmetic-progression uniform bilinear
+problem for a specific and explicitly described family of multiplicative
+functions.</p>
+<p><strong>Remarks on the gap.</strong></p>
+<ol>
+<li>The moduli occurring in (4.1) are squares (m^2,m'^2) with
+   (m^2\le x,\ m'^2\le x+h), and (\gcd(m,m')^2\mid h) for the inner sum
+   to be nonempty. So the required uniformity is over moduli
+   (\operatorname{lcm}(m^2,m'^2)\ll x^2) in principle, although the
+   compatibility condition and the decay of the summand in (m,m') are
+   essential and must be quantified.</li>
+<li>Each inner sum is a bilinear shifted correlation in an arithmetic
+   progression, which is precisely the kind of statement missing from
+   [W26]; see the gap analysis in [D26, §5].</li>
+<li>For the twin-prime application, the correlation actually needed is the
+   layer-restricted one, and there the three independent obstructions
+   recorded in [D26, §5] (error size, sieve constant, and loss of the exact
+   moment cancellation) remain. Thus Theorem 4.1 is a structural reduction of
+   the <em>unrestricted</em> fourfold correlation and does not by itself yield a
+   twin-prime asymptotic.</li>
+</ol>
+<h2>6. Verification</h2>
+<p>All identities used here were checked by exact rational computation, without
+floating point:</p>
+<ul>
+<li>Lemma 2.2 was checked for ((k_1,k_2)\in{(2,2),(2,3),(3,3),(2,4),(3,4)}):
+  in each case (R_{k_1,k_2}(x)(1-x)^{k_1+k_2}) is a polynomial, namely
+  (1-x^2), (1+x-2x^2), (1+3x-3x^2-x^3), (1+2x-3x^2) and
+  (1+5x-3x^2-3x^3).</li>
+<li>Theorem 3.2 was checked on all (n&lt;2000) for
+  ((k_1,k_2)\in{(2,2),(2,3),(3,3),(2,4)}), with no counterexample; for
+  ((2,2)) it reproduces (\tau(n)^2=\sum_{m^2\mid n}\mu(m)d_4(n/m^2)).</li>
+<li>Theorem 4.1 was checked for ((k_1,k_2,l_1,l_2)=(2,3,2,2)), (h=3),
+  (\Phi=\mathbf1_{(0,200]}): both sides equal (1\,041\,289).</li>
+</ul>
+<h2>7. Summary</h2>
+<p>The fourfold divisor correlations generated by the quadratic prime detector
+are exactly sums over square moduli of bilinear correlations, in arithmetic
+progressions, of multiplicative functions with Dirichlet series
+(\zeta(s)^A\zeta(2s)\mathcal G(s)). This converts a four-factor problem
+into a two-factor problem with modulus uniformity, and identifies precisely
+the analytic statement that is missing. No unconditional asymptotic for (1.1)
+is claimed.</p>
+<h2>References</h2>
+<ul>
+<li>[Q26] Twinsieve Working Group, <em>A quadratic prime detector in divisor
+  functions on every bounded-(\Omega) layer</em>, this repository (2026).</li>
+<li>[D26] Twinsieve Working Group, <em>Divisor-moment parity detectors: squarefree
+  interpolation, prime-power obstruction, and a sieve-constant barrier</em>,
+  this repository (2026).</li>
+<li>[W26] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>,
+  arXiv:2610.40439v2 (preprint, 2026), Theorem 1.1.</li>
+<li>[S59] A. Selberg, <em>Note on a paper by L. G. Sathe</em>, J. Indian Math. Soc.
+  <strong>18</strong> (1954), 83--87; H. Delange, <em>Sur des formules dues à Atle Selberg</em>,
+  Bull. Sci. Math. (2) <strong>82</strong> (1958), 101--102.</li>
+</ul>
+  </main>
+  <footer>
+    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/mobius-reduction-fourfold-divisor-correlations.md">docs/papers/mobius-reduction-fourfold-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+  </footer>
+</body>
+</html>
