@@ -28,7 +28,7 @@
     "name": "Mao Chen"
   },
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
   "url": "https://maochen1980.github.io/twinsieve/docs/REPORT.html",
   "description": "| 产线 | 状态 | 关键结果 | |---|---|---| | A. 精确计数底座 | ✅ 完成（10¹–10¹² 共 12 个十进制档位全部 == OEIS A007508） | 10¹² 以内 1,870,585,220 个孪生对，12/12 档逐位吻合；另有 2 个独立外部交叉校验点（OEIS A036061、PrimePages 间隙表） | | B. 证伪路径的可执行检验 | ✅ 完成 | HL 定量偏差比值在 10¹² 收敛到 1.0000136（+0.0014%），全程无数量级偏离；一阶指数（Poisson）间隙模型被拒绝——口径已修正为格点零分布：两样本 KS 真实 vs 格点 D =…",
   "language": "zh",
@@ -5480,6 +5480,12 @@ T = ∏_{s₀ &lt; q ≤ Q} (q − ν_q(H)) / (q − k)
 <p><strong>已证成的</strong>：层上二次检测器存在、唯一、SOS 次数尖锐；除子矩坐标在 Alpöge 移植中退化；四因子相关可约化为 AP-一致双线性相关；全局有限多项式素性检测器不存在。</p>
 <p><strong>明确没有的</strong>：孪生素数猜想的证明或证伪、任何新的 <code>H₁</code> 上界、任何 <code>π₂(x)</code> 渐近。<strong>核心解析障碍未变</strong>：检测器平方是四次 SOS，而计数所需的四因子相关超出 Walsh 的双线性定理；即便有 AP-uniform 的双因子定理，仍受制于 §2.27.2 的三条缺口（误差量级、筛常数、精确抵消不可见）。</p>
 <p><strong>外部依赖声明</strong>：本节引用的 Walsh 定理（arXiv:2610.40439v2）、Stadlmann（arXiv:2608.31126v1）、Alpöge–Claude 的 RH 证明（2026-11/12）均属<strong>外部事实</strong>，其状态与正确性本报告未独立核验；<code>docs/papers/</code> 中的成稿为<strong>未经同行评审</strong>的研究笔记。</p>
+<h3>2.27.8 Z10：平方自由塌缩——对「四因子障碍」框架的自我更正（#42）</h3>
+<p>本产线的最后一步是<strong>更正自己此前的表述</strong>，按 §10.3 规则登记为 C-46。</p>
+<p>平方自由且 <code>Ω(n)=r</code> 时 <code>d_k(n)=k^r</code>，于是 <code>d_{k1}(n)d_{k2}(n)=d_{k1k2}(n)</code>；由此 <code>d_1..d_C</code> 的任意多项式在平方自由整数上是<strong>单个</strong> <code>d_λ</code> 的线性组合，而不是「四因子」。因此 <code>Q_C(n)Q_C(n+2)</code> 在其有效的平方自由层上是<strong>两点（双线性）除子相关</strong> <code>Σ c'_λc'_μ d_λ(n)d_μ(n+2)</code>，<code>λ,μ∈{kl:k,l≤C}⊂{1..C²}</code>（<code>C=3</code> 时为 <code>{1,2,3,4,6,9}</code>，系数 <code>18,−21,5,6,−17/6,1/3</code>，精确验证）。非平方自由部分为 <code>o(x/log²x)</code>，取 <code>z=x^{1/C}</code> 得精确层归约
+<code>π₂(x)=Σc'_λc'_μ M^{(z)}_{λ,μ}(x)+o(x/log²x)</code>。</p>
+<p><strong>这改变了什么</strong>：此前把「四因子超出 Walsh 双线性定理」当作<strong>结构性障碍</strong>是错的；相关的形状正是 Walsh 型定理处理的形状。<strong>什么没有变</strong>：真正的障碍是①筛法限制需要 AP 一致性与正确的筛常数（<code>z=x^{1/2}</code> 处朴素密度模型给 <code>4e^{−2γ}≈1.261</code> 的常数级错误）、②需要绝对精度 <code>o(x/log²x)</code> 而非 log 节省（需 <code>δ&gt;λ+μ</code>，<code>λ=μ=9</code> 时是 <code>δ&gt;18</code>）、③精确抵消在逐项主项中不可见。且最小缺失输入 <code>(MI_C)</code> 被证明<strong>至少与孪生素数猜想同强</strong>——该路线简化了所需解析输入的<strong>形状</strong>，但没有降低其强度。</p>
+<p>另证：任何 Selberg 方权 <code>w(n)=(Σ_{d|n,d≤R}λ_d)²</code> 都不可能在 <code>[1,x]</code> 上等于素数指示（<code>R≤√x/2</code> 时取 <code>R&lt;p≤√x</code>，<code>w(p²)=λ_1²</code>，<code>λ_1≠0</code> 则在合数处非零，<code>λ_1=0</code> 则在大素数处为零）；并量化其高估常数（<code>R=x^η</code> 时至少 <code>1+ln((1−η)/η)</code> 倍）。已证，见 <code>docs/papers/squarefree-collapse-layer-reduction.md</code>。</p>
 <h2>3. 产线 C：证明路径的障碍量化</h2>
 <h3>3.1 sifting limit β₂ 的独立复算</h3>
 <p>一维线性筛在维数 κ=2（孪生对）下的筛法极限写成 <code>z = x^(1/β₂)</code>。孪生素数猜想要求 <code>z = x^(1/2)</code>，即 <strong>β₂ = 2</strong>。</p>
@@ -10536,6 +10542,12 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td>二次检测器的结构称呼「rank-one quadratic detector」（#38 首版）</td>
 <td><strong>更正为「两个仿射线性型之积」</strong>：齐次二次部分对 <code>C≥3</code> 秩为 2（<code>C=3</code> 时行列式 <code>−1/144</code>），而 rank-one 二次型是平方、会与「最小 SOS 次数 4」矛盾</td>
 <td>§2.27.3；<code>docs/papers/quadratic-divisor-prime-detector.md</code> §2 标题与正文</td>
+</tr>
+<tr>
+<td>C-46</td>
+<td>「孪生指示函数是<strong>四因子</strong>除子相关，超出 Walsh 双线性定理范围」这一<strong>框架表述</strong>（#38 起在 Q26 / U26 及 §2.27 中反复使用）</td>
+<td><strong>已更正为更弱且更准的说法</strong>：平方自由整数上 <code>d_k(n)=k^r</code>，故 <code>d_{k1}(n)d_{k2}(n)=d_{k1k2}(n)</code>，<code>d_1..d_C</code> 的任意多项式是 <code>d_λ</code> 的<strong>线性组合</strong>，于是 <code>Q_C(n)Q_C(n+2)</code> 在其有效的平方自由层上是<strong>两点（双线性）除子相关</strong> <code>Σc'_λc'_μ d_λ(n)d_μ(n+2)</code>，<code>λ,μ≤C²</code>。⇒ Walsh 型定理确实覆盖了相关<strong>形状</strong>；真正的障碍是①筛法限制需要 AP 一致性与正确的筛常数、②需要<strong>绝对</strong>精度 <code>o(x/log²x)</code> 而非 log 节省、③精确抵消在逐项主项中不可见</td>
+<td>§2.27.8；<code>docs/papers/squarefree-collapse-layer-reduction.md</code>（Theorem 3.1）；Q26 §4 与摘要已改写</td>
 </tr>
 </tbody>
 </table>

@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/squarefree-collapse-layer-reduction.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/papers/no-global-polynomial-prime-detector.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
@@ -147,7 +152,7 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/REPORT.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -332,7 +337,7 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND79-long-interval-upper-bound.md</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

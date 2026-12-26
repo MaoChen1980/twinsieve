@@ -46,7 +46,9 @@ quartic sum of squares, so the minimal SOS degree of a prime detector on
 the minimal degree of a polynomial in the single variable \(\tau(n)\), which
 grows with \(C\). For a prime-pair functional, however, the product of the two
 quadratic detectors for its two arguments is a \((2,2)\)-correlation involving four
-divisor factors, outside Walsh's bilinear theorem.
+divisor factors as written. On the squarefree layer where the detector is
+valid this collapses to a two-point divisor correlation; see §4, where this
+distinction is explained and the remaining obstructions are stated.
 
 The detector is also unique: every quadratic polynomial in
 \(d_1,\dots,d_C\) that vanishes on all composite \(n\ge2\) with
@@ -273,10 +275,9 @@ certificate is quartic.
 ## 4. What this does and does not supply for twin primes
 
 At first sight (2.4) seems to be a cheap parity-breaking detector. Its
-algebraic form, however, is exactly the four-factor object that lies outside
-the bilinear Walsh theorem. If \(Q_C(n)\) is the quadratic polynomial of
-Section 2, the twin-prime indicator for \(n\ge2\) with
-\(\Omega(n),\Omega(n+2)\le C\) is
+algebraic form, however, appears to be a four-factor object. If \(Q_C(n)\)
+is the quadratic polynomial of Section 2, the twin-prime indicator for
+\(n\ge2\) with \(\Omega(n),\Omega(n+2)\le C\) is
 \[
  \mathbf 1_{\{n,n+2\text{ prime}\}}=Q_C(n)Q_C(n+2).
  \tag{4.1}
@@ -288,10 +289,35 @@ sum of products
  \qquad k_i,l_j\le C,
  \tag{4.2}
 \]
-i.e. a four-factor correlation. Walsh's theorem [W26, Theorem 1.1], and the
-candidate arithmetic-progression extensions discussed in [D26, §5], concern
-two-factor correlations
-\(d_k(n)d_l(n+2)\), not (4.2). The earlier bilinear no-go
+i.e. apparently a four-factor correlation. **This appearance is misleading
+once squarefreeness is used**, and the point is important enough to correct
+here. On squarefree integers \(d_k(n)=k^{\Omega(n)}\), hence
+\[
+ d_{k_1}(n)d_{k_2}(n)=(k_1k_2)^{\Omega(n)}=d_{k_1k_2}(n),
+ \tag{4.3}
+\]
+and every polynomial in \(d_1,\dots,d_C\) becomes a *linear* combination of
+single divisor functions \(d_\lambda\). Therefore, on the squarefree layer
+where (4.1) is valid, \(Q_C(n)\) is itself a linear combination of
+\(d_\lambda\)'s and (4.1) is a **two-point (bilinear) divisor correlation**
+\[
+ Q_C(n)Q_C(n+2)=\sum_{\lambda,\mu}c'_\lambda c'_\mu\,
+ d_\lambda(n)d_\mu(n+2),
+ \tag{4.4}
+\]
+with finitely many terms \(\lambda,\mu\le C^2\). For \(C=3\) the index set
+is \(\{1,2,3,4,6,9\}\) and the coefficients are
+\(c'_1=18,\ c'_2=-21,\ c'_3=5,\ c'_4=6,\ c'_6=-\tfrac{17}{6},\ c'_9=\tfrac13\)
+(verified exactly). Thus Walsh's theorem [W26, Theorem 1.1] does concern
+correlations of the right *shape* once the squarefree reduction is applied;
+the obstructions are elsewhere. They are: (i) the correlation must be
+restricted to a rough/sifted set, which requires arithmetic-progression
+uniformity and introduces a sieve constant that is not the twin-prime
+constant; (ii) the required precision is absolute \(o(x/(\log x)^2)\), not a
+log-saving relative error; and (iii) the exact cancellation in the moment
+identity is invisible to termwise main-term evaluation. See [D26, §5] and
+the companion note [S26] for a precise reduction and for the resulting
+minimum missing input. The earlier bilinear no-go
 [A26, Theorem 3.1] says that a single fixed bilinear form cannot be the twin
 indicator on all \(\Omega\le2\) integers; the present quadratic factorization is the natural
 next algebraic form, but it does not fall under the available bilinear
@@ -351,8 +377,11 @@ the realized profile locus. This is not an additional lower-order detector.
   two affine-linear forms.
 - Its square is a quartic SOS detector; the minimal SOS degree is \(4\) for
   every \(C\ge2\).
-- The twin-prime indicator is then a \((2,2)\)-correlation with four divisor
-  factors, which is not covered by Walsh's bilinear theorem.
+- As written the twin-prime indicator is a \((2,2)\)-correlation with four
+  divisor factors; **on the squarefree layer it collapses to a two-point
+  divisor correlation** (4.4), so the obstruction to using Walsh's theorem is
+  the sifting restriction and the required absolute precision, not the number
+  of factors.
 - The quadratic detector is unique up to scale; see [U26].
 - The underlying pointwise identity is classical, since
   \([s]d_s(n)=\Lambda(n)/\log n\) and \(d_{-1}=\mu\); the new content is the
