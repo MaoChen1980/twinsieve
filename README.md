@@ -54,6 +54,10 @@
 \[\sum_{x<n\le x+H}d_2(n)d_2(n+g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\left(1+O_\eta((\log X)^{-\eta})\right).\]
 这不触及大除子相消，只是修正原证明错误；见 [`ROUND88-p228-erratum-nearfull-asymptotic.md`](docs/ROUND88-p228-erratum-nearfull-asymptotic.md)。
 
+**#89 中段区间的双侧渐近（P237，PSW 导入 + (4.18) 误印勘误）**：把中段区间问题转为文献导入——最强可抓取定理是 Pliego–Sun–Wang arXiv:2503.02962v1 Thm 1.2（**未经评审预印本**，(x,h) 双重 L¹ 平均）。对固定 \(\delta\in(0,1/2)\)、\(\varepsilon_1,\varepsilon_2\in(0,1)\)、一切 \(H\in[X^{1/2+\delta},X^{1-\varepsilon_1}]\)、一切 \(G\in[(\log X)^{2000\log 2},H^{1-\varepsilon_2}]\)，
+\[\sum_{X<x\le 2X}\sum_{1\le g\le G}\Bigl|\sum_{x<n\le x+H}d_2(n)d_2(n+g)-\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\Bigr|=o\bigl(XHG(\log X)^2\bigr),\]
+且对每个固定 \(\varepsilon\in(0,1)\)，除 \(o_{\delta,\varepsilon_1,\varepsilon_2,\varepsilon}(XG)\) 个 \((x,g)\) 外上式主项以相对误差 \(\le\varepsilon\) 成立（C1 量词形式，不得沿 \(\varepsilon\downarrow0\) 序列对角化）。主常数 \(\sigma_{-1}(g)/\zeta(2)\) **直接证明**：PSW 印刷版 (4.18) 系误印（第二乘积遗漏 \((n,q_1)=1\)；反例 \((2,3,3)\)：真实 8/9 vs 印刷 7/3），按其残差定义修正后 \(A_2(q)=1/q\)，再用 \(s=2\) 的经典 Ramanujan 和恒等式闭合（独立 Referee 精确有理验证 + Walsh/MRT-I–II 归一化旁证）。**仅 (x,g) 双重平均，非逐点、不含固定移位；P228 保持撤回。** 见 [`ROUND89-psw-averaged-short-interval-asymptotic.md`](docs/ROUND89-psw-averaged-short-interval-asymptotic.md)。
+
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
 **范围声明**：本项目覆盖孪生素数研究中的**计算 / 实验 / 筛法障碍量化**分支，**不是**解析数论全领域进展的综述；有界间隙（GPY / Maynard–Tao）、分布水平（BV / BFI / EH）、parity-breaking 与自守形式等主线未被系统覆盖。正确定位是「**孪生素数计算与筛法障碍的工程化现状**」这一分支的参考材料。
@@ -231,7 +235,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **267 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **268 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -372,6 +376,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND86-max-shift-singular-series.md`](docs/ROUND86-max-shift-singular-series.md) | #86 轮报：P234——任意阶最大移位相关下界（Gronwall 极值） |
 | [`docs/ROUND87-local-singular-series-identification.md`](docs/ROUND87-local-singular-series-identification.md) | #87 轮报：P235——minorant 常数=局部奇异级数（p-adic 恒等式） |
 | [`docs/ROUND88-p228-erratum-nearfull-asymptotic.md`](docs/ROUND88-p228-erratum-nearfull-asymptotic.md) | #88 轮报：P228 指数方向错误撤回；P236 近全长区间两侧渐近 |
+| [`docs/ROUND89-psw-averaged-short-interval-asymptotic.md`](docs/ROUND89-psw-averaged-short-interval-asymptotic.md) | #89 轮报：P237——中段区间 (x,g) 双重平均双侧渐近（PSW 导入；PSW (4.18) 误印勘误；P228 保持撤回） |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）

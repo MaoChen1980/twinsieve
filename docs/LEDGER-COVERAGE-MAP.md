@@ -40,6 +40,7 @@
 | 任意阶最大移位下界（P234，新） | ROUND86；论文 short-interval-all-divisor-correlations.md Cor5.2 | P233 参数下 `max_{g≤X^δ}Σ d_k(n)d_l(n+g) ≥ c_{k,l}(1−2ε)^Kθ^Ke^γH(logX)^KloglogX(1+o)`；Gronwall 极值；仍只下界 |
 | minorant 常数的局部奇异级数识别（P235，新） | ROUND87；论文 short-interval-all-divisor-correlations.md §6 | 对所有固定 k,l≥2，`C_{k,l}=∏_p(1−r_{p,k}r_{p,l})=𝔖_{k,l}(1)`（移位1局部 p-进奇异级数）；故 g=1 的 minorant 下界常数=𝔖_{k,l}(1)/[2^K(k−1)!(l−1)!]，相对预期主常数少2^{−K}；局部恒等式无条件 |
 | 近全长区间二元加性除数渐近（P236，新） | ROUND88；论文 short-interval-additive-divisor-minorant.md Thm 1.2' | 对固定 0<η<1、H≥X/(logX)^{2−η}、一切 x∈[X,2X]、1≤g≤X：`Σ_I d₂(n)d₂(n+g)=σ_{−1}(g)/ζ(2)·H(logX)²(1+O_η((logX)^{−η}))`；**P228 的 H≥X^{1/2+δ} 原证失效已撤回**；P236 只覆盖近全长区间，不使用谱/指数和相消，不构成突破 |
+| 中段区间 (x,g) 双重平均双侧渐近（P237，新） | ROUND89；论文 short-interval-additive-divisor-minorant.md Thm 1.3 / §4；审计 tmp/round89/audit.md | 导入 PSW arXiv:2503.02962v1 Thm 1.2（**未经评审预印本**）：固定 δ∈(0,1/2)、H∈[X^{1/2+δ},X^{1−ε₁}]、G∈[(logX)^{2000log2},H^{1−ε₂}]，`Σ_{X<x≤2X}Σ_{g≤G}|S−m|=o(XHGlog²X)`，主项 m=σ_{−1}(g)/ζ(2)·H(logX)²；常数经修正 PSW 印刷版 (4.18) 误印（反例 (2,3,3)：8/9 vs 7/3）后**直接证明**（A₂(q)=1/q + Ramanujan 恒等式 s=2）；实际可达 H≥(logX)^{Φ(X)}；对每个固定 ε 除 o(XG) 对外相对误差 ≤ε（C1 量词）；**非逐点 in x、不含固定移位**；P228 保持撤回（缺局域化色散界）；与 P236（逐点近全长）互补 |
 | θ-传输律 | P194 | 谱/指数和贡献必经 θ 入账；常数 = f(θ, β₂(κ))（标准 Selberg 框架内） |
 | 均匀性闸门 U0–U3 + U0′ | P191 | 新桥预检：通道存在 / **阿基米德必要性** / 复杂度一致 / 有效 / 指数预算 |
 | 权重边界判据 + 两轴表 | P192/P193/P204 | 除子型可传输（P 型主项 + G 型主项[Walsh]）；±1 零均值可给上界/零主项渐近；**Λ 不可（孪生级）** |

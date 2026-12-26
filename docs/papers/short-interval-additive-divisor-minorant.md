@@ -2,7 +2,7 @@
 
 **Mao Chen** (Twinsieve Working Group; software project: <https://github.com/MaoChen1980/twinsieve>)
 
-**Status:** unreviewed research note, 2026-12-25 (Rounds 78–79; corrected in Round 88). Unconditional short-interval lower bound for the true divisor function, plus a two-sided asymptotic in near-full intervals. Does not prove or disprove the twin prime conjecture.
+**Status:** unreviewed research note, 2026-12-25 (Rounds 78–79; corrected in Round 88; an imported averaged middle-range asymptotic added in Round 89). Unconditional short-interval lower bound for the true divisor function, a two-sided asymptotic in near-full intervals, and an imported averaged two-sided asymptotic in the middle range (Theorem 1.3). Does not prove or disprove the twin prime conjecture.
 
 **Erratum (Round 88).** The range \(H\ge X^{1/2+\delta}\) in the previous Theorem 1.2 is not justified. With \(Y=2\sqrt X\), the CRT error in (3.8) is \(O(X)\), and
 \[
@@ -56,6 +56,16 @@ for every fixed \(0<\eta<1\), all
 \(1\le g\le X\). This is a near-full-interval statement. It does not cover
 \(H=X^{1/2+\delta}\) with fixed \(\delta>0\), and the former claim in that
 range is withdrawn.
+
+In the middle range the paper imports an averaged statement (Theorem 1.3,
+§4): for \(X^{1/2+\delta}\le H\le X^{1-\varepsilon_1}\), the same two-sided
+asymptotic with the same main term holds on average over both the interval
+position \(x\in(X,2X]\) and the shift \(1\le g\le G\), with
+\(G\le H^{1-\varepsilon_2}\). The source is an unrefereed preprint
+[PSW2025], whose printed constant formula contains a documented misprint;
+the main constant \(\sigma_{-1}(g)/\zeta(2)\) is nevertheless proved
+directly in §4.3, independently of that printed formula. Nothing is
+asserted at a prescribed interval position, and no fixed shift is covered.
 
 ## 1. Statement
 
@@ -126,6 +136,42 @@ The implied constant is independent of \(x,H,g\). This is an asymptotic
 formula for the true shifted correlation, but only for intervals of length
 at least \(X/(\log X)^{2-\eta}\). It does not assert anything for
 \(H=X^{1/2+\delta}\) with fixed \(\delta>0\).
+
+**Theorem 1.3 (averaged all-window asymptotic in the middle range; imported).**
+Fix \(\delta\in(0,1/2)\) and \(\varepsilon_1,\varepsilon_2\in(0,1)\). For all
+sufficiently large \(X\), all \(H\) with
+\[
+ X^{1/2+\delta}\le H\le X^{1-\varepsilon_1},
+\]
+and all \(G\) with
+\[
+ (\log X)^{2000\log 2}\le G\le H^{1-\varepsilon_2},
+\]
+one has
+\[
+ \sum_{X<x\le 2X}\ \sum_{1\le g\le G}
+ \Bigl|\sum_{x<n\le x+H}d_2(n)d_2(n+g)
+ -\frac{\sigma_{-1}(g)}{\zeta(2)}\,H(\log X)^2\Bigr|
+ = o\bigl(XHG(\log X)^2\bigr).
+ \tag{1.6}
+\]
+Consequently, for every fixed \(\varepsilon\in(0,1)\) there is a set
+\(E_\varepsilon\subseteq(X,2X]\times[1,G]\) with
+\(|E_\varepsilon|=o_{\delta,\varepsilon_1,\varepsilon_2,\varepsilon}(XG)\)
+such that for every \((x,g)\notin E_\varepsilon\),
+\[
+ \Bigl|\sum_{x<n\le x+H}d_2(n)d_2(n+g)
+ -\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\Bigr|
+ \le\varepsilon\cdot\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
+ \tag{1.7}
+\]
+(This is the standard "for all but \(o(XG)\) pairs, the asymptotic holds with
+relative error \(o(1)\)"; the \(o(1)\) is quantified per tolerance
+\(\varepsilon\), not along a sequence of exceptional sets.) Theorem 1.3 is
+proved in §4 by importing [PSW2025, Theorem 1.2], an unrefereed preprint.
+It is an averaged statement: nothing is asserted at a prescribed interval
+position \(x\), no fixed shift \(g\) is covered, and the withdrawn former
+Theorem 1.2 is not restored.
 
 ## 2. The coprime harmonic sum
 
@@ -308,7 +354,136 @@ Finally, \(H\ge X/(\log X)^{2-\eta}\) implies
 Since \(0<\eta<1\), this is \(O_\eta((\log X)^{-\eta})\). This proves
 (1.5'), uniformly in \(g\le X\). \(\square\)
 
-## 4. Comparison with previous bounds and literature
+## 4. The averaged middle-range asymptotic (imported)
+
+The two-sided asymptotic of Theorem 1.2' covers only near-full intervals;
+in the middle range the two-cutoff pairing of §3.1 loses. This section
+records the strongest statement the verified literature supplies there. The
+shape and range come from an external theorem, quoted below; the main
+constant is proved directly from the source's own residue definitions,
+independently of a misprint in its printed constant formula.
+
+### 4.1 The external theorem
+
+We use [PSW2025, Theorem 1.2] (unrefereed preprint), quoted verbatim:
+
+> Theorem 1.2. Let k, l ⩾ 2 be natural numbers and 0 < ε₁, ε₂ < 1 be small constants. Suppose that Φ(X) → ∞ arbitrarily slowly as X → ∞. Then, whenever (log X)^{Φ(X)} ⩽ H₁ ⩽ X^{1−ε₁} and (log X)^{1000k log k} ⩽ H₂ ⩽ H₁^{1−ε₂} one has
+>
+> Σ_{x∼X} Σ_{0<|h|⩽H₂} | Σ_{x<n⩽x+H₁} d_k(n) d_l(n+h) − c_{k,l,h} (log X)^{k+l−2} H₁ | = o(X H₁ H₂ log^{k+l−2} X),
+>
+> where c_{k,l,h} > 0 is some explicit constant defined in (4.22).
+
+with the convention "we shall henceforth write x ∼ X to denote X < x ⩽ 2X".
+The left side is a single double \(L^1\) sum over the \((x,h)\)-box
+\((X,2X]\times(0,H_2]\); both averages are genuine.
+
+**Hypothesis check.** Apply the theorem with \(k=l=2\), \(H_1=H\),
+\(H_2=G\). The lower window bound is met because
+\((\log X)^{\Phi(X)}\le X^{1/2+\delta}\) for all large \(X\) for any fixed
+\(\delta>0\) and any \(\Phi(X)=o(\log X)\) (e.g. \(\Phi(X)=\log\log X\));
+one application of the theorem therefore covers every \(H\) in the range
+of Theorem 1.3 simultaneously. The upper bounds
+\(H\le X^{1-\varepsilon_1}\) and \(G\le H^{1-\varepsilon_2}\) are the
+theorem's own hypotheses, and
+\((\log X)^{1000k\log k}=(\log X)^{2000\log 2}\le G\) is its lower bound
+at \(k=2\). The theorem in fact reaches down to
+\(H\ge(\log X)^{\Phi(X)}\), far below \(X^{1/2+\delta}\); the restriction
+to the middle range is a weakening, not a limit of the method.
+
+**Reduction.** The left side of (1.6) is the sub-sum of the theorem's left
+side obtained by restricting \(h\) to \([1,G]\); every summand is
+nonnegative, so the restriction only shrinks it. This gives (1.6) with
+\(c_{g,2,2}\) in place of the main coefficient.
+
+### 4.2 Two-sidedness by Markov
+
+Fix \(\varepsilon\in(0,1)\) and put
+\(m(x,g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\ge H(\log X)^2/\zeta(2)\)
+(the constant is that of §4.3). By (1.6),
+\[
+ \#\{(x,g):|S(x,g)-m(x,g)|\ge\varepsilon\, m(x,g)\}
+ \le\frac{o(XHG(\log X)^2)}{\varepsilon H(\log X)^2/\zeta(2)}
+ = o_{\delta,\varepsilon_1,\varepsilon_2,\varepsilon}(XG),
+\]
+which is exactly (1.7) for this fixed \(\varepsilon\). One must not
+diagonalize: a countable union of \(o(XG)\) exceptional sets need not be
+\(o(XG)\), so the relative-error form is kept with \(\varepsilon\) as a
+fixed per-statement tolerance.
+
+### 4.3 The constant, proved directly (a misprint in [PSW2025])
+
+PSW's printed eq. (4.18) contains a misprint: its second product ignores
+the constraint \((n,q_1)=1\) in
+\(F_{k,q_0,q_1}(s)=\sum_{(n,q_1)=1}d_k(q_0n)/n^s\). The leading coefficient
+forced by PSW's own definition
+\(P_{k,q_0,q_1}=\operatorname{Res}_{s=1}x^sF_{k,q_0,q_1}(s)/s\) is
+\[
+ a_{k,q_0,q_1}=(k-1)!^{-1}
+ \prod_{p\mid q_0q_1}\Bigl(1-\frac1p\Bigr)^k
+ \prod_{\substack{p\mid q_0,\ p\nmid q_1\\ p^i\|q_0}}
+ \Bigl(\sum_{j\ge0}\frac{d_k(p^{i+j})}{p^j}\Bigr)
+ \prod_{\substack{p\mid q_0q_1,\ p\mid q_1\\ p^i\|q_0}}d_k(p^i).
+\]
+(Check: \(F_{2,3,3}(s)=2\zeta(s)^2(1-3^{-s})^2\) has leading coefficient
+\(8/9\), against \(7/3\) from the printed (4.18).) With this correction —
+which is the constant PSW's proof actually produces, since their argument
+evaluates the residue-defined \(P\) — the sums in their (4.22) satisfy
+\(A_2(q):=\sum_{q_0q_1=q}\mu(q_1)a_{2,q_0,q_1}/(q_0\varphi(q_1))=1/q\)
+exactly, whence, with \(c_q(g)\) the Ramanujan sum,
+\[
+ c_{g,2,2}=\sum_{q\ge1}\frac{c_q(g)}{q^2}
+ =\frac{\sigma_{-1}(g)}{\zeta(2)},
+\]
+the last step being the classical identity
+\(\sum_q c_q(g)q^{-s}=\sigma_{s-1}(g)/\zeta(s)\) at \(s=2\). This was
+verified in exact rational arithmetic (independent referee computation):
+the local identity \((1-p^{-2})(1+p^{-1}+\cdots+p^{-a})\) holds for all
+\(a\le20\) at the eleven primes
+\(p\in\{2,3,5,7,11,13,17,19,23,29,31\}\), and the assembled Euler products
+equal \(\sigma_{-1}(h)\prod_{p\le300}(1-p^{-2})\) exactly for every
+\(h\le720\). Evaluation with the printed (4.18) mismatches from \(a=1\)
+(e.g. \(p=3\), \(a=1\): \(1187/972\) against \(32/27\)), confirming the
+misprint diagnosis.
+
+Independent corroboration of the same normalization: Walsh's Theorem 1.1
+[W2610] carries the singular series
+\(\mathfrak S_{k,l}(h)=\prod_p(1-p^{-1})^{k+l-2}I_{p,h}\) with
+\(I_{p,h}=\int_{\mathbb Z_p}d_k(p^{v_p(u)})d_l(p^{v_p(u+h)})\,du\); the
+peer-reviewed [MRT2, Theorem 1.1(i)] gives
+\(C_{k,l,h}=(\Gamma(k)\Gamma(l))^{-1}\prod_p\mathfrak S_{k,l,p}(h)\) with
+the identical local factors, and [MRT1, Remark 1.2] quotes Ingham's
+leading term \((6/\pi^2\sum_{d\mid h}1/d)\,t^2\) for \(P_{2,2,h}\) — that
+is, \((\sigma_{-1}(g)/\zeta(2))t^2\). The \(p\)-adic local computation
+\((1-t)^2I_{p,h}=(1-t^2)(1+t+\cdots+t^a)\) for \(p^a\|h\) (round-87 audit;
+exact rational algebra) agrees prime by prime. PSW nowhere assert in their
+text that \(c_{h,k,l}\) equals the (unnamed) leading coefficient of their
+Conjecture 1.1; that indirect route is not used here.
+
+### 4.4 Relation to the withdrawn Theorem 1.2
+
+Theorem 1.3 delivers the withdrawn Theorem 1.2's asymptotic — same main
+term, middle range — but only for all but \(o(XG)\) pairs
+\((x,g)\), with \(g\le H^{1-\varepsilon_2}\le X^{(1/2+\delta)(1-\varepsilon_2)}\).
+The missing object is a **localized dispersion bound**:
+\[
+ \sup_{x\in[X,2X]}\Bigl|\sum_{x<n\le x+H}d_2(n)d_2(n+g)-m(x,g)\Bigr|
+ =o\bigl(H(\log X)^2\bigr)\qquad(\text{fixed } g).
+\]
+PSW's method controls only the \(L^1\)/\(L^2\) mass over the
+\((x,h)\)-box (major-arc comparison plus a Plancherel-transferred
+minor-arc second moment), which by design cannot exclude concentration of
+the error on a sparse set of window positions. Differencing the global
+binary additive-divisor asymptotic — best error \(O(X^{2/3+\varepsilon})\),
+DI 1982, per [D1504, Theorem B] — against a main term of size
+\(H(\log X)^2\approx X^{1/2+\delta}\log^2X\) loses two powers of \(X\);
+the Kloosterman/spectral large-sieve cancellation that would recover it on
+every interval of length \(X^{1/2+\delta}\) is exactly the open problem on
+which the former Theorem 1.2 foundered. No fetched source states a
+pointwise result. The former Theorem 1.2 therefore remains withdrawn, and
+Theorem 1.3 does not restore it; neither Theorem 1.3 nor Theorem 1.2'
+approaches the twin-prime problem.
+
+## 5. Comparison with previous bounds and literature
 
 1. The earlier model-based lower bound P224 gave
    \(c=\theta^2/16\) in front of
@@ -332,7 +507,20 @@ Since \(0<\eta<1\), this is \(O_\eta((\log X)^{-\eta})\). This proves
    \(H=X^\theta\) with \(\theta<1\). The corrected Theorem 1.2' uses
    the two cutoffs \(D_-=\sqrt X\) and \(D_+=2\sqrt X\), which is
    legitimate only in the near-full range where \(X=o(H(\log X)^2)\).
+5. Theorem 1.3 extends the two-sided asymptotic into the middle range
+   \(H\ge X^{1/2+\delta}\) (in fact far below), but its quantifiers are
+   averaged over both the interval position and the shift, and its shape
+   and range rest on an unrefereed preprint [PSW2025]. It is complementary
+   to Theorem 1.2' (pointwise, near-full) and to the one-sided pointwise
+   lower bounds (1.2): in the overlap region all give the same main term
+   \(\sigma_{-1}(g)\zeta(2)^{-1}H(\log X)^2\).
 
 ## References
 
 - [AS] J. C. Andrade and K. Smith, *The additive divisor problem and minorants of divisor functions*, arXiv:1903.01566; in particular Theorem 1.4 and Corollary 1.5 for the long-range minorant method.
+- [PSW2025] J. Pliego, Y.-C. Sun and M. Wang, *Local divisor correlations in almost all short intervals*, arXiv:2503.02962v1 (2025). **Unrefereed preprint** (v1, submitted 2025-03-04); used only as the shape-and-range source for Theorem 1.3, with the misprint in its printed eq. (4.18) documented in §4.3.
+- [W2610] M. N. Walsh, *Shifted convolutions of divisor functions*, arXiv:2610.40439v2; Theorem 1.1, the singular-series normalization anchor.
+- [MRT1] K. Matomäki, M. Radziwiłł and T. Tao, *Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges*, Proc. Lond. Math. Soc. (3) 118 (2019), 284–350; Remark 1.2 (Ingham's leading term \((6/\pi^2\sum_{d\mid h}1/d)t^2\)).
+- [MRT2] K. Matomäki, M. Radziwiłł and T. Tao, *Correlations of the von Mangoldt and higher divisor functions II. Divisor correlations in short ranges*, Math. Ann. 374 (2019), 793–840; Theorem 1.1(i), the peer-reviewed anchor for \(C_{k,l,h}\).
+- [DI82a] J.-M. Deshouillers and H. Iwaniec, *An additive divisor problem*, J. London Math. Soc. (2) 26 (1982), no. 1, 1–14; cited bibliographically, via the fetched restatement [D1504, Theorem B] (global error \(O_\varepsilon(x^{2/3+\varepsilon})\)).
+- [D1504] S. Drappeau, *Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method*, Proc. Lond. Math. Soc. (3) 114 (2017), 684–732.

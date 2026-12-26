@@ -156,8 +156,8 @@
         <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
       </div>
     </header>
-    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-statement">1. Statement</a></li><li class="level-2"><a href="#2-the-coprime-harmonic-sum">2. The coprime harmonic sum</a></li><li class="level-2"><a href="#3-the-short-interval-minorant-correlation">3. The short-interval minorant correlation</a></li><li class="level-3"><a href="#31-proof-of-the-corrected-theorem-theorem-12">3.1 Proof of the corrected theorem (Theorem 1.2&#x27;)</a></li><li class="level-2"><a href="#4-comparison-with-previous-bounds-and-literature">4. Comparison with previous bounds and literature</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
-<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-25 (Rounds 78–79; corrected in Round 88). Unconditional short-interval lower bound for the true divisor function, plus a two-sided asymptotic in near-full intervals. Does not prove or disprove the twin prime conjecture.</p>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-statement">1. Statement</a></li><li class="level-2"><a href="#2-the-coprime-harmonic-sum">2. The coprime harmonic sum</a></li><li class="level-2"><a href="#3-the-short-interval-minorant-correlation">3. The short-interval minorant correlation</a></li><li class="level-3"><a href="#31-proof-of-the-corrected-theorem-theorem-12">3.1 Proof of the corrected theorem (Theorem 1.2&#x27;)</a></li><li class="level-2"><a href="#4-the-averaged-middle-range-asymptotic-imported">4. The averaged middle-range asymptotic (imported)</a></li><li class="level-3"><a href="#41-the-external-theorem">4.1 The external theorem</a></li><li class="level-3"><a href="#42-two-sidedness-by-markov">4.2 Two-sidedness by Markov</a></li><li class="level-3"><a href="#43-the-constant-proved-directly-a-misprint-in-psw2025">4.3 The constant, proved directly (a misprint in [PSW2025])</a></li><li class="level-3"><a href="#44-relation-to-the-withdrawn-theorem-12">4.4 Relation to the withdrawn Theorem 1.2</a></li><li class="level-2"><a href="#5-comparison-with-previous-bounds-and-literature">5. Comparison with previous bounds and literature</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-25 (Rounds 78–79; corrected in Round 88; an imported averaged middle-range asymptotic added in Round 89). Unconditional short-interval lower bound for the true divisor function, a two-sided asymptotic in near-full intervals, and an imported averaged two-sided asymptotic in the middle range (Theorem 1.3). Does not prove or disprove the twin prime conjecture.</p>
 <p><strong>Erratum (Round 88).</strong> The range <span class="math-inline">\(H\ge X^{1/2+\delta}\)</span> in the previous Theorem 1.2 is not justified. With <span class="math-inline">\(Y=2\sqrt X\)</span>, the CRT error in (3.8) is <span class="math-inline">\(O(X)\)</span>, and</p>
 <div class="math-display">\[\frac{X}{H(\log X)^2}\le \frac{X^{1/2-\delta}}{(\log X)^2},\]</div>
 <p>which grows, rather than decays, as <span class="math-inline">\(X\to\infty\)</span>. Thus the old Theorem 1.2 is withdrawn as stated. The corrected result, Theorem 1.2' below, uses the range <span class="math-inline">\(H\ge X/(\log X)^{2-\eta}\)</span>; in that range the same error is <span class="math-inline">\(O((\log X)^{-\eta})\)</span>.</p>
@@ -186,6 +186,15 @@ of Andrade–Smith [AS], who treated the long-range problem <span class="math-in
 <span class="math-inline">\(1\le g\le X\)</span>. This is a near-full-interval statement. It does not cover
 <span class="math-inline">\(H=X^{1/2+\delta}\)</span> with fixed <span class="math-inline">\(\delta&gt;0\)</span>, and the former claim in that
 range is withdrawn.</p>
+<p>In the middle range the paper imports an averaged statement (Theorem 1.3,
+§4): for <span class="math-inline">\(X^{1/2+\delta}\le H\le X^{1-\varepsilon_1}\)</span>, the same two-sided
+asymptotic with the same main term holds on average over both the interval
+position <span class="math-inline">\(x\in(X,2X]\)</span> and the shift <span class="math-inline">\(1\le g\le G\)</span>, with
+<span class="math-inline">\(G\le H^{1-\varepsilon_2}\)</span>. The source is an unrefereed preprint
+[PSW2025], whose printed constant formula contains a documented misprint;
+the main constant <span class="math-inline">\(\sigma_{-1}(g)/\zeta(2)\)</span> is nevertheless proved
+directly in §4.3, independently of that printed formula. Nothing is
+asserted at a prescribed interval position, and no fixed shift is covered.</p>
 </section><h2 id="1-statement">1. Statement<a class="heading-anchor" href="#1-statement" aria-label="Link to this section">#</a></h2>
 <p>For an integer <span class="math-inline">\(Y\ge1\)</span>, define the divisor minorant</p>
 <div class="math-display">\[g_Y(n):=\sum_{\substack{d\mid n\\d\le Y}}1. \tag{1.1}\]</div>
@@ -218,6 +227,26 @@ For every fixed <span class="math-inline">\(0&lt;\eta&lt;1\)</span>, all suffici
 formula for the true shifted correlation, but only for intervals of length
 at least <span class="math-inline">\(X/(\log X)^{2-\eta}\)</span>. It does not assert anything for
 <span class="math-inline">\(H=X^{1/2+\delta}\)</span> with fixed <span class="math-inline">\(\delta&gt;0\)</span>.</p>
+<p class="theorem"><strong>Theorem 1.3 (averaged all-window asymptotic in the middle range; imported).</strong>
+Fix <span class="math-inline">\(\delta\in(0,1/2)\)</span> and <span class="math-inline">\(\varepsilon_1,\varepsilon_2\in(0,1)\)</span>. For all
+sufficiently large <span class="math-inline">\(X\)</span>, all <span class="math-inline">\(H\)</span> with</p>
+<div class="math-display">\[X^{1/2+\delta}\le H\le X^{1-\varepsilon_1},\]</div>
+<p>and all <span class="math-inline">\(G\)</span> with</p>
+<div class="math-display">\[(\log X)^{2000\log 2}\le G\le H^{1-\varepsilon_2},\]</div>
+<p>one has</p>
+<div class="math-display">\[\sum_{X&lt;x\le 2X}\ \sum_{1\le g\le G} \Bigl|\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) -\frac{\sigma_{-1}(g)}{\zeta(2)}\,H(\log X)^2\Bigr| = o\bigl(XHG(\log X)^2\bigr). \tag{1.6}\]</div>
+<p>Consequently, for every fixed <span class="math-inline">\(\varepsilon\in(0,1)\)</span> there is a set
+<span class="math-inline">\(E_\varepsilon\subseteq(X,2X]\times[1,G]\)</span> with
+<span class="math-inline">\(|E_\varepsilon|=o_{\delta,\varepsilon_1,\varepsilon_2,\varepsilon}(XG)\)</span>
+such that for every <span class="math-inline">\((x,g)\notin E_\varepsilon\)</span>,</p>
+<div class="math-display">\[\Bigl|\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) -\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\Bigr| \le\varepsilon\cdot\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2. \tag{1.7}\]</div>
+<p>(This is the standard "for all but <span class="math-inline">\(o(XG)\)</span> pairs, the asymptotic holds with
+relative error <span class="math-inline">\(o(1)\)</span>"; the <span class="math-inline">\(o(1)\)</span> is quantified per tolerance
+<span class="math-inline">\(\varepsilon\)</span>, not along a sequence of exceptional sets.) Theorem 1.3 is
+proved in §4 by importing [PSW2025, Theorem 1.2], an unrefereed preprint.
+It is an averaged statement: nothing is asserted at a prescribed interval
+position <span class="math-inline">\(x\)</span>, no fixed shift <span class="math-inline">\(g\)</span> is covered, and the withdrawn former
+Theorem 1.2 is not restored.</p>
 <h2 id="2-the-coprime-harmonic-sum">2. The coprime harmonic sum<a class="heading-anchor" href="#2-the-coprime-harmonic-sum" aria-label="Link to this section">#</a></h2>
 <p>For <span class="math-inline">\(Z\ge1\)</span>, put</p>
 <div class="math-display">\[S(Z):=\sum_{\substack{a,b\le Z\\(a,b)=1}}\frac1{ab}, \qquad L:=\log Z. \tag{2.1}\]</div>
@@ -292,7 +321,105 @@ constant <span class="math-inline">\(C\)</span> such that <span class="math-inli
 <div class="math-display">\[\frac{X}{H(\log X)^2}\le(\log X)^{\eta-2}.\]</div>
 <p>Since <span class="math-inline">\(0&lt;\eta&lt;1\)</span>, this is <span class="math-inline">\(O_\eta((\log X)^{-\eta})\)</span>. This proves
 (1.5'), uniformly in <span class="math-inline">\(g\le X\)</span>. <span class="math-inline">\(\square\)</span></p>
-<h2 id="4-comparison-with-previous-bounds-and-literature">4. Comparison with previous bounds and literature<a class="heading-anchor" href="#4-comparison-with-previous-bounds-and-literature" aria-label="Link to this section">#</a></h2>
+<h2 id="4-the-averaged-middle-range-asymptotic-imported">4. The averaged middle-range asymptotic (imported)<a class="heading-anchor" href="#4-the-averaged-middle-range-asymptotic-imported" aria-label="Link to this section">#</a></h2>
+<p>The two-sided asymptotic of Theorem 1.2' covers only near-full intervals;
+in the middle range the two-cutoff pairing of §3.1 loses. This section
+records the strongest statement the verified literature supplies there. The
+shape and range come from an external theorem, quoted below; the main
+constant is proved directly from the source's own residue definitions,
+independently of a misprint in its printed constant formula.</p>
+<h3 id="41-the-external-theorem">4.1 The external theorem<a class="heading-anchor" href="#41-the-external-theorem" aria-label="Link to this section">#</a></h3>
+<p>We use [PSW2025, Theorem 1.2] (unrefereed preprint), quoted verbatim:</p>
+<blockquote>
+<p>Theorem 1.2. Let k, l ⩾ 2 be natural numbers and 0 &lt; ε₁, ε₂ &lt; 1 be small constants. Suppose that Φ(X) → ∞ arbitrarily slowly as X → ∞. Then, whenever (log X)^{Φ(X)} ⩽ H₁ ⩽ X^{1−ε₁} and (log X)^{1000k log k} ⩽ H₂ ⩽ H₁^{1−ε₂} one has</p>
+<p>Σ_{x∼X} Σ_{0&lt;|h|⩽H₂} | Σ_{x&lt;n⩽x+H₁} d_k(n) d_l(n+h) − c_{k,l,h} (log X)^{k+l−2} H₁ | = o(X H₁ H₂ log^{k+l−2} X),</p>
+<p>where c_{k,l,h} &gt; 0 is some explicit constant defined in (4.22).</p>
+</blockquote>
+<p>with the convention "we shall henceforth write x ∼ X to denote X &lt; x ⩽ 2X".
+The left side is a single double <span class="math-inline">\(L^1\)</span> sum over the <span class="math-inline">\((x,h)\)</span>-box
+<span class="math-inline">\((X,2X]\times(0,H_2]\)</span>; both averages are genuine.</p>
+<p><strong>Hypothesis check.</strong> Apply the theorem with <span class="math-inline">\(k=l=2\)</span>, <span class="math-inline">\(H_1=H\)</span>,
+<span class="math-inline">\(H_2=G\)</span>. The lower window bound is met because
+<span class="math-inline">\((\log X)^{\Phi(X)}\le X^{1/2+\delta}\)</span> for all large <span class="math-inline">\(X\)</span> for any fixed
+<span class="math-inline">\(\delta&gt;0\)</span> and any <span class="math-inline">\(\Phi(X)=o(\log X)\)</span> (e.g. <span class="math-inline">\(\Phi(X)=\log\log X\)</span>);
+one application of the theorem therefore covers every <span class="math-inline">\(H\)</span> in the range
+of Theorem 1.3 simultaneously. The upper bounds
+<span class="math-inline">\(H\le X^{1-\varepsilon_1}\)</span> and <span class="math-inline">\(G\le H^{1-\varepsilon_2}\)</span> are the
+theorem's own hypotheses, and
+<span class="math-inline">\((\log X)^{1000k\log k}=(\log X)^{2000\log 2}\le G\)</span> is its lower bound
+at <span class="math-inline">\(k=2\)</span>. The theorem in fact reaches down to
+<span class="math-inline">\(H\ge(\log X)^{\Phi(X)}\)</span>, far below <span class="math-inline">\(X^{1/2+\delta}\)</span>; the restriction
+to the middle range is a weakening, not a limit of the method.</p>
+<p><strong>Reduction.</strong> The left side of (1.6) is the sub-sum of the theorem's left
+side obtained by restricting <span class="math-inline">\(h\)</span> to <span class="math-inline">\([1,G]\)</span>; every summand is
+nonnegative, so the restriction only shrinks it. This gives (1.6) with
+<span class="math-inline">\(c_{g,2,2}\)</span> in place of the main coefficient.</p>
+<h3 id="42-two-sidedness-by-markov">4.2 Two-sidedness by Markov<a class="heading-anchor" href="#42-two-sidedness-by-markov" aria-label="Link to this section">#</a></h3>
+<p>Fix <span class="math-inline">\(\varepsilon\in(0,1)\)</span> and put
+<span class="math-inline">\(m(x,g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\ge H(\log X)^2/\zeta(2)\)</span>
+(the constant is that of §4.3). By (1.6),</p>
+<div class="math-display">\[\#\{(x,g):|S(x,g)-m(x,g)|\ge\varepsilon\, m(x,g)\} \le\frac{o(XHG(\log X)^2)}{\varepsilon H(\log X)^2/\zeta(2)} = o_{\delta,\varepsilon_1,\varepsilon_2,\varepsilon}(XG),\]</div>
+<p>which is exactly (1.7) for this fixed <span class="math-inline">\(\varepsilon\)</span>. One must not
+diagonalize: a countable union of <span class="math-inline">\(o(XG)\)</span> exceptional sets need not be
+<span class="math-inline">\(o(XG)\)</span>, so the relative-error form is kept with <span class="math-inline">\(\varepsilon\)</span> as a
+fixed per-statement tolerance.</p>
+<h3 id="43-the-constant-proved-directly-a-misprint-in-psw2025">4.3 The constant, proved directly (a misprint in [PSW2025])<a class="heading-anchor" href="#43-the-constant-proved-directly-a-misprint-in-psw2025" aria-label="Link to this section">#</a></h3>
+<p>PSW's printed eq. (4.18) contains a misprint: its second product ignores
+the constraint <span class="math-inline">\((n,q_1)=1\)</span> in
+<span class="math-inline">\(F_{k,q_0,q_1}(s)=\sum_{(n,q_1)=1}d_k(q_0n)/n^s\)</span>. The leading coefficient
+forced by PSW's own definition
+<span class="math-inline">\(P_{k,q_0,q_1}=\operatorname{Res}_{s=1}x^sF_{k,q_0,q_1}(s)/s\)</span> is</p>
+<div class="math-display">\[a_{k,q_0,q_1}=(k-1)!^{-1} \prod_{p\mid q_0q_1}\Bigl(1-\frac1p\Bigr)^k \prod_{\substack{p\mid q_0,\ p\nmid q_1\\ p^i\|q_0}} \Bigl(\sum_{j\ge0}\frac{d_k(p^{i+j})}{p^j}\Bigr) \prod_{\substack{p\mid q_0q_1,\ p\mid q_1\\ p^i\|q_0}}d_k(p^i).\]</div>
+<p>(Check: <span class="math-inline">\(F_{2,3,3}(s)=2\zeta(s)^2(1-3^{-s})^2\)</span> has leading coefficient
+<span class="math-inline">\(8/9\)</span>, against <span class="math-inline">\(7/3\)</span> from the printed (4.18).) With this correction —
+which is the constant PSW's proof actually produces, since their argument
+evaluates the residue-defined <span class="math-inline">\(P\)</span> — the sums in their (4.22) satisfy
+<span class="math-inline">\(A_2(q):=\sum_{q_0q_1=q}\mu(q_1)a_{2,q_0,q_1}/(q_0\varphi(q_1))=1/q\)</span>
+exactly, whence, with <span class="math-inline">\(c_q(g)\)</span> the Ramanujan sum,</p>
+<div class="math-display">\[c_{g,2,2}=\sum_{q\ge1}\frac{c_q(g)}{q^2} =\frac{\sigma_{-1}(g)}{\zeta(2)},\]</div>
+<p>the last step being the classical identity
+<span class="math-inline">\(\sum_q c_q(g)q^{-s}=\sigma_{s-1}(g)/\zeta(s)\)</span> at <span class="math-inline">\(s=2\)</span>. This was
+verified in exact rational arithmetic (independent referee computation):
+the local identity <span class="math-inline">\((1-p^{-2})(1+p^{-1}+\cdots+p^{-a})\)</span> holds for all
+<span class="math-inline">\(a\le20\)</span> at the eleven primes
+<span class="math-inline">\(p\in\{2,3,5,7,11,13,17,19,23,29,31\}\)</span>, and the assembled Euler products
+equal <span class="math-inline">\(\sigma_{-1}(h)\prod_{p\le300}(1-p^{-2})\)</span> exactly for every
+<span class="math-inline">\(h\le720\)</span>. Evaluation with the printed (4.18) mismatches from <span class="math-inline">\(a=1\)</span>
+(e.g. <span class="math-inline">\(p=3\)</span>, <span class="math-inline">\(a=1\)</span>: <span class="math-inline">\(1187/972\)</span> against <span class="math-inline">\(32/27\)</span>), confirming the
+misprint diagnosis.</p>
+<p>Independent corroboration of the same normalization: Walsh's Theorem 1.1
+[W2610] carries the singular series
+<span class="math-inline">\(\mathfrak S_{k,l}(h)=\prod_p(1-p^{-1})^{k+l-2}I_{p,h}\)</span> with
+<span class="math-inline">\(I_{p,h}=\int_{\mathbb Z_p}d_k(p^{v_p(u)})d_l(p^{v_p(u+h)})\,du\)</span>; the
+peer-reviewed [MRT2, Theorem 1.1(i)] gives
+<span class="math-inline">\(C_{k,l,h}=(\Gamma(k)\Gamma(l))^{-1}\prod_p\mathfrak S_{k,l,p}(h)\)</span> with
+the identical local factors, and [MRT1, Remark 1.2] quotes Ingham's
+leading term <span class="math-inline">\((6/\pi^2\sum_{d\mid h}1/d)\,t^2\)</span> for <span class="math-inline">\(P_{2,2,h}\)</span> — that
+is, <span class="math-inline">\((\sigma_{-1}(g)/\zeta(2))t^2\)</span>. The <span class="math-inline">\(p\)</span>-adic local computation
+<span class="math-inline">\((1-t)^2I_{p,h}=(1-t^2)(1+t+\cdots+t^a)\)</span> for <span class="math-inline">\(p^a\|h\)</span> (round-87 audit;
+exact rational algebra) agrees prime by prime. PSW nowhere assert in their
+text that <span class="math-inline">\(c_{h,k,l}\)</span> equals the (unnamed) leading coefficient of their
+Conjecture 1.1; that indirect route is not used here.</p>
+<h3 id="44-relation-to-the-withdrawn-theorem-12">4.4 Relation to the withdrawn Theorem 1.2<a class="heading-anchor" href="#44-relation-to-the-withdrawn-theorem-12" aria-label="Link to this section">#</a></h3>
+<p>Theorem 1.3 delivers the withdrawn Theorem 1.2's asymptotic — same main
+term, middle range — but only for all but <span class="math-inline">\(o(XG)\)</span> pairs
+<span class="math-inline">\((x,g)\)</span>, with <span class="math-inline">\(g\le H^{1-\varepsilon_2}\le X^{(1/2+\delta)(1-\varepsilon_2)}\)</span>.
+The missing object is a <strong>localized dispersion bound</strong>:</p>
+<div class="math-display">\[\sup_{x\in[X,2X]}\Bigl|\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)-m(x,g)\Bigr| =o\bigl(H(\log X)^2\bigr)\qquad(\text{fixed } g).\]</div>
+<p>PSW's method controls only the <span class="math-inline">\(L^1\)</span>/<span class="math-inline">\(L^2\)</span> mass over the
+<span class="math-inline">\((x,h)\)</span>-box (major-arc comparison plus a Plancherel-transferred
+minor-arc second moment), which by design cannot exclude concentration of
+the error on a sparse set of window positions. Differencing the global
+binary additive-divisor asymptotic — best error <span class="math-inline">\(O(X^{2/3+\varepsilon})\)</span>,
+DI 1982, per [D1504, Theorem B] — against a main term of size
+<span class="math-inline">\(H(\log X)^2\approx X^{1/2+\delta}\log^2X\)</span> loses two powers of <span class="math-inline">\(X\)</span>;
+the Kloosterman/spectral large-sieve cancellation that would recover it on
+every interval of length <span class="math-inline">\(X^{1/2+\delta}\)</span> is exactly the open problem on
+which the former Theorem 1.2 foundered. No fetched source states a
+pointwise result. The former Theorem 1.2 therefore remains withdrawn, and
+Theorem 1.3 does not restore it; neither Theorem 1.3 nor Theorem 1.2'
+approaches the twin-prime problem.</p>
+<h2 id="5-comparison-with-previous-bounds-and-literature">5. Comparison with previous bounds and literature<a class="heading-anchor" href="#5-comparison-with-previous-bounds-and-literature" aria-label="Link to this section">#</a></h2>
 <ol>
 <li>
 <p>The earlier model-based lower bound P224 gave
@@ -324,10 +451,25 @@ constant <span class="math-inline">\(C\)</span> such that <span class="math-inli
    the two cutoffs <span class="math-inline">\(D_-=\sqrt X\)</span> and <span class="math-inline">\(D_+=2\sqrt X\)</span>, which is
    legitimate only in the near-full range where <span class="math-inline">\(X=o(H(\log X)^2)\)</span>.</p>
 </li>
+<li>
+<p>Theorem 1.3 extends the two-sided asymptotic into the middle range
+   <span class="math-inline">\(H\ge X^{1/2+\delta}\)</span> (in fact far below), but its quantifiers are
+   averaged over both the interval position and the shift, and its shape
+   and range rest on an unrefereed preprint [PSW2025]. It is complementary
+   to Theorem 1.2' (pointwise, near-full) and to the one-sided pointwise
+   lower bounds (1.2): in the overlap region all give the same main term
+   <span class="math-inline">\(\sigma_{-1}(g)\zeta(2)^{-1}H(\log X)^2\)</span>.</p>
+</li>
 </ol>
 <h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[AS] J. C. Andrade and K. Smith, <em>The additive divisor problem and minorants of divisor functions</em>, arXiv:1903.01566; in particular Theorem 1.4 and Corollary 1.5 for the long-range minorant method.</li>
+<li>[PSW2025] J. Pliego, Y.-C. Sun and M. Wang, <em>Local divisor correlations in almost all short intervals</em>, arXiv:2503.02962v1 (2025). <strong>Unrefereed preprint</strong> (v1, submitted 2025-03-04); used only as the shape-and-range source for Theorem 1.3, with the misprint in its printed eq. (4.18) documented in §4.3.</li>
+<li>[W2610] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>, arXiv:2610.40439v2; Theorem 1.1, the singular-series normalization anchor.</li>
+<li>[MRT1] K. Matomäki, M. Radziwiłł and T. Tao, <em>Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges</em>, Proc. Lond. Math. Soc. (3) 118 (2019), 284–350; Remark 1.2 (Ingham's leading term <span class="math-inline">\((6/\pi^2\sum_{d\mid h}1/d)t^2\)</span>).</li>
+<li>[MRT2] K. Matomäki, M. Radziwiłł and T. Tao, <em>Correlations of the von Mangoldt and higher divisor functions II. Divisor correlations in short ranges</em>, Math. Ann. 374 (2019), 793–840; Theorem 1.1(i), the peer-reviewed anchor for <span class="math-inline">\(C_{k,l,h}\)</span>.</li>
+<li>[DI82a] J.-M. Deshouillers and H. Iwaniec, <em>An additive divisor problem</em>, J. London Math. Soc. (2) 26 (1982), no. 1, 1–14; cited bibliographically, via the fetched restatement [D1504, Theorem B] (global error <span class="math-inline">\(O_\varepsilon(x^{2/3+\varepsilon})\)</span>).</li>
+<li>[D1504] S. Drappeau, <em>Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method</em>, Proc. Lond. Math. Soc. (3) 114 (2017), 684–732.</li>
 </ul></article></div></main>
     <footer>
       <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-additive-divisor-minorant.md">docs/papers/short-interval-additive-divisor-minorant.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
