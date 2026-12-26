@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The differencing barrier: exact transfer obstruction from global to window-scale divisor correlations — Twinsieve</title>
+  <meta name="description" content="Let \(A_g(t)=\sum_{n\le t}d_2(n)d_2(n+g)\) for fixed \(g\ge1\), \(d_2=\tau\) the divisor function, and suppose the only available global information is a size bound \[ |A_g(t)-M_g(t)|\le E(t)\qquad(E\ \text{nondecreasing},\ t\in[X_0,3X]) \tag{0.1} \] for some main-term function \(M_g\). Writing…">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/differencing-barrier.html">
+  <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
+       (automated by .github/workflows/update-site.yml when papers change).
+       Edit the template inside tools/update_site.py, never this file. -->
+
+  <!-- Google Scholar: full citation metadata for this document -->
+  <meta name="citation_title" content="The differencing barrier: exact transfer obstruction from global to window-scale divisor correlations">
+  <meta name="citation_author" content="Chen, Mao">
+  <meta name="citation_publication_date" content="2026-12-26">
+  <meta name="citation_abstract" content="Let \(A_g(t)=\sum_{n\le t}d_2(n)d_2(n+g)\) for fixed \(g\ge1\), \(d_2=\tau\) the divisor function, and suppose the only available global information is a size bound \[ |A_g(t)-M_g(t)|\le E(t)\qquad(E\ \text{nondecreasing},\ t\in[X_0,3X]) \tag{0.1} \] for some main-term function \(M_g\). Writing…">
+  <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/differencing-barrier.html">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The differencing barrier: exact transfer obstruction from global to window-scale divisor correlations",
+  "author": {
+    "@type": "Person",
+    "name": "Mao Chen"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "url": "https://maochen1980.github.io/twinsieve/docs/papers/differencing-barrier.html",
+  "description": "Let \\(A_g(t)=\\sum_{n\\le t}d_2(n)d_2(n+g)\\) for fixed \\(g\\ge1\\), \\(d_2=\\tau\\) the divisor function, and suppose the only available global information is a size bound \\[ |A_g(t)-M_g(t)|\\le E(t)\\qquad(E\\ \\text{nondecreasing},\\ t\\in[X_0,3X]) \\tag{0.1} \\] for some main-term function \\(M_g\\). Writing…",
+  "language": "en",
+  "creativeWorkStatus": "Preprint (unreviewed)"
+}
+  </script>
+<script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>The differencing barrier: exact transfer obstruction from global to window-scale divisor correlations</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-26</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/differencing-barrier.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
+
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-setup-and-notation">1. Setup and notation</a></li><li class="level-2"><a href="#2-theorem-1-differencing-barrier-p239">2. Theorem 1 (differencing barrier; P239)</a></li><li class="level-2"><a href="#3-theorem-2-slicing-limitation-of-boxed-l1-p240">3. Theorem 2 (slicing limitation of boxed L^1; P240)</a></li><li class="level-2"><a href="#4-sharp-trivial-baselines-and-the-exponent-uniform-threshold-corollary">4. Sharp trivial baselines and the exponent-uniform threshold (Corollary)</a></li><li class="level-2"><a href="#5-applications-exact-accounting-for-the-withdrawn-theorem-12">5. Applications: exact accounting for the withdrawn Theorem 1.2</a></li><li class="level-2"><a href="#6-tool-inventory-verified-anchors">6. Tool inventory (verified anchors)</a></li><li class="level-2"><a href="#7-scope-and-limitations">7. Scope and limitations</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26 (Round 92). A short methods/limitation note: two unconditional theorems (P239, P240) showing that a global size-bound asymptotic for the shifted additive divisor correlation cannot be transferred to pointwise window statements, with the exact class supremum of the transfer error attained by explicit abstract witnesses, and an exact accounting of what any restoration of the withdrawn Theorem 1.2 of [M20] must supply. Does not prove or disprove the twin prime conjecture; no claim is made about the true divisor sequence attaining the barrier constants (hypothesis-level witnesses only).</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(A_g(t)=\sum_{n\le t}d_2(n)d_2(n+g)\)</span> for fixed <span class="math-inline">\(g\ge1\)</span>, <span class="math-inline">\(d_2=\tau\)</span> the divisor function, and suppose the only available global information is a size bound</p>
+<div class="math-display">\[|A_g(t)-M_g(t)|\le E(t)\qquad(E\ \text{nondecreasing},\ t\in[X_0,3X]) \tag{0.1}\]</div>
+<p>for some main-term function <span class="math-inline">\(M_g\)</span>. Writing <span class="math-inline">\(S(x,g)=\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)\)</span> and <span class="math-inline">\(m_g(x)=M_g(x+H)-M_g(x)\)</span>, we prove: (i) the exact identity <span class="math-inline">\(S(x,g)-m_g(x)=R(x+H)-R(x)\)</span> with <span class="math-inline">\(R=A_g-M_g\)</span>; (ii) the uniform transfer <span class="math-inline">\(\sup_{x\in(X,2X]}|S-m_g|\le E(2X)+E(2X+H)\le 2E(3X)\)</span>; (iii) the <strong>exact</strong> class supremum over <span class="math-inline">\(\mathcal C=\{A:|A-M|\le E\}\)</span> equals <span class="math-inline">\(B^*(X,H):=E(2X)+E(2X+H)\)</span>, attained at <span class="math-inline">\(x=2X\)</span> by an <span class="math-inline">\(H\)</span>-adic square-wave witness satisfying (0.1) with equality — so no inference from (0.1) as its sole hypothesis can undercut <span class="math-inline">\(B^*\)</span> by any <span class="math-inline">\(\eta(X)\gg1\)</span>; and (iv) TV-optimality of differencing among window-supported linear functionals, with exact worst case <span class="math-inline">\(\sum_n E(n)|\Delta W(n)|\)</span>. Instantiating the best known global error <span class="math-inline">\(E=X^{2/3+\varepsilon}\)</span> (Deshouillers–Iwaniec 1982, via Drappeau [D1504, Theorem B]) shows that pointwise windows of relative-error quality are reachable if and only if <span class="math-inline">\(H\gg X^{2/3+\varepsilon}/(\log X)^2\)</span>; at the withdrawn-theorem range <span class="math-inline">\(H=X^{1/2+\delta}\)</span> the shortfall is one <span class="math-inline">\(X\)</span>-exponent <span class="math-inline">\(1/6+\varepsilon-\delta\)</span> plus a <span class="math-inline">\((\log X)^2\)</span> factor. A second theorem (P240) computes the exact per-fixed-shift content of any boxed <span class="math-inline">\(L^1\)</span> average of P237 type and shows its slicing criterion <span class="math-inline">\(\eta(X)G(X)=o(1)\)</span> fails irreparably at the current shape. Together with the sharp Wigert trivial baselines <span class="math-inline">\(S\ll H\,X^{o(1)}\)</span> and <span class="math-inline">\(L^2\asymp X^{2+2\delta+o(1)}\)</span>, all comparisons flip at the same threshold <span class="math-inline">\(\delta=1/6+\varepsilon\)</span>: the barrier is exponent-uniform. The missing input — window-scale dispersion for fixed <span class="math-inline">\(g\)</span> — cannot be substituted by any smarter reading of the global formula.</p>
+</section><h2 id="1-setup-and-notation">1. Setup and notation<a class="heading-anchor" href="#1-setup-and-notation" aria-label="Link to this section">#</a></h2>
+<p>Fix an integer <span class="math-inline">\(g\ge1\)</span>; <span class="math-inline">\(d_2(n)=\sum_{d\mid n}1\)</span>. For real <span class="math-inline">\(t\ge1\)</span> let</p>
+<div class="math-display">\[A_g(t):=\sum_{n\le t}d_2(n)d_2(n+g)\qquad(\text{right-continuous step function}),\]</div>
+<p>and for large <span class="math-inline">\(X\)</span>, <span class="math-inline">\(x\in(X,2X]\)</span>, integer <span class="math-inline">\(1\le H\le X\)</span>,</p>
+<div class="math-display">\[S(x,g):=\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g),\qquad m_g(x):=M_g(x+H)-M_g(x),\qquad R:=A_g-M_g .\]</div>
+<p>The sole hypothesis throughout is (0.1) with <span class="math-inline">\(E:[X_0,\infty)\to[1,\infty)\)</span> nondecreasing. It constrains <strong>size only</strong>; no assumption on the structure (spectral expansion, sign, scale) of <span class="math-inline">\(R\)</span> is made — that is precisely the scope of the barrier statements. The canonical instantiation is DI82a via [D1504, Theorem B] (verified verbatim against the archived full text, line 249):</p>
+<div class="math-display">\[\mathcal T_2(x)=xP_2(\log x)+O_\varepsilon(x^{2/3+\varepsilon})\qquad(\text{fixed }g),\]</div>
+<p>i.e. <span class="math-inline">\(M_g(t)=tP_2(\log t)\)</span>, <span class="math-inline">\(E(t)=C_{g,\varepsilon}t^{2/3+\varepsilon}\)</span>.</p>
+<h2 id="2-theorem-1-differencing-barrier-p239">2. Theorem 1 (differencing barrier; P239)<a class="heading-anchor" href="#2-theorem-1-differencing-barrier-p239" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Theorem 1.</strong> Under (0.1) with <span class="math-inline">\(E\)</span> nondecreasing:</p>
+<p><strong>(i) (exact identity).</strong> For all real <span class="math-inline">\(x\)</span> and <span class="math-inline">\(H&gt;0\)</span>,</p>
+<div class="math-display">\[S(x,g)-m_g(x)=R(x+H)-R(x). \tag{1.1}\]</div>
+<p>(No boundary corrections: the half-open interval convention matches the step structure of <span class="math-inline">\(A_g\)</span> verbatim, including non-integer <span class="math-inline">\(x\)</span>.)</p>
+<p><strong>(ii) (uniform transfer).</strong> For all <span class="math-inline">\(x\in(X,2X]\)</span>, <span class="math-inline">\(1\le H\le X\)</span>,</p>
+<div class="math-display">\[|S(x,g)-m_g(x)|\ \le\ E(x)+E(x+H)\ \le\ E(2X)+E(2X+H)\ \le\ 2E(3X). \tag{1.2}\]</div>
+<p>The coarse bound <span class="math-inline">\(2E(3X)\)</span> wastes only a constant factor (ratio <span class="math-inline">\(2E(3X)/B^*=1.134\)</span> at <span class="math-inline">\(H=X\)</span> for power-type <span class="math-inline">\(E\)</span>); no exponent is lost.</p>
+<p><strong>(iii) (attainment / no-go, hypothesis level).</strong> On the class <span class="math-inline">\(\mathcal C=\{A:|A(t)-M(t)|\le E(t),\ t\in[X_0,3X]\}\)</span>,</p>
+<div class="math-display">\[\sup_{x\in(X,2X]}\bigl|S(x,g)-m_g(x)\bigr|\;=\;B^*(X,H):=E(2X)+E(2X+H). \tag{1.3}\]</div>
+<p>Indeed the <span class="math-inline">\(H\)</span>-adic square wave <span class="math-inline">\(\operatorname{sq}_H(t)=(-1)^{\lfloor t/H\rfloor}\)</span> satisfies <span class="math-inline">\(\operatorname{sq}_H(t+H)=-\operatorname{sq}_H(t)\)</span> for all real <span class="math-inline">\(t\)</span>, so <span class="math-inline">\(R^\pm(t):=\pm E(t)\operatorname{sq}_H(t)\)</span> (with <span class="math-inline">\(A^\pm=M+R^\pm\in\mathcal C\)</span>, (0.1) holding with equality) gives <span class="math-inline">\(|R^\pm(x+H)-R^\pm(x)|=E(x+H)+E(x)\)</span> at <strong>every</strong> window simultaneously, attaining <span class="math-inline">\(B^*(X,H)\)</span> at <span class="math-inline">\(x=2X\)</span>. For a single specified window <span class="math-inline">\(x_0\)</span> the two-point spike</p>
+<div class="math-display">\[R^0(t):=-E(x_0)\,\mathbf 1_{[x_0,\,x_0+H)}(t)+E(x_0+H)\,\mathbf 1_{[x_0+H,\,3X]}(t)\]</div>
+<p>is admissible (<span class="math-inline">\(|R^0(t)|\le E(t)\)</span> everywhere, by monotonicity) and attains the exact one-window constant <span class="math-inline">\(E(x_0)+E(x_0+H)\)</span>. Consequently, for every <span class="math-inline">\(\eta(X)\gg1\)</span> (e.g. <span class="math-inline">\(\eta\equiv1\)</span>) there is <strong>no</strong> valid inference from (0.1) as its sole hypothesis yielding
+<span class="math-inline">\(\sup_{x\in(X,2X]}|S-m_g|\le B^*(X,H)-\eta(X)\)</span>.</p>
+<p><strong>Scope restriction (explicit, Limit 1).</strong> Statement (iii) is a no-go about the <em>inference class</em> whose only premise is (0.1); the witnesses are abstract functions in <span class="math-inline">\(\mathcal C\)</span>, not the arithmetic sequence <span class="math-inline">\(A_g\)</span>. It does not assert that the true <span class="math-inline">\(d_2\)</span> correlations attain the barrier constants in any window, and it does not contradict the withdrawn Theorem 1.2 of [M20] — whose statement, not its premise set, is at issue.</p>
+<p><strong>(iv) (TV-optimality).</strong> Let <span class="math-inline">\(W:\mathbb Z\to\mathbb R\)</span> be finitely supported with <span class="math-inline">\(\operatorname{TV}_{\mathbb Z}(W)=\sum_n|W(n)-W(n+1)|\)</span>, and <span class="math-inline">\(\Lambda_W(A)=\sum_n a(n)W(n)\)</span> where <span class="math-inline">\(A(t)=\sum_{m\le t}a(m)\)</span>. Then:</p>
+<ol>
+<li>
+<p>(discrete summation by parts) <span class="math-inline">\(\sum_n a(n)W(n)=\sum_n A(n)\,[W(n)-W(n+1)]\)</span>;</p>
+</li>
+<li>
+<p><span class="math-inline">\(|\Lambda_W(A)-\Lambda_W(M)|=|\sum_n R(n)\Delta W(n)|\le E(3X)\operatorname{TV}(W)\)</span>;</p>
+</li>
+<li>
+<p>(exact worst case) with the admissible witness <span class="math-inline">\(R(n):=-E(n)\operatorname{sgn}(W(n)-W(n+1))\)</span> (<span class="math-inline">\(|R(n)|=E(n)\)</span> at lattice points, right-continuous step extension), the worst-case error equals</p>
+</li>
+</ol>
+<div class="math-display">\[\sum_n E(n)\,|W(n)-W(n+1)|\ \in\ \bigl[E(x_0)\operatorname{TV}(W),\ E(3X)\operatorname{TV}(W)\bigr],\]</div>
+<p>both ends <span class="math-inline">\(\asymp E(3X)\operatorname{TV}(W)\)</span> for <span class="math-inline">\(E\asymp t^{2/3+\varepsilon}\)</span>. (An earlier draft used the inadmissible witness <span class="math-inline">\(R(n)=-E(3X)\operatorname{sgn}(\Delta W(n))\)</span>, which violates (0.1) at every lattice point with <span class="math-inline">\(E(n)&lt;E(3X)\)</span>; corrected per the referee audit [A92, C-2]. For the difference weight <span class="math-inline">\(W_D=\mathbf 1_{(x_0,x_0+H]}\)</span> the exact worst case is <span class="math-inline">\(E(x_0)+E(x_0+H)\)</span>, matching (iii) verbatim.)</p>
+<ol start="4">
+<li>(class infimum) any window-supported weight reproducing the window sum of constants has <span class="math-inline">\(\max|W|\ge1\)</span>, hence <span class="math-inline">\(\operatorname{TV}(W)\ge2\)</span>; the difference weight attains <span class="math-inline">\(\operatorname{TV}(W_D)=2\)</span>. Smoothing cannot improve the <span class="math-inline">\(E\)</span>-scale of the error.</li>
+</ol>
+<p><strong>(v) (two-sided threshold).</strong> A global asymptotic of shape (0.1) yields pointwise window statements <span class="math-inline">\(S(x,g)=m_g(x)(1+o(1))\)</span> <strong>if and only if</strong></p>
+<div class="math-display">\[E(3X)=o\Bigl(\inf_{x\in(X,2X]}|m_g(x)|\Bigr). \tag{1.4}\]</div>
+<h2 id="3-theorem-2-slicing-limitation-of-boxed-l1-p240">3. Theorem 2 (slicing limitation of boxed <span class="math-inline">\(L^1\)</span>; P240)<a class="heading-anchor" href="#3-theorem-2-slicing-limitation-of-boxed-l1-p240" aria-label="Link to this section">#</a></h2>
+<p>Let P237 [M25, Theorem 1.3] hold in the form <span class="math-inline">\(\sum_{X&lt;x\le2X}\sum_{1\le g\le G}|S(x,g)-m(x,g)|\le\eta(X)\,XHG(\log X)^2\)</span> with <span class="math-inline">\(m(x,g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\)</span>, parameters <span class="math-inline">\(\delta\in(0,1/2)\)</span>, <span class="math-inline">\(H\in[X^{1/2+\delta},X^{1-\varepsilon_1}]\)</span>, <span class="math-inline">\(G\in[(\log X)^{2000\log 2},H^{1-\varepsilon_2}]\)</span>, and <span class="math-inline">\(\eta(X)\)</span> merely some function tending to 0 (P237 does not quantify it).</p>
+<p class="theorem"><strong>Theorem 2.</strong></p>
+<p><strong>(i) (exact slice content).</strong> For every fixed <span class="math-inline">\(g_0\le G\)</span> and fixed <span class="math-inline">\(\varepsilon\in(0,1)\)</span>,</p>
+<div class="math-display">\[\#\bigl\{x\in(X,2X]:\ |S(x,g_0)-m(x,g_0)|&gt;\varepsilon\,m(x,g_0)\bigr\} \ \le\ \eta(X)\cdot X\cdot\frac{G\,\zeta(2)}{\varepsilon\,\sigma_{-1}(g_0)} .\]</div>
+<p>Since <span class="math-inline">\(G\to\infty\)</span> and <span class="math-inline">\(\eta\)</span> is unquantified, <span class="math-inline">\(\eta(X)G(X)\)</span> need not tend to 0: P237 as it stands yields <strong>no</strong> fixed-shift density statement.</p>
+<p><strong>(ii) (attainment).</strong> The bound is sharp as a consequence of the boxed budget: for any specified <span class="math-inline">\(\eta\)</span> there is a nonnegative error profile with total mass <span class="math-inline">\(\le\eta XHG\log^2X\)</span> concentrating on a single slice so that <span class="math-inline">\(\#\{\text{bad }x\}=\min\bigl(X,\lfloor\eta XG\zeta(2)/(2\varepsilon\sigma_{-1}(g_0))\rfloor\bigr)\)</span> — in particular <span class="math-inline">\(K=X\)</span> is attainable.</p>
+<p><strong>(iii) (slicing criterion).</strong> P237 implies "for every fixed <span class="math-inline">\(g_0\le G\)</span>, <span class="math-inline">\(S(x,g_0)=m(x,g_0)(1+o(1))\)</span> for a.e. <span class="math-inline">\(x\)</span>" <strong>if and only if</strong> <span class="math-inline">\(\eta(X)G(X)=o(1)\)</span> (equivalently: box error <span class="math-inline">\(o(XH(\log X)^2)\)</span> with a <span class="math-inline">\(G\)</span>-independent constant). The current shape fails this irreparably.</p>
+<p><strong>Heuristic remark (range-restricted).</strong> If a boxed <span class="math-inline">\(L^1\)</span> error had its conjectural natural size <span class="math-inline">\(\asymp XGH^{1/2}\mathrm{polylog}\)</span>, then <span class="math-inline">\(\eta\asymp H^{-1/2}\mathrm{polylog}\)</span>. For <span class="math-inline">\(G\gtrsim H^{1/2}\)</span> (including the top of P237's range, <span class="math-inline">\(G\asymp H^{1-\varepsilon_2}\)</span>) this gives <span class="math-inline">\(\eta G\to\infty\)</span>: even a conjecturally-sized boxed average would not slice. For <strong>small</strong> <span class="math-inline">\(G\)</span> — e.g. <span class="math-inline">\(G=(\log X)^{2000\log2}\)</span>, which P237 allows — one has <span class="math-inline">\(\eta G\asymp H^{-1/2}\mathrm{polylog}\to0\)</span> and slicing <strong>succeeds</strong>: the trivial "average nearly per-shift" regime. The remark is a heuristic, not a theorem, and is only claimed for <span class="math-inline">\(G\gtrsim H^{1/2}\)</span>.</p>
+<h2 id="4-sharp-trivial-baselines-and-the-exponent-uniform-threshold-corollary">4. Sharp trivial baselines and the exponent-uniform threshold (Corollary)<a class="heading-anchor" href="#4-sharp-trivial-baselines-and-the-exponent-uniform-threshold-corollary" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Lemma (Wigert termwise trivial bounds).</strong> For all <span class="math-inline">\(x\in(X,2X]\)</span>, <span class="math-inline">\(1\le H\le X\)</span>, <span class="math-inline">\(1\le g\le X\)</span>:</p>
+<div class="math-display">\[S(x,g)\ \ll\ H\cdot X^{o(1)}\]</div>
+<p>termwise, since <span class="math-inline">\(\max_{m\le4X}\tau(m)=\exp((\log2+o(1))\log X/\log\log X)=X^{o(1)}\)</span> (Wigert; the same bound is used verbatim in the Round-88 report, <code>docs/ROUND88-p228-erratum-nearfull-asymptotic.md</code>, Stage 3) and <span class="math-inline">\(n+g\le4X\)</span>. Together with the honest pointwise remainder <span class="math-inline">\(O(X)\)</span> of the minorant bound ([M20, Lemma 4.1-type]), the sharp pointwise trivial baseline is</p>
+<div class="math-display">\[|S-m|\ \ll\ m+\min\bigl(X,\ H\,X^{o(1)}\bigr)\ \overset{\text{PSW}}{=}\ X^{1/2+\delta+o(1)},\]</div>
+<p>and the sharp trivial <span class="math-inline">\(L^2\)</span> over <span class="math-inline">\(X\)</span> window positions is</p>
+<div class="math-display">\[\sum_{x\in(X,2X]}|S-m|^2\ \le\ X\bigl(m+\min(X,\ H X^{o(1)})\bigr)^2\ \overset{\text{PSW}}{\asymp}\ X^{2+2\delta+o(1)} .\]</div>
+<p>(A legal but unsharp coarse version is <span class="math-inline">\(O(X^3+Xm^2)\)</span>; the mission's nominal <span class="math-inline">\(XH^2(\log X)^4\)</span> underestimates the trivial <span class="math-inline">\(L^2\)</span> and is unprovable, since <span class="math-inline">\(X^{o(1)}\gg\log^4X\)</span>. The earlier "m+X" pointwise baseline is retired as suboptimal.)</p>
+<p class="theorem"><strong>Corollary (exponent-uniform threshold).</strong> In the PSW range <span class="math-inline">\(H=X^{1/2+\delta}\)</span>, <span class="math-inline">\(\delta\in(0,1/2)\)</span>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>comparison</th>
+<th>flip point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>differencing (pointwise <span class="math-inline">\(X^{2/3+\varepsilon}\)</span>) vs. main-term scale <span class="math-inline">\(H(\log X)^2\)</span></td>
+<td><span class="math-inline">\(\delta&gt;1/6+\varepsilon\)</span></td>
+</tr>
+<tr>
+<td>differencing vs. sharp Wigert pointwise trivial <span class="math-inline">\(X^{1/2+\delta+o(1)}\)</span></td>
+<td><span class="math-inline">\(\delta&gt;1/6+\varepsilon\)</span></td>
+</tr>
+<tr>
+<td>differencing <span class="math-inline">\(L^2\)</span> <span class="math-inline">\(X^{7/3+2\varepsilon}\)</span> vs. sharp trivial <span class="math-inline">\(L^2\)</span> <span class="math-inline">\(X^{2+2\delta+o(1)}\)</span></td>
+<td><span class="math-inline">\(\delta&gt;1/6+\varepsilon\)</span> (saving <span class="math-inline">\(X^{1/3+2\varepsilon-2\delta+o(1)}\)</span>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <span class="math-inline">\(\delta\le1/6+\varepsilon\)</span> the elementary Wigert trivial bound <strong>beats</strong> the DI differencing bound (at <span class="math-inline">\(\delta=1/8\)</span> the DI pointwise bound is worse by <span class="math-inline">\(X^{1/24+\varepsilon-o(1)}\)</span>), and the best provable <span class="math-inline">\(L^2\)</span> is the trivial <span class="math-inline">\(X^{2+2\delta+o(1)}\)</span> itself. The density vacuity accounting is unchanged: Markov at threshold <span class="math-inline">\(\varepsilon m\)</span> gives density exponent <span class="math-inline">\(4/3+2\varepsilon-2\delta&gt;0\)</span> for <span class="math-inline">\(\delta\le1/2\)</span>, and <span class="math-inline">\(1/3+2\varepsilon-2\delta=2\times(1/6+\varepsilon-\delta)\)</span> exactly — the barrier is exponent-uniform under both the pointwise and <span class="math-inline">\(L^2\)</span> formulations, and trivial-vs-main comparisons flip at the same point.</p>
+<h2 id="5-applications-exact-accounting-for-the-withdrawn-theorem-12">5. Applications: exact accounting for the withdrawn Theorem 1.2<a class="heading-anchor" href="#5-applications-exact-accounting-for-the-withdrawn-theorem-12" aria-label="Link to this section">#</a></h2>
+<p>Theorem 1.2 of [M20] (withdrawn in Round 88 after a CRT sign error) claimed, for fixed <span class="math-inline">\(g\)</span>, pointwise two-sided asymptotics at <span class="math-inline">\(H=X^{1/2+\delta}\)</span>. What any restoration must supply is now exactly localized:</p>
+<ol>
+<li>
+<p><strong>The global size information is exhausted.</strong> By Theorem 1(iii), no reading of the best global error <span class="math-inline">\(O(X^{2/3+\varepsilon})\)</span> — however clever — produces pointwise window asymptotics in that range: the transfer shortfall is the exponent <span class="math-inline">\(1/6+\varepsilon-\delta\)</span> plus <span class="math-inline">\((\log X)^2\)</span> (at <span class="math-inline">\(\delta=1/8,\ \varepsilon=1/50\)</span>: the exact fraction <span class="math-inline">\(37/600\approx1/16\)</span> of an exponent; an erratum against the informal "two powers of <span class="math-inline">\(X\)</span>" phrasing, registered as C-49 in the report's change history).</p>
+</li>
+<li>
+<p><strong>Averaged results cannot substitute.</strong> By Theorem 2, the boxed <span class="math-inline">\(L^1\)</span> average of [M25] has per-shift content <span class="math-inline">\(\eta XG\zeta(2)/(\varepsilon\sigma_{-1}(g_0))\)</span>, which is vacuous for density because <span class="math-inline">\(\eta(X)G(X)\not\to0\)</span> is forced by the current unquantified shape; and the failure is shape-irreparable.</p>
+</li>
+<li>
+<p><strong>Smoothing cannot rescue.</strong> By Theorem 1(iv), Montgomery–Vaaler-type smoothing leaves the <span class="math-inline">\(E\)</span>-scale of the worst-case error unchanged.</p>
+</li>
+<li>
+<p><strong>The missing object, named.</strong> Any restoration must assume structure (not size) of <span class="math-inline">\(R=A_g-M_g\)</span> at the window scale — window-scale dispersion for fixed <span class="math-inline">\(g\)</span>, of the strength delivered by Kloosterman/spectral large-sieve cancellation (the Linnik–Deshoullers–Iwaniec dispersion machinery; on disk, the strongest available raw input is the refined submultiplicative Kloosterman large sieve of Drappeau [D1504, Theorem 2.1]). The barrier proves exactly that this structural input is <strong>not optional</strong>. See the Round-92 referee audit [A92] and the accompanying Chinese round report for the scout inventory and the three-tier ladder (boxed <span class="math-inline">\(L^1\)</span> &lt; a.e.-<span class="math-inline">\(x\)</span> fixed-shift density &lt; pointwise sup) with the precise gap at each tier.</p>
+</li>
+</ol>
+<h2 id="6-tool-inventory-verified-anchors">6. Tool inventory (verified anchors)<a class="heading-anchor" href="#6-tool-inventory-verified-anchors" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>status</th>
+<th>precise input type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DI82a global binary error <span class="math-inline">\(O_\varepsilon(X^{2/3+\varepsilon})\)</span></td>
+<td>paywalled; accessed verbatim via Drappeau [D1504, Theorem B] (archived full text, line 249; PSW-introduction paraphrase on record)</td>
+<td>global size bound of shape (0.1) — the only premise Theorem 1 needs</td>
+</tr>
+<tr>
+<td>Balkanova–Frolenkov arXiv:1612.01143</td>
+<td>fetched (local re-extraction, Round 89 archive)</td>
+<td>states Motohashi/Meurman yield "the same upper bound" on the binary ADP error — no exponent improvement</td>
+</tr>
+<tr>
+<td>Topacogullari arXiv:1605.02364 = IMRN 2018, no. 24, 7681–7724 (DOI 10.1093/imrn/rnx111)</td>
+<td>fetched this round (arXiv API, totalResults=1, abstract verbatim on disk)</td>
+<td><span class="math-inline">\(d_k\cdot d\)</span> shifted convolution with <span class="math-inline">\(k\ge4\)</span> — <strong>not</strong> binary <span class="math-inline">\(k=\ell=2\)</span>, <strong>not</strong> short intervals; completes the Round-89 failed-leads verification (that round listed it but did not fetch the abstract); no contradiction with the "best binary error is DI's <span class="math-inline">\(O_\varepsilon(X^{2/3+\varepsilon})\)</span>" conclusion</td>
+</tr>
+<tr>
+<td>PSW arXiv:2503.02962v1, Theorem 1.2</td>
+<td>preprint (unrefereed); source of P237</td>
+<td>boxed <span class="math-inline">\((x,h)\)</span>-averaged <span class="math-inline">\(L^1\)</span>; Theorem 2 above computes its exact per-shift content</td>
+</tr>
+<tr>
+<td>Drappeau [D1504, Theorem 2.1]</td>
+<td>fetched (Round 89 archive)</td>
+<td>refined submultiplicative Kloosterman large sieve for character-supported multipliers — the only on-disk raw material of dispersion strength; assembling it into window-scale dispersion for fixed <span class="math-inline">\(g\)</span> is the named open problem</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-scope-and-limitations">7. Scope and limitations<a class="heading-anchor" href="#7-scope-and-limitations" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Witnesses are abstract functions satisfying (0.1) with equality; no adversarial arithmetic sequence is constructed, and nothing is claimed about the true <span class="math-inline">\(d_2\)</span> correlations in any window (Limit 1).</li>
+<li>The barrier does not obstruct window-scale dispersion attacks — it proves such attacks are the only route; the withdrawn Theorem 1.2 of [M20] remains withdrawn and open.</li>
+<li>No power-saving fixed-shift <span class="math-inline">\(L^2\)</span> and no fixed-shift density is proved; the conditional bridge (a power-saving <span class="math-inline">\(L^2\ll X^{1-\gamma}H^2\log^4X\)</span> at some fixed <span class="math-inline">\(g_0\)</span> would imply density <span class="math-inline">\(O(X^{-\gamma})\)</span> there) is registered but no current tool produces it.</li>
+<li>No <span class="math-inline">\(\Lambda\)</span>/prime content, no parity-barrier interaction, no twin-prime implication.</li>
+</ul>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>[A92] Round 92 referee audit, <code>tmp/round92/audit.md</code> (ACCEPT WITH CORRECTIONS; C-1..C-3 mandatory, C-4..C-6 minor, all landed).</li>
+<li>[D1504] B. Drappeau, <em>Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersed distribution of divisor correlations</em>, arXiv:1504.05549; Theorem B (DI82a anchor) and Theorem 2.1 (Kloosterman large sieve).</li>
+<li>[DI82] J.-M. Deshouillers and H. Iwaniec, <em>An additive divisor problem</em>, J. London Math. Soc. (2) <strong>26</strong> (1982), 1–14 (paywalled; not cited directly).</li>
+<li>[M20] Round 88–92 companion note: <em>An elementary short-interval lower bound for additive divisor correlations</em>, <code>docs/papers/short-interval-additive-divisor-minorant.md</code> (Theorem 1.2 withdrawn; erratum and cross-reference in its §4.4).</li>
+<li>[M25] Round 89–91 companion results: P237 (boxed averaged asymptotic, imported from PSW arXiv:2503.02962v1) and P238 (all-order averaged singular series), <code>docs/ROUND89-psw-averaged-short-interval-asymptotic.md</code>, <code>docs/ROUND91-psw-all-order-averaged-constant.md</code>.</li>
+<li>[T18] B. Topacogullari, <em>The shifted convolution of generalized divisor functions</em>, Int. Math. Res. Not. <strong>2018</strong> (2018), no. 24, 7681–7724; arXiv:1605.02364 (abstract fetched verbatim, <code>tmp/round92/src_1605.02364.xml</code>).</li>
+<li>[BF16] O. Balkanova and F. Frolenkov, arXiv:1612.01143 ("the same upper bound" on the binary ADP error term).</li>
+<li>[W92] Round 92 proof document <code>tmp/round92/proof.md</code> with exact-arithmetic checks <code>tmp/round92/check_p239.py</code> (13/13 PASS, <code>python -I</code>).</li>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/differencing-barrier.md">docs/papers/differencing-barrier.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
+</body>
+</html>

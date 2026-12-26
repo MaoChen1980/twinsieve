@@ -481,13 +481,24 @@ minor-arc second moment), which by design cannot exclude concentration of
 the error on a sparse set of window positions. Differencing the global
 binary additive-divisor asymptotic — best error \(O(X^{2/3+\varepsilon})\),
 DI 1982, per [D1504, Theorem B] — against a main term of size
-\(H(\log X)^2\approx X^{1/2+\delta}\log^2X\) loses two powers of \(X\);
+\(H(\log X)^2\approx X^{1/2+\delta}\log^2X\) leaves an exact gap of one
+\(X\)-exponent \(1/6+\varepsilon-\delta\) plus a \((\log X)^2\) factor
+(erratum, Round 92: this paragraph previously said the differencing route
+"loses two powers of \(X\)", a quantitatively misleading phrase — at
+\(\delta=1/8,\ \varepsilon=1/50\) the gap is only \(37/600\approx1/16\) of
+an exponent; the correction is registered as C-49 in the report's
+change-history section);
 the Kloosterman/spectral large-sieve cancellation that would recover it on
 every interval of length \(X^{1/2+\delta}\) is exactly the open problem on
 which the former Theorem 1.2 foundered. No fetched source states a
 pointwise result. The former Theorem 1.2 therefore remains withdrawn, and
 Theorem 1.3 does not restore it; neither Theorem 1.3 nor Theorem 1.2'
-approaches the twin-prime problem.
+approaches the twin-prime problem. The barrier statement itself — that no
+inference from the global size bound \(|A_g-M_g|\le E\) alone can produce
+pointwise window asymptotics in this range, with the exact class
+supremum \(B^*=E(2X)+E(2X+H)\) attained by square-wave witnesses, and the
+sharp Wigert trivial baselines — is proved in the companion note
+[differencing-barrier.md](differencing-barrier.md) (Round 92, P239/P240).
 
 ## 5. Comparison with previous bounds and literature
 

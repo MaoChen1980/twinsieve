@@ -95,7 +95,7 @@ P228 原称：对每个 \(x\in[X,2X]\)、每个 \(1\le g\le X\)、\(H\ge X^{1/2+
 \[
  \sup_{x\in[X,2X]}\Bigl|\sum_{x<n\le x+H}d_2(n)d_2(n+g)-m(x,g)\Bigr|=o\bigl(H(\log X)^2\bigr)\qquad(\text{固定 } g).
 \]
-PSW 的方法只控制 \((x,h)\)-箱上的 \(L^1/L^2\) 质量（主弧对比 + Plancherel 转移的次弧二阶矩），设计上无法排除误差在稀疏窗位集合上集中；把全局二元加性除子渐近（最优误差 \(O(X^{2/3+\varepsilon})\)，DI 1982，经 Drappeau Theorem B 逐字引用）做差分换窗，损失 \(O(X^{2/3+\varepsilon})\) 对主项 \(H(\log X)^2\approx X^{1/2+\delta}\log^2X\) 差两个 \(X\) 的幂；能在每个长 \(X^{1/2+\delta}\) 区间上恢复它的 Kloosterman/谱大筛相消正是 P228 原证明搁浅的那个公开问题。实抓来源（PSW 引言、Drappeau 全文、MRT-I/II、Walsh、failed-leads 日志）无一陈述或蕴含此逐点结果；P228 在本轮后**保持撤回且开放**。
+PSW 的方法只控制 \((x,h)\)-箱上的 \(L^1/L^2\) 质量（主弧对比 + Plancherel 转移的次弧二阶矩），设计上无法排除误差在稀疏窗位集合上集中；把全局二元加性除子渐近（最优误差 \(O(X^{2/3+\varepsilon})\)，DI 1982，经 Drappeau Theorem B 逐字引用）做差分换窗，损失 \(O(X^{2/3+\varepsilon})\) 对主项 \(H(\log X)^2\approx X^{1/2+\delta}\log^2X\) 的精确缺口 = 一个 \(X\)-指数 \(1/6+\varepsilon-\delta\) 外加 \((\log X)^2\) 因子（**ROUND92 勘误**：本段原记「差两个 \(X\) 的幂」系定量误导——\(\delta=1/8\)、\(\varepsilon=1/50\) 时缺口仅 \(37/600\approx1/16\) 个指数；精确化与屏障定理见 P239 / [`ROUND92-differencing-barrier.md`](ROUND92-differencing-barrier.md) 与 REPORT §10.3 C-49）；能在每个长 \(X^{1/2+\delta}\) 区间上恢复它的 Kloosterman/谱大筛相消正是 P228 原证明搁浅的那个公开问题。实抓来源（PSW 引言、Drappeau 全文、MRT-I/II、Walsh、failed-leads 日志）无一陈述或蕴含此逐点结果；P228 在本轮后**保持撤回且开放**。
 
 ### 归档判定
 
@@ -104,4 +104,4 @@ PSW 的方法只控制 \((x,h)\)-箱上的 \(L^1/L^2\) 质量（主弧对比 + P
 
 ### 下一轮接口
 
-若要真正恢复 P228，必须供给上文的局域化色散界——即固定 \(g\)、逐点 in x、误差 \(o(H(\log X)^2)\) 的除子相关误差项，现状距可用差两个 \(X\) 的幂。双平均渐近（P237）只提供可核查的边界：它说明平均意义下中段主项无误，任何逐点理论只需解释例外集的分布。
+若要真正恢复 P228，必须供给上文的局域化色散界——即固定 \(g\)、逐点 in x、误差 \(o(H(\log X)^2)\) 的除子相关误差项，现状距可用为缺口 = 指数 \(1/6+\varepsilon-\delta\) 外加 \((\log X)^2\)（ROUND92 勘误替换旧语「差两个 \(X\) 的幂」；P239 已证明该缺口不可由全局尺寸信息的任何读法消除）。双平均渐近（P237）只提供可核查的边界：它说明平均意义下中段主项无误，任何逐点理论只需解释例外集的分布。
