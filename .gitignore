@@ -5,6 +5,7 @@ __pycache__/
 .eggs/
 build/
 dist/
+_site/
 
 # 测试 / 基准缓存
 .pytest_cache/

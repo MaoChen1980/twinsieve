@@ -1,19 +1,12 @@
 name: update-latest-papers
 
-# Paper Markdown is the content source of truth; paper-order.json preserves
-# first-seen ordering. Generated HTML is excluded from push paths, and the bot
-# commit also uses [skip ci], so regeneration cannot trigger an update loop.
+# Paper Markdown is the content source of truth. Every main push regenerates
+# all paper pages, index, sitemap and citation metadata, then deploys the
+# resulting static site. The bot commit uses [skip ci], but this same workflow
+# deploys its generated files without requiring a second run.
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/papers/*.md'
-      - 'docs/papers/paper-order.json'
-      - 'docs/REPORT.md'
-      - 'docs/ROUND*.md'
-      - 'docs/REPRODUCE.md'
-      - 'tools/update_site.py'
-      - '.github/workflows/update-site.yml'
   schedule:
     # 09:23 Asia/Shanghai every day; a recovery run that is a no-op when clean.
     - cron: '23 1 * * *'
@@ -21,13 +14,18 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: update-site-main
+  group: pages
   cancel-in-progress: false
 
 jobs:
   regenerate:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out the complete paper history
@@ -89,7 +87,7 @@ jobs:
           git config user.name "twinsieve-site-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          generated_paths=(index.html sitemap.xml robots.txt CITATION.cff docs/papers docs/REPORT.html)
+          generated_paths=(index.html sitemap.xml robots.txt CITATION.cff .nojekyll docs/papers docs/REPORT.html)
 
           commit_generated() {
             git add -A -- "${generated_paths[@]}"
@@ -147,3 +145,18 @@ jobs:
 
           echo "ERROR: could not publish after three concurrent updates." >&2
           exit 1
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the complete static Pages artifact
+        run: python tools/build_pages_site.py --output _site
+
+      - name: Upload the static Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy all papers to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
