@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/N7qX9sV7UIVJctsuBcNdM4IYMAo</id>
+  <title>arXiv Query: search_query=ti:"Titchmarsh divisor"&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-26T07:31:57Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22Titchmarsh+divisor%22&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>8</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2005.13915v1</id>
+    <title>Uniform Titchmarsh divisor problems</title>
+    <updated>2020-05-28T11:28:55Z</updated>
+    <link href="https://arxiv.org/abs/2005.13915v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2005.13915v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Asymptotic formulae for Titchmarsh-type divisor sums are obtained with strong error terms that are uniform in the shift parameter. This applies to more general arithmetic functions such as sums of two squares, improving the error term in the representation of the number as a sum of a prime and two squares, and to Fourier coefficients of cusp forms, generalizing a result of Pitt.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-05-28T11:28:55Z</published>
+    <arxiv:comment>35 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Edgar Assing</name>
+    </author>
+    <author>
+      <name>Valentin Blomer</name>
+    </author>
+    <author>
+      <name>Junxian Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1808.00837v2</id>
+    <title>A binary quadratic Titchmarsh divisor problem</title>
+    <updated>2018-08-11T14:01:25Z</updated>
+    <link href="https://arxiv.org/abs/1808.00837v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1808.00837v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider a binary quadratic variant of the Titchmarsh divisor problem and give an asymptotic formula for $\sum_{p^2+q^2\leq N} τ(p^2+q^2+1)$, where $p,q$ are primes.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-08-02T14:37:37Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Junxian Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.12283v1</id>
+    <title>A generalization of the Titchmarsh divisor problem</title>
+    <updated>2024-06-18T05:22:10Z</updated>
+    <link href="https://arxiv.org/abs/2406.12283v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.12283v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $d^{(k)}(n)$ be the $k$-free divisor function for integer $k\ge2$. Let $a$ be a nonzero integer. In this paper, we establish an asymptotic formula \begin{equation*}
+  \sum_{p\leq x} d^{(k)}(p-a) =b_k \cdot x+O\left(\frac{x}{\log x}\right) \end{equation*} related to the Titchmarsh divisor problem, where $b_k$ is a positive constant dependent on $k$ and $a$. For the proof, we apply a result of Felix and show a general asymptotic formula for a class of arithmetic functions including the unitary divisor function, $k$-free divisor function and the proper Pillai's function.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-18T05:22:10Z</published>
+    <arxiv:comment>7 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Indian Journal of Pure and Applied Mathematics (2026)</arxiv:journal_ref>
+    <author>
+      <name>Biao Wang</name>
+    </author>
+    <arxiv:doi>10.1007/s13226-026-00979-7</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s13226-026-00979-7" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.12756v1</id>
+    <title>On the higher-order Titchmarsh divisor problem</title>
+    <updated>2026-11-09T17:36:21Z</updated>
+    <link href="https://arxiv.org/abs/2611.12756v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.12756v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For every fixed integer $k\geq2$ and every fixed nonzero integer $h$, we prove that, as $x\to\infty$, \begin{equation*} \sum_{x&lt;n\leq2x}Λ(n)τ_k(n+h) \sim C_{k,h}x(\log x)^{k-1}, \end{equation*} where $τ_k$ is the $k$-fold divisor function and $C_{k,h}&gt;0$ is a constant depending only on $k$ and $h$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-09T17:36:21Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Guangwei Hu</name>
+    </author>
+    <author>
+      <name>Guangshi Lü</name>
+    </author>
+    <author>
+      <name>Zhiwei Wang</name>
+    </author>
+    <author>
+      <name>Jie Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1706.03422v1</id>
+    <title>Constants in Titchmarsh divisor problems for elliptic curves</title>
+    <updated>2017-06-11T23:22:16Z</updated>
+    <link href="https://arxiv.org/abs/1706.03422v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1706.03422v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Inspired by the analogy between the group of units $\mathbb{F}_p^{\times}$ of the finite field with $p$ elements and the group of points $E(\mathbb{F}_p)$ of an elliptic curve $E/\mathbb{F}_p$, E. Kowalski, A. Akbary &amp; D. Ghioca, and T. Freiberg &amp; P. Kurlberg investigated the asymptotic behaviour of elliptic curve sums analogous to the Titchmarsh divisor sum $\sum_{p \leq x} τ(p + a) \sim C x$. In this paper, we present a comprehensive study of the constants $C(E)$ emerging in the asymptotic study of these elliptic curve divisor sums. Specifically, by analyzing the division fields of an elliptic curve $E/\mathbb{Q}$, we prove upper bounds for the constants $C(E)$ and, in the generic case of a Serre curve, we prove explicit closed formulae for $C(E)$ amenable to concrete computations. Moreover, we compute the moments of the constants $C(E)$ over two-parameter families of elliptic curves $E/\mathbb{Q}$. Our methods and results complement recent studies of average constants occurring in other conjectures about reductions of elliptic curves by addressing not only the average behaviour, but also the individual behaviour of these constants, and by providing explicit tools towards the computational verifications of the expected asymptotics.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-06-11T23:22:16Z</published>
+    <arxiv:comment>28 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Renee Bell</name>
+    </author>
+    <author>
+      <name>Clifford Blakestad</name>
+    </author>
+    <author>
+      <name>Alina Carmen Cojocaru</name>
+    </author>
+    <author>
+      <name>Alexander Cowan</name>
+    </author>
+    <author>
+      <name>Nathan Jones</name>
+    </author>
+    <author>
+      <name>Vlad Matei</name>
+    </author>
+    <author>
+      <name>Geoffrey Smith</name>
+    </author>
+    <author>
+      <name>Isabel Vogt</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1407.2076v2</id>
+    <title>Shifted convolution and the Titchmarsh divisor problem over F_q[t]</title>
+    <updated>2015-01-01T14:55:05Z</updated>
+    <link href="https://arxiv.org/abs/1407.2076v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1407.2076v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we solve a function field analogue of classical problems in analytic number theory, concerning the auto-correlations of divisor functions, in the limit of a large finite field.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-07-08T13:33:40Z</published>
+    <arxiv:comment>22 pages, updated version</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>J. C. Andrade</name>
+    </author>
+    <author>
+      <name>L. Bary-Soroker</name>
+    </author>
+    <author>
+      <name>Z. Rudnick</name>
+    </author>
+    <arxiv:doi>10.1098/rsta.2014.0308</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1098/rsta.2014.0308" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1807.09569v2</id>
+    <title>Combinatorial identities and Titchmarsh's divisor problem for multiplicative functions</title>
+    <updated>2018-12-18T10:57:22Z</updated>
+    <link href="https://arxiv.org/abs/1807.09569v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1807.09569v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Given a multiplicative function $f$ which is periodic over the primes, we obtain a full asymptotic expansion for the shifted convolution sum $\sum_{|h|&lt;n\leq x} f(n) τ(n-h)$, where $τ$ denotes the divisor function and $h\in\mathbb{Z}\setminus\{0\}$. We consider in particular the special cases where $f$ is the generalized divisor function $τ_z$ with $z\in\mathbb{C}$, and the characteristic function of sums of two squares (or more generally, ideal norms of abelian extensions). As another application, we deduce a full asymptotic expansion in the generalized Titchmarsh divisor problem $\sum_{|h|&lt;n\leq x,\,ω(n)=k} τ(n-h)$, where $ω(n)$ counts the number of distinct prime divisors of $n$, thus extending a result of Fouvry and Bombieri-Friedlander-Iwaniec. We present two different proofs: The first relies on an effective combinatorial formula of Heath-Brown's type for the divisor function $τ_α$ with $α\in\mathbb{Q}$, and an interpolation argument in the $z$-variable for weighted mean values of $τ_z$. The second is based on an identity of Linnik type for $τ_z$ and the well-factorability of friable numbers.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-07-25T13:12:34Z</published>
+    <arxiv:comment>30 pages; v2: second proof of Theorem 1.2 added</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Alg. Number Th. 13 (2019) 2383-2425</arxiv:journal_ref>
+    <author>
+      <name>Sary Drappeau</name>
+    </author>
+    <author>
+      <name>Berke Topacogullari</name>
+    </author>
+    <arxiv:doi>10.2140/ant.2019.13.2383</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2140/ant.2019.13.2383" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2301.12669v1</id>
+    <title>An induction principle for the Bombieri-Vinogradov theorem over $\mathbb{F}_q[t]$ and a variant of the Titchmarsh divisor problem</title>
+    <updated>2023-01-30T05:23:26Z</updated>
+    <link href="https://arxiv.org/abs/2301.12669v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2301.12669v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $\mathbb{F}_q[t]$ be the polynomial ring over the finite field $\mathbb{F}_{q}$. For arithmetic functions $ψ_{1}, ψ_{2}: \mathbb{F}_{q}[t]\rightarrow\mathbb{C}$, we establish that if a Bombieri-Vinogradov type equidistribution result holds for $ψ_{1}$ and $ψ_{2}$, then it also holds for their Dirichlet convolution $ψ_{1} \ast ψ_{2}$. As an application of this, we resolve a version of the Titchmarsh divisor problem in $\mathbb{F}_{q}[t]$. More precisely, we obtain an asymptotic for the average behaviour of the divisor function over shifted products of two primes in $\mathbb{F}_q[t]$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-01-30T05:23:26Z</published>
+    <arxiv:comment>25 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Sampa Dey</name>
+    </author>
+    <author>
+      <name>Aditi Savalia</name>
+    </author>
+  </entry>
+</feed>

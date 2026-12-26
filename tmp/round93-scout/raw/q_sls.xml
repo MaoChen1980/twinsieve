@@ -1,0 +1,252 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/KYQEOW0pX8cZUcqKDw0XjZyqTmU</id>
+  <title>arXiv Query: search_query=abs:"spectral large sieve"&amp;id_list=&amp;start=0&amp;max_results=40</title>
+  <updated>2026-12-26T07:33:04Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22spectral+large+sieve%22&amp;start=0&amp;max_results=40&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>40</opensearch:itemsPerPage>
+  <opensearch:totalResults>14</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2608.29558v2</id>
+    <title>Luo's Spectral Large Sieve Inequality on Short Intervals</title>
+    <updated>2026-09-09T08:56:52Z</updated>
+    <link href="https://arxiv.org/abs/2608.29558v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.29558v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $u_j $ traverse an orthonormal basis of Hecke--Maass forms for $\mathrm{SL}_2 (\mathbb {Z}) $ with Hecke eigenvalues $λ_j (n)$ and Laplace eigenvalue $1/4+t_j^2$. In this paper, we consider the short-interval variant of the twisted spectral large sieve inequality of Luo for $ λ_j (n) n^{it_j} $ on the range $t_j \leqslant T$ and prove that the `Eisenstein--Kloosterman' cancellation discovered by Luo is effective on the interval $ T &lt; t_j \leqslant T + M $ as long as $\sqrt{T} &lt; M \leqslant T$. Moreover, our approach yields an improvement of the large sieve inequality of Luo.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-30T04:57:56Z</published>
+    <arxiv:comment>17 pages; results improved; to appear in Sci. Sin. Math. (in Chinese)</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Zhi Qi</name>
+    </author>
+    <author>
+      <name>Ruihua Qiao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.13746v1</id>
+    <title>The Weyl bound for triple product L-functions in the cubic level</title>
+    <updated>2025-08-19T11:36:22Z</updated>
+    <link href="https://arxiv.org/abs/2508.13746v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.13746v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we focus on the strong subconvexity bounds for triple product L-functions in the cubic level aspect. Our proof on the Weyl-type bound synthesizes techniques from classical analytic number theory with methods in automorphic forms and representation theory. The methods include the refined Petersson trace formula for the newforms of cubic level, classical Voronoi summation formula, Jutila's circle method, Kuznetsov trace formula and the spectral large sieve inequality.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-19T11:36:22Z</published>
+    <arxiv:comment>32 pages. Comments are very welcome!</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Xinchen Miao</name>
+    </author>
+    <author>
+      <name>Huimin Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.16046v1</id>
+    <title>Linnik problem for Maass--Hecke cuspforms and effective multiplicity one theorem</title>
+    <updated>2025-02-22T02:47:59Z</updated>
+    <link href="https://arxiv.org/abs/2502.16046v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.16046v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate two related problems concerning the dimension of joint eigenspaces of the Laplace--Beltrami operator and a finite set of Hecke operators on $\mathbb{X}=\mathrm{PGL}_2(\mathbb{Z})\backslash \mathbb{H}$. First, we consider Linnik problem for Maass--Hecke cuspforms. We prove that the dimension of such a joint eigenspace, for Maass--Hecke cuspforms with eigenparameter in $[T, T+1]$, associated to Hecke operators $T_p$ with $p &lt; (\log T)^α$ is $O_ε(T^{{\frac{4}α} + ε})$. For this, we prove a new form of spectral large sieve inequality for symmetric-squares of Maass--Hecke cuspforms, by exploiting the fact that the forms under consideration are unramified at every non-archimedean place.
+  Second, we consider the effective multiplicity one problem, determining the minimal number of Hecke eigenvalues needed to distinguish two Maass--Hecke cusp forms with the same Laplace eigenvalue. We prove that for any fixed $η&gt;0$, if two Maass--Hecke cuspforms, with eigenparameter $t$, share Hecke eigenvalues $λ_{φ_1}(n) = λ_{φ_2}(n)$ for all $n &lt; ηt$, and $t$ is sufficiently large, then the forms are proportional. This improves the previously known best bound due to Huntley in 1991. Key ingredient for the improvement is the result by Brook and Lindenstrauss that classifies quantum limits of a joint eigenfunction of a Hecke operator and the Laplace--Beltrami operator on arithmetic hyperbolic surfaces.
+  We also discuss generalizations of these results to Maass--Hecke cuspforms on $\mathrm{PGL}_2$ over arbitrary number field.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-22T02:47:59Z</published>
+    <arxiv:comment>34 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Junehyuk Jung</name>
+    </author>
+    <author>
+      <name>Min Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.17959v3</id>
+    <title>Symmetric Square Large Sieve for $\mathrm{PSL}_2 (\mathbb{Z} {[i]}) \backslash \mathrm{PSL}_2 (\mathbb{C}) $ and Prime Geodesic Theorem for $ \mathrm{PSL}_2 (\mathbb{Z} {[i]}) \backslash \mathbb{H}^3 $</title>
+    <updated>2026-07-31T19:35:07Z</updated>
+    <link href="https://arxiv.org/abs/2407.17959v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.17959v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we improve the error term in the prime geodesic theorem for the Picard manifold $ \mathrm{PSL}_2 (\mathbb{Z} {[i]}) \backslash \mathbb{H}^3 $. Instead of $ \mathrm{PSL}_2 (\mathbb{Z} {[i]}) \backslash \mathbb{H}^3 $, we establish a spectral large sieve inequality for symmetric squares over $\mathrm{PSL}_2 (\mathbb{Z} {[i]}) \backslash \mathrm{PSL}_2 (\mathbb{C}) $. This enables us to improve the bound $ O (T^{3+2/3+\varepsilon}) $ of Balkanova and Frolenkov to $ O (T^{3+1/2+\varepsilon}) $ for the second moment of symmetric square $L$-functions over $ \mathrm{PSL}_2 (\mathbb{Z} {[i]}) \backslash \mathbb{H}^3 $. The basic idea is to enlarge the spherical family $Π_c^{0} (T)$ of Maass cusp forms on $ \mathrm{PSL}_2 (\mathbb{Z} {[i]}) \backslash \mathbb{H}^3 $ to the family $ Π_c (T, \sqrt{T}) $ of cuspidal representations on $ \mathrm{PSL}_2 (\mathbb{Z} {[i]}) \backslash \mathrm{PSL}_2 (\mathbb{C}) $.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-25T11:29:17Z</published>
+    <arxiv:comment>20 pages; further refinement and remarks added; changed title; accepted in Sci. China Math</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Zhi Qi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.17711v1</id>
+    <title>On the Twisted Spectral Large Sieve Inequality for $\mathrm{PGL}_2 (\mathbb{Z}[i]) \backslash \mathrm{PGL}_2 (\mathbb{C})$</title>
+    <updated>2024-07-25T02:15:19Z</updated>
+    <link href="https://arxiv.org/abs/2407.17711v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.17711v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we extend the twisted spectral large sieve inequalities of Deshouillers, Iwaniec, Luo, and Young from $\mathrm{SL}_2 (\mathbb{Z})$ onto $\mathrm{PGL}_2 (\mathbb{Z}[i])$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-25T02:15:19Z</published>
+    <arxiv:comment>24 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Zhi Qi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.09085v3</id>
+    <title>On the Spectral Large Sieve Inequality for $\mathrm{PGL}_2 (\mathbb{Z}[i]) \backslash \mathrm{PGL}_2 (\mathbb{C})$</title>
+    <updated>2024-07-25T02:39:17Z</updated>
+    <link href="https://arxiv.org/abs/2404.09085v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.09085v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we introduce concise expressions for the complex Bessel integral that enables us to improve the spectral large sieve inequality of Watt for $\mathrm{PGL}_2 (\mathbb{Z}[i]) \backslash \mathrm{PGL}_2 (\mathbb{C})$. Our result is optimistic in the case when the average of spectral parameters is on a square centered at $(0, 0)$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-13T21:32:08Z</published>
+    <arxiv:comment>12 pages; Theorem 3 (self) improved; some typos corrected</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Zhi Qi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.08522v1</id>
+    <title>Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier</title>
+    <updated>2023-08-30T20:08:42Z</updated>
+    <link href="https://arxiv.org/abs/2309.08522v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.08522v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show the primes have level of distribution $66/107\approx 0.617$ using triply well-factorable weights. This gives the highest level of distribution for primes in any setting, improving on the prior record level $3/5=0.60$ of Maynard. We also extend this level to $5/8=0.625$, assuming Selberg's eigenvalue conjecture. As applications of the method, we obtain new upper bounds for twin primes and for Goldbach representations of even numbers $a$. For the Goldbach problem, this is the first use of a level of distribution beyond the square-root barrier, and leads to the greatest improvement on the problem since Bombieri-Davenport from 1966. Our proof optimizes the Deshouillers-Iwaniec spectral large sieve estimates, both in the exceptional spectrum and uniformity in the residue $a$, refining Drappeau-Pratt-Radziwill and Assing-Blomer-Li.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-30T20:08:42Z</published>
+    <arxiv:comment>Appendix with Sary Drappeau, 55 pages. note: text overlap with arXiv:2109.02851; substantial text overlap with arXiv:2006.07088, arXiv:2006.06572 by other authors</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Jared Duker Lichtman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.07754v1</id>
+    <title>On the spectral large sieve inequality for symmetric-squares</title>
+    <updated>2022-05-16T15:30:04Z</updated>
+    <link href="https://arxiv.org/abs/2205.07754v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.07754v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We improve on the spectral large sieve inequality for symmetric-squares. We also prove a lower bound showing that the most optimistic upper bound is not true for this family.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-16T15:30:04Z</published>
+    <arxiv:comment>16 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Matthew P Young</name>
+    </author>
+    <arxiv:doi>10.1515/forum-2022-0229</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1515/forum-2022-0229" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.02796v1</id>
+    <title>An improved spectral large sieve inequality for $SL_3(\mathbb{Z})$</title>
+    <updated>2021-02-04T18:33:34Z</updated>
+    <link href="https://arxiv.org/abs/2102.02796v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.02796v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove an improved spectral large sieve inequality for the family of $SL_3(\mathbb{Z})$ Hecke-Maass cusp forms. The method of proof uses duality and its structure reveals unexpected connections to Heath-Brown's large sieve for cubic characters.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-04T18:33:34Z</published>
+    <arxiv:comment>11 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Matthew P. Young</name>
+    </author>
+    <arxiv:doi>10.4064/aa211008-29-4</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4064/aa211008-29-4" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1811.02498v2</id>
+    <title>A spectral universality theorem for Maass $L$-functions</title>
+    <updated>2019-09-30T12:52:35Z</updated>
+    <link href="https://arxiv.org/abs/1811.02498v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1811.02498v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that for a positive proportion of Laplace eigenvalues $λ_j$ the associated Hecke-Maass $L$-functions $L(s,u_j)$ approximate with arbitrary precision any target function $f(s)$ on a closed disc with center in $3/4$ and radius $r&lt;1/4$. The main ingredients in the proof are the spectral large sieve of Deshouillers-Iwaniec and Sarnak's equidistribution theorem for Hecke eigenvalues.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-11-06T17:11:52Z</published>
+    <arxiv:comment>12 pages, final version, corrected typos</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>J. Number Theory 204 (2019), 608-623</arxiv:journal_ref>
+    <author>
+      <name>Giacomo Cherubini</name>
+    </author>
+    <author>
+      <name>Alberto Perelli</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1512.01152v1</id>
+    <title>Global decomposition of GL(3) Kloosterman sums and the spectral large sieve</title>
+    <updated>2015-12-03T16:46:20Z</updated>
+    <link href="https://arxiv.org/abs/1512.01152v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1512.01152v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove best-possible bounds for bilinear forms in Kloosterman sums for GL(3) associated with the long Weyl element. As an application we derive a best-possible spectral large sieve inequality on GL(3).</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-12-03T16:46:20Z</published>
+    <arxiv:comment>30 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Valentin Blomer</name>
+    </author>
+    <author>
+      <name>Jack Buttcane</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1505.02150v4</id>
+    <title>Bilinear forms with $GL_3$ Kloosterman sums and the spectral large sieve</title>
+    <updated>2016-09-07T18:13:50Z</updated>
+    <link href="https://arxiv.org/abs/1505.02150v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1505.02150v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We analyze certain bilinear forms involving $GL_3$ Kloosterman sums. As an application, we obtain an improved estimate for the $GL_3$ spectral large sieve inequality.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-05-08T19:45:58Z</published>
+    <arxiv:comment>v4. Version incorporating referee suggestions and corrections</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Matthew P. Young</name>
+    </author>
+    <arxiv:doi>10.1093/imrn/rnv347</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/imrn/rnv347" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1302.3127v3</id>
+    <title>Weighted spectral large sieve inequalities for Hecke congruence subgroups of SL(2,Z[i])</title>
+    <updated>2013-02-18T18:19:29Z</updated>
+    <link href="https://arxiv.org/abs/1302.3127v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1302.3127v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove new bounds for weighted mean values of sums involving Fourier coefficients of cusp forms that are automorphic with respect to a Hecke congruence subgroup Γ=Γ_0(q) of the group SL(2,Z[i]), and correspond to exceptional eigenvalues of the Laplace operator on the space L^2(Γ\SL(2,C)/SU(2)). These results are, for certain applications, an effective substitute for the generalised Selberg eigenvalue conjecture. We give a proof of one such application, which is an upper bound for a sum of generalised Kloosterman sums (of significance in the study of certain mean values of Hecke zeta-functions with groessencharakters).
+  Our proofs make extensive use of Lokvenec-Guleska's generalisation of the Bruggeman-Motohashi summation formulae for PSL(2,Z[i])\PSL(2,C). We also employ a bound of Kim and Shahidi for the first eigenvalues of the relevant Laplace operators, and an `unweighted' spectral large sieve inequality (our proof of which is to appear separately).</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-02-13T14:53:18Z</published>
+    <arxiv:comment>to appear in Functiones et Approximatio Commentarii Mathematici; 116 pages, 0 figures; revised statement of Theorem 1 and change in the definition, on page 13, of the B-transform (both revisions involve correction by a factor 2); other related corrections (e.g. in Equation (0.1)); corrections of a few typos (e.g. on page 8); additional information on references [22], [23] to unpublished work</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Functiones et Approximatio Commentarii Mathematici, 48.2 (2013), 213-376</arxiv:journal_ref>
+    <author>
+      <name>Nigel Watt</name>
+    </author>
+    <arxiv:doi>10.7169/facm/2013.48.2.4</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.7169/facm/2013.48.2.4" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1302.3112v1</id>
+    <title>Spectral large sieve inequalities for Hecke congruence subgroups of SL(2,Z[i])</title>
+    <updated>2013-02-13T14:23:19Z</updated>
+    <link href="https://arxiv.org/abs/1302.3112v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1302.3112v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove, in respect of an arbitrary Hecke congruence subgroup Γ=Γ_0(q_0) of the group SL(2,Z[i]), some new upper bounds (or `spectral large sieve inequalities') for sums involving Fourier coefficients of Γ-automorphic cusp forms on SL(2,C). The Fourier coefficients in question may arise from the Fourier expansion at any given cusp c of Γ: our results are not limited to the case in which c is the cusp at infinity. For this reason, our proof is reliant upon an extension, to arbitrary cusps, of the spectral-Kloosterman sum formula for Γ\SL(2,C) obtained by Hristina Lokvenec-Guleska in her doctoral thesis (generalising the sum formulae of Roelof Bruggeman and Yoichi Motohashi for PSL(2,Z[i])\PSL(2,C) in several respects, though not as regards the choice of cusps). A proof of the required extension of the sum formula is given in an appendix.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-02-13T14:23:19Z</published>
+    <arxiv:comment>137 pages, 0 figures</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>J. Number Theory 140 (2014), 349-424</arxiv:journal_ref>
+    <author>
+      <name>Nigel Watt</name>
+    </author>
+    <arxiv:doi>10.1016/j.jnt.2014.01.018</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.jnt.2014.01.018" title="doi"/>
+  </entry>
+</feed>

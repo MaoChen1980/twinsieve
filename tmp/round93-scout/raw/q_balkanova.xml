@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/29VnBA2qO/8wMgph5rhF5P8FYtk</id>
+  <title>arXiv Query: search_query=au:"Balkanova"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T07:37:27Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:%22Balkanova%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>26</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2011.05952v1</id>
+    <title>Spectral decomposition formula and moments of symmetric square L-functions</title>
+    <updated>2020-11-11T18:16:47Z</updated>
+    <link href="https://arxiv.org/abs/2011.05952v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2011.05952v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove a spectral decomposition formula for averages of Zagier L-series in terms of moments of symmetric square L-functions associated to Maass and holomorphic cusp forms of levels 4, 16, 64.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-11-11T18:16:47Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1710.01388v1</id>
+    <title>A Mean Value Result for a Product of GL(2) and GL(3) L-Functions</title>
+    <updated>2017-10-03T20:59:18Z</updated>
+    <link href="https://arxiv.org/abs/1710.01388v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1710.01388v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper various analytic techniques are com- bined in order to study the average of a product of a Hecke L- function and a symmetric square L-function at the central point in the weight aspect. The evaluation of the second main term relies on the theory of Maaß forms of half-integral weight and the Rankin-Selberg method. The error terms are bounded using the Liouville-Green approximation.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-10-03T20:59:18Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Mathematika 65 (2019) 743-762</arxiv:journal_ref>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Gautami Bhowmik</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+    <author>
+      <name>Nicole Raulf</name>
+    </author>
+    <arxiv:doi>10.1112/S002557931900010X</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1112/S002557931900010X" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.09942v1</id>
+    <title>Non-vanishing of symmetric square $L$-functions in the weight aspect</title>
+    <updated>2026-09-09T09:33:44Z</updated>
+    <link href="https://arxiv.org/abs/2609.09942v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.09942v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove a new asymptotic formula for the second moment of symmetric square L-functions in the weight aspect on average. This result implies that the associated L-function is non-vanishing at the central point for at least 76.69% of holomorphic Hecke cusp forms of bounded weight, improving the previous bound of 70.37%.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-09T09:33:44Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1605.02434v1</id>
+    <title>Non-vanishing of automorphic L-functions of prime power level</title>
+    <updated>2016-05-09T06:59:14Z</updated>
+    <link href="https://arxiv.org/abs/1605.02434v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1605.02434v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Iwaniec and Sarnak showed that at the minimum 25% of L-values associated to holomorphic newforms of fixed even integral weight and level $N \rightarrow \infty$ do not vanish at the critical point when N is square-free and $φ(N)\sim N$. In this paper we extend the given result to the case of prime power level $N=p^ν$, $ν\geq 2$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-05-09T06:59:14Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1811.03553v1</id>
+    <title>Mixed moment of $GL(2)$ and $GL(3)$ $L$-functions</title>
+    <updated>2018-11-08T17:09:51Z</updated>
+    <link href="https://arxiv.org/abs/1811.03553v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1811.03553v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $ \mathfrak{f} $ run over the space $ H_{4k} $ of primitive cusp forms of level one and weight $ 4k $, $ k \in N $. We prove an explicit formula for the mixed moment of the Hecke $ L $-function $ L(\mathfrak{f}, 1/2) $ and the symmetric square $L$-function $ L(sym^2\mathfrak{f}, 1/2)$, relating it to the dual mixed moment of the double Dirichlet series and the Riemann zeta function weighted by the ${}_3F_{2}$ hypergeometric function. Analysing the corresponding special functions by the means of the Liouville-Green approximation followed by the saddle point method, we prove that the initial mixed moment is bounded by $\log^3k$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-11-08T17:09:51Z</published>
+    <arxiv:comment>38 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Gautami Bhowmik</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+    <author>
+      <name>Nicole Raulf</name>
+    </author>
+    <arxiv:doi>10.1112/plms.12312</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1112/plms.12312" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1505.03200v2</id>
+    <title>The shifted fourth moment of automorphic L-functions of prime power level</title>
+    <updated>2016-03-04T00:59:48Z</updated>
+    <link href="https://arxiv.org/abs/1505.03200v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1505.03200v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove the asymptotic formula for the fourth moment of automorphic $L$-functions of level $p^ν$, where $p$ is a fixed prime number and $ν\rightarrow \infty$. This paper is a continuation of work by Rouymi, who computed asymptotics of the first three moments at prime power level, and a generalization of results obtained for prime level by Duke, Friedlander &amp; Iwaniec and Kowalski, Michel &amp; Vanderkam.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-05-13T00:25:05Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1803.04206v2</id>
+    <title>Sums of Kloosterman sums in the prime geodesic theorem</title>
+    <updated>2018-10-05T11:04:01Z</updated>
+    <link href="https://arxiv.org/abs/1803.04206v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1803.04206v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a new method for studying sums of Kloosterman sums related to the spectral exponential sum. As a corollary, we obtain a new proof of the estimate of Soundararajan and Young for the error term in the prime geodesic theorem.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-03-12T11:41:47Z</published>
+    <arxiv:comment>final version; to appear in Q. J. Math</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.06735v1</id>
+    <title>Hybrid subconvexity for Maass form symmetric-square $L$-functions</title>
+    <updated>2024-08-13T08:53:53Z</updated>
+    <link href="https://arxiv.org/abs/2408.06735v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.06735v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recently R. Khan and M. Young proved a mean Lindelöf estimate for the second moment of Maass form symmetric-square $L$-functions $L(\text{sym}^2 u_{j},1/2+it)$ on the short interval of length $G\gg |t_j|^{1+ε}/t^{2/3}$, where $t_j$ is a spectral parameter of the corresponding Maass form. Their estimate yields a subconvexity estimate for $L(\text{sym}^2 u_{j},1/2+it)$ as long as $|t_j|^{6/7+δ} \ll t&lt;(2-δ)|t_j|$. We obtain a mean Lindelöf estimate for the same moment in shorter intervals, namely for $G\gg |t_j|^{1+ε}/t$. As a corollary, we prove a subconvexity estimate for $L(\text{sym}^2 u_{j},1/2+it)$ on the interval $|t_j|^{2/3+δ}\ll t\ll |t_j|^{6/7-δ}$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-13T08:53:53Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1610.03465v3</id>
+    <title>Moments of L-functions and Liouville-Green method</title>
+    <updated>2018-12-02T20:18:39Z</updated>
+    <link href="https://arxiv.org/abs/1610.03465v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1610.03465v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that the percentage of primitive forms of level one and weight $4k\rightarrow \infty$ for which the associated $L$-function at the central point is no less than $(\log{k})^{-2}$ is at least 20%. The key ingredients of our proof are the Kuznetsov convolution formula and the Liouville-Green method.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-10-11T18:58:01Z</published>
+    <arxiv:comment>final version; to appear in JEMS</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.05615v2</id>
+    <title>Asymptotics of a Gauss hypergeometric function related to moments of symmetric square L-functions I</title>
+    <updated>2026-11-15T19:00:49Z</updated>
+    <link href="https://arxiv.org/abs/2408.05615v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.05615v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove an asymptotic formula for a special case of the Gauss hypergeometric function, which arises in the explicit formula for the second moment of Maass form symmetric-square $L$-functions.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-10T19:29:33Z</published>
+    <arxiv:comment>New method. In the previous version, the error estimate was not uniform in all parameters</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2008.13399v1</id>
+    <title>The second moment of symmetric square L-functions over Gaussian integers</title>
+    <updated>2020-08-31T07:26:29Z</updated>
+    <link href="https://arxiv.org/abs/2008.13399v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2008.13399v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove a new upper bound on the second moment of Maass form symmetric square L-functions defined over Gaussian integers. Combining this estimate with the recent result of Balog-Biro-Cherubini-Laaksonen, we improve the error term in the prime geodesic theorem for the Picard manifold.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-08-31T07:26:29Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Proceedings of the Royal Society of Edinburgh: Section A Mathematics 152 (2022) 54-80</arxiv:journal_ref>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+    <arxiv:doi>10.1017/prm.2020.96</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1017/prm.2020.96" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1709.01365v2</id>
+    <title>Convolution formula for the sums of generalized Dirichlet L-functions</title>
+    <updated>2018-07-08T20:17:14Z</updated>
+    <link href="https://arxiv.org/abs/1709.01365v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1709.01365v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using the Kuznetsov trace formula, we prove a spectral decomposition for the sums of generalized Dirichlet $L$-functions. Among applications are an explicit formula relating norms of prime geodesics to moments of symmetric square $L$-functions and an asymptotic expansion for the average of central values of generalized Dirichlet $L$-functions.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-09-05T13:01:47Z</published>
+    <arxiv:comment>to appear in Revista Matemática Iberoamericana</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1703.00742v1</id>
+    <title>The first moment of cusp form L-functions in weight aspect on average</title>
+    <updated>2017-03-02T12:00:28Z</updated>
+    <link href="https://arxiv.org/abs/1703.00742v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1703.00742v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the asymptotic behaviour of the twisted first moment of central $L$-values associated to cusp forms in weight aspect on average. Our estimate of the error term allows extending the logarithmic length of mollifier $Δ$ up to 2. The best previously known result, due to Iwaniec and Sarnak, was $Δ&lt;1$. The proof is based on a representation formula for the error in terms of Legendre polynomials.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-03-02T12:00:28Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1803.04201v2</id>
+    <title>Bounds for a spectral exponential sum</title>
+    <updated>2018-08-20T18:44:24Z</updated>
+    <link href="https://arxiv.org/abs/1803.04201v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1803.04201v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove new upper bounds for a spectral exponential sum by refining the process by which one evaluates mean values of $L$-functions multiplied by an oscillating function. In particular, we introduce a method which is capable of taking into consideration the oscillatory behaviour of the function. This gives an improvement of the result of Luo and Sarnak when $T\geq X^{1/6+2θ/3}$. Furthermore, this proves the conjecture of Petridis and Risager in some ranges. Finally, this allows obtaining a new proof of the Soundararajan-Young error estimate in the prime geodesic theorem.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-03-12T11:33:48Z</published>
+    <arxiv:comment>final version, to appear in J. Lond. Math. Soc</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+    <arxiv:doi>10.1112/jlms.12174</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1112/jlms.12174" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1612.01143v1</id>
+    <title>A note on the binary additive divisor problem</title>
+    <updated>2016-12-04T17:02:08Z</updated>
+    <link href="https://arxiv.org/abs/1612.01143v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1612.01143v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this note we show that the methods of Motohashi and Meurman yield the same upper bound on the error term in the binary additive divisor problem. With this goal, we improve an estimate in the proof of Motohashi.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-12-04T17:02:08Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1712.00880v2</id>
+    <title>Prime Geodesic Theorem in the 3-dimensional Hyperbolic Space</title>
+    <updated>2018-08-20T13:40:56Z</updated>
+    <link href="https://arxiv.org/abs/1712.00880v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1712.00880v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For $Γ$ a cofinite Kleinian group acting on $\mathbb{H}^3$, we study the Prime Geodesic Theorem on $M=Γ\backslash \mathbb{H}^3$, which asks about the asymptotic behaviour of lengths of primitive closed geodesics (prime geodesics) on $M$. Let $E_Γ(X)$ be the error in the counting of prime geodesics with length at most $\log X$. For the Picard manifold, $Γ=\mathrm{PSL}(2,\mathbb{Z}[i])$, we improve the classical bound of Sarnak, $E_Γ(X)=O(X^{5/3+ε})$, to $E_Γ(X)=O(X^{13/8+ε})$. In the process we obtain a mean subconvexity estimate for the Rankin-Selberg $L$-function attached to Maass-Hecke cusp forms. We also investigate the second moment of $E_Γ(X)$ for a general cofinite group $Γ$, and show that it is bounded by $O(X^{16/5+ε})$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-12-04T02:28:13Z</published>
+    <arxiv:comment>Corrected proof of Theorem 3.3 (with a weaker bound), added two authors, 18 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dimitrios Chatzakos</name>
+    </author>
+    <author>
+      <name>Giacomo Cherubini</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+    <author>
+      <name>Niko Laaksonen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.11119v1</id>
+    <title>Moments and Non-Vanishing of Maass Form Symmetric Square L-Functions in Short Intervals</title>
+    <updated>2026-09-10T05:53:56Z</updated>
+    <link href="https://arxiv.org/abs/2609.11119v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.11119v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recently, Li obtained a mean Lindelöf estimate for the cubic moment of the central values of Maass form symmetric square $L$-functions over short intervals $(T-H, T+H)$ of length $H \ge T^{18/19+ε}$. We improve this result by showing that the estimate holds for $H \gg T^{6/7+ε}$. The key ingredient in our proof is a new asymptotic formula for the second twisted moment of Maass symmetric square $L$-functions. Based on this formula, we also improve the lower bound for the proportion of non-vanishing central $L$-values in short intervals. Previously, even under the assumption of the Lindelöf hypothesis for Dirichlet $L$-functions, the proportion of non-vanishing values in intervals of length $H = T^β$ was only known to be at least $\frac{3β-1}{4}$. We establish an unconditional lower bound of $\frac{7β-2}{8}$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-10T05:53:56Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1912.05157v1</id>
+    <title>The first moment of Maass form symmetric square L-functions</title>
+    <updated>2019-12-11T07:56:36Z</updated>
+    <link href="https://arxiv.org/abs/1912.05157v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1912.05157v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove an asymptotic formula for the twisted first moment of Maass form symmetric square L-functions on the critical line and at the critical point. The error term is estimated uniformly with respect to all parameters.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-12-11T07:56:36Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1810.07991v2</id>
+    <title>Non-vanishing of Maass form L-functions at the critical point</title>
+    <updated>2018-12-12T11:02:55Z</updated>
+    <link href="https://arxiv.org/abs/1810.07991v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1810.07991v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we consider the family $\{L_j(s)\}_{j=1}^{\infty}$ of $L$-functions associated to an orthonormal basis $\{u_j\}_{j=1}^{\infty}$ of even Hecke-Maass forms for the modular group $SL(2, Z)$ with eigenvalues $\{λ_j=κ_{j}^{2}+1/4\}_{j=1}^{\infty}$. We prove the following effective non-vanishing result: At least $50 \%$ of the central values $L_j(1/2)$ with $κ_j \leq T$ do not vanish as $T\rightarrow \infty$. Furthermore, we establish effective non-vanishing results in short intervals.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-10-18T11:23:35Z</published>
+    <arxiv:comment>improved results; a new co-author added</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Bingrong Huang</name>
+    </author>
+    <author>
+      <name>Anders Södergren</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1804.00275v3</id>
+    <title>Prime geodesic theorem for the Picard manifold</title>
+    <updated>2019-09-27T17:38:54Z</updated>
+    <link href="https://arxiv.org/abs/1804.00275v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1804.00275v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $Γ=PSL(2,Z[i])$ be the Picard group and $H^3$ be the three-dimensional hyperbolic space. We study the Prime Geodesic Theorem for the quotient $Γ\setminus H^3$, called the Picard manifold, obtaining an error term of size $O(X^{3/2+θ/2+ε})$, where $θ$ denotes a subconvexity exponent for quadratic Dirichlet $L$-functions defined over Gaussian integers.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-04-01T09:10:55Z</published>
+    <arxiv:comment>Corrected subconvexity estimate in (3.24)</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+</feed>

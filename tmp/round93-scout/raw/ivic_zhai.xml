@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Y44NjmG3xF+wOWzVm+76UPwIIIw</id>
+  <title>arXiv Query: search_query=&amp;id_list=1209.0872&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-26T07:34:36Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=1209.0872" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1209.0872v1</id>
+    <title>On the Dirichlet divisor problem in short intervals</title>
+    <updated>2012-09-05T06:55:35Z</updated>
+    <link href="https://arxiv.org/abs/1209.0872v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1209.0872v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present several new results involving $Δ(x+U)-Δ(x)$, where $U = o(x)$ and $$ Δ(x):=\sum_{n\le x}d(n)-x\log x-(2γ-1)x $$ is the error term in the classical Dirichlet divisor problem.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-09-05T06:55:35Z</published>
+    <arxiv:comment>20 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Aleksandar Ivic</name>
+    </author>
+    <author>
+      <name>Wenguang Zhai</name>
+    </author>
+  </entry>
+</feed>

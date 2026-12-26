@@ -1,0 +1,320 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/6Aj07blSv2QbdvRk9t/C39frtkg</id>
+  <title>arXiv Query: search_query=all:"Kloosterman" AND abs:"short intervals"&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-26T07:32:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Kloosterman%22+AND+abs:%22short+intervals%22&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>18</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1801.05880v2</id>
+    <title>Sums of Kloosterman sums over primes in an arithmetic progression</title>
+    <updated>2018-06-06T20:37:19Z</updated>
+    <link href="https://arxiv.org/abs/1801.05880v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1801.05880v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For $q$ prime, $X \geq 1$ and coprime $u,v \in \mathbb{N}$ we estimate the sums \begin{equation*} \sum_{\substack{p \leq X \substack p \equiv u \hspace{-0.25cm} \mod{v} p \text{ prime}}} \text{Kl}_2(p;q), \end{equation*} where $\text{Kl}_2(p;q)$ denotes a normalised Kloosterman sum with modulus $q$. This is a sparse analogue of a recent theorem due to Blomer, Fouvry, Kowalski, Michel and Milićević showing cancellation amongst sums of Kloosterman sums over primes in short intervals. We use an optimisation argument inspired by Fouvry, Kowalski and Michel. Our argument compares three different bounds for bilinear forms involving Kloosterman sums. The first input in this method is a bilinear bound we prove using uniform asymptotics for oscillatory integrals due to Kiral, Petrow and Young. In contrast with the case when the sum runs over all primes, we exploit cancellation over a sum of stationary phase integrals that result from a Voronoi type summation. The second and third inputs are deep bilinear bounds for Kloosterman sums due to Fouvry-Kowalski-Michel and Kowalski-Michel-Sawin.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-01-17T22:38:52Z</published>
+    <arxiv:comment>19 pages. Minor corrections and improved exposition throughout</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Alexander Dunn</name>
+    </author>
+    <author>
+      <name>Alexandru Zaharescu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1612.05905v1</id>
+    <title>Cancellations between Kloosterman sums modulo a prime power with prime arguments</title>
+    <updated>2016-12-18T12:29:43Z</updated>
+    <link href="https://arxiv.org/abs/1612.05905v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1612.05905v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We obtain a nontrivial bound for cancellations between the Kloosterman sums modulo a large prime power with a prime argument running over very short interval, which in turn is based on a new estimate on bilinear sums of Kloosterman sums. These results are analogues of those obtained by various authors for Kloosterman sums modulo a prime. However the underlying technique is different and allows us to obtain nontrivial results starting from much shorter ranges.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-12-18T12:29:43Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Kui Liu</name>
+    </author>
+    <author>
+      <name>Igor E. Shparlinski</name>
+    </author>
+    <author>
+      <name>Tianping Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1601.05123v2</id>
+    <title>Cancellations Amongst Kloosterman Sums</title>
+    <updated>2016-01-22T00:14:47Z</updated>
+    <link href="https://arxiv.org/abs/1601.05123v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1601.05123v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We obtain several estimates for bilinear form with Kloosterman sums. Such results can be interpreted as a measure of cancellations amongst with parameters from short intervals. In particular, for certain ranges of parameters we improve some recent results of Blomer, Fouvry, Kowalski, Michel, and Milićević (2014) and Fouvry, Kowalski and Michel (2014).</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-01-19T22:35:36Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>I. E. Shparlinski</name>
+    </author>
+    <author>
+      <name>T. P. Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.02170v2</id>
+    <title>The size of wild Kloosterman sums in number fields and function fields</title>
+    <updated>2023-05-31T15:46:19Z</updated>
+    <link href="https://arxiv.org/abs/2209.02170v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.02170v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study p-adic hyper-Kloosterman sums, a generalization of the Kloosterman sum with a parameter k that recovers the classical Kloosterman sum when k=2, over general p-adic rings and even equal characteristic local rings. These can be evaluated by a simple stationary phase estimate when k is not divisible by p, giving an essentially sharp bound for their size. We give a more complicated stationary phase estimate to evaluate them in the case when k is divisible by p. This gives both an upper bound and a lower bound showing the upper bound is essentially sharp. This generalizes previously known bounds of Cochrane, Liu, and Zhen in the case of $\mathbb Z_p$. The lower bounds in the equal characteristic case have two applications to function field number theory, showing that certain short interval sums and certain moments of Dirichlet L-functions do not, as one might hope, admit square-root cancellation.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-06T00:40:46Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Will Sawin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.10106v2</id>
+    <title>Equidistribution of Kloosterman sums over function fields</title>
+    <updated>2025-11-24T03:07:13Z</updated>
+    <link href="https://arxiv.org/abs/2406.10106v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.10106v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove the Sato--Tate distribution of Kloosterman sums over function fields with explicit error terms, when the places vary in arithmetic progressions or short intervals. A joint Sato--Tate distribution of two ``different" exponential sums is also proved.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-14T15:07:02Z</published>
+    <arxiv:comment>Published in IMRN (2025)</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Lei Fu</name>
+    </author>
+    <author>
+      <name>Yuk-Kam Lau</name>
+    </author>
+    <author>
+      <name>Wen-Ching Winnie Li</name>
+    </author>
+    <author>
+      <name>Ping Xi</name>
+    </author>
+    <arxiv:doi>10.1093/imrn/rnaf229</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/imrn/rnaf229" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1204.6374v1</id>
+    <title>Incomplete Kloosterman sums and multiplicative inverses in short intervals</title>
+    <updated>2012-04-28T06:47:21Z</updated>
+    <link href="https://arxiv.org/abs/1204.6374v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1204.6374v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the solubility of the congruence xy=1 (mod p), where p is a prime and x,y are restricted to lie in suitable short intervals. Our work relies on a mean value theorem for incomplete Kloosterman sums.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-04-28T06:47:21Z</published>
+    <arxiv:comment>6 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Tim Browning</name>
+    </author>
+    <author>
+      <name>Alan Haynes</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1608.06160v1</id>
+    <title>Bilinear Forms with Kloosterman and Gauss Sums</title>
+    <updated>2016-08-22T13:25:17Z</updated>
+    <link href="https://arxiv.org/abs/1608.06160v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1608.06160v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We obtain several estimates for bilinear form with Kloosterman sums. Such results can be interpreted as a measure of cancellations amongst with parameters from short intervals. In particular, for certain ranges of parameters we improve some recent results of Blomer, Fouvry, Kowalski, Michel and Milićević and also of Fouvry, Kowalski and Michel. In particular, we improve the bound on the error term in the asymptotic formula for mixed moments of $L$-series associated with Hecke eigenforms.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-08-22T13:25:17Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Igor E. Shparlinski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.07710v1</id>
+    <title>A problem of D. H. Lehmer in short intervals. I</title>
+    <updated>2026-07-02T09:15:04Z</updated>
+    <link href="https://arxiv.org/abs/2607.07710v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.07710v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A problem of D. H. Lehmer suggests to study the number of integers, each of which has different parity from its multiplicative inverse modulo $q$. We obtain an asymptotic formula for the number of such integers in very short intervals as long as $q$ is squarefree and has good factorizations, using arithmetic exponent pairs to estimate incomplete Kloosterman sums. This improves an early result of Z. Zheng in the above special cases. We also prove a prime-variable version with the aid of an estimate for incomplete Kloosterman sums in prime variables, due to Bourgain.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-02T09:15:04Z</published>
+    <arxiv:comment>7 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Qixiang Shen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.16640v2</id>
+    <title>Rational numbers with small denominators in short intervals</title>
+    <updated>2024-02-25T16:59:49Z</updated>
+    <link href="https://arxiv.org/abs/2311.16640v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.16640v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We use bounds on bilinear forms with Kloosterman fractions and improve the error term in the asymptotic formula of Balazard and Martin (2023) on the average value of the smallest denominators of rational numbers in short intervals.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-28T09:45:57Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Igor E. Shparlinski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1611.07647v1</id>
+    <title>Sums of inverses in thin sets of finite fields</title>
+    <updated>2016-11-23T05:20:44Z</updated>
+    <link href="https://arxiv.org/abs/1611.07647v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1611.07647v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We obtain lower bounds for the cardinality of $k$-fold sum-sets of reciprocals of elements of suitable defined short intervals in high degree extensions of finite fields. Combining our results with bounds for multilinear character sums we obtain new results on incomplete multilinear Kloosterman sums in finite fields.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-11-23T05:20:44Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Igor E. Shparlinski</name>
+    </author>
+    <author>
+      <name>Ana Zumalacárregui</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2101.04418v2</id>
+    <title>Correlations of sieve weights and distributions of zeros</title>
+    <updated>2022-05-06T13:39:18Z</updated>
+    <link href="https://arxiv.org/abs/2101.04418v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.04418v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this note we give two small results concerning the correlations of the Selberg sieve weights. We then use these estimates to derive a new (conditional) lower bound on the variance of the primes in short intervals, and also on the so-called `form factor' for the pair correlations of the zeros of the Riemann zeta function. Our bounds ultimately rely on the estimates of Bettin--Chandee for trilinear Kloosterman fractions.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-12T11:39:25Z</published>
+    <arxiv:comment>Correction to some exponents</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Aled Walker</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0805.1985v1</id>
+    <title>On the symmetry of arithmetical functions in almost all short intervals,IV</title>
+    <updated>2008-05-14T07:14:38Z</updated>
+    <link href="https://arxiv.org/abs/0805.1985v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0805.1985v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We study the arithmetic (real) function, with f 'essentially bounded'. In particular, we obtain non-trivial bounds, through f 'correlations', for the 'Selberg integral' and the 'symmetry integral' of f in almost all short intervals $[x-h,x+h]$, $N\le x\le 2N$, beyond the 'classical' level, up to a very high level of distribution (for $h$ not too small). This time we go beyond Large Sieve inequality. Precisely, our method applies Weil bound for Kloosterman sums.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-05-14T07:14:38Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Giovanni Coppola</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0608596v3</id>
+    <title>Distribution of modular inverses and multiples of small integers and the Sato--Tate conjecture on average</title>
+    <updated>2006-11-09T12:32:15Z</updated>
+    <link href="https://arxiv.org/abs/math/0608596v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0608596v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We show that, for sufficiently large integers $m$ and $X$, for almost all $a =1, ..., m$ the ratios $a/x$ and the products $ax$, where $|x|\le X$, are very uniformly distributed in the residue ring modulo $m$. This extends some recent results of Garaev and Karatsuba. We apply this result to show that on average over $r$ and $s$, ranging over relatively short intervals, the distribution of Kloosterman sums $$ K_{r,s}(p) = \sum_{x=1}^{p-1} \exp(2 πi (rn + sn^{-1})/p), $$ for primes $p\le T$ is in accordance with the Sato--Tate conjecture.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2006-08-24T02:34:40Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>I. E. Shparlinski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.18666v1</id>
+    <title>Cancellation in Sums of Hecke Eigenvalues Over Quadratic Polynomials and Mass Equidistribution</title>
+    <updated>2025-08-26T04:15:55Z</updated>
+    <link href="https://arxiv.org/abs/2508.18666v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.18666v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study cancellation in sums of Hecke eigenvalues over irreducible quadratic polynomials over short intervals. In particular, we look at an average over bases of Hecke forms of weight $k$ in the range $\vert k-K\vert&lt;K^θ$ where $1/3&lt;θ&lt;1$. We see that when averaged over this family such sums admit square root cancellation. The key new arithmetic input for such a result is a bound on sums of Kloosterman sums over irreducible quadratic polynomials. Then using work of Nelson, we relate such sums to the mass equidistribution conjecture for modular forms on compact arithmetic surfaces, and we show that almost all forms satisfy the mass equidistribution conjecture. Furthermore, such forms will satisfy the conjecture with an effective convergence rate of $k^{-δ}$ for any $δ&lt;1/2$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-26T04:15:55Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Steven Creech</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1003.0302v2</id>
+    <title>On the Correlations, Selberg Integral and Symmetry of Sieve Functions in Short Intervals, III</title>
+    <updated>2015-06-03T13:50:17Z</updated>
+    <link href="https://arxiv.org/abs/1003.0302v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1003.0302v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An arithmetic function $f$ is called a sieve function of range $Q$, if it is the convolution product of the constantly $1$ function and $g$ such that $g(q)\ll_{\varepsilon} q^{\varepsilon}$, $\forall\varepsilon&gt;0$, for $q\leq Q$, and $g(q)=0$ for $q&gt;Q$. Here we establish a new result on the autocorrelation of $f$ by using a famous theorem on bilinear forms of Kloosterman fractions by Duke, Friedlander and Iwaniec. In particular, for such correlations we obtain non-trivial asymptotic formulæ that are actually unreachable by the standard approach of the distribution of $f$ in the arithmetic progressions. Moreover, we apply our asymptotic formulæ to obtain new bounds for the so-called Selberg integral and symmetry integral of $f$, which are basic tools for the study of the distribution of $f$ in short intervals.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-03-01T10:30:58Z</published>
+    <arxiv:comment>This is a much expanded version ! (Already submitted)</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Moscow J. of Combinatorics and N.T. 6.1 (2016), 3-24</arxiv:journal_ref>
+    <author>
+      <name>Giovanni Coppola</name>
+    </author>
+    <author>
+      <name>Maurizio Laporta</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39726v1</id>
+    <title>The Cauchy Distribution of Fixed-Denominator Dedekind Sums</title>
+    <updated>2026-12-23T18:47:08Z</updated>
+    <link href="https://arxiv.org/abs/2612.39726v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39726v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $a$ be chosen uniformly from the reduced residue classes modulo $Q$. We prove that the normalized Dedekind sum $2πD(a/Q)/\log Q$ converges in distribution to the standard Cauchy law. This refines Vardi's limit theorem (IMRN, 1993) by removing the averaging over denominators. We show that the point processes associated with the large digits in the continued fraction expansion converge to a Poisson point process. The key arithmetic tool is a power-saving estimate for bilinear forms in Kloosterman sums over short intervals, where we extend Shkredov's result for prime moduli (J. Number Theory, 2021) to arbitrary moduli. Concurrent independent work of Kim and Lee (arXiv:2612.32020) establishes fixed-denominator central limit theorems using closely related arithmetic estimates and a partially overlapping strategy.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T18:47:08Z</published>
+    <arxiv:comment>56 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Daniel El-Baz</name>
+    </author>
+    <author>
+      <name>Andreas Strömbergsson</name>
+    </author>
+    <author>
+      <name>Hao Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1903.05491v2</id>
+    <title>Roots of $L$-functions of characters over function fields, generic linear independence and biases</title>
+    <updated>2019-12-17T07:23:35Z</updated>
+    <link href="https://arxiv.org/abs/1903.05491v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1903.05491v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We first show joint uniform distribution of values of Kloosterman sums or Birch sums among all extensions of a finite field $\mathbb{F}_q$, for almost all couples of arguments in $\mathbb{F}_q^\times$, as well as lower bounds on differences. Using similar ideas, we then study the biases in the distribution of generalized angles of Gaussian primes over function fields and primes in short intervals over function fields, following recent works of Rudnick--Waxman and Keating--Rudnick, building on cohomological interpretations and determinations of monodromy groups by Katz. Our results are based on generic linear independence of Frobenius eigenvalues of $\ell$-adic representations, that we obtain from integral monodromy information via the strategy of Kowalski, which combines his large sieve for Frobenius with a method of Girstmair. An extension of the large sieve is given to handle wild ramification of sheaves on varieties.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-03-13T13:53:19Z</published>
+    <arxiv:comment>41 pages. Taking into account the referees' comments. To appear in Algebra &amp; Number Theory</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Alg. Number Th. 14 (2020) 1291-1329</arxiv:journal_ref>
+    <author>
+      <name>Corentin Perret-Gentil</name>
+    </author>
+    <arxiv:doi>10.2140/ant.2020.14.1291</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2140/ant.2020.14.1291" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.29558v2</id>
+    <title>Luo's Spectral Large Sieve Inequality on Short Intervals</title>
+    <updated>2026-09-09T08:56:52Z</updated>
+    <link href="https://arxiv.org/abs/2608.29558v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.29558v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $u_j $ traverse an orthonormal basis of Hecke--Maass forms for $\mathrm{SL}_2 (\mathbb {Z}) $ with Hecke eigenvalues $λ_j (n)$ and Laplace eigenvalue $1/4+t_j^2$. In this paper, we consider the short-interval variant of the twisted spectral large sieve inequality of Luo for $ λ_j (n) n^{it_j} $ on the range $t_j \leqslant T$ and prove that the `Eisenstein--Kloosterman' cancellation discovered by Luo is effective on the interval $ T &lt; t_j \leqslant T + M $ as long as $\sqrt{T} &lt; M \leqslant T$. Moreover, our approach yields an improvement of the large sieve inequality of Luo.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-30T04:57:56Z</published>
+    <arxiv:comment>17 pages; results improved; to appear in Sci. Sin. Math. (in Chinese)</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Zhi Qi</name>
+    </author>
+    <author>
+      <name>Ruihua Qiao</name>
+    </author>
+  </entry>
+</feed>

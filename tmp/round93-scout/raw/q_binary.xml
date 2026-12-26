@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/3g1F/4O29ZMPpTjP5IuAaTzOhVU</id>
+  <title>arXiv Query: search_query=abs:"binary additive divisor"&amp;id_list=&amp;start=0&amp;max_results=40</title>
+  <updated>2026-12-26T07:32:17Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22binary+additive+divisor%22&amp;start=0&amp;max_results=40&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>40</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25392v1</id>
+    <title>On the binary additive divisor problem and divergent geodesics</title>
+    <updated>2026-12-15T19:31:16Z</updated>
+    <link href="https://arxiv.org/abs/2612.25392v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25392v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using an asymptotic counting result of common perpendiculars between divergent geodesics in real hyperbolic orbifolds, we confirm a conjecture of Motohashi on the binary additive divisor problem in imaginary quadratic number fields.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T19:31:16Z</published>
+    <arxiv:comment>10 pages. The material contained in this manuscript was formerly part of the manuscript "Divergent geodesics, ambiguous closed geodesics and the binary additive divisor problem" arXiv:2409.18251v2. That manuscript has been split into two shorter ones: this submission and "Divergent geodesics and ambiguous closed geodesics" that replaces arXiv:2409.18251v2</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Jouni Parkkonen</name>
+    </author>
+    <author>
+      <name>Frédéric Paulin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1512.05770v2</id>
+    <title>On a certain additive divisor problem</title>
+    <updated>2016-01-31T18:33:58Z</updated>
+    <link href="https://arxiv.org/abs/1512.05770v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1512.05770v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove an asymptotic formula for a variant of the binary additive divisor problem with linear factors in the arguments, which has a power saving error term and which is uniform in all involved parameters.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-12-17T20:47:01Z</published>
+    <arxiv:comment>Theorem 1.2 corrected, references added, other minor changes</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Acta Arith. 181 (2017), 143-172</arxiv:journal_ref>
+    <author>
+      <name>Berke Topacogullari</name>
+    </author>
+    <arxiv:doi>10.4064/aa8643-5-2017</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4064/aa8643-5-2017" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1612.01143v1</id>
+    <title>A note on the binary additive divisor problem</title>
+    <updated>2016-12-04T17:02:08Z</updated>
+    <link href="https://arxiv.org/abs/1612.01143v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1612.01143v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this note we show that the methods of Motohashi and Meurman yield the same upper bound on the error term in the binary additive divisor problem. With this goal, we improve an estimate in the proof of Motohashi.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-12-04T17:02:08Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Olga Balkanova</name>
+    </author>
+    <author>
+      <name>Dmitry Frolenkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0101096v5</id>
+    <title>An additive problem in the Fourier coefficients of cusp forms</title>
+    <updated>2003-05-20T14:08:03Z</updated>
+    <link href="https://arxiv.org/abs/math/0101096v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0101096v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We establish an estimate on sums of shifted products of Fourier coefficients coming from holomorphic or Maass cusp forms of arbitrary level and nebentypus. These sums are analogous to the binary additive divisor sum which has been studied extensively. As an application we derive, extending work of Duke, Friedlander and Iwaniec, a subconvex estimate on the critical line for L-functions associated to character twists of these cusp forms.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2001-01-10T23:44:26Z</published>
+    <arxiv:comment>16 pages, LaTeX2e; v2: lots of changes, Theorem 2 is new, notation changed to standard one, abstract and further references added; v3: minor changes, some restriction imposed in Theorem 2, additional references; v4: introduction revised, references added, typos corrected; v5: final, revised version incorporating suggestions by the referee (e.g. Section 5 was added)</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Math. Ann. 326 (2003), 347-365</arxiv:journal_ref>
+    <author>
+      <name>Gergely Harcos</name>
+    </author>
+    <arxiv:doi>10.1007/s00208-003-0421-1</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00208-003-0421-1" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0503317v3</id>
+    <title>On exponential sums with Hecke series at central points</title>
+    <updated>2005-09-15T10:26:15Z</updated>
+    <link href="https://arxiv.org/abs/math/0503317v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0503317v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Upper bound estimates for the exponential sum $$ \sum_{K&lt;κ_j\le K'&lt;2K} α_j H_j^3(1/2) \cos(\k_j\log({4{\rm e}T\over κ_j})) \qquad(T^ε\le K \le T^{1/2-ε}) $$ are considered, where $α_j = |ρ_j(1)|^2(\coshπκ_j)^{-1}$, and $ρ_j(1)$ is the first Fourier coefficient of the Maass wave form corresponding to the eigenvalue $λ_j = κ_j^2 + {1\over4}$ to which the Hecke series $H_j(s)$ is attached. The problem is transformed to the estimation of a classical exponential sum involving the binary additive divisor problem. The analogous exponential sums with $H_j(\hf)$ or $H_j^2(\hf)$ replacing $H_j^3(1/2)$ are also considered. The above sum is conjectured to be $\ll_εK^{3/2+ε}$, which is proved to be true in the mean square sense.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-03-16T07:30:57Z</published>
+    <arxiv:comment>31 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Functiones et Approximatio 37(2007), 7-35</arxiv:journal_ref>
+    <author>
+      <name>Aleksandar Ivić</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.08221v1</id>
+    <title>Additive divisor problem for multiplicative functions</title>
+    <updated>2022-04-18T08:46:07Z</updated>
+    <link href="https://arxiv.org/abs/2204.08221v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.08221v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $τ$ denote the divisor function, and $f$ be any multiplicative function that satisfies some mild hypotheses. We establish the asymptotic formula or non-trivial upper bound for the shifted convolution sum $\sum_{n \leq X}f(n)τ(n-1)$. We also derive several applications to multiplicative functions in the automorphic context, including the functions $λ_π(n), \,μ(n)λ_π(n)$ and $λ_φ(n)^l$. Here $λ_π(n)$ denotes the $n$-th Dirichlet coefficient of $\text{GL}_m$ automorphic $L$-function $L(s,π)$ for an automorphic irreducible cuspidal representation $π$, $λ_φ(n)$ denotes the $n$-th Fourier coefficient of a holomorphic or Maass cusp form $φ$ on ${\rm SL}_2(\mathbb Z)$, and $μ(n)$ denotes the Möbius function.
+  We present two different arguments. The first one mainly relies on the uniform estimates for the binary additive divisor problem, while the second is based on the recent estimates of Bettin--Chandee for trilinear forms in Kloosterman fractions. In addition, the Bourgain-Kátai-Sarnak-Ziegler criterion and Linnik's dispersion method are both employed in these two arguments.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-18T08:46:07Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Yujiao Jiang</name>
+    </author>
+    <author>
+      <name>Guangshi Lü</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0305299v1</id>
+    <title>New bounds for automorphic L-functions</title>
+    <updated>2003-05-21T15:02:40Z</updated>
+    <link href="https://arxiv.org/abs/math/0305299v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0305299v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  This thesis contributes to the analytic theory of automorphic L-functions.
+  We prove an approximate functional equation for the central value of the L-series attached to an irreducible cuspidal automorphic representation of GL(m) over a number field. We investigate the decay rate of the cutoff function and its derivatives in terms of the analytic conductor introduced by Iwaniec and Sarnak. We also see that the truncation can be made uniformly explicit at the cost of an error term. The results extend to products of central values.
+  We establish, via the Hardy-Littlewood circle method, a nontrivial bound on shifted convolution sums of Fourier coefficients coming from classical holomorphic or Maass cusp forms of arbitrary level and nebentypus. These sums are analogous to the binary additive divisor sum which has been studied extensively. We achieve polynomial uniformity in all the parameters of the cusp forms by carefully estimating the Bessel functions that enter the analysis. As an application we derive, extending work of Duke, Friedlander and Iwaniec, a subconvex estimate on the critical line for L-functions associated to character twists of these cusp forms.
+  We also study the shifted convolution sums via the Sarnak-Selberg spectral method. For holomorphic cusp forms this approach detects optimal cancellation over any totally real number field. For Maass cusp forms the method is burdened with complicated integral transforms. We succeed in inverting the simplest of these transforms whose kernel is built up of Gauss hypergeometric functions.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2003-05-21T15:02:40Z</published>
+    <arxiv:comment>Ph. D. thesis, Princeton University, 2003, vii+82 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Gergely Harcos</name>
+    </author>
+  </entry>
+</feed>

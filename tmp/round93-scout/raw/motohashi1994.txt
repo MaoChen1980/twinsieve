@@ -1,0 +1,3468 @@
+A NNALES SCIENTIFIQUES DE L’É.N.S.
+
+YOICHI M OTOHASHI
+The binary additive divisor problem
+Annales scientifiques de l’É.N.S. 4e série, tome 27, no 5 (1994), p. 529-572
+<http://www.numdam.org/item?id=ASENS_1994_4_27_5_529_0>
+
+© Gauthier-Villars (Éditions scientifiques et médicales Elsevier), 1994, tous droits réservés.
+L’accès aux archives de la revue « Annales scientifiques de l’É.N.S. » (http://www.
+elsevier.com/locate/ansens) implique l’accord avec les conditions générales d’utilisation
+(http://www.numdam.org/conditions). Toute utilisation commerciale ou impression systématique est constitutive d’une infraction pénale. Toute copie ou impression de ce fichier doit contenir la présente mention de copyright.
+
+Article numérisé dans le cadre du programme
+Numérisation de documents anciens mathématiques
+http://www.numdam.org/
+
+Ann. sclent. EC. Norm. Sup.,
+4° serie, t. 27, 1994, p. 529 a 572.
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+BY YOICHI MOTOHASHI
+
+ABSTRACT. - Here we try to develop a comprehensive account of the theory of the binary additive divisor
+problem. The results contain the hitherto best estimates of the error terms in the asymptotic formulas for both
+the ordinary and the dual versions of the problem.
+
+1. Introduction and statement of results
+Our aim in the present paper is to investigate the asymptotic behavior of the sums
+N
+
+D(N-J)=^d(n)d{n^f\
+
+{f > 1)
+
+n=l
+TV-1
+
+D(N) = ^ d(n)d(N - n)
+n=l
+
+as N tends to infinity, where d(n) is the divisor function, and in the second sum N is an
+integer. These belong to the additive divisor problem, and have a rich history. We thus
+begin our discussion with a review of former results on D ( N ' ^ f ) ' , the history of D(N)
+will be given later.
+The first result on D(N; f) is due to Ingham [II], who showed the asymptotic formula
+D(N^f) = (1 + o(l))^a_i(OTlogA0 2 ,
+where Oa(n) denotes the sum of the ath powers of the divisors of n. Then Estermann [8]
+was able to improve this to an asymptotic expansion by exploiting his own finding of a
+relation between D(N^ f) and the Kloosterman sum
+;
+
+4
+
+5'(m,n;/)= V^ e(-(md+md)),
+t
+d=l
+(d,Q=l
+
+where e(x) = exp(27r%.r) and dd = 1 (mod /) as usual. As is remarked in [I], p. 185 a
+minor modification of Estermann's argument could yield, uniformly for 1 < / < V^V,
+(1.1)
+
+^(7v;/)<A^^(log7V) 3 ,
+
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUP^RIEURE. - 0012-9593/94/057$ 4.00/© Gauthier-Villars
+
+530
+
+Y. MOTOHASHI
+
+where
+2
+
+(1.2)
+
+2
+
+E(N^)=D^f)-N^(\ogN)^^c^d-\logdy
+z=0
+
+j=0
+
+d\f
+
+with certain absolute constants c^.
+The importance of the uniformity with respect to the shift parameter / was observed for
+the first time by Atkinson in his paper quoted above, where he needed a result of the type
+of (1.1) to estimate certain 'non-diagonal9 parts of his formula for a form of the fourth
+power mean of the Riemann zeta-function (,(s) on the critical line. In retrospect [1] was
+the first instance of the infusion of the theory of Kloosterman sums into the theory of C(<5),
+which has recently become one of the most important topics in analytic number theory.
+Stronger estimates of S(m, n; I) yield better bounds of E{N', /), which in turn give finer
+results for the fourth power mean of C(«s). Thus Well's estimate
+(1.3)
+
+|5(m,n;0| <^d(Z)mm{(m,0^(n^},
+
+which is the best possible for individual I, led Heath-Brown [10] (via Estermann's
+argument) to
+(1.4)
+
+E^N^f^N^
+
+(Kf<N%)
+
+and
+p2M
+
+(1.5)
+
+E(N•,f)2dN<^M^£
+
+/
+JM
+
+(Kf<N^)
+
+uniformly in /; here and in the sequel e denotes an arbitrary small positive constant whose
+value may differ at each occurrence. These enabled him to establish
+
+(1.6)
+
+E^T)<^T^
+
+for the error term E^(T) in the asymptotic formula for the fourth power mean of C(<5), i.e.,
+
+(i-7)
+
+/ |C(j+^)| 4 ^=^p4(log^)+^2(^),
+
+Jo
+
+where P^ is a polynomial of the 4th degree.
+However the whole situation was changed very drastically by the appearance of
+Kuznetsov's trace formulas [19] [21], which transform sums of Kloosterman sums into
+bilinear forms of the Fourier coefficients of cusp forms over the full modular group. This is
+due to the fact that the estimation of E(N', f) depends on 5(m, n; 1) with variable Fs in a
+way that reminds us that the binary Goldbach problem depends on the distribution of primes
+in arithmetic progressions with variable modulus. The first application of Kuznetsov's trace
+formulas to D(N', f) was undertaken by Deshouillers and Iwaniec [5], who obtained, for
+each fixed / > 1,
+(1.8)
+4° S^RIE - TOME 27 - 1994 - N° 5
+
+^/^TV^,
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+531
+
+which is a substantial improvement upon (1.4) save for the non-uniformity in /. They
+gave the details only in the case / = 1 for the sake of simplicity, but their argument in
+fact yields the above. It should be remarked that to show (1.8) they needed also a large
+sieve inequality for the Fourier coefficients of cusp-forms, which itself was a consequence
+of Kuznetsov's trace-formulas, and which had been obtained by Iwaniec in his work [16]
+on the fourth power mean of ("(.s).
+Then in the important work [22] Kuznetsov himself applied his trace-formulas to the
+following generalization of D{N'^f):
+00
+
+A/(a, /3; W) = ^ <^(n)^(n + fiW^),
+n=l
+
+where a,(3 are complex numbers and the weight W{x) is a smooth function which is
+to satisfy certain decay condition as x tends to +0 or +00. What he obtained is an
+explicit formula which expresses Aj(a,/3; W) in terms of a bilinear-form of L-functions
+attached to holomorphic and non-holomorphic cusp-forms, providing a,/? are in a domain
+determined by W. This enabled Kuznetsov to state the estimate
+(1.9)
+
+E{N^f)^f^NlogN)^d(f)
+
+uniformly for 1 < / < N^{logN)~1, which is to be compared with (1.8). It induced
+also a new result on the fourth power mean of C( 5 )- Thus Zavorotnyi [31] could use
+Kuznetsov's explicit formula for Af(0^0-,W) with suitably chosen TV's to prove the
+following improvement upon (1.6):
+
+(1.10)
+
+E^T^T^.
+
+But Kuznetsov's argument in [22] is, unfortunately, highly sketchy, and does not seem
+to suit the value of the results claimed there. Especially it lacks the proper procedure of
+the analytic continuation of an intermediate spectral decomposition [formula (117)], which
+in our view is the most crucial step to complete the proof of his remarkable Theorem 3.5.
+Under these circumstances it seems very desirable for us to have a rigorous proof
+of his formula for Af(a^f3\W\ at least for the sake of giving it a sound base for its
+future applications. We shall undertake this task by pursuing an approach that is somewhat
+different from Kuznetsov's; in fact it is closely related to the argument we have developed
+in our recent works [24] [25] on the fourth power mean of C( 5 )- Then, as a sort of reward, we
+are able to use safely the explicit formula for A^(0,0; W) (see Theorem 3 below) to prove
+THEOREM 1. - We have, uniformly/or 1 < f < N 1 2 ' ,
+N
+
+/i 1 1 ^
+
+^5 r ^N / jf
+£ d(n}d(n + /) =^ j
+m[x', f)dx
++ 0{{N(N + f))^ + f^(N{N + f))^ + /^}.
+
+ANNALES SCIENTIFIQUES DE L'fiCOLE NORMALE SUP^RIEURE
+
+532
+
+Y. MOTOHASHI
+
+Here
+^(^; /) =^(f) log x \og{x + 1)
++ M/)(27 - 2^(2) - log /) + 2a/(f)} log(x{x + 1))
+(1.12)
+
+/-'
+
+/-/
+
++ a(/){(27 - 2^(2) - log/) 2 - 4 ( s ) / ( 2 ) }
++ 4a(/)(27 - 2^(2) - log /) + 4^(/)
+
+with obvious abbreviations, where 7 is the Euler constant, and
+a^\f)=^d(\ogd)\
+d\f
+
+The main term in (1.11) is different from that in (1.2), for our range of uniformity is
+much wider; if / is less than N then our main term reduces to that in (1.2) with an
+admissible error. In particular we have
+COROLLARY 1:
+£
+^
+E{N^)<^N-^
+
+^ £ ^ Ar^(nl <
+f<N^
+
+uniformly in f.
+COROLLARY 2:
+6 rN/f
+D(N^ / ) = ( ! + o(l))-,
+/
+m(^; f)dx
+7r
+Jo
+
+(1 < f < N^-^
+
+uniformly in f.
+
+We now turn to the sum D(N), which may be called a dual of D(N; f). Though research
+on D(N) was not so intensive as on D(N',f), perhaps because of no apparent relation
+with the mean values of <'(.<?), the history of D(N) can be traced much farther than that of
+D(N', f). For, the origin of the problem of D{N) may be found in the explicit formulas like
+N-l
+
+^ ^{n)a^N -n)= ^(^(AQ - ^(AQ),
+n=l
+
+which is due to Jacobi. Ramanujan once tried to extend this to the sum
+N-l
+
+^ (T^(n)a(3(N -n),
+n=l
+
+and conjectured that it would be
+
+ni3)
+(L13)
+
+n i .n ^r^ + i)r(/3 +1) C(a+i)C(/?+i)a
+
+(1 + 0(1))
+
+r(a+/?+2)
+
+4e SERIE - TOME 27 - 1994 - N° 5
+
+C(^+/3+2)
+
+/,.
+^^
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+533
+
+providing a, /? > 0. Then Ingham [11] took up D{N), and proved
+(1.14)
+
+D{N) = (1 + o(l))-^ai(^)(log7V) 2 ,
+
+which obviously corresponds to his result on D(N',f) quoted above. But it was again
+Estermann who made the first essential work on D(N). In [7] he could relate D(N) with
+Kloosterman sums, and obtained
+E(N) < N^(\ogN)^a,^N),
+where
+2
+
+(1.15)
+
+2
+
+E(N) = D(N) - N ^(log NY ^ ^ ^ d-1 (log d)3
+i=0
+
+j=0
+
+d\N
+
+with certain absolute constants d^. As Halberstam showed later in the work [9] on the
+above conjecture of Ramanujan, Estermann's argument could have yielded
+(1.16)
+
+E(N)^N^(\ogN)3
+
+if it was combined with (1.3). After this there had been virtually no research on D(N)
+until Kuznetsov [22] (Theorem 3.5 with wi = 0) found an explicit formula for
+00
+
+BN{a^W=^a^n)a^N-n)W^^
+n=l
+
+where WQ is a smooth function with a support in the unit interval. As a matter of
+fact he did not consider B^(a,/3;Wo) separately from A^(a,/3;VT), since we have
+A-iv(^ /?; W) = BN^O, {3; Wo) with a suitable choice of W. But we make this separation,
+because of a reason that will become apparent in the last two sections of the present paper.
+Kuznetsov's formula expresses B^(a, /3 ; Wo) in terms of cusp form L-functions in much
+the same way as in the case of A^(a,/3;lV), though his brief argument again does not
+seem to suit the value of the result. We shall give a rigorous proof of his claim, and as its
+application prove an improvement upon the long standing result (1.16):
+THEOREM 2. - Let E(N) be as above. Then we have
+E{N) < N°-7^.
+Theorems 1 and 2 are deep in the sense that they depend not only on the spectral
+resolution of the non-Eucledian Laplacian but also on the hitherto best estimates of the
+Fourier coefficients of holomorphic and non-holomorphic cusp-forms.
+Acknowledgment. - While preparing this paper the author could enjoy various important
+comments by Profs. J.-M. Deshouillers, J. Friedlander, H. Halberstam, A. Ivic, H. Iwaniec
+and M. Jutila. He is grateful to them all. Especially he wants to record that a discussion
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+534
+
+Y. MOTOHASHI
+
+with Prof. Jutila at Marseilles harbor during Journee Additive (Sep., 1991) led him to
+substantial improvements upon the draft.
+2. Explicit formulas
+In this section we shall first introduce some basic terminology from the theory of
+automorphic forms, with which the formulas for D{N\ f) and D{N) are to be formulated.
+Then we shall give some further discussion on them.
+Thus, let {Xj = ^ + ^; ^ > 0 (j = 1,2,3...) } U {0} be the discrete spectrum of the
+non-Eucledian Laplacian acting on the space of all non-holomorphic automorphic functions
+with respect to the full modular group. Let (pj be the Mass wave form attached to the
+eigenvalue \j so that {^j} forms an orthonormal base of the space spanned by all cusp
+forms, and each (^ is an eigen-function of every Hecke operator T(n} {n = —1 or n > 1).
+The latter means that we have, for n > 1,
+(rrf \
+
+1
+
+v \
+
+\"^ V^
+
+(az^-b\
+
+ad=n 6=1
+
+v
+
+^^=^^^\—r)
+/
+
+=tj(n)(pj{z)
+with a certain real number tj(n), and
+(T(-l)^) = ^(-z)
+= ej{P^{z)
+
+with £j = ±1. The ^(n^s appear also in the Fourier expansion of (pj:
+^•(;r+^/) = pj(l)^^tj(n)Ki^(27r\n\y)e(nx),
+n^O
+
+where Ky is the J^-Bessel function of order ZA With the first Fourier coefficient pj(l) we set
+a
+
+j = ^(^^(coshTr^)- 1 .
+
+Then Kuznetsov [21] has shown
+(2.1)
+
+2
+^ jLy^
+^t,(n)
+<A:2+n^+^
+y\
+K.<K
+
+where the implied constant depends only on e. Also we have Serre's bound
+(2.2)
+
+IWI<^(n)^;
+
+for the proof of this important fact see [23] [28].
+The Hecke L-function Hj{s) attached to (pj is defined by
+00
+
+H,{s)=^t,{n)n-s
+^j^)=^tj(n)n
+n=l
+
+4" SEME - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+535
+
+which converges absolutely for Re{s) > 1. The multiplicative property of tj(n) can be
+expressed in terms of Hj{s)'. We have, for any v,
+^ a^n}i,{n}n-6 = (:(2s - ^-'H^WS - y}^
+
+(2.3)
+
+n=l
+
+providing the left side converges absolutely. This is an analogue of Ramanujan's identity
+00
+
+(2.4)
+
+^ a,(n)^(n)n-6 = (:{s)(:{s - ^ - ^(s -v- ^/^2s - v - /.).
+n=l
+
+On the other hand Hj(s) can be continued to an entire function, and it satisfies a functional
+equation which implies, in particular,
+(2.5)
+
+H,(s) < ^
+
+uniformly for bounded s. Here and in the sequel the letter c stands for a constant whose
+value may differ at each occurrence, and whose dependency on other parameters (e.g., on
+s in the above) may easily be inferred from the context. Though (2.5) serves for most
+purpose below, we need also the following statistical result:
+4
+^a,^(j)
+«^ 2 (log^) 2 0 ,
+•^ - 3
+X
+
+J ±
+
+K,<K
+
+whose proof is given in [26].
+Next we turn to holomorphic cusp-forms. Thus, let {^,fe; 1 <: J < : ^(k)} be the
+orthonormal base, consisting of eigen-functions of all Hecke operators Tfc(n), of the
+Petersson unitary space of holomorphic cusp-forms of the even weight 2fc with respect to
+the full modular group. This means in particular that we have
+-,
+
+/
+
+\ k
+
+d
+a
+
+/
+
+i L\
+
+b=l
+b=l
+
+v
+
+'
+
+, .
+., .
+1 v^ fa\ \-^
+faz + b\
+tkW^)(Z)=^
+^ ] (T,(n)^)(.)
+= ^ ^
+y\ Y,^k\
+E^[-r)
+ad=n v' /'
+
+•
+
+= tj^(ri)ipj^{z)
+with a certain real number t^(n). These appear also in the Fourier expansion of (^fc(^):
+00
+
+y?^^) = p^kW^t^k(n)e(nz).
+n=l
+
+We put
+a^=16^(2fc)(47^)- 2 f c - l ^(l)| 2 .
+Then corresponding to (2.1) we have
+^(fc)
+
+(2.7)
+
+^^,fe < ^ j=i
+
+ANNALES SCIENTIFIQUES DE L'fiCOLE NORMALE SUPERIEURE
+
+536
+
+Y. MOTOHASHI
+
+As before we define the Hecke L-series Hj^{s) by
+00
+H
+
+S
+
+3A ) = ^tjAn)n~s'
+n=l
+
+This converges absolutely for Re(s) > 1, for we have the famous bound
+(2.8)
+
+\t^n)\<d(n)
+
+due to Deligne [3]. We have also the analogue of (2.3):
+00
+
+E a,(n)^(n)n-5 = C(2^ - v^H^W^s - ^).
+
+(2.9)
+
+n=l
+
+Again Hj^{s) is entire, and for bounded s
+(2.10)
+
+H^k{s) < k°
+
+uniformly in j. Finally, we have the analogue of (2.6):
+^(fc)
+
+E E^'^^^)4 « K\\ogKY,
+
+(2.11)
+
+k<K j=l
+
+This follows from a large sieve inequality due to Deshouillers and Iwaniec [6], (1.28)
+with a little refinement.
+We may now state our version of Kuznetsov's formulas for Aj(0,0;T^) and
+
+^(o,o;iyo):
+THEOREM 3. - If W is a C°° function wth a compact support on the positive real axis,
+then we have, for any f > 1,
+00
+
+/
+
+^d(n)d(n+f)W
+n=l
+
+\
+
+n
+
+\J /
+
+- 6- Fru^- nW(x)dx+
+^ r ^^^^^Q^W^r
+u r w dr
+~^h ^•"'^^W"3'4- ^ j_^
+|C(l+2.r)|2
+(^ )
+
+(2.12)
+
+°o
++ f^a^H^e^W)
+j=i
+00
+
+tf(fc)
+
++ i^ E E(-l)fca^^^^ff^(l)25°(A - ^ Ty )k=6 j=l
+
+Here m(rc;/) is defined by (1.12), and
+6(r;TV)-Re{fl+'
+)5o(zr;ty)l,
+2
+[\
+smh(-7rr) /
+J
+4e SERIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+537
+
+where
+
+(2.13) so^;^)^^ 4 '^ 2 r^-^+i^+i^+i;-!)^-)^
+1
+
+^S 1' 1 / JO
+
+rr
+
+\
+
+/
+
+with the hypergeometric function F.
+THEOREM 4. - If WQ is a C°° function with a compact support on the open unit interval,
+then we have, for any integer N > 2,
+N—l
+
+1
+
+V d(n)d(N - n)Wo(1-) = ^ I n(x; N)W(x)dx
+7r
+n=i
+'1J/
+•/o
+
++
+
+(2.14)
+
+N^
+
+/• oo jV- ^r a^(AO|C(|+^)|\,
+
+^ L ——ICO-T^p——A^w0^
+
++ ^ ^ a^(N)H,^)2^; Wo)
+j=i
+00
+
+1?(fc)
+
++ 4^" E ^(-^'^^^^^^^(^'^(^ - ^ ^o)fc=6 .»=1
+
+ffere n{x; N) is defined to be the result of replacing log(l + x) by log(l — a;) and f by
+N in the definition (1.12) of m{x; f). Also
+A(r; Wo)
+==-|^ [{logx+2^+2Re^+ir)-^^}F(l,+ir,^-ir•,l•,x)
+r\
+
+(2.15)
+
++ {-Q^F^ + a + ir, j + a - ir; 1 + 2a;x)}^} Wo(x)dx,
+5+(fc-|;^o)
+r1
+
+Q
+
+p^ i ^\
+
+= i ^r(i+ 20)^-0)^ + ^ - ^ + ^ + ^ ^^w^dx,
+where 7 is the Euler constant.
+
+The combination of Theorems 3 and 4 is essentially equivalent to the most interesting
+case of Theorem 3.5 of Kuznetsov [22] ( i.e., s = v = j there ). It should be remarked
+that in applications the requirement of the compactness of the supports of the respective
+weight functions is by no means restrictive than Kuznetsov's corresponding assumptions,
+and in fact it can be replaced by a condition more general than his.
+Also, the explicit formula (2.12) should be compared with our result on the fourth power
+mean of CO) ([25, Theorem]): If 0 < A < r(logr)-1 then there exist absolute constants
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+538
+
+Y. MOTOHASHI
+
+c(a, 6; fc, ?) such that, with an obvious abuse of notation,
+
+/
+
+(Ay^)-1
+
+CO
+
+|<(j + z(T + t^e-W^dt = (A^)-1
+-00
+
+co
+
+_
+
+P(fc)
+
+^ c(a,6;A;,0(——)' ^ (——)'(|+^(^+<))}e-( t / A ) 2 ^
+
+Re{
+
+-00
+
+(2.16)
+
+P(a)
+
+/
+^LrT^^^^"?"^^^'"^'^
+x
+
+.oo
+
+a,b,fc,^0
+ak+bl<4
+
+|/-/1,^|6
+
+oo
+
+i/,^.,^y^t/
+
+| ^^^j^.j.j^^^
+
+iy^,^,^.,^
+
+.7=1
+
+00
+
+^(A;)
+
++EE(- l ) fc ^ ff ^(i) 3 ^-^ T - A ) +o ( T-l ( lo g^
+fe=6 j=l
+
+Here
+^;r,A)=Re{(l+^^)^;T,A)};
+/>00
+
+P f — -I- /^^
+
+a -l- l a
+
+cos ^lo
+
+l+
+
+1
+
+^^'^"rifTliyyo • '( + •)^ ( g( ^)
+xexp(-(Alog(l+l))2)F(i+^+^;l+2^;-^)(te.
+^
+
+u/
+
+3/
+
+The formula (2.16) has the appearance that it might be considered as a result of averaging
+(2.12) over the shift parameter /. In fact, in the context of the fourth power mean of (^(s)
+the expression (2.12) corresponds to the contribution of the individual non-diagonal term,
+and this observation led Zavorotnyi to (1.10). However, according to our experience such
+an averaging of (2.12) cannot yield a result as explicit as our (2.16); instead we need an
+approach that is an extension of Atkinson's method [2] on the mean square of C( 5 )From Theorems 3 and 4 we shall deduce the following consequences on D(N'^ f) and
+D{N), respectively:
+THEOREM 5. - If we have the bound
+(2.17)
+
+^(n)!^^
+
+(^>1),
+
+then we have, uniformly for 1 < f < A^A^^
+6
+(2.18)
+
+w/)=
+
+^/
+
+^N/f
+m(
+
+^
+
++ 0{{N{N + y))^ + f^^(N(N + .f))^ + /^TV5}.
+THEOREM 6. - We have, on (2.17),
+(2.19)
+
+4e s6Rffi - TOME 27 - 1994 - N° 5
+
+E{N) < ^^ +a+£ .
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+539
+
+From these and (2.2) Theorems 1 and 2 follow immediately. To prove (2.18) we shall
+use (2.12) as it stands. However, to prove (2.19) we shall not use (2.14) but rather an
+intermediate result which implies (2.14). For, there is a certain difficulty in applying the
+saddle point method to A(r; Wo); in contrast 6(r; W) does not cause such a difficulty.
+Returning to the analogy between (2.12) and (2.16) we remark that (2.16) yields not only
+
+^(r^r^iogrr,
+which is a small improvement upon (1.10), but also the following two important
+consequences:
+(2.20)
+
+E^T)=n{VT)
+
+and
+
+(2.21)
+
+rT
+
+/ E^dt^T^iogTY.
+
+Jo
+
+Proofs of these can be found in our joint papers [13]-[15] with Ivic. Thus one may expect
+that similar results on E(N', f) would hold. In fact Ivic conjectured an analogue of (2.20)
+for E{N'^ f) when / is fixed. Confirming this we shall prove
+THEOREM 7. - For each fixed f > 1 we have
+
+E{N^f)=fl(^N).
+
+Also we have obtained, jointly with Ivic, the analogues of (2.21) for E(N; f) and E(N)
+(thus improving (1.5)); for the details see [15].
+We shall prove Theorems 3 and 4 by using Kuznetsov's trace formulas, and as has been
+remarked above our argument is close to that of our former work [25]. But, it should be
+stressed that there is an alternative approach (the inner product argument) to binary additive
+divisor problems in general. This was first indicated by Selberg [29], and later considered
+by Kuznetsov [20] with more details. Then Tahtadjan and Vinogradov [30] carried out full
+details. They applied Selberg's spectral theory directly to a modification of the Eisenstein
+series, and obtained a meromorphic continuation of the additive divisor zeta-series
+00
+
+^d(n)d(n+/)n-5,
+n=l
+
+which could yield a proof of (1.8). On this matter see also Deshouillers [4]. Recently Jutila
+[18] used the argument of [30] to extend his theory [17] of transforming trigonometrical
+sums involving the divisor and the allied functions. In this context, the argument of [30]
+seems to have more possibilities than the one developed in the present paper. But, for the
+original additive divisor problems D{N'^ f) and D(N) our argument that exploits the inner
+structure of the divisor function has so far been able to yield results deeper than those
+obtainable by the method of Tahtadjan and Vinogradov.
+ANNALES SCIENTIFIQUES DE L'^COLE NORMALE SUPERIEURE
+
+540
+
+Y. MOTOHASHI
+
+3. Spectral decomposition
+In this section we shall show spectral decompositions of Af{a, /?; W) and 2?^v(a, /3; Wo)
+in the domain
+(3.1)
+
+R{b) = {{a, /?); 0 > Re(a) > 6, 26 - 2 > Re(a + /?)},
+
+where 6 is an arbitrary fixed negative number. Since our interest is in the values of
+Af{a, /?; W) and BN^, /?; Wo) at the origin (0,0) which is not in R{b), we shall have to
+continue analytically these spectral decompositions to a neighbourhood of the origin. That
+will be carried out in the next section. Thus, in the present section we shall always assume
+that (a, /?) G R(b). We shall treat only Af{a,(3',W) in great detail, for ^(a,/?; Wo) is
+quite similar as far as the spectral decomposition is concerned.
+To begin with we quote, as Kuznetsov did in [22], an identity of Ramanujan: For
+Re(^) < 0, n > 1, we have
+00
+
+a,(n)=C(l-^)^-1^),
+1=1
+
+(3.2)
+
+where
+c,(n)= ^ e(hn).
+l
+h^i
+
+(3.3)
+
+(h,l)=l
+
+We apply (3.2) to the factor a^(n + /) in the sum A^(a,/3; W), getting
+00
+
+(3.4)
+
+I
+
+A^/3;WQ=C(1-/3)E^~
+
+1
+
+^=1
+
+,
+
+00
+
+e
+
+,
+
+E (7^)E^( ) (7 rl ) ly (?)•
+h=i
+(/i,0=i
+
+n e
+
+l
+
+n=l
+
+"
+
+J
+
+We then introduce the Mellin transform of W:
+/*00
+
+(3.5)
+
+w{s) = I
+Jo
+
+W^x^dx.
+
+Since W e C^°(0, oo), w(s) is entire and of rapid decay in any vertical strip. The latter
+means that for any fixed B > 0 we have
+(3.6)
+
+wOQ^l+H)-5,
+
+if Re (s) is bounded. This fact will be used constantly in the sequel. Then we have the
+inversion formula
+W(x) = —— \ w(s)x~~sds
+27rtl
+
+4e SfiRIE - TOME 27 - 1994 - N° 5
+
+7(a)
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+541
+
+for any x > 0, where the symbol (a) denotes the straight line Re(s) = a. This transforms
+(3.4) into
+oo
+
+i
+
+(3.7) A^/3;iy)=C(l-/?)E^
+
+1
+
+/=!
+
+f
+
+~\
+
+r
+
+k
+
+E ^T^^-/
+^=1
+
+'
+
+z 7^^
+
+•
+
+r^M^;e(-))^
+
+Aa)
+
+b
+
+(h, 0=1
+
+where a > 1 is to be sufficiently large, and
+,
+
+00
+
+,
+
+D(s,a;e(-)) =^a^n)e(-n)n-s,
+"
+
+n==li
+
+(h,l) = 1.
+
+v
+
+We are going to shift the contour in (3.7) to the left. For this sake we quote some facts
+about D(5,a;e(^)): For each fixed a ^ 0 this is a meromorphic function of s, which
+has simple poles at s = 1 and 1 + a with the residues C(l - o^0'"1 and C(l + a)/"0^1,
+respectively, and has no singularities elsewhere. We have also the functional equation
+^a;e(^)) = 2(27^) 2s - 2 - a ^- 2s+l ^(l - ^T(l + a - s)
+(3.8)
+
+/
+
+x{cos(7^)2)(l-^-a;e(^))-cos(7^(.-j))D(l-^-a;e(-^)},
+where hh = 1 (mod 1). These facts can be proved easily by expressing I?(5,a;e(^))
+in terms of Hurwitz zeta-functions.
+We now shift the contour in (3.7) to Re(s) = 6, where b is as in (3.1); note that we
+have (3.6) and that (3.8) implies that D(s, a; e(^-)) is of polynomial order with respect
+to s if Re (s) is bounded. We then have
+(3.9)
+
+Af(a^ /?; W) = £/i(a, (3) + Ai(a, /?),
+
+where (7i(o;, /3) is the contribution of residues and Ai(a, (3) the rest. The above facts
+about D ^ o ^ e ^ ) ) imply that
+00
+
+U^ (3) - C(l-/3)E^^ l {C(l-^r- l c,(/)/w(l)+C(l+a)^- a - l c,(/)/ l + a w(l+a)},
+^=i
+where ci(f) is defined by (3.3). Thus by (3.2) we have
+
+^,^/-. ^(/M,)<^^
+,^,,^-)^^.
+As for Ai(a, /?) we use (3.8), and replace D(l - s, -a; ( ± ^-)) by their absolutely
+convergent Dirichlet series; we note that (a, /3) e R(V) gives the absolute convergence
+throughout. Hence, after some exchange of the order of sums and integrals, we obtain
+(3.11)
+
+Ai(a, (3) = Af^ (3) + A,(a^ /?).
+
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+542
+
+Y. MOTOHASHI
+
+Here
+00
+
+(3.12) A^, (3) = 2(27^)^- 1 C(1 - /3)/^+^1) ^ a-^n)^^-1)^/, n; a, /3),
+n=l
+
+where
+K^f^ n; a,/?) = f; ^(r^, n; Q^± (w/n; a, /?)
+v
+1=1 i
+
+(3.13)
+
+with
+^^a^)=——cos{7^a) I ^(l-.)^(l+a-.)w(^)(^) 2 s - a - / 3 - l ^
+ZTTZ
+z j^
+z
+
+(3.14)
+
+^-{x',a, /?)
+(3-15)
+
+1
+
+f TV-l
+
+^
+
+^~2mf
+
+^-r/1
+
+i
+
+^
+
+(
+
+(
+
+a
+
+\\
+
+(
+
+^/:r\2s-a-/3-l
+
+(l-5)^(l+a-5)cos(7^(5-^))w(5)(2)
+
+d
+
+^
+
+To AT±(/, n; a, /?) we apply the following versions of Kuznetsov's trace formulas:
+LEMMA 1. - Let (p G C'3(0, oo) satisfy the conditions, for v = 0, 1, 2, 3,
+^^
+
+f^^X^^^a^-^+O,
+
+l^^) < ^-l-77-l/ ^^ ^ +00,
+w/i^r^ T] is an arbitrary small positive constant. Then we have, for any m, n > 1,
+00
+
+E
+
+-,
+
+,,
+
+/————
+
+00
+
+l r^f
+,47r\/mn^
+v—s
+^(m^;^)^^——.——) =^ajtj{m)tj{n)^j)
+
+1=1
+
+j=l
+00
+
+'^^
+
+1
+
+/•00
+
+f
+
+\
+
+(
+
+\
+
++ g E «,,..,.M.,,.(»).(.(i -1)) 4 /__ (^^:^^(^-.
+wA^r^
+
+=
+
+W w J 2 ^( tt
+
+^ 2A^ •' - - • ^'
+
+w^/? J2ir(x) being the J-Bessel function of order 2ir.
+
+LEMMA 2. - Let (p G Cr3(0, oo) satisfy the conditions, for v = 0, 1, 2, 3,
+f(^(:r)<^-^^+0,
+
+ly^) < a:-1-^-^^ ^ +00,
+4° sfiRffi - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+543
+
+where r] is as above. Then "we have, for any m, n > 1,
+1
+
+/
+
+l
+
+v
+
+c/
+7^ /47^v ^^m^
+E1=1°° -5(-m,n;0^(————)
+=E
+^ ^,(m)<,(nM.,) + ^ j ^ ^^^^(r)dr,
+00
+
+^ (
+
+^ (
+
+\-(
+
+\ .
+
+1
+
+where
+
+r00
+
+r00
+
+(p{r) = 2cosh(7rr) /
+Jo
+
+c^
+
+2^r(^')o'2^r(^)
+
+^ x ,
+
+dx
+
+K^r{x)(p{x)—
+x
+
+with K^ir{x) being the K-Bessel function of order 2ir.
+For a detailed proof of these see our manuscript [27].
+We apply Lemmas 1 and 2 to K^{f,n',a, /3), respectively. We consider first
+AT+(/,n;a,/3). Thus we have to see if (3.16) is satisfied by '0+(rc;a,/3) when
+(a, /?) G R(b). Because of (3.6) we have obviously ^+(rc;Q;, /?) G C^^oo). On the
+other hand (a, /?) C R(b) implies Re(2s - a - (3 - 1) > 1 in the integrand of (3.14),
+which means that the first condition in (3.16) is also satisfied by '0+Cr; a, (3). Further, we
+may move the contour in (3.14) to the left as much as we want without encountering any
+singularities, and hence the second condition in (3.16) is satisfied by '0+(a;;Q!, /?). Thus
+we can apply Lemma 1 to K^{f,n\a, (3) when (a, /3) € R{b). We have
+00
+
+K+(f,n;a, (3) =^a^,(/)^(n)^+(K,;a, /3)
+j=i
+00
+
+3 18
+
+( -
+
+)
+
+tf(fc)
+
++^^a,,^,fc(/)^(n)^+(z(i - fc);a, P)
+
+47:(T^N^.^
+where
+(3.19)
+
+TT?
+/'00
+dr
+^+(r;a, /?) = ^^ j^ (J^) - J^(^))^^;a, ^^.
+
+To transform this integral we consider, in view of (3.14),
+(3.20)
+
+r J2ir{x) ( r(l - 5)r(l + a - s)w{s)(3-)2s~a~p~2dsdx.
+JQ
+
+2
+
+J(b)
+
+We are going to exchange the order of integrals. For this sake let us assume temporarily
+
+that besides (3.1)
+(3.21)
+
+2 < 2 6 - R e ( a + / 3 ) < j.
+
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+544
+
+Y. MOTOHASHI
+
+Then we move the contour of the last integral to Re(s) = b - |. The resulting double
+integral is absolutely convergent, for J^ir(x) <^ 1 as x —> +0 and J-zir(x) <C x~^ as
+x —> +00 if r is real and fixed. Hence (3.20) is equal to
+/»
+
+/
+
+/*00
+
+T(l - s)r(l + a - s)w(s) \
+
+J2„,(a;)(^)2s-tt-/?-2(fod5
+
+1
+1
+' '' = /
+K^
+^
+- •w1 + ° - •)'"(•)'".
+7(6-^) r(^(3
++ a + (3) - s +
+zr)
+which is regular in R{b). But the original double integral (3.20) represents also a regular
+function in R{b). This can be seen by dividing the range of the variable x into two parts
+according to 0 < x < 1 and x > 1, say. Obviously the first part yields a regular function in
+R(b). For those x in the second part we move the contour in the s-integral to the far left,
+getting an integral function of a and /?. Thus we may drop (3.21), and see that (3.20) is
+equal to the last integral for any (a, /3) € R(b). Hence, after some rearrangement, we have
+^+(r;a, /?)
+(3.22)
+
+= -L cos (^) / sin (7r(. - j(a + /?)))?(. - j(a + /3 + 1) + ir)
+- t7rz
+
+-"
+
+J(b)
+
+x F(s - |(a + (3 + 1) - %r)r(l - 5)F(l + a - 5)w(5)d5
+
+for real r and (a, /?) € R{b).
+As for '04-(%(| — fc);a, /3) we note that Ji-2fc(^) == ~Jik-i{x) for any integer k > 1.
+Then we can show as above that for any integer k > 1 and (a, /?) C R{b)
+^(^(i-fe);a,/3)=(^)fccos(7^)
+^•^
+
+x /
+
+r(.^-l-,(.^))
+
+7(6)r(fc+i-s+|(a+/?)) v
+
+_
+
+/ v
+
+^_
+
+/ v /
+
+^
+
+Now we introduce, for the sake of a later purpose, a function of three complex variables:
+001
+i
+-KU
+r
+^+^;u,v)=——cos{—) I
+sin(7r(s-i(H+u)))
+C394-)
+v
+
+' '
+
+47r?
+
+2
+
+•/-001
+
+x r(s - j(u + v +1) + ^)r(s - j(u + v +1) - $)r(i - s)
+x r(l + zi — s)w(s)ds.
+
+Here the path is such that the poles of the first two gamma-factors in the integrand and
+those of the other two gamma-factors are separated to the left and the right, respectively, by
+the path, and ^, K, v are assumed to be such that the path can be drawn. When Re(^) = 0
+and (u, v) e R(b) we can take Re(s) = b as the path in (3.24). Thus we have
+(3.25)
+
+instead of (3.22).
+4° sfauE - TOME 27 - 1994 - N° 5
+
+^+(r;a,/3)=^+(n-;a,/3)
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+545
+
+We define another function of three complex variables by
+-j
+
+(3.26)
+
+pOQi
+
+Y^ _
+
+I./
+
+i
+
+i
+
+1\
+
+i
+
+\
+
+5o(^ u^ - —— /
+_ , 2
+.
+.——fr(l - .)r(l + u - s)w(s)ds^
+^ J-ooi r($ + ^{u + v 4- 3) - s)
+
+where the path separates the poles o f r ( ^ — j ( ^ + ^ + l ) + 5 ) and those of r(l—5)r( 1+^—5)
+to the left and the right of the path, respectively. If ^, u, v are such that ^+(^;ZA,^) is
+well-defined, then we have
+^;^) = -7r^!^^
+
+(3.27)
+
+- 5o(-^;^)}.
+
+In fact, for such ^ u^ v we may use the path of (3.24) in the defining integrals of
+2o(±^; n, v) too, and the rest of the proof of (3.27) is a simple application of the relation
+r(.s)r(l — s) = 7r/sm(7rs). We should note also that (3.23) can be written as
+(3.28)
+
+^(z(j - fc);^, /?) = (-l^jcos (^)So(fc - j;a, /3)
+
+for any integer k > 1 and (a, /?) G R{b).
+Next we consider J^_(/,n;a, /3) briefly. As in the case of ^(a^a, /3) we see easily
+that ^-(a^a, /?) satisfies (3.17). Hence Lemma 2 gives
+00
+
+K-(f,n;a, /?) =^^^^(/)^(n)-0_(^;a, /?)
+
+^= 1
+
+(3.29)
+
+i r ^(/)^(n) ,.
+
++
+
+where
+
+^ too (WC(1+ 2^)1^-^^ p)dr-
+
+.
+
+r K^r(x)^-(r', a, (3)—
+dx
+
+^_(r;a, /3) = 2cosh(7rr) /
+Jo
+
+x
+
+Inserting (3.15) into the last integral we get an absolutely convergent double integral, since
+we have (3.6) and K^irW ^ I logx\ as x —^ +0 and K^r <€. e~x as x —^ oo providing
+r is real. Thus, exchanging the order of integrals, we have
+
+i
+
+r
+
+'0_(r; a, /?) = — —: cosh(Trr) / cos (TT^S — ^a))T(l — s)F(l + a — s)w(s)
+J: !T^
+'
+J(&)
+r00 „.
+
+x /
+Jo
+
+/
+
+./^x2s-a-/3-2 ,
+
+K2ir{x)[.)
+
+,
+
+dxds.
+
+z
+
+The inner integral is equal to r(^ — j(a + (3 + 1) + ir)F^s — |(a + (3 + 1) — %r). Hence,
+as in (3.25) we obtain, for real r and (a, /?) € -R(&),
+(3.30)
+
+^_(r;a,/3)=^_(^;a,/3),
+
+where
+^
+(3 31)
+
+;
+
+)=
+
+^'^ "^
+
+~ 47^
+
+/.ooz
+cos(7r
+
+^ ,/_
+
+cos
+
+^- i^)) 1 ^^ - i(^ + ^ + 1) + ^)
+
+x F(s - j(n + ^ + 1) - ^)r(l - 5)F(l + u - s)w(s)ds',
+
+ANNALES SCIENTIFIQUES DE L'^COLE NORMALE SUP^RIEURE
+
+546
+
+Y. MOTOHASHI
+
+the path is as in (3.24). We have also the following counterpart of (3.27):
+(3.32)
+
+^-^^ism^
+
+x { s m ( 7 r ( ^ - ^))2o(^H^)+sin(7r(^+j^))2o(-^^,7;)},
+providing ^ u, v are such that ^-(^u,v) is well-defined.
+Before inserting (3.18) and (3.29) into (3.12) we make an important observation that
+2o(^; u, v) is of rapid decay when (u, v) G R(b) is bounded and ^ tends to infinity on the
+imaginary axis. To show this we note that in (3.26) we may use the path which is the
+result of connecting the points b-ooi, b- j|^|^ -c- j|^|%, -c+ j|^|%, &+ j|^|^ &+oo%
+with straight lines, where c > 0 is to be chosen sufficiently large. Then (3.6) and Stirling's
+formula give the desired result. Similarly we can show that So(fc - ^u,v) is of rapid
+decay when (u, v) G R(b) and the integer k tends to +00. Then the relations (3.25), (3.27),
+(3.28), (3.30), (3.31) and (3.32) imply that ^+(r;a, /3), ^-(r;a, /?), ^+(z(j - fc);a, (3)
+are of rapid decay as functions of real r and integral k > 1, providing (a, /?) G R(b)
+is bounded. Having this we insert (3.18) and (3.29) into (3.12), getting multiple sums
+which are absolutely and uniformly convergent for all bounded (a, /3) G R{b)\ note that
+we need here (2.1), (2.7) and (2.8) (naturally (2.8) can be replaced by some statistical
+result like (2.1)). Hence, after some exchanges of the order of summation we find that
+(3.9) with (3.11) can be replaced by
+(3.33)
+
+Af(a^ /?; W) = U^a, /3) + A,(a, /3) + A^ (3) + A^(a, /3).
+
+Here, with an obvious abuse of notation,
+00
+
+A,(a, /?) = 2(2^y-lf^a^ ^ a,<,(J)
+(d.64)d
+
+^
+
+xff,(j(l-a-/3))^,(j(l+a-/3))(^+£,^_)(^.;a,/3),
+-
+
+.3 3^
+v
+
+'
+
+l
+
+00
+
+(l
+
+1?(fc)
+<W
+
+l1
+
+^«, p
+(2,^)^(
+)cos(^)
+W(-i^
+a,,,r,,^
+^("'
+/?)
+-^TT)^^"^ ) cos
+(^) ^
+^(-l)^,,^/)
+
+//l
+
+fc=6
+k=6 1=1
+j=l
+
+x ff^(j(l - a - /?))^-,fc(i(l + a - /3))2o(^ - j;a, /?),
+A,(a, /3) = - 4^(27^) /3 - 2 /^( Q + /3 + 1 )
+(S-^c
+
+. . /• ^^(/)Z(^^)
+x
+7(0) Cd^Cd^)^ + ^- )( ^ a ' /3)^'
+
+where
+(3.35)
+
+^;^/?)=c(j(i-^-/?)+e)c(j(i-a-/?)-^)
+xC(J(l+a-/?)+^C(j(l+a-/?)-^).
+
+In the above we have used (2.3), (2.4), (2.9) as well as (3.25), (3.28), (3.30). This ends
+our discussion of Af{a, /3; W) when (a, /?) G R(V).
+4® SERIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+547
+
+We now turn to B]^(a^ /3;Wo), but we shall be brief. We first introduce the Mellin
+transform
+/•i
+(3.36)
+
+wo{s) = / Wo^x^dx.
+Jo
+
+Since the integral is over the unit interval, we see that for any B > 0
+wo(s) ^ l + H ) - 5
+
+(3.37)
+
+whenever Re{s) > -B, note that this is much stronger than (3.6). We then follow the
+argument leading to (3.9)-(3.11), and get, in R{b),
+(3.38)
+
+BN{^ /?; Wo) = Vi(a, /?) + Bf{a, /?) + Bf(a, /?).
+
+Here
+
+(
+
+(339}
+
+V^ /?) ^a+^,-..,(jV)wo(l)c(l ; a)c(l ~^
+^z-a-p)
+
+^.-^(i^:^'
+
+and
+00
+
+(3.40) B^a, /?) = 2(27^) /3 - 1 C(1 - ^^^^^^ ^ ^.(n)^^^-1)^^ n; a, /3),
+n=l
+
+where
+(3.41)
+
+£±Wn;a, /3) = V l g(±jV,n;0^( 47^v ^;a, /3);
+6
+^=1 t
+^+(a:;a, /?)
+
+(3.42)
+v
+
+/
+
+(3.43)
+
+1
+/* _ / ,
+^-^,. ,
+^
+/ /
+1 \\
+/ ./X.2s-a-(3-l
+=-o——/
+r ( l - 5 ) r ( l + 0 - 5 ) 0 0 8 ( ^ ( 5 - Ja))wo(5)(-)
+d5,
+^ J(fc)
+^
+
+^_(^a,/3)=——cos(7^) I
+JTTZ
+
+2
+
+r(l - 5)r(l + a - s^w^^-^-'ds.
+
+J(5)
+
+^
+
+We apply Lemmas 1 and 2 to £±, respectively. We have
+00
+
+L+(N, n; a, /?) = ^ a,^(^)^(n)y+(Kj; a, /?)
+i=i
+oo tf(fe)
+
+(3.44)
+
++^^a,,^,fc(^)^,fc(n)^(z(j - fc);a, /?)
+fe=6 j=l
+
+, 1 r
+^r{N}a^{n) ,
++
+.L(^)-|C(l+2.r)|^+(r•a'/3)dr•
+ANNALES SCIENTIFIQUES DE L'^COLE NORMALE SUP^RIEURE
+
+548
+
+Y. MOTOHASHI
+
+In this we have, for real r and (a, /?) G -R(6),
+(3-45)
+
+^+(r;a,/?)=^+(zr;a,/?),
+
+where
+1
+/l001
+^+(^n^)=-—— /
+cos(7r(5- iH))sin(7r(5- j(-u+^)))
+47r%
+
+/ o .^\
+
+J-ool
+
+x r{s - ^{u + ^ +1) + ^)r(s - ^(u + v +1) - ^)
+x r(i - 5)r(i + ^ - 5)wo(5)d5
+with the same path as in (3.24). The analogue of (3.27) for <I>+(<^^) is
+(3.47)
+
+^(^^^=^^^(^^^_3^_^^^}.
+
+where
+- ^
+^ =J_ F r ( ^ - j ( n + ^ 4 - l ) + . )
+-+^-^^ 2 7 r ^ _ ^ r ^ + j ( ^ + ^ + 3 ) - . )
+
+(3.48)
+
+x r(l - 5)r(l + ^ - s) cos (7r(5 - ^u))wo(s)ds
+with the same contour as in (3.26). Also, corresponding to (3.28), we have
+(3.49)
+
+^ ( z ( j - fc);a, (3) = (-l)^^ - j;^ /?).
+
+On the other hand we have
+00
+
+L,(N,n;a, /?) =^£_,-Q-^Ar(/)^Hy-(^;a, /?)
+3=1
+, 1 /•00
+a2ir(N)a^n) .
++
+.^L(^)^rlC(l+2^r)|^-(r;a'^'
+
+(3.50)
+
+In this we have
+(3.51)
+
+^-(r;a,/3)=$_(zr;a,^),
+
+where
+1
+
+(3.52)
+
+$
+
+/*002.
+
+-^^^) -^cos(7r0cos ('j') y^
+
+r(^ - j ^ + z ; + 1) +^)
+
+x r(5 - j(^ + v +1) - ^)r(i - 5)r(i + u - s)wo(s)ds
+with the same path as in (3.34). Then, on the condition
+(3.53)
+4e SfiRIE - TOME 27 - 1994 - N° 5
+
+7T
+
+7T
+
+^
+
+^
+
+sin —(u^v) sin -(u - v) / 0,
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+549
+
+we have the following analogue of (3.32):
+TTCOtfTT^) COS (^TTu}
+
+(3.54)
+
+,
+
+.
+
+2
+/
+<M^;^) = -.
+. ^7r(zA
+i /„
+. \^(u
+——,{5-(^^)
+- 2-(-^;^)}.
+4 sm
++ '?;) sm
+— v)
+
+where
+
+(3.55)
+
+- r. n ^_L F1 ^ ( g - 2 ( ^ + ? ; + l ) + ^
+
+—^ ^
+
+27rz7_^r(^+j(^+^+3)-.)
+x r(l - 5)r(l + u - s) sin {7r{s + j('y - -u)))wo(5)d5
+
+with the same contour as in (3.26).
+The relation (3.54) needs a proof. For this sake we note that if ^, u^ v are such that
+$-(^;n,z') is well-defined, then we have
+ooi
+
+/ x r(s - ^(u + v +1) - ^)r(i - 5)r(i + u - s)wo(s)ds = o,
+sm(7rs) sm(7r(5 - u))F{s - |(n + v + 1) + ^)
+
+^0.00;
+
+.ooi
+
+where the path is as in (3.24). In fact this integrand is regular on the right of the contour.
+Thus by virtue of (3.37) we get (3.56) after shifting the path to Re(s) = +00. But we have
+sin(7r5) sm(7r(5—'u))+sm —(u+v) sin —(u—v) = smTr^+K'y—'u)) sm7r(,s— ^(u+v)).
+Zi
+
+Z^
+
+Hence, if (3.53) holds, then the integral in (3.52) is equal to
+^
+
+pooi
+
+l
+-—.—-—————.—-———- /
+sin7r(,s
+v + 2^(v - u)) sin7r(5 - 2 ( ^ + v))
+sm ^{u + v) sm ^(u - v) J-ooz
+
+x r{s - |(-u + v +1) + ^)r(s - j(n + v +1) - ^)r(i - s)r(i + u - s)wo(s)ds
+2 •
+
+= . . ^ . i . 7r,—^ . i /———^{5-(-^z^) -S_(^;^,^)},
+sin(7r^) sin -7r[u + v) sin -7r[u — v )
+whence we have (3.54).
+Next we observe that for any bounded (a, /3) e R(b) the functions (^(r;^ (3) and
+(^-(r; a, /3) are of rapid decay when r tends to ±00 on the real axis. This can be proved
+by using in (3.45) and (3.51) (or equivalently in (3.46) and (3.52)) the path that we have
+used in proving the rapid decay of 5o(^; u^ v). (Here it should be stressed that 5±(^; u^ v)
+are not of rapid decay when ^ tends to infinity on the imaginary axis.) On the other hand,
+to prove the rapid decay of (^+(%(j — fc); a, ff) we use the relation (3.49); we need only
+to shift the path to Re(s) = —c with a large c > 0.
+Having these we insert (3.44) and (3.50) into (3.40). Then we get the following analogue
+of (3.33)-(3.34): For any (a, /3) G R{b)
+(3.57)
+
+B^ /?; Wo) = Yi(a, f3) + Bf(^ (3) + B,-(a, (3) + B^ 0) + B^ /3),
+
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+550
+
+Y. MOTOHASHI
+
+where V\ is as in (3.39), and
+Bd(a, f3) = 2(27^)/?-1A^ ("+/3+D
+(3.58),
+
+^ ^^.(^.(j(i _ ^ _ /3))ff,(j(l + a - /?))($+ + e^)(i^;a, /?),
+.7=1
+
+00
+
+1
+
+Q
+
+tf(fc)
+
+1
+
+B,(a, f3) = (27^)^^ +^ ) cos (^) ^ ^(-1)^-,^,,^)
+l0-50^
+
+4
+
+"
+
+k=6j=l
+
+x ^,,,(1(1 - a-/?))^,,,(j(l + a -/3))5+(fc - i;a,/?),
+
+(3.58). ^(a, (3) = -4.(2^-^("^) ^ ^^^^^.(^ a, /^
+
+where ^(^a, /3) is defined by (3.35). This ends our discussion on BN^O, l3',Wo) when
+(a, f3) G R(b).
+Before closing this section we remark that the functions So and 5± are introduced in
+order to make clear the process of analytic continuation of Ac{a, f3} and B^{a, /?), which
+is to be developed in the next section.
+
+4. Analytic continuation
+Now we have to continue analytically the spectral decompositions (3.33) and (3.57) to
+a neighbourhood of the origin, and finish our proof of Theorems 3 and 4.
+We deal first with Aj(a, /3;HQ. Obviously our problem is equivalent to studying the
+analytical properties of ^±(^0, /3) as functions of three complex variables. To this end
+we introduce the sets
+D.=(^uv^C3- neither ± ^ - j ^ + ^ - 1 ) nor ± $ + i ( n - ^ + 1 ) 1
+^v
+' /
+' are equal to non-positive integers
+J
+and put
+Do = D^ H D- .
+These are domains in C3; that is, they are open and arcwise connected. The latter can
+be shown by simply connecting two points of respective sets by a straight line with
+possible indents. By the definitions (3.24) and (3.31), ^±(^0, /3) are well-defined and
+regular at each point of Do- Then by a routine argument we can show that they are single
+valued regular functions over Do. Namely, starting at a point of Do they can be continued
+analytically to any point of Do and the result is always given by their original integral
+representations with a suitable choice of the contour. As a matter of fact ^±(^;u,z')
+are meromorphic over the entire C3, but we shall not use the notion of meromorphy to
+4s1 s6Rffi - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+551
+
+avoid any ambiguities that may be caused by the complicated nature of the polar sets
+of these functions.
+We then confine (-u, v) in an arbitrary fixed bounded set of C 2 , and assume that
+^ is in a fixed vertical strip of C. Obviously we have {^,u,v) e DQ if |Im(^)| is
+sufficiently large. On this situation one can show that ^±($;ZA,^) are of rapid decay
+with respect to ^ uniformly for such {u^v) when ^ tends to infinity. To show this
+we use, in (3.24) and (3.31), the path that is the result of connecting the points
+c - 00%, c - j|^|%, -c - j|^|%, -c + i|^|%, c + | |^|z, c + 00% with straight lines, where
+c > 0 is sufficiently large. Then the result follows from (3.6) and Stirling's formula.
+Next we define, for each ^ G C,
+Qo(0 = { M e C 2 ; (^u^v) G A)},
+
+(4.1)
+
+which is never empty. We put
+
+Qd = j=inQo(^).
+00
+
+This is obviously a domain in C 2 . One should observe that Qd D R(b) for any negative 6,
+and (0, 0) G Dd. Then we consider A^(a, /3). The summands in it are all regular over Qd
+because of (2.1) (with n = 1), (2.5) and the rapid decay of ^± mentioned above. Hence
+Arf(a, /?) exists as a regular function over Qd.
+We next consider A^(a, /?). This time we need to know the analytical properties of
+So(^u,v). One may show without difficulty that Eo(^u,v) exists as a regular function
+over D+ and that it is of rapid decay with respect to ^ uniformly for all bounded (u^ v)
+when ^ tends to +00 in any fixed horizontal strip. We then define Q+(Q analogously
+to (4.1), and
+
+Q,=no+(fc-j).
+00
+
+k=6
+
+2
+
+This is a domain in C , which contains the origin and the set R{b) for any negative 6.
+The sum defining A/, (a, /?) is uniformly convergent for all bounded (a, (3) G Qh because
+of (2.7), (2.8) and (2.10) as well as the rapid decay of 2o(fc - ^u,v). Hence A/,(a, /3)
+exists as a regular function over Qh.
+Thus we have shown that A^(a, /3) + A/i(a, /?) exists as a regular function over the
+domain Qd Fl Qh. This implies that Ac(a, /?) + [/i (a, /3) is a regular function over Qd H Q/^,
+for all other members in (3.33) are regular there. We shall make this fact more explicit
+in terms of Ac(a, /3).
+To this end we introduce a large parameter P > 0 which is to satisfy the condition
+C(^) 7^ 0
+
+for
+
+Im(^) = ±2P.
+
+Then we divide the range of integration in (3.34)c into two parts according to |^| > P and
+1^1 <: P» and denote the corresponding parts of A^a, /3) by Ac^a, /?) and Ac^{a^ (3)
+so that
+(4.2)
+
+A,(a, /?) - A,,i(a, /3) + Ac,2(a, /3),
+
+ANNALES SCIENTIFIQUES DE L'fiCOLE NORMALE SUPfiRIEURE
+
+552
+
+Y. MOTOHASHI
+
+where we have (a, (3) e P(&) of course. We consider A^i(a, /3) with (a, /3) G J%(6) FiT?
+where
+Tp={(^); H,H<P/3}.
+
+We observe that if Re(0 = 0, |Im(0| > P, then Z{^a, f3) is regular and 0(1^) in
+Tp; where c depends only on P. Hence Ac^a, (3) is a regular function over Tp. As
+for Ac,2(<^ /5) we argue more carefully. We first transform it by using (3.27) and (3.32),
+and apply the functional equation of C,{s) to the factor ^(1 — 2^)~ 1 . Then we have, for
+{a, f3) G P(&),
+
+(4.3)
+
+A^ (3) = ^Tr)^-2^^1) F (2^f-^^(f)
+J p^
+x { cos (^) - sin (TT^ - j)) }Z($; a, /?){€(! + 20C(20} -1 2o(^ a, /3)^.
+
+In this we move the path to Lp which is the result of connecting the points
+-Pi, [P] + | - Pi, [P] + i + P^, P% by straight lines. Since (^ a, /?) e .D+ if Re(Q > 0
+and (a, /3) G R{b), the singularities of the integrand which we encounter in this procedure
+come only from Z($; a, /3)r(l — 2^)^(2^)~ 1 , and they are all poles and located at
+(4.4)
+
+-|(a+/5+l),
+
+-|(/3-a+l),
+
+and
+(4.5)
+
+\p (|Imp| < P),
+
+\n (2 < n < [P]),
+
+where /o runs over complex zeros of C( 5 )^ note our choice of P. To avoid any coincidence
+of the points in (4.4) with those in (4.5) we assume further that (a, /3) G Qe where
+Qg = ^(z^'?;); neither u + v nor u — v are equal to integers}.
+This is a technical condition, and will soon be eliminated. Then we see that the poles given
+in (4.4) are simple whenever (a, (3) G R(b) H Tp Fl Qe, and there we have
+(4.6)
+
+A^ /?) = U^a, /3) + V(a, /?) + A^(a, /3).
+
+Here t/2 (cr, /?) and V(a, /?) are the contributions of the residues at the poles given in (4.4)
+and (4.5), respectively, and A^a, /?) has the same expression as the right side of (4.3)
+but with the contour Lp. In (4.6) the term A^ 3 (a, (3) is regular over Tp. For, Z(^; a,/3)
+and So(^; a, /?) are regular over Lp x Tp; observe that (^, a, f3) e D+ there. To define a
+domain where y(a, f3) is regular we introduce the sets
+Q, = F| [0+(p/2) n {(n, ^); Z(p/2; ^ ^) / oc}],
+p
+Qt - Q [Q+(n/2) n {(^, ^); Z(n/2; ^, ^) / oo}],
+n
+
+where p runs over complex zeros of (^(s). Then Qz H Qi is a domain in C 2 , which contains
+the origin and R{b) H Qe. But, the residues at the poles listed in (4.5) are obviously all
+46 SERIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+553
+
+regular over Qz H Qt, and so is Y(a^ (3). Gathering the above discussion we have the
+decomposition
+A^ /3; W) =[/i(a, (3) + U^ (3) + A^(a, /3)
++ A,,i(a, /?) + Y(a, (3) + A^(a, /3) + A^(a, /?)
+for any (a, f3) G 5p where
+
+5p=Q^nQ^no,nQ,nrp.
+It should be stressed that we have dropped the condition (o^, (3) G Qe. This is legitimate.
+For, all members, except for U^a, (3) and U^(a, /?), in (4.7) are regular in 5p. Obviously
+Sp is a domain in C2 such that Sp H Ji(&) / 0 and (0, 0) G 5p. Hence (4.7) gives
+an analytic continuation of (3.33) to a neighbourhood of the origin. Having this we now
+suppose in the expression (4.7) that a, (3 are small. We then move the contour Lp in
+A^ 2(0, (3) back to the original segment [-Pi, Pi}. This time we encounter only the poles
+listed in (4.4), and get
+(4.8)
+
+A^(a, /?) = -V(a, /?) + A^(a, /3),
+
+where A^a, /3) has the same expression as the right side of (4.3) but with different
+(a, /3). Obviously A^\[a, 0) is regular when a, /3 are small. Namely we have, in a
+neighbourhood of the origin,
+(4.9)
+
+Aj(a, /?; WQ = (7(a, /?) + Ac(a, /?) + A^(a, (3) + A^(a, /3),
+
+where U{a, /?) = E/i(a, /?) + ^2(0, /3) and Ac(a, (3) = A,,i(a, /?) + A^(a, /3). We
+note that Ac(a, (3) is regular at the origin, and has the same representation as (3.34)c but
+with different (a, (3). The relation (4.9) implies in particular that U{a, (3) is regular at the
+origin. This ends the analytic continuation of (3.33) to a neighbourhood of the origin.
+Now, setting (a, (3) = (0, 0) in (4.9) we obtain
+00
+
+(4.10)
+
+^ d(n)d(n + f)W(1-) = [7(0, 0) + Ac(0, 0) + A^(0, 0) + A^(0, 0).
+J
+
+n=l
+
+Let us express (7(0,0) explicitly in terms of the weight W. By the definition of U^(a, /3)
+we have, after some rearrangement,
+U,(a, /?) = ^^i(/)-^———^t^-2o ( - j(a + /3 + 1); a, (3}
+
++ ^^-.^l(/)^^l^ffl^)5"(- ^-a +(3+^ "' ^)
+at least if (a, /?) G R(b) D Qe; this we suppose for a while. But we have, for such (a, /?),
+1 /looi
+2o( - ^ + ^ + ); ^^) = ^- /
+n5 -a - f3 - ^-m + ^ - s)w(s)ds^
+a
+
+1
+
+^1 J-ooi
+
+1
+
+r001
+
+=o (- j(-^ + /? +1); a, /3) = —
+/ r(^ - /? - i)r(i - s)w(s)ds^
+^7r% j_oo^
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+554
+
+Y. MOTOHASHI
+
+where the path in either integral is, by definition, such that it separates the poles of the
+first gamma-factor from those of the second of the respective integrand. To these we insert
+(3.5), and exchange the order of integral. We then get
+f00
+
+So(-j(a+/3+l);a,/3)=r(-/3) /
+Jo
+
+(4.12)
+
+^(^^(l+^d^
+/»00
+
+^ o ( - j ( - a + / 3 + l ) ; a , / 3 ) = r ( - / 3 ) / W(x)(l + xfdx.
+Jo
+This shows that we may now drop the condition (a, (3) G R(b) D Qe. Thus, from
+(3.10),(4.11) and (4.12), we find that
+U(a^(3)= [ W(x)^f(x^a^)dx^
+Jo
+where
+p.f{x\a, (3)
+
+- ——(/) ^^^^ -^ /-.--(/)c(^^ . .f
++ (
+
+/ ——'/)C(^S^)- . r^-^-^^.
+
+Then by a standard argument we get
+/^(:r; 0,0) = ^ lim
+
+^(a:; a, /3) = ^m(rr; /),
+
+where m(x', f) is defined by (1.12). Hence we have
+C
+
+/•00
+
+(4.13)
+
+[ / ( o , 0 ) 7r
+= ^ / W(x)m^f)dx,
+Jo
+which is the first term on the right side of (2.12).
+On the other hand we have
+k(0,0) = Tr-2^ J^ ^-^(/)^^p(^ + ^-)(zr;0,0)dr,
+/-00
+00
+
+(4.14)
+
+j
+
+Ad o o
+
+( ' ) =
+
+7r-1
+
+^ E"^^)^^)2^ + ^-)(^-;0,0),
+3=1
+oo «(k)
+
+A,(0,0) = ^^^(-l)^,^,,^/)^,,^!)^^-j;0,0);
+I,__C. n,——1
+k=6
+j=l
+
+on the right side of A^(0,0) we have used the fact that ^(j) = 0 if Ej = -1 which is a
+consequence of the functional equation of Hj{s). But, we have, by (3.27) and (3.32),
+(4.15)
+
+(^+^)^;0,0)=^Re{(l+^^
+
+4° SERIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+555
+
+providing r is real. Further by (3.26) we have
+
+=o($; o, o) = — / ^"j^m - s^w
+27r%
+
+J(a) I (€ + 2 - s )
+
+if Re(Q > -|, where \ - Re(Q < a < 1. Then by (3.5) we get
+(4.16)
+
+2o($;0,0)=^^^m^-^^^+J^+J;2^+l;-^)^
+
+where F is the hypergeometric function. Finally, collecting (4.10) and (4.13)-(4.16) we
+end the proof of Theorem 3.
+We now turn to the proof of Theorem 4, which is somewhat different from that of
+Theorem 3. The main difference occurs when we try to find an analytic continuation
+of B~^{a,{3} to a neighbourhood of the origin; otherwise there is not much difference.
+Thus, following the above argument on Af(a, /3; W) up to the point where we started the
+discussion of Ac(a,/3), we can conclude without difficulty that Bd(a,(3) and B^(a,/?)
+are regular in Qd H Qk, and hence B^(a,/?) + B^{a,/?) + Vi(a,/?) is regular there. As
+before we have to realize the analytic continuation of B±{a,|3) in their own term. But
+this time we have to treat them separately, since we do not have the analogue of (4.3)
+for B,+(a,/3)+B,-(a,/3).
+We consider B^~(a,/?) first. As in (4.2) we divide it into two parts:
+(4.17)
+
+Bt{a^)=B^(a^)+B^(a^).
+
+The mode of division is just as before, and thus B^{a, /?) is regular for (a , /3) G Tp. As
+for B^{a,l3) we use (3.47) and the functional equation of C(,s), getting
+
+(4.18)
+
+B^{a^)=-2i(27^y-2N^^ I \27r)^N-^a^N)Z^a ^)
+J
+'
+-^
+x F(l - 20{C(1 + 20C(1 - 20}-12+(^ a, /3)d^
+
+providing (a,/3) G R(b). Keeping (a,/3) in R(b) H Tp we move the contour to Lp
+introduced above. We encounter poles at the points listed in (4.4) and (4.5). Then, on the
+condition that (a ,/3) G R(b) H Qe H Tp, we have
+<2(^^)=y2+(^^)+^+(a^)+JBc+2*(^^).
+
+(4.19)
+
+where V^~(a,(3) and V^a,/?) are the contributions of the residues at the poles (4.4)
+and (4.5), respectively, and B^(a,/3) has the same expression as (4.18) but with the
+contour Lp. The terms V+(a //?) and B^(a ,/3) are regular in Q^ H Qt H Tp. On the
+other hand we have, in (4.19),
+V^(a^)
+
+a^^{N)
+(4.20)
+
+~
+
+C(1+^)C(1+/?) ^ . l - + ^ n . ^ ^
+
+2cosj7^/3cosj7^(a+/3)^(-/3)C(2+a+/3)^ + v
+
+2V
+
+'
+
+/?
+
+/
+
+JV^-^i(AQ
+C ( 1 - ^ ) C ( 1 + ^ ) ^ . i ^ _ ^ + n . ^ g)
+-2cosj7^/3cosi7^(a-/3)^(-/3)C(2-a+/3)" + ( ~ 2 ( p a + l ^'^
+
+ANNALES SCIENTIFIQUES DE L'fiCOLE NORMALE SUP^RIEURE
+
+556
+
+Y. MOTOHASHI
+
+But we have
+5 + ( - j ( a + / ? + ! ) ; a , / ? ) = - c o s (^)r(-/3) / W^x^d - xfdx,
+L
+Jo
+3+ ( - j(/3 - a + 1 ) ; a, /?) = - cos(7I;a)^(-/3) />1 H^XI - x^dx^
+z
+Jo
+
+which are consequences of (3.36) and (3.48). Thus (4.20) is replaced by
+V+fn/ ^- ^(^^WW 0(l+a)Q(l+/3) / ^ ^ a..
+v^
+^ WPJ-:.———T~o———I"———^ /-/o2 .——T^— / ^oW^ (1 - ^)'Gb
+2cos^7r/?cos^7r(a+/3) C( + ^ + /3) 7o
+
+cos (J7ra)A^_^(AQ C(l - a)C(l + /?) /ll
+
++^——r—3——r~7——^—77^———^~^
+/ ^o(^)(i -xydx,
+2cosJ7r/3cosJ7r(a-/3)
+C(2 - a +/?) 7o
+which is obviously meromorphic in each variable a and /3. This means that B^(a,/3)
+exists as a regular function over the domain
+
+Q, n Q, n Tp n {(^ ^); ^(^ 2;) ^ oo},
+and there we have
+(4.21)
+
+B, + (a,/3)=y2 + (^/5)+^ + (^/?)+^c + l(^/?)+<2*(^/?).
+
+Next we consider B^(a,/3). We have the decomposition
+( 4t22 )
+
+^c~(^^) = B^{a,f3) +5^(a^)
+
+analogously to (4.17). In this B^(a,/3) is regular for (a,/3) C Tp. To discuss the
+continuation of B^(a, (3) we assume that (a, f3) G R(b)nQe. In particular (^ v) = (a, /?)
+satisfies (3.53), and we can use (3.54). We have, for such (a,/?),
+
+^
+
+B^(3) =i(^r-lN^W . , . cos^ ,——sm ^7r(a + /?) sm ^7r(a - /3)
+[ p i N-^^N)Z^a^)
+x
+
+i^
+
+0(14-200(1-20
+
+cot
+
+(7^^-^ a' ^^-
+
+Keeping (a,/?) in R{b) n Qe H Tp we move the contour to Lp again. We encounter
+poles at the points listed in (4.4) and (4.5), and get
+(4.24)
+
+B^(3) = V,-(.a^) +Y-(a^) +B^*(a,/3),
+
+where V^~(a,(3) and Y~(a,0) are the contributions of the residues at the poles (4.4) and
+(4.5), respectively, and B^{a,f3) has the same expression as (4.23) but with the contour
+4° SfiRIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+557
+
+Lp. The terms Y~(a, /3) and B^(a, /3) are regular in Q^ n Q( n Qe n Tp. On the other
+hand we have, in (4.24),
+y-(
+2 v
+
+,^
+"/
+
+cos(J7ra)a^+i(Jv)
+C(l + a)C(l +/?)
+2cosi7r/?cosi7r(a+/3)sin|7r(a-/3)r(-/3)C(2+a+/3)
+x 2 _ ( - j ( a + / ? + ! ) ; a,/?)
+
+^4.25}
+
+cos(^a)Naa^^{N)
+C(l - a)C(l + /?)
+2 cos J7T/3 cos J7r(a - /?) sin JT^Q/ + /?) r(-/3)<(2 - a + (3)
+x2-(4(/3-a+l);a,/5).
+
+But, (3.36) and (3.55) give
+5_(4(a+/3+l);a,/3)=-sm(^)r(-/^
+f1 W^x^l - xfdx , .
+z
+Jo
+
+S ^ - j ^ . ^ + ^ ^ ^ ^ ^ s i ^ ^z ^ - / ? ) /> ^(^(l-^)^.
+Jo
+Thus ^"(a,/?) exists as a meromorphic function for each variable a and /?. Hence
+B^(a^(3) exists as a regular function in the set
+
+Qz n Qt n Qe n Tp n {(u, ^); v^{u, v) ^ oo},
+and there we have
+
+(4.26)
+
+B^{a^)=V^-(a^)^Y-(a^)^B^(3)^B^(a^).
+
+Gathering the above considerations we get the decomposition
+B^^Wo) = V,{a^) + V^{a^} + V,-{a^) + <i(a,/?) + B,-i(a,/3)
++ r^a,/?) + r-(a,/3) + <2*(^./?) + ^c~2*(^/3) + ^(a,/9) + B^a^)
+
+in the domain S'p D Qe^ note that the sum of the first three terms on the right side is regular
+in Sp n Qe, for all other terms of (4.27) are regular there. We remark that Sp H Qe contains
+points which are arbitrarily close to (0,0). This ends our analytic continuation of (3.57).
+Now we suppose in (4.27) that a, /? are small and (a,/?) C Qe- On this situation we
+move the contour Lp in JS^^a,/?) back to the original segment [—?%, Pi}. This time
+we encounter poles given in (4.5) and at
+(4.28)
+
+j^+/3+i),
+
+j^-^+i)^
+
+which are close to |. We have
+<2*(^/?) = Vf(a^) - Y±{a^) + <r(a,/3),
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+558
+
+Y. MOTOHASHI
+
+where V^{a^{3} are the contributions of the poles (4.28), and ^^^(a,/?) have the
+expression (4.18) and (4.23), respectively, but with different (a, /3). Hence by (4.27) we
+have, on the present assumption,
+(4.29)
+
+B^(a,/3; Wo) = V(a^) + B^{a^) + B,-(a,/3) + ^(a,/3) + £^(a,/?),
+
+where V = Vi + V^~ + ^2" + ^ + ^"^ and ^(^ /3) have the same expression as (3.58)c,
+but with different (a, /3). We note that in (4.29) all terms except for V(a, /3) are obviously
+regular in a neighbourhood of the origin. That is, (4.29) holds for small a, /3 without the
+restriction (a, /?) G Qe» and in particular V{a, (3) is regular at (0,0).
+Namely, specializing (4.29) we get
+00
+
+(4.30) ^d(n)d{N-n)Wo{^) = y(0,0)+B,+(0,0)+B,-(0,0)+Bd(0,0)+Bft(0,0).
+n=l
+
+We now compute V(0,0) explicitly in terms of Wo(x). We note first that by definition
++
+
+a^+i(J\Q
+C(l+a)C(l+/3)
+2 cos ^7r/?cos ^(cr + /3) r(-/3)<(2 + a + /?)
+
+••3 (.">?-' —o.,.-- 1-fl-,,,,, 1
+
+x5+(j(a+/3+l);a,/?)
+(4.31)
+
+^^_^i(JV)
+C(1-«)C(1+^)
+2 cos JTT/? cos ^(a - /3) r(-/3)C(2 - a + /?)
+xS+(i(/3-a+l);a,/3),
+
+3 vai
+
+''/
+
+cos(J7ra)a^+i(JV)
+C(l + a)C(l +/?)
+2 cos J7T/3 cos J7r(a + /3) sin J7r(a - /?) r(-/?)C(2 + a + /3)
+x2_(i(a+/3+l);a,/5)
+
+(4.32)
+
+cos(|7^a)jV a ^_^+l(jV)
+C(l - a)C(l + /?)
+2 cos JTI-/? cos ^(a - /3) sin ^(a + /3) r(-/?)C(2 - Q! + /?)
+x2-(i(/3-a+l);a,/3),
+
+providing a,f3 are small and (c>!,/3) £ Qe- We assume further that the points
+(^(0; + /? + 1),Q:,^) and (^(/? - a + l),o;,/?) are in Do. Then we can use (3.47)
+and (3.54). We have, from (4.20) and (4.31),
+V^ + V^) =^^^,W^^^
+
+x^+(i(a+/3+l);a,^)
+(4.33)
+
+.
+1
+
+2
+C(l-a)C(l+/3)
+(7/3 +uy J
+7^cos(j7r/?) -° ' ^(-^C(2 - a +/?)
+x$+(j(/?-a+l);a,/?).
+
+4'' SfiRIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+559
+
+Similarly (4.25) and (4.32) give
+
+v
+
+^ + ™ -.cos^^-^n^^^^^^^
+x$_(|(a+/?+l);a,/?)
+,
+2
+C(1-«)C(1+/3)
+' Trcos^Tr/?)^-"^'^-/?)^ - a + /?)
+x^_(j(/?-a+l);a,/?).
+
+But, we have, by (3.46) and (3.52),
+($++^_)(j(a+/3+l);a,/?)
+-i
+
+= -^
+
+pooi
+
+_
+
+{ s m j ^ + ^ c o s ^ + c o s T T ^ - ^)sm7r{s- j(a+/3))}
+x r(5)r(5 - a - l3 - l)r(l - s)r(l -\-a- s)wo{s)ds
+
+>ooi
+
+1 /
+= -— /
+
+42 J-ooi
+
+/3
+cos7r(5 - a - -)F(5 - a - (3 - l)r(l + a - s)wo{s)ds',
+z
+
+in the first integral the path separates the poles of F{s)r(s - a - (3 - 1) from those of
+r(l — 5)r(l + a — s). We shift the contour in the last integral to Re{s) = +00, while
+noticing (3.37). We then find that
+(4.35)
+
+($+ + ^-)(j(a +/?+!); a, /?) = ^r(-/?) cos ^f / 1 W^x^l - xfdx,
+L
+z
+Jo
+
+providing the present condition on (a,/?). In just the same way we get also
+(4.36)
+
+(<&+ + <!>-)( j(/? - a + 1); a, /?) = ^r(-/3)
+cos ^
+/>1 lVo(^)(l - xfdx.
+z
+z
+Jo
+
+Collecting (3.39) and (4.33)-(4.36) we find that in a neighbourhood of the origin
+Y(a,/3)= / Wo(x)pN{x^a^)dx^
+Jo
+
+where
+
+,.^;a,n) = '"^m^",^1^1'^ -»)"
+
+^-^-%w^
+.^,,.^e(^^),
+————^^^S2ANNALES SCIENTIFIQUES DE L'fiCOLE NORMALE SUP&UEURE
+
+560
+
+Y. MOTOHASHI
+
+Hence we obtain
+6 / tl
+y ( o , o ) =7r- 3 / Wo{x)n(x^N)dx,
+
+(4.37)
+
+Jo
+
+where n(a:; N) is defined in Theorem 4.
+On the other hand we have in (4.30)
+
+(4.38),
+
+.
+oo
+B,(0,0) = -A^ ^ ^(AO^j)2^ + $-)(m,; 0,0),
+7T
+J=l
+
+.
+
+(4.38),
+
+oo ^(fc)
+
+5,(0,0) = ^^^(-l)^^^)^^!)^^- j;0,0),
+fc==6 j=l
+
+(^+^-)(0,0)
+(4.38)c
+
+i />00
+
+1
+=
+
+N2
+
+^
+
+|^fl-L7T.^|4
+-^r(T2tr(7v)
+
+L^
+
+|^2T2^^++ ^-^r; 0' ^dr-
+
+We have, by (3.46),(3.48) and (3.52), respectively,
+7T7
+
+(4.39)
+
+f*
+
+^+(ir; 0,0)=—
+
+^(s)-2^(s - j + ir)F{s - j - ir) cot(Trs)wo{s)ds,
+
+\ ?/
+
+(4.40)
+
+2+(fc - j; 0,0) = —— / ^"^'ini - s)2 cos(7rs)wo(^,
+-M7r% J(0)i V^ ' 1 ~~ s )
+
+(4.41) $-(%r;0,0) = ——cosh{7rr) f r{s - j + ir)F(s - j - ir)Y(l - s)2wo(s)ds,
+"(f)
+where r is real, and fc is integral. We shift the path in (4.39)-(4.41) to Re(s) = +00, while
+invoking (3.37). Inserting the results into (4.38)d-(4.38)c, and collecting (4.30), (4.37), we
+end the proof of Theorem 4. We do not give the details here. For, as we have remarked
+after the statement of Theorem 6 we shall not use Theorem 4 to prove Theorem 6; we shall
+apply the saddle point method to (4.39)-(4.41) without recoursing to (2.15), and prove
+Theorem 6 in the next section.
+4® SfiRIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+561
+
+5. Specialization
+In this section we shall prove Theorems 5, 6 and 7. We shall first deduce Theorem
+5 from Theorem 3.
+To this end let 0 < 6 < ^ and p(x) = exp(—^ exp(—^-^)). We define g(x) to be equal
+to 0 for x < \ and x > 1, p((x - ^ ) / 6 ) for (< x < | a^, 1 for | + 6 < x < 1 - 6,
+p((l — x ) / 6 ) for 1 — 6 < x < 1. We may set W(x) = g{fx/M) in Theorem 3, where M
+is a large parameter. Then we have, uniformly for
+M-1^ < 8 < ^
+
+(5.1)
+
+1 < / < M1/^
+
+the relation
+(5.2)
+
+D(M; /) - ^(M/2; /) = A^(0,0; W) + O^M^),
+
+where £ > 0 is small and fixed. Thus Theorem 3 gives
+(5.3)
+
+£*(M; /) - £*(M/2; /) = ei(M; /) + e2(M; /) + e^ f) + O^M^ 6 ),
+
+where
+M
+
+(5.4)
+
+.M/f
+
+£*(M; /) = ^ d(n)d(n + /) - ^ /
+
+^(^; /)^,
+
+and e^(M;/) (^ = 1,2,3) corresponds to the (^ + l)-th term on the right side of the
+expression (2.12).
+Let A(r, M/f) stand for 5o(%r; W) which is defined by (2.13) and is equal to So(%r; 0,0)
+(cf. (4.16)) on the present specialization of W. Then we have, by Euler's representation
+of hypergeometric functions,
+(5.5)
+
+A(^ Z) = Z f g(x) Jf (y{l - y))-^(Zx + y)-^dydx^
+
+u
+
+^
+
+where Z > 0 and Im(^) < j. By partial integration with respect to the variable x we
+have also, for y > 0,
+(_\\v—^'7—y
+
+, ,
+(5-6)
+
+A(c z)=
+
+'
+
+(i-^(|-^)•••^+i-^
+/.i
+.1
+x / g^^x-)
+[y^-y^-^^Zx+yY^-^dydx.
+Jy
+Jo
+
+From (5.5) and (5.6) we can deduce the following estimates: If Z >_ 1, then we have,
+uniformly for 6,
+(5.7)
+
+A((J - k)i, Z) < Z1^^
+
+ANNALES SCIENTinQUES DE L'ECOLE NORMALE SUPERIEURE
+
+(k : integer ^ 2),
+
+562
+
+Y. MOTOHASHI
+
+A(^Z)«Z^(l+|$|)-t(l+^|)-1
+
+(5.8)
+
+($:real).
+
+If 0 < Z < 1, then we have, uniformly for 6,
+(5.9)
+
+A((j - k)i,Z) < min(A;-2, A^exp^ 1 ^))
+
+(k : integer ^ 2),
+
+(5.10)
+
+A^Xa+I^D-^logj) 5
+
+(^:real, |^<Z-?(log^) 2 ),
+
+(5.11)
+
+A($,Z)«Z^r^l+<^|^)- 1 ($: real, |^| > ^ (log J) 2 ).
+
+Among these (5.7) follows from (5.5) immediately. To show (5.9) we use (5.6) with
+v = 0. We have
+A((j - ^ Z) = ——— ( 1 g\x) ^^—^f-^dydx.
+k - 1 J^
+Jo
+Zx + y
+
+The maximum of the inner integrand is 0(exp(-^fcV^Z)), since 0 < Z < 1 ; and
+the integrand itself is 0((1 — ^y^"1), whence we have (5.9). To show (5.10) we use
+(5.6) with y = 0 again. We divide the inner integral into two parts according to
+y < Z^(log(Z/2)) 2 and Z^(log(Z/2)) 2 < y < 1. In the first part the integrand is
+obviously 0{y~^(Z-^-y)^), and in the second part it is (1-^) - ^ + ^(1+0(^ -1 Z(1+|^|))),
+for we have |^| < Z-^(log(Z/2)) 2 . From these (5.10) follows. As for (5.8) and (5.11) we
+prove them by applying the saddle point method to the inner integral of (5.6) with v = 0
+or 1. But we give the details only for (5.11), since (5.8) is easier than (5.11).
+Thus we consider the integral
+(5.12)
+
+/ (y(l-y))-hU^yr^expWq(y^U))dy^
+Jo
+
+where U = Zx < 1, ^ > [M(log(£//2))2, q{y^U) = \og{(y(l-y))/{U ^y)}, and v = 0
+or 1. The saddle point is at yo = U^{U^ + {U + 1)^)~ 1 , which is close to U^ when U is
+small. We then move the path in (5.12) to L = L\ + L^ + £3 where Ly (y = 1,2,3) are
+the segments [0,^/o(l - ^o^)L b/o(l - ^o^), 2/o(l + ^o^)], bo(l + ^o^)^ I], respectively.
+Here 7-0 is a small positive constant, and uj = exp(—^7r%). We denote a point on L by
+2/(1 + rc<;) where 0 < y < 1. We have r = VQ on £1, —TO ^ r < ro on Z/2» and
+r = VQ^I — y){y{l — ^o))"1^) on L^. Then we note that we have
+^(l+r^.^^log^^+log^^E/),
+where
+,
+
+U-2yU-y2
+
+--,
+
+s(r;y E7)
+
+'
+
+' '
+
++
+
+^T,)^^)^
+
+4e SfiRIE - TOME 27 - 1994 - N° 5
+
+yU(U +1)
++
+
+,
+
+(t7+^+,+^)(l-,)
+
+r i
+
+-
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+563
+
+This gives immediately that on Li + £3 we have lm{q{y{l + ro;), U)} > cU^r^ with a
+positive constant c. Thus the integral over £1 + £3 is 0(exp(-cr^[/^)); note the lower
+bound of $ which we have introduced above. On the other hand on £3 we have y = yo
+and lm{q(yo(l + ru;),U)} > cU^r2. Hence the integral over £2 is O^^^-^),
+which is also a bound of the original integral (5.12). Inserting this into (5.6) with v = 0
+or 1 we obtain (5.11).
+We may now return to (5.3), and assume (2.17). We consider first the case f < M.
+Then (5.8) gives readily
+(5.13)
+
+ei(M;/)<M^(/).
+
+Also (5.7) gives
+00
+
+(5.14)
+
+lW
+
+e3(M; /) « f^M-5 ^ ^ ^I^OI^d)^^
+k=6j=i
+< /^M-5^/),
+
+for we have (2.7), (2.8) and (2.10). As for e^{M\ f) we divide it into two parts e^(M; /),
+v = 1,2, according to ^ < / i-a and / ?-a < ^j, respectively, where a is as in (2.17).
+We have, by (2.17) and (5.8),
+e^(M; /) « FM^
+
+(5.15)
+
+^
+
+^.(i)2^
+
+4 a
+
+^<^ -
+
+^Ir+^M^logM)0,
+
+where we have used (2.1) with n = 1 and (2.6). To e^\M', f) we apply (2.1) with n = f
+and (2.6) as well as (5.8), getting
+(5.16)
+
+e^\M'J) < (/i+^M^ +M^ + ^^^^(logM)'.
+
+Collecting (5.3), (5.13)-(5.16) and setting 8 = M~^ which satisfies (5.1), we obtain
+(5.17)
+
+E\M', f) - E*(M/2; /) < M^ + f^^M^
+
+(1 < / < M)
+
+uniformly in /.
+We consider next the case M < f < M2-^ This time we use (5.9)-(5.11). Thus (5.10)
+and (5.11) give
+(5.18)
+
+e^M;/)^^ 6 .
+
+To e3(M;/) we apply (2.7), (2.8), (2.11) and (5.9), getting
+(5.19)
+
+e3(M;/)</^ £ .
+
+ANNALES SCIENTinQUES DE L'^COLE NORMALE SUP^RIEURE
+
+564
+
+Y. MOTOHASHI
+
+On the other hand (2.17), (5.10) and (5.11) give
+62(M; /) « ^+a+£
+
+^
+
+^-(J)V
+
+^•<(y/M)l/2
+3
+~" )
++ (M/)i
+^
+a.l^a)!^^)2^^! + <^,(M/^)-1.
+
+(5.20)
+
+^•>a/M)i/2
+
+In this the first sum is ©(M^ by (2.1) with n = 1 and (2.6). To bound the second
+sum we consider two cases separately. First we suppose that M2/^40^ < f < M2"^.
+Then by (2.1) with n = f and (2.6) the sum is O^M^ + S-^f^M-^^). On the
+other hand, when M < f < M2/^40^, we divide the sum into two parts according to
+(jf/M)^ < ^ < /?-" or /^- a < ^. The first part is estimated by (2.1) with n = 1, (2.6)
+and (2.17); we find that it is O^-^^). The second part is, by (2.1) with n = / and
+(2.6), ©(/iKi^ 6 + S-^f^M-^ -+- (^M^). Inserting these into (5.20) we see that
+C2(M;/)
+(5.21)
+<
+
+J y^+a+£ _p y^+^-j
+
+(^2/(l+4a) < f < M2-6)
+
+f (Mf^f^^6 + /?+^-? + M^/i+^i
+
+(M < / < M2/^4^).
+
+Collecting (5.3), (5.18), (5.19) and (5.21), and setting 6 = M-§/^ which satisfies (5.1),
+we get
+E*(M;/)-E*(M/2;/)
+(5.22)
+
+J yi+a+e
+
+<
+
+^2/(l+4a) < J < A/f2/(l+2a)^
+
+6
+
+f (M/)^ + (M/)^^^^
+
+(M <f < M 2 /^ 4 ^).
+
+From (5.4), (5.17) and (5.22) we immediately obtain the assertion of Theorem 5.
+Now we turn to the proof of Theorem 7. Thus we fix /, and so we have, by (5.3)
+and (5.14),
+£*(M; /) - £*(M/2; /) = ei(M; /) + e2(M; /) 4- 0(6M1^)^
+
+where 8 is to be fixed later. We remark that in order to prove Theorem 7 it is enough to show
+that the above expression is 0(M?), providing 6 < M"?"2^ To this end we introduce
+F(N^f)= f (E*(M;/)-£*(M/2;/))^
+JN/2
+
+M
+
+and we shall show that F ( N ' , f ) = n(7V?) with a 6 < N ~ ^ . Obviously this will end
+the proof of Theorem 7.
+We have
+(5.23)
+
+F(7V; /) = F,(7V; /) + F2(^V; /) + 0(6N1^)^
+
+4e SfiRIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+565
+
+where
+F.^f)= [
+
+e,(M;/)^
+
+(^=1,2).
+
+M
+
+JN/2
+
+We put, for ^ > 0,
+^;Z) = JRe{'^(l + ^^)(A(^Z) - A^Z/2))},
+where
+\^;Z)= I g(x)- ( (y(l-y))-^(Zx+y^-^dydx
+lJky x Jo
+
+with g being as above. Then we have
+1
+
+(5.24)
+
+r°°
+
+|/Yl _i_ ,<"\|4
+
+F^f) = ;/. ^r^W^^^N/fW
+
+and
+00
+
+(5.25)
+
+F2(^V; f)=f^ a^(/)ff,(i)2^; TV//).
+j=i
+
+We have, by partial integration as before,
+(5.26)
+
+A(^; Z) = z^- f1^)'^ f\y(l - y))-^+^(l + ^-^dydx.
+-^ — 1C, J ^
+
+X
+
+JQ
+
+ZjX
+
+Applying the saddle point method to the inner integral we get, for Z > 1,
+A($;Z)«^(l+|^)-t,
+or
+7^;Z)«^(l+|^|)-t
+
+uniformly in ^. This allows us to truncate (5.25): Thus let KQ > 1. Then we have
+(5.27)
+
+F,(N^)=^ ^ a^H^^N/^^O^K.^logNY)^
+KJ<KQ
+
+where we have used (2.1) and (2.6). On the other hand, when Z > 1 + |^| we may replace
+the last factor in the integrand of (5.26) by 1+0((1+|$|)/Z). This gives, for Z > 1+|^ ,
+^ ^ - ^^^^ - ^ . 0,^ ^
+where the implied constant is absolute. Hence, on the condition KQ <^ N, (5.27) is
+transformed into
+F^N; f) = N^F^N'^ f) + 0((N-^Ko + N^K^ + A^ ^^(log^V) 6 ),
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+566
+
+Y. MOTOHASHI
+
+where
+00
+
+^W/) = v^
+^a^(/)^(i)V(^;7V//);
+
+j=i
+"•^ = |M(1^)^ ^^.flC -^^-i}.
+We then set J^o = N% , and get
+(5.28)
+
+F^N^f)=N^F^N^f)+0{N^(logNY)^
+
+providing
+^-1+£ < 5 < A ^ .
+
+(5.29)
+Similarly we have, on (5.29),
+1
+
+l^f 3 - -I- y/^l 4
+
+r°°
+
+F,(N;f) = ^ j ^ /-W-n ^+^^^ NIW + 0(N-^.
+But, by partial integration we see that this integral is 0((log7V)~ 1 ). Hence
+(5.30)
+
+Fi(7V;/)<A^/log7V,
+
+provided (5.29).
+Collecting (5.23), (5.28), (5.30) and choosing 6 appropriately, we obtain
+F(N^)=N^F^N^)^0{Nl^logN)-l).
+It only remains for us to appeal to [13, Lemma 3]. Then what is to be checked is to
+see whether the relevant non-vanishing condition holds or not in F^{N',f). Namely we
+need to have a K such that
+^ a^(/)ff,(i) 2 / 0.
+
+(5.31)
+
+Kj=K
+
+But, by [26, Lemma] we have, as K —> oo,
+^a^(f)H^)2^ + ^)exp(-(^./^) 2 ) = (1 + oO^Tr-t^log^
+j=i
+if / is bounded. Obviously this implies (5.31), and we end our proof of Theorem 7.
+Now we move to the proof of Theorem 6. Let p be the function introduced at the
+beginning of this section. We set, in (4.30), Wo{x) to be the function which is equal to 0
+4*^ SfiRIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+567
+
+for 0 ^ x < 8, p{{x - 6 ) / 6 ) for 8 < x < 26, 1 for 26 < x < 1 - 26, p{(l -6- x ) / 6 )
+for 1 - 26 < x < 1 - S, 0 for 1 - 8 < x < 1, where
+N-1^ < 6 < j.
+
+(5.32)
+We have
+
+D(N) = BN(^ 0; Wo) + 0{SN1^).
+
+(5.33)
+Thus we have
+(5.34)
+
+E{N) = ei(AQ + e^(N) + e^N) + 0{6N^
+
+here e^(AT) (j = 1,2,3) corresponds to Bc(0,0),5d(0,0),J3^(0,0), respectively, in the
+formula (4.30), where we have put Be = B^~ + B^. We denote by <!>±(%r) and 2+(fc - -)
+the present specializations of $±(%r;0,0) and 5+(fc — j;0,0), respectively. Then we see
+that our problem is reduced to the estimation of these quantities for real r and integral
+k > 6. We shall show the following estimates:
+(5.35)±
+
+^±(^r)<r- 2 (l+^)- l log(r/(?)
+
+(5.36)
+
+2+(fc - j) < fc-^l + 6h^-\logk/8^
+
+(r : real > 1),
+
+{k : integer > 6).
+
+The estimates (5.35)± give ei(AQ < N^^. Also, (2.1) with n = 1, (2.6), (2.17) and
+(5.35)± give e^N) < ^^+ a + £ 5- £ . Further, (2.8), (2.11), and (5.36) give e^N) <
+TV^4"^-^. Hence, choosing 6 appropriately, we obtain the assertion of Theorem 6.
+Thus we have to prove (5.35)± and (5.36). We first treat $+(%r), r > 1. For this sake
+let £ be a large integer. Then we have, by (4.39),
+$+(zr) = m I
+T{s - \ + ir)Y(s -\- ir)r(s)~2 cot(7rs)wo{s)ds + O^e-^)
+4
+A^4)
+
+with the present specialization of Wo, where the implied constant depends only on L. We
+divide this integral into three parts according to Im(^) > r + ^/r, |Im(.s)| < r + y / r , and
+Im(^) < —r — ^/r. By Stirling's formula we see readily that the second part is C^r-"^)
+uniformly in 6. In the expression for the first part we may replace cot(7r.s) by —i with a
+negligible error, and we denote the result by <E»^(%r). Then we have
+^+(zr) = 2Re{$(^l)(zr)} + C^r-^).
+nr any
+anv v
+i/ >
+^> H
+We note that we have, for
+0,
+
+(5.38)
+
+^(zr) = (-l)^^ t^6 W^^G^x^x^dx^
+~
+
+J 6
+
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+568
+
+Y. MOTOHASHI
+
+where
+G (x r) - y^p^^^p^^^^
+F ^L+z(t+r)W+i(t-r))
+^x,r)dt.
+
+By Stirling's formula we have, after some simplification,
+/'00
+
+G^x, r) = c(L,;.) /
+
+^-^(l - (r/t)2^-^ exp(^(;r, r, *))^ + O^--2),
+
+^r+v^
+
+where
+g(x,r,t) = (t + r) log(^ + r) + (^ - r) log(t - r) - 2Hogt+Hog^;
+c(£, ^) and the constant in the error term depend only on L and v. By partial integration
+we have
+
+9
+1
+a^«r
+i
+'.-!!
+—^!,,^-J^^ ' <^ log(l - ( r / t ) 2 ) + log^'
+Here we should observe that we have logrr < -6. We compute explicitly this partial
+derivative, and also divide the range of integration at t = r6~^. Then we find, without
+difficulty, that the last integral is 0{r~2 log(l/^)) if v = 0, and O^-^- 2 ) if v > 1,
+uniformly in x. Inserting these into (5.38), we get (5.35)+ via (5.37).
+We consider next $_(%r), which is in fact easier than ^^.(ir). We shift the contour of
+(4.41) with the present specialization of Wo to Re(<s) == (logr)" 1 . We encounter simple
+poles at s = | ± zr, which contribute negligibly. On noting Wo(s) <^ logr on the new
+contour we get <!>_(%r) <€ r~2 logr simply by applying Stirling's formula to the absolute
+value of the integrand. Further, shifting the contour to Re(^) = — j + (\ogr/8)~1 and
+noting wo(s) <^ 6~^ there, we get also <!>_(%r) <C 6~^r~3. Combining these estimates
+of ^-(zr) we get (5.35)-.
+We now turn to 2+(fc — j). In (4.40) we shift the path to Re{s) = —v, where v = 1 or
+0. We divide the range of integration into three parts according to Im(^) > 1, |Im(<s)| < 1
+and Im(^) < —1. The second part is estimated by applying Stirling's formula to the
+absolute value of the integrand. Then we see that it is 0{k~cl~clv^~v\Q^(\|S}\ For, we
+have wo{s) <^ S~^\og(l/S) on the line Re(s) = —v, which is a consequence of the
+representation
+
+(5 3!
+
+=
+
+• " «'«(•' ^i)':^-!) r ^w^-
+
+Denoting the first part by ^ ' { k — i) we have
+(5.40)
+
+Z+(k - j) = 2Re{5 w (fc - j)} + O^-2-2^- log(l/^)).
+
+Here we note that we have
+(5.41)
+
+S^fe- j) = (-l)^^ [ 1 6 W^V+l\x}I^x ,k}dx,
+^ J6
+
+4° SERIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+569
+
+where
+I^x, k)=
+
+r°° r(k — 1 — u 4- a-}
+J^
+
+-4-————^r(^ + 1 - zt)r(-^) cosh(7^)^ ;
+1 (/c + 1 ~1~ ^ — ^)
+
+we have used (5.39) with v replaced by v + 1. By Stirling's formula we have, after
+some simplification,
+poo
+
+(5.42)
+
+I^x, k) = /
+Ji
+
+,i/
+
+^ +K )
+
+exp(ih(t; .r , k))l^t; k)dt,
+
+where
+/i(t; x, k) = t log(l + {k/t)2) + Hog x - (2k - 1) arctan(fc/t) ;
+^(^; fc) is regular and absolutely bounded in the region | arg(t — 1)| < JTT — e for any
+small e > 0 , and moreover there we have, uniformly in fc,
+(5.43)
+
+^^;fc)<|t|- 2 .
+
+With these we enter into the proof of (5.36). We see that our problem is reduced to
+the estimation of (5.42). We thus consider two cases separately according to 6 < x < 26
+and 1 — 26 < x < 1 — 8, because of our present specialization of Wo. We shall treat the
+second case in detail; the first case will be briefly treated later. Thus we assume, for a
+while, that 1 - 26 < x < 1 - S. We first treat the case where 8^k <_ Alog(k/6) with a
+fixed constant A. To this end we divide lo^x^k) into three parts so that
+(5.44)
+
+7o(^ k) - I^\x, k) + I^\x^ k) + I^\x, k\
+
+where ^1) corresponds to t <, ^6~^k, 1^ to ^8~^k < t < 2^-U, ^3) to 26-^k < t
+in the expression (5.42) with v = 0. We have trivially
+(5.45)
+
+I^\x,k)<^6^/k.
+
+On the other hand we have, by partial integration,
+
+(5.46)
+
+^W)« Ji
+r'^l
+,2)-§^h(t•,x,k)•
+^^
+^dt+k~^
+'9t ( t 2^
++k
+
+providing 6~^k ^ 2. Here we have used the fact that
+(5.47)
+
+9
+2
+k
+h(t•,x,k)=log(l+(k/t)
+)+logx^,.,^,,^
+^. , ,,./., , ,
+.^
+^^^
+
+is a decreasing function of t, and its value at t = ^6~^k is larger than 8. We then perform
+the partial differentiations in (5.46), and get without difficulty
+(5.48)
+
+^(^X^MIA)).
+
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+570
+
+Y. MOTOHASHI
+
+Similarly we can show
+I^\x^k)^k-2
+
+(5.49)
+
+uniformly in 6. Collecting (5.44)-(5.49) we get
+(5.50)
+
+Io(x, k) < fc- 2 log(k/6)
+
+(k < A6~^ \og(k/6))
+
+uniformly for 1 - 28 < x < 1 - 6, where A is an arbitrary fixed constant.
+We next consider the case where 6^k is large. For this sake we apply the saddle point
+method to I^{x,k). The saddle point t = to is such that
+J9/^;^)}
+
+(5.51)
+
+I °T
+
+=0.
+
+) t=to
+
+As we have observed already the right side of (5.47) is positive at t = ^6~^k. On the other
+hand it is negative at t = 26~^k. Thus to is uniquely determined by (5.51), and it satisfies
+(5.52)
+
+g-^k<to< 26-h.
+Zi
+
+We move the path in (5.42) to S = 5i + S^ + 5s, where 5i, S^ are the segments
+[1, to(l - ^o^)L [^o(l - rouj), to(l + rou;)}, respectively; ^3 is the half line which starts
+at to(l + TQUJ) and goes to +ooe^ with 0 = arg(^o(l + ^o^)). Here TO is a small positive
+constant, and uj = exp(-^7r%). We denote the points on S by y(l + ro;) with 1 < y < oc
+and real r. Thus r = -(to(^ - l)/(^o - l)))^o on 5'i, -y-o < r < r-o on 5^ and r = TO
+on 5s. We then note that
+h(y(l + ruj); k,x) = y(l + r^){ log(l + (k/y)2^ + r^)- 2 ) + logrr}
+/>(l+ra;)-l
+-^-l)ky
+
+^
+——-W
+2
+2 2
+
+Jo
+
+2/ 4- A; ^
+
+Expanding the right side into a power series in r, we get
+h(y(l + ro;); k, x) = h[y\ k, x) + y-^-h(y', k, x)ru
+y
+
+(5.53)
+
+(fc-l)^2+fc4
++
+
+2
+^ 22 ^ ^2
+
+(^ + fc")
+
+2.
+
+_/
+
+k^y
+
+v
+^ z + 0(
+
+2
+
+3,
+2 2^
+7
+
+?/ + k
+
+'
+
+where the implied constant is absolute, providing |r| < 1, say. Having this we may
+estimate the contributions of Sj(j = 1,2,3). If 1 < y < A with a large A then we
+take simply the absolute value of the integrand, and see that the contribution of the
+corresponding part of 5'i is 0(A;-4). If A < y < Vk then (5.47) and (5.53) give
+Im{h(y(l + ru;)',k,x)) > crologk with a c > 0. The contribution of this part of 5i is
+Q^-croA^ ^ich is obviously negligible, providing A is sufficiently large. If \/fc < y < to
+then (5.53) implies lm(h(y(l + nj)',k,x)) > ck^t-1^. The contribution of this part of
+4e SERIE - TOME 27 - 1994 - N° 5
+
+THE BINARY ADDITIVE DIVISOR PROBLEM
+
+571
+
+5'i is 0(kexp{-c6^kr^)). This ends the treatment of 5i. The part 83 can be treated in a
+similar way, and we can show that its contribution is bounded likewise. As for 52 we see by
+(5.51) and (5.53) that its contribution is 0(k~^6^). Gathering these estimates we find that
+(5.54)
+
+Ii(x,k) <fc-^
+
+uniformly for 1 - 28 < x < 1 - 8, if 6^k > Alog{k/6) with a sufficiently large A.
+We still have to consider the case where 8 < x < 26. If S^k < Alog(k/6) then we
+have the analogue of (5.44) with 8~^k being replaced by 6^k, which yields (5.50) for the
+interval 8 < x < 28. If S^k > Alog{k/8) then we use again the saddle point method. But,
+the only difference is that this time the solution of (5.51) is in the interval [^8^k, 2S^k}.
+Otherwise the situation is quite similar to the above, and we get (5.54) for the interval
+8 < x < 28 too.
+Hence we may use (5.50) and (5.54) throughout the interval [6, 1 - 8}, whence via (5.40)
+and (5.41) we end the proof of (5.36). This completes our proof of Theorem 6.
+ADDENDUM
+D. Bump et al. (Duke Math. J., 66, 75-81(1992)) have recently succeeded in reducing
+Serre's exponent | to ^. This entails obvious improvements upon our results stated in
+the first section.
+REFERENCES
+[1] F.V. ATKINSON, The Mean Value of the Zeta-function on the Critical Line (Proc. London Math. Soc., Vol. 47,
+1941, pp. 174-200).
+[2] F.V. ATKINSON, The Mean Value of the Riemann Zeta-function (Acta Math., Vol. 81, 1949, pp. 353-376).
+[3] P. DELIGNE, La Conjecture de Well (Publ. Math. I.H.E.S., Vol. 43, 1974, pp. 273-307).
+[4] J.-M. DESHOUILLERS, Sur quelques moyennes des coefficients de Fourier de formes modulaires (Lect. Notes in
+Math., Springer, Vol. 1068, 1984, pp. 74-79).
+[5] J.-M. DESHOUILLERS and H. IWANIEC, An Additive Divisor Problem (J. London. Math. Soc., Vol. 26(2), 1982,
+pp. 1-14).
+[6] J.-M. DESHOUILLERS and H. IWANIEC, Kloosterman Sums and Fourier Coefficients of Cusp Forms (Invent, math.
+Vol. 70, 1982, pp. 219-288).
+[7] T. ESTERMANN, On the Representation of a Number as the Sum of Two Products (Proc. London. Math. Soc.,
+Vol. 31, 1930, pp. 123-133).
+[8] T. ESTERMANN, Uber die Darstellung einer Zahl als Different von zwei Produkten (J. Reine Angew. Math.,
+Vol. 164, 1931, pp. 173-182).
+[9] H. HALBERSTAM, AnAsymptotic Formula in the Theory of Numbers (Trans. A.M.S., Vol. 84, 1957, pp. 338-351).
+[10] D.R. HEATH-BROWN, The Fourth Power Moment of the Riemann Zola-function (Proc. London Math. Soc.,
+Vol. 38(3), 1979, pp. 385-422).
+[Ill A.E. INGHAM, Some Asymptotic Formulae in the Theory of Numbers (J. London Math. Soc., Vol. 2, 1927,
+pp. 202-208).
+[12] A. Ivic, Mean Values of the Riemann Zeta-function (Tata Lect. Notes in Math., Vol. 82, 1992).
+[13] A. Ivic and Y. MOTOHASHI, A Note on the Mean Value of the Zeta and L-functions (VII. Proc. Japan Acad.,
+Vol. 66A, 1990, pp. 150-152).
+[14] A. Ivic and Y. MOTOHASHI, On the Fourth Power Moment of the Riemann Zeta-function, to appear in
+J. Number Theory.
+[15] A. Ivic and Y. MOTOHASHI, The Mean Square of the Error Term for the Fourth Moment of the Zeta-function,
+to appear in Proc. London Math. Soc.
+ANNALES SCIENTIFIQUES DE L'ECOLE NORMALE SUPERIEURE
+
+572
+
+Y. MOTOHASHI
+
+[16] H. IWANIEC, Fourier Coefficients of Cusp Forms and The Riemann Zeta--function (Exp. n° 18, Sem. Th.
+Nombres, Univ. Bordeaux, 1979/80).
+[17] M. JUTILA, A Method in the Theory of Exponential Sums (Tata Lect. Notes in Math., Vol. 80, 1987).
+[18] M. JUTILA, The Additive Divisor Problem and Exponential Sums (Advances in Number Theory, Clarendon
+Press, Oxford, 1993, pp. 113-135).
+[19] N.V. KUZNETSOV, Petersson Hypothesis for Forms of Weight Zero and Linnik Hypothesis, Preprint, 1977
+(Russian).
+[20] N.V. KUZNETSOV, Spectral Method for Arithmetical Problems (Zap. Nauch. Sem., LOMI 76, 1978, pp. 159-166).
+[21] N.V. KUZNETSOV, Petersson Hypothesis for Parabolic Forms of Weight Zero and Linnik Hypothesis. Sums of
+Kloosterman sums (Math. Sbornik, Vol. I l l , 1980, pp. 334-383).
+[22] N.V. KUZNETSOV, Convolution of the Fourier Coefficients of the Eisenstein-Maass Series (Zap. Nauch. Sem.,
+LOMI 129, 1983, pp. 43-84).
+[23] C. MORENO et F. SHAHIDI, The L-functions ^s.Sym"^^)^) (Canadian Math. Bull., Vol. 28, 1985,
+pp. 405-410).
+[24] Y. MOTOHASHI, A Note on the Mean Value of the Zeta and L-functions. VI (Proc. Japan Acad., Vol. 65A,
+1989, pp. 273-275).
+[25] Y. MOTOHASHI, An Explicit Formula for the Fourth Power Mean of the Riemann Zeta-function (Acta
+Mathematics Vol. 170, 1993, pp. 181-220).
+[26] Y. MOTOHASHI, Spectral Mean Values of Maass Wave Form L-functions (J. Number Theory, Vol. 42, 1992,
+pp. 258-284).
+[27] Y. MOTOHASHI, Kuznetsov's trace formulas. Manuscript, 1991.
+[28] R. MURTY, On the Estimation of Eigen Values of He eke Operators (Rocky Mountain J. Math., Vol. 15, 1985,
+pp. 521-533).
+[29] A. SELBERG, On the Estimation of Fourier Coefficients of Modular Forms (Proc. Symp. Pure Math., Vol. 8,
+1965, pp. 1-15).
+[30] L. A. TAHTADJAN and A. I. VINOGRADOV, The Zeta-function of the Additive Divisor Problem and the Spectral
+Decomposition of the Automorphic Laplacian (Zap. Nauch. Sem., LOMI 134, 1984, pp. 84-116, Russian).
+[31] N. I. ZAVOROTNYI, On the Fourth Moment of the Riemann Zeta-function, Preprint, 1986 (Russian).
+(Manuscript received January 8, 1993;
+revised May 28, 1993.)
+Y. MOTOHASHI,
+Department of Mathematics,
+College of Science and Technology,
+Nihon University,
+Surugadai, Tokyo 101, Japan.
+
+46 SERIE - TOME 27 - 1994 - N° 5
+
+

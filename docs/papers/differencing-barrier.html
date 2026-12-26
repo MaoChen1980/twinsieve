@@ -156,8 +156,8 @@
         <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
       </div>
     </header>
-    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-setup-and-notation">1. Setup and notation</a></li><li class="level-2"><a href="#2-theorem-1-differencing-barrier-p239">2. Theorem 1 (differencing barrier; P239)</a></li><li class="level-2"><a href="#3-theorem-2-slicing-limitation-of-boxed-l1-p240">3. Theorem 2 (slicing limitation of boxed L^1; P240)</a></li><li class="level-2"><a href="#4-sharp-trivial-baselines-and-the-exponent-uniform-threshold-corollary">4. Sharp trivial baselines and the exponent-uniform threshold (Corollary)</a></li><li class="level-2"><a href="#5-applications-exact-accounting-for-the-withdrawn-theorem-12">5. Applications: exact accounting for the withdrawn Theorem 1.2</a></li><li class="level-2"><a href="#6-tool-inventory-verified-anchors">6. Tool inventory (verified anchors)</a></li><li class="level-2"><a href="#7-scope-and-limitations">7. Scope and limitations</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
-<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26 (Round 92). A short methods/limitation note: two unconditional theorems (P239, P240) showing that a global size-bound asymptotic for the shifted additive divisor correlation cannot be transferred to pointwise window statements, with the exact class supremum of the transfer error attained by explicit abstract witnesses, and an exact accounting of what any restoration of the withdrawn Theorem 1.2 of [M20] must supply. Does not prove or disprove the twin prime conjecture; no claim is made about the true divisor sequence attaining the barrier constants (hypothesis-level witnesses only).</p>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-setup-and-notation">1. Setup and notation</a></li><li class="level-2"><a href="#2-theorem-1-differencing-barrier-p239">2. Theorem 1 (differencing barrier; P239)</a></li><li class="level-2"><a href="#3-theorem-2-slicing-limitation-of-boxed-l1-p240">3. Theorem 2 (slicing limitation of boxed L^1; P240)</a></li><li class="level-2"><a href="#4-sharp-trivial-baselines-and-the-exponent-uniform-threshold-corollary">4. Sharp trivial baselines and the exponent-uniform threshold (Corollary)</a></li><li class="level-2"><a href="#5-applications-exact-accounting-for-the-withdrawn-theorem-12">5. Applications: exact accounting for the withdrawn Theorem 1.2</a></li><li class="level-2"><a href="#6-tool-inventory-the-full-17-candidate-classification-round-93-verified-anchors">6. Tool inventory: the full 17-candidate classification (Round 93, verified anchors)</a></li><li class="level-2"><a href="#7-the-missing-input-ml-b-windowed-motohashi-error-bound-round-93">7. The missing input: ML-B (windowed Motohashi error bound; Round 93)</a></li><li class="level-2"><a href="#8-scope-and-limitations">8. Scope and limitations</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26 (Round 92; §6–§7 extended 2026-12-26, Round 93). A short methods/limitation note: two unconditional theorems (P239, P240) showing that a global size-bound asymptotic for the shifted additive divisor correlation cannot be transferred to pointwise window statements, with the exact class supremum of the transfer error attained by explicit abstract witnesses, and an exact accounting of what any restoration of the withdrawn Theorem 1.2 of [M20] must supply. The Round-93 extension (§6–§7) is a literature-scoped tool inventory: all 17 fetchable published candidates for window-scale dispersion are classified GLOBAL-ONLY / L²-ONLY (none WINDOW-SCALE for the binary problem), and the missing input is named precisely as the open lemma ML-B (with sub-lemmas ML-B1/ML-B2 and the pre-spectral equivalent ML-C). Does not prove or disprove the twin prime conjecture; no claim is made about the true divisor sequence attaining the barrier constants (hypothesis-level witnesses only); no claim is made that ML-B is true (only that it is unproven and unobstructed by known Ω-results).</p>
 <section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>Let <span class="math-inline">\(A_g(t)=\sum_{n\le t}d_2(n)d_2(n+g)\)</span> for fixed <span class="math-inline">\(g\ge1\)</span>, <span class="math-inline">\(d_2=\tau\)</span> the divisor function, and suppose the only available global information is a size bound</p>
 <div class="math-display">\[|A_g(t)-M_g(t)|\le E(t)\qquad(E\ \text{nondecreasing},\ t\in[X_0,3X]) \tag{0.1}\]</div>
@@ -258,62 +258,200 @@
 <p><strong>Smoothing cannot rescue.</strong> By Theorem 1(iv), Montgomery–Vaaler-type smoothing leaves the <span class="math-inline">\(E\)</span>-scale of the worst-case error unchanged.</p>
 </li>
 <li>
-<p><strong>The missing object, named.</strong> Any restoration must assume structure (not size) of <span class="math-inline">\(R=A_g-M_g\)</span> at the window scale — window-scale dispersion for fixed <span class="math-inline">\(g\)</span>, of the strength delivered by Kloosterman/spectral large-sieve cancellation (the Linnik–Deshoullers–Iwaniec dispersion machinery; on disk, the strongest available raw input is the refined submultiplicative Kloosterman large sieve of Drappeau [D1504, Theorem 2.1]). The barrier proves exactly that this structural input is <strong>not optional</strong>. See the Round-92 referee audit [A92] and the accompanying Chinese round report for the scout inventory and the three-tier ladder (boxed <span class="math-inline">\(L^1\)</span> &lt; a.e.-<span class="math-inline">\(x\)</span> fixed-shift density &lt; pointwise sup) with the precise gap at each tier.</p>
+<p><strong>The missing object, named.</strong> Any restoration must assume structure (not size) of <span class="math-inline">\(R=A_g-M_g\)</span> at the window scale — window-scale dispersion for fixed <span class="math-inline">\(g\)</span>, of the strength delivered by Kloosterman/spectral large-sieve cancellation (the Linnik–Deshoullers–Iwaniec dispersion machinery; on disk, the strongest available raw input is the refined submultiplicative Kloosterman large sieve of Drappeau [D1504, Theorem 2.1]). The barrier proves exactly that this structural input is <strong>not optional</strong>. Round 93 names the structural input precisely: Lemma ML-B below (§7). See the Round-92 referee audit [A92], the Round-93 scout report [S93], and the accompanying Chinese round reports for the three-tier ladder (boxed <span class="math-inline">\(L^1\)</span> &lt; a.e.-<span class="math-inline">\(x\)</span> fixed-shift density &lt; pointwise sup) with the precise gap at each tier.</p>
 </li>
 </ol>
-<h2 id="6-tool-inventory-verified-anchors">6. Tool inventory (verified anchors)<a class="heading-anchor" href="#6-tool-inventory-verified-anchors" aria-label="Link to this section">#</a></h2>
+<h2 id="6-tool-inventory-the-full-17-candidate-classification-round-93-verified-anchors">6. Tool inventory: the full 17-candidate classification (Round 93, verified anchors)<a class="heading-anchor" href="#6-tool-inventory-the-full-17-candidate-classification-round-93-verified-anchors" aria-label="Link to this section">#</a></h2>
+<p>Round 93 scouted the published spectral toolbox for <strong>any</strong> window-scale dispersion input usable for fixed-<span class="math-inline">\(g\)</span> pointwise window asymptotics of <span class="math-inline">\(S(x,g)\)</span> at <span class="math-inline">\(H\ge X^{1/2+\delta}\)</span> (the P228-restoration target). Every row below was checked against a fetched statement (live fetch 2026-12-26, archived under <code>tmp/round93-scout/raw/</code>, or the Round-89 local archives re-parsed the same day); verbatim quote verification is logged in [S93, round doc §verification]. Class definitions: <strong>GLOBAL-ONLY</strong> = the error is a function of the global endpoint/shift only, no window-position parameter (unusable per P239); <strong>L²-ONLY</strong> = a second moment over the spectrum and/or over window positions/shifts (zero fixed-<span class="math-inline">\(g\)</span> density content per Round 92); <strong>WINDOW-SCALE</strong> = a <span class="math-inline">\(\sup_x\)</span> or per-window statement (usable). The condensed table; full statements and provenance per row in [S93, sources/*.md].</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>tool</th>
-<th>status</th>
-<th>precise input type</th>
+<th>#</th>
+<th>candidate</th>
+<th>what it actually gives</th>
+<th>class</th>
+<th>anchor</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>DI82a global binary error <span class="math-inline">\(O_\varepsilon(X^{2/3+\varepsilon})\)</span></td>
-<td>paywalled; accessed verbatim via Drappeau [D1504, Theorem B] (archived full text, line 249; PSW-introduction paraphrase on record)</td>
-<td>global size bound of shape (0.1) — the only premise Theorem 1 needs</td>
+<td>1</td>
+<td>DI82a global binary ADP (1982; via [D1504, Thm B])</td>
+<td><span class="math-inline">\(\mathcal T_2(x)=xP_2(\log x)+O_\varepsilon(x^{2/3+\varepsilon})\)</span>; sum <span class="math-inline">\(n\le x\)</span>, no window parameter</td>
+<td>GLOBAL-ONLY</td>
+<td>drappeau_full.txt:249 (verbatim)</td>
 </tr>
 <tr>
+<td>2</td>
+<td>DI82b spectral large sieve, basic + <span class="math-inline">\(q\)</span>-switched (Thm 5/6; [D1504, Lem 4.8/4.9])</td>
+<td><span class="math-inline">\(q\)</span>-averaged spectral <span class="math-inline">\(L^2\)</span>: <span class="math-inline">\(\sum_q E_{q,\infty}(Y,(a_n))\ll(Qq_0^{-1}+N+NY^{1/2})\|a_N\|_2^2\)</span></td>
+<td>L²-ONLY</td>
+<td>drappeau_full.txt:1244 (verbatim)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>DI82b Thm 7 — interval-input large sieve</strong> ([D1504, Lem 4.10])</td>
+<td><span class="math-inline">\(q\)</span>-averaged spectral <span class="math-inline">\(L^2\)</span> with enhanced <span class="math-inline">\(Y\)</span>-limit <span class="math-inline">\(\ll(Qq_0^{-1}+N+(NY)^{1/2})N\)</span> for interval input, <span class="math-inline">\(Y\le Q^2/N\)</span> — <strong>the only published spectral statement with window-shape input</strong>; Q/N-parts carry the full block size <span class="math-inline">\(N\)</span>, not <span class="math-inline">\(H\)</span></td>
+<td>L²-ONLY (interval-input special case)</td>
+<td>drappeau_full.txt:1252–1258 (verbatim)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DI82b Thm 12 + congruence conditions ([D1504, Thm 2.1])</td>
+<td>quintilinear Kloosterman form <span class="math-inline">\(\ll(qCDNRS)^{\varepsilon}q^{3/2}K(C,D,N,R,S)\|b\|_2\)</span></td>
+<td>L²-ONLY</td>
+<td>drappeau_full.txt:378,406,413 (verbatim)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Drappeau Thm 5.1 (dispersion-method output)</td>
+<td><span class="math-inline">\(\sum_{Q&lt;q\le2Q}\sum\alpha_m\beta_n\,\mathfrak u_R(mn\bar a_1a_2;q)\ll x(\log x)^{O(1)}R^{-1}\)</span>, <span class="math-inline">\(q\)</span>-averaged</td>
+<td>L²-ONLY</td>
+<td>drappeau_full.txt:2037–2050 (verbatim)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Motohashi 1994 Thm 3/4 — weighted Kuznetsov trace formula</strong> (full PDF, numdam)</td>
+<td>exact spectral identity for <span class="math-inline">\(\sum d(n)d(n+f)W(n)\)</span> with <span class="math-inline">\(W\)</span> <strong>any</strong> <span class="math-inline">\(C^\infty_c\)</span> weight: main + continuous (<span class="math-inline">\(|\zeta(1/2+ir)|^4\)</span>) + discrete (<span class="math-inline">\(\alpha_j\bar t_j(f)H_j^2\Theta\)</span>) + holomorphic</td>
+<td>identity WINDOW-AGNOSTIC; error bounds GLOBAL-ONLY</td>
+<td>motohashi1994.txt:553, 664 (verbatim, OCR-cleaned)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Motohashi 1994 Thm 1; Meurman (via BF 1612.01143 restatement)</td>
+<td><span class="math-inline">\(D(N;f)=\int m(x;f)dx+O((N(N+f))^{1/3+\varepsilon}+\cdots)\)</span>, uniform in <span class="math-inline">\(f\le N^{2/(1+2\alpha)}\)</span></td>
+<td>GLOBAL-ONLY (uniformity in the shift <span class="math-inline">\(f\)</span>)</td>
+<td>motohashi1994.txt:192 (OCR artifacts as marked) + bf_full.html:102–111</td>
+</tr>
+<tr>
+<td>8</td>
 <td>Balkanova–Frolenkov arXiv:1612.01143</td>
-<td>fetched (local re-extraction, Round 89 archive)</td>
-<td>states Motohashi/Meurman yield "the same upper bound" on the binary ADP error — no exponent improvement</td>
+<td>Motohashi's and Meurman's methods "yield the same upper bound"; zero occurrences of "short interval" in the full text; no windowed version anywhere in the BF line (19+ papers checked)</td>
+<td>GLOBAL-ONLY</td>
+<td>bf_full.html:67 (verbatim); grep count 0</td>
 </tr>
 <tr>
-<td>Topacogullari arXiv:1605.02364 = IMRN 2018, no. 24, 7681–7724 (DOI 10.1093/imrn/rnx111)</td>
-<td>fetched this round (arXiv API, totalResults=1, abstract verbatim on disk)</td>
-<td><span class="math-inline">\(d_k\cdot d\)</span> shifted convolution with <span class="math-inline">\(k\ge4\)</span> — <strong>not</strong> binary <span class="math-inline">\(k=\ell=2\)</span>, <strong>not</strong> short intervals; completes the Round-89 failed-leads verification (that round listed it but did not fetch the abstract); no contradiction with the "best binary error is DI's <span class="math-inline">\(O_\varepsilon(X^{2/3+\varepsilon})\)</span>" conclusion</td>
+<td>9</td>
+<td>Topacogullari 1605.02364 (<span class="math-inline">\(k\ge4\)</span>), 1506.02608, 1512.05770, 1807.09569, 1909.11517</td>
+<td>Thm 1.1/1.2: <span class="math-inline">\(xP(\log x)\)</span>+power saving, uniform in shift <span class="math-inline">\(h\ll x^{15/19}\)</span>; weights <span class="math-inline">\(w(n/x)\)</span> are GLOBAL smooth windows of scale <span class="math-inline">\(x\)</span></td>
+<td>GLOBAL-ONLY (uniform-in-shift)</td>
+<td>topac_1605_full.html (alttext verbatim); topac_all.xml (complete author list, 5 papers)</td>
 </tr>
 <tr>
-<td>PSW arXiv:2503.02962v1, Theorem 1.2</td>
-<td>preprint (unrefereed); source of P237</td>
-<td>boxed <span class="math-inline">\((x,h)\)</span>-averaged <span class="math-inline">\(L^1\)</span>; Theorem 2 above computes its exact per-shift content</td>
+<td>10</td>
+<td>Walsh arXiv:2610.40439v2 Thm 1.1</td>
+<td><span class="math-inline">\(\sum\Phi(n/x)d_kd_l(n+h)=\)</span> main <span class="math-inline">\(+O_{k,l,h,\Phi}(x(\log x)^{k+l-2-\eta})\)</span> — fixed weight, constant not uniform over windows</td>
+<td>GLOBAL-ONLY</td>
+<td>walsh_full.txt:315 (verbatim)</td>
 </tr>
 <tr>
-<td>Drappeau [D1504, Theorem 2.1]</td>
-<td>fetched (Round 89 archive)</td>
-<td>refined submultiplicative Kloosterman large sieve for character-supported multipliers — the only on-disk raw material of dispersion strength; assembling it into window-scale dispersion for fixed <span class="math-inline">\(g\)</span> is the named open problem</td>
+<td>11</td>
+<td>MRT I (1707.01315) / II (1712.08840)</td>
+<td>II's "short ranges" = short SHIFTS <span class="math-inline">\(h\)</span> (almost all <span class="math-inline">\(h\in[-H,H]\)</span>, <span class="math-inline">\(H=(\log X)^{10000k\log k}\)</span>), window <span class="math-inline">\([X,2X]\)</span> global; circle method</td>
+<td>GLOBAL-ONLY in the window variable</td>
+<td>mrt2_full.html:213 (verbatim)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>PSW arXiv:2503.02962 (almost-all short intervals)</td>
+<td><span class="math-inline">\(L^1\)</span>-box over <span class="math-inline">\((x,h)\)</span>; zero "Kuznetsov"/"spectral" occurrences (grep-verified)</td>
+<td>L¹-BOX (almost-all <span class="math-inline">\(x\)</span> AND <span class="math-inline">\(h\)</span>)</td>
+<td>psw_full.html grep count 0; Theorem 2 above computes its exact per-shift content</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Ivić–Zhai arXiv:1209.0872 Thm 1 (unary)</strong></td>
+<td><span class="math-inline">\(\Delta(x+U)-\Delta(x)\ll_\varepsilon x^{1/4+\varepsilon}U^{1/4}\)</span> (<span class="math-inline">\(1\ll U\ll x^{3/5}\)</span>) — POINTWISE in <span class="math-inline">\(x\)</span>, windows to <span class="math-inline">\(U\asymp x^{1/3}\)</span>; truncated Voronoï tool; <span class="math-inline">\(\Omega\)</span>-scale <span class="math-inline">\(V\gg U^{1/2}\)</span> sub-main-term at <span class="math-inline">\(H\ge X^{1/2+\delta}\)</span></td>
+<td><strong>WINDOW-SCALE (unary precedent)</strong></td>
+<td>ivic_zhai_full.html (alttext verbatim)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Qi–Qiao arXiv:2608.29558 (2026), "Luo's spectral large sieve on short intervals"</td>
+<td>twisted spectral large sieve restricted to SPECTRAL windows <span class="math-inline">\(T&lt;t_j\le T+M\)</span>, <span class="math-inline">\(\sqrt T&lt;M\le T\)</span> — "short intervals" are in <span class="math-inline">\(t_j\)</span>, not in <span class="math-inline">\(n\)</span></td>
+<td>L²-ONLY</td>
+<td>abs_2608.29558.html (abstract verbatim)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>BFKM-line bilinear Kloosterman bounds (1601.05123, 1608.06160, 1612.05905, 1801.05880)</td>
+<td>cancellation between Kloosterman sums with arguments in short intervals — object-level algebraic-geometry bounds; no Kuznetsov content, no fixed-<span class="math-inline">\(g\)</span> windowed-correlation application published</td>
+<td>object-level; NOT spectral; NOT pointwise-ADP</td>
+<td>q_kloo_short.xml (18 hits, all object-level)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Linnik dispersion method; Sarnak's Linnik–Selberg</td>
+<td>second moments over shifts; Kloosterman-sum variance (mean-square) — dispersion = averaging over the shift, the exact operation P240 shows cannot slice to fixed <span class="math-inline">\(g\)</span></td>
+<td>L²-ONLY</td>
+<td>kuznetsov-spectral-large-sieve-modern.md §5</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Estermann zeta literature</td>
+<td>cotangent sums / Nyman–Beurling (9 arXiv hits); no window-scale <span class="math-inline">\(\Omega\)</span> machinery for the binary problem from pole structure</td>
+<td>(none found)</td>
+<td>q_estermann.xml (9 hits)</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="7-scope-and-limitations">7. Scope and limitations<a class="heading-anchor" href="#7-scope-and-limitations" aria-label="Link to this section">#</a></h2>
+<p>Negative-coverage checks (live 2026-12-26, raw files on disk): arXiv abs "additive divisor"+"short interval" → exactly 1 irrelevant hit (Rudnick's function-field ICM survey, 1501.01769); "divisor problem"+"short intervals"+"Omega" → 0 hits; au:Kumar divisor+short → 0 hits; Titchmarsh-divisor titles (8) → all global sums over primes, none short-interval in the prime position. Rows 1–12 and 14–16 jointly cover every published spectral input we could find; <strong>none is WINDOW-SCALE for the binary problem</strong>.</p>
+<h2 id="7-the-missing-input-ml-b-windowed-motohashi-error-bound-round-93">7. The missing input: ML-B (windowed Motohashi error bound; Round 93)<a class="heading-anchor" href="#7-the-missing-input-ml-b-windowed-motohashi-error-bound-round-93" aria-label="Link to this section">#</a></h2>
+<p>The inventory has a positive residue. Three fetchable facts make a Prover route well-defined: (a) the identities are already window-agnostic — Motohashi's Thm 3/4 hold for arbitrary compactly supported weights (his own remark: the compactness requirement "is by no means restrictive"), so choosing <span class="math-inline">\(W_{x,H}\)</span> gives an exact spectral decomposition of each individual window, and no new identity is needed; (b) the spectral <span class="math-inline">\(L^2\)</span> cost of window input is already controlled at window scale — DI82b Thm 7 ([D1504, Lem 4.10]) shows a length-<span class="math-inline">\(H\)</span> window costs no excess spectrally (<span class="math-inline">\(Y\)</span> up to <span class="math-inline">\(Q^2/N\)</span>); the large-sieve half of any windowed spectral proof is available today; (c) no <span class="math-inline">\(\Omega\)</span>-barrier — see the Ivić–Zhai observation at the end of this section. P239 does not obstruct these lemmas: P239 blocks only inference from GLOBAL size bounds, and ML-B is a genuinely pointwise analytic input (a different object, exactly as Ivić–Zhai's Thm 1 is for the unary problem).</p>
+<p class="theorem"><strong>Lemma ML-B (target gate; "windowed Motohashi error bound").</strong> Fix <span class="math-inline">\(g\ge1\)</span> and <span class="math-inline">\(\delta\in(0,1/2)\)</span>. In the notation of Motohashi 1994, Thm 3 [Mot94], let <span class="math-inline">\(W\in C^\infty_c(0,1)\)</span> with <span class="math-inline">\(\|W^{(k)}\|_\infty\ll_k1\)</span>, put <span class="math-inline">\(W_{x,H}(u)=W((u-x)/H)\)</span>, and let <span class="math-inline">\(e_{\mathrm{cont}}(x,H,g)\)</span>, <span class="math-inline">\(e_{\mathrm{disc}}(x,H,g)\)</span>, <span class="math-inline">\(e_{\mathrm{hol}}(x,H,g)\)</span> denote the continuous, discrete and holomorphic spectral terms of the identity applied to <span class="math-inline">\(W_{x,H}\)</span>, e.g.</p>
+<div class="math-display">\[e_{\mathrm{cont}}=\int_0^\infty\frac{|\zeta(1/2+ir)|^4}{|\zeta(1+2ir)|^2}\,\sigma_{2ir}(g)\,g^{-ir}\,\Theta(r;W_{x,H})\,dr,\qquad e_{\mathrm{disc}}=g^{1/2}\sum_{j\ge1}\alpha_j\,\overline{t_j(g)}\,H_j^2(1/2)\,\Theta(\kappa_j;W_{x,H}).\]</div>
+<p>Then there exist <span class="math-inline">\(\gamma=\gamma(\delta)&gt;0\)</span> and <span class="math-inline">\(C\)</span> such that for all <span class="math-inline">\(X\ge2\)</span>, all <span class="math-inline">\(H\in[X^{1/2+\delta},X]\)</span>, uniformly in the window position:</p>
+<div class="math-display">\[\sup_{x\in[X,2X]}\bigl(|e_{\mathrm{cont}}|+|e_{\mathrm{disc}}|+|e_{\mathrm{hol}}|\bigr)\ \ll_{g,\delta,\varepsilon}\ H(\log X)^2\,X^{-\gamma+\varepsilon}.\]</div>
+<p class="theorem"><strong>Lemma ML-A (P228-restoration; what ML-B buys).</strong> For every fixed <span class="math-inline">\(g\ge1\)</span>, <span class="math-inline">\(\delta\in(0,1/2)\)</span> there are <span class="math-inline">\(\gamma=\gamma(\delta)&gt;0\)</span>, <span class="math-inline">\(C\)</span> such that for all <span class="math-inline">\(X\ge2\)</span>, <span class="math-inline">\(x\in[X,2X]\)</span>, <span class="math-inline">\(H\in[X^{1/2+\delta},X]\)</span>:</p>
+<div class="math-display">\[\textstyle\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2+O_{g,\delta}\bigl(C\,H(\log X)^2X^{-\gamma}\bigr)\quad\text{pointwise in }x.\]</div>
+<p><strong>ML-B <span class="math-inline">\(\Longrightarrow\)</span> ML-A directly</strong>: the identity is exact (window-agnostic per row 6), so only the error estimate is new. Any fixed <span class="math-inline">\(\gamma&gt;0\)</span> suffices; nothing better should be expected given the unary <span class="math-inline">\(\Omega\)</span> precedent. Note the <span class="math-inline">\(L^2\)</span>-over-<span class="math-inline">\(x\)</span> version of ML-B is essentially known (that is P237's content via the classical machinery); ML-B is its pointwise counterpart.</p>
+<p>The new analytic content is <strong>phase-sensitive</strong>: the Bessel transforms <span class="math-inline">\(\Theta(\kappa_j;W_{x,H})\)</span> oscillate in <span class="math-inline">\(\kappa_j\)</span> with the window position <span class="math-inline">\(x\)</span>, and the lemma asserts this oscillation produces cancellation effective on each individual window — precisely the "window-scale dispersion" object named by Round 92 (§5, item 4). The published large sieve destroys the <span class="math-inline">\(t_j\)</span>-phase that a pointwise statement must keep: it bounds <span class="math-inline">\(\sum_j|\sum_na_n\rho_j(n)|^2\)</span> and is blind to phases, so plugging it in pointwise costs the full spectral density — exactly where every published proof stops (they sum over <span class="math-inline">\(x\)</span> or over <span class="math-inline">\(h\)</span>, i.e. exactly the operations P239/P240 disallow for the fixed-<span class="math-inline">\(g\)</span> pointwise target). Two sub-lemmas a Prover would have to establish inside ML-B:</p>
+<ul>
+<li><strong>ML-B1 (phase-sensitive spectral sum).</strong> A pointwise bound for <span class="math-inline">\(\sum_{|\kappa_j|\le K}\alpha_j\overline{t_j(g)}H_j^2(1/2)\Theta(\kappa_j;W_{x,H})\)</span> with the <span class="math-inline">\(\Theta\)</span>-phase retained — a "<span class="math-inline">\(\sup_x\)</span> spectral large sieve". No published analogue exists (rows 2, 3, 14 are all <span class="math-inline">\(L^2\)</span>); the nearest tool is the DI large sieve plus the observation that <span class="math-inline">\(\Theta(\kappa_j;W_{x,H})\)</span> is a Bessel transform of a scale-<span class="math-inline">\(H\)</span> test function, so the sum is spectrally localized at <span class="math-inline">\(K\asymp X/H\)</span> — plausible but unproven.</li>
+<li><strong>ML-B2 (continuous spectrum at window scale).</strong> Pointwise-in-<span class="math-inline">\(x\)</span> bounds for the <span class="math-inline">\(|\zeta(1/2+ir)|^4\)</span>-integral against <span class="math-inline">\(\Theta(r;W_{x,H})\)</span>: the zeta fourth-moment integrand must be bounded on the actual oscillation range of <span class="math-inline">\(\Theta(r;W_{x,H})\)</span>; the window scale <span class="math-inline">\(H\ge X^{1/2+\delta}\)</span> is exactly what makes this range finite (frequency cutoff <span class="math-inline">\(\asymp X/H\le X^{1/2-\delta}\)</span>).</li>
+</ul>
+<p class="theorem"><strong>Lemma ML-C (pre-spectral equivalent; the same gate before spectralization).</strong> Fixed-<span class="math-inline">\(g\)</span> windowed Kloosterman large sieve. For fixed <span class="math-inline">\(g\)</span>, <span class="math-inline">\(H\in[X^{1/2+\delta},X]\)</span>, <span class="math-inline">\(W\)</span> as above, and any coefficients <span class="math-inline">\(|a_m|,|b_n|\ll d(\cdot)^A\)</span> at scale <span class="math-inline">\(\asymp X\)</span>, let <span class="math-inline">\(\mathcal W_{x,H}(m,n,c)\)</span> denote the Voronoi-transformed window weights (the archimedean Bessel/Vandermonde factors produced by Poisson/Kuznetsov from <span class="math-inline">\(w_{x,H}(n)=W((n-x)/H)\)</span>; explicit shapes as in Topacogullari's §4 / Drappeau's §4). Then, uniformly in <span class="math-inline">\(x\in[X,2X]\)</span>:</p>
+<div class="math-display">\[\sup_x\Bigl|\sum_{c\ge1}\frac1{c^2}\sum_{m,n\asymp X}S(m,n+g;c)\,a_m b_n\,\mathcal W_{x,H}(m,n,c)\Bigr|\ \ll_\varepsilon\ X^\varepsilon H(\log X)^2X^{-\gamma},\]</div>
+<p>i.e. the DI spectral large sieve must hold with the <span class="math-inline">\(L^2\)</span>-over-window-positions <strong>replaced by a sup over window positions</strong>, at window scale, with a power saving over the trivial differencing transfer (P239 gives <span class="math-inline">\(\sup_x\le X^{2/3+\varepsilon}\)</span>; ML-C asks for <span class="math-inline">\(\ll H(\log X)^2X^{-\gamma}\)</span>, a saving of <span class="math-inline">\(X^{1/6+\delta-\gamma}\)</span> at <span class="math-inline">\(H=X^{1/2+\delta}\)</span>). For <span class="math-inline">\(H=X\)</span> (full dyadic window) ML-C must degenerate to the known global statements (DI82a / [D1504, Thm 5.1]) — a built-in consistency check for any Prover attempt.</p>
+<p><strong>Traps recorded (named for future searchers; all live-checked 2026-12-26).</strong></p>
+<ol>
+<li>
+<p>Qi–Qiao arXiv:2608.29558 (2026) "Luo's spectral large sieve inequality on short intervals": the "short intervals" are intervals of the <strong>spectral parameter</strong> <span class="math-inline">\(t_j\)</span> (<span class="math-inline">\(T&lt;t_j\le T+M\)</span>), not of the arithmetic variable — the closest published TITLE-level match for "spectral large sieve + short intervals" and the wrong kind of interval (L²-ONLY).</p>
+</li>
+<li>
+<p>BFKM-line "Kloosterman sums with parameters in short intervals" (1601.05123, 1608.06160, 1612.05905, 1801.05880): object-level algebraic bounds between Kloosterman sums; no Kuznetsov/trace-formula content, not pointwise statements about the shifted convolution.</p>
+</li>
+<li>
+<p>Linnik's dispersion method (and Sarnak's Linnik–Selberg): the dispersion is a second moment <strong>averaged over the shift</strong> — the exact operation P240 shows cannot slice to fixed <span class="math-inline">\(g\)</span>.</p>
+</li>
+<li>
+<p>No Estermann-zeta window-scale <span class="math-inline">\(\Omega\)</span> machinery exists on arXiv (9 hits, all cotangent-sum/Nyman–Beurling); the pole structure has never been translated into a window-scale <span class="math-inline">\(\Omega\)</span> result for the binary problem.</p>
+</li>
+</ol>
+<p><strong>The Ivić–Zhai no-<span class="math-inline">\(\Omega\)</span>-barrier observation.</strong> The unary sibling has pointwise window asymptotics proven [IZ14, Thm 1] with tool the truncated Voronoï formula (their Lem 3.1) — a window-scale dispersion of the Kloosterman/Voronoï expansion that the binary case lacks (the binary expansion IS the spectral one, so the binary route must pass through ML-B). Their known <span class="math-inline">\(\Omega\)</span>-scale for the windowed unary error is <span class="math-inline">\(V\gg U^{1/2}\)</span> (their (3.3) hypothesis; large values <span class="math-inline">\(|\Delta(x)|\ge c_3T^{1/4}\)</span> are global-scale): at <span class="math-inline">\(U=X^{1/2+\delta}\)</span> this is <span class="math-inline">\(\Omega(X^{1/4+\delta/2+o(1)})\)</span> against main scale <span class="math-inline">\(X^{1/2+\delta}\)</span> — <strong>sub-main-term</strong>, so no known <span class="math-inline">\(\Omega\)</span>-result obstructs the binary target. Scope: no claim is made that ML-B is true — only that it is unproven, unobstructed by known <span class="math-inline">\(\Omega\)</span>-results, and the unique viable gate (the round-92 abstract witnesses do not construct an adversarial arithmetic sequence; a failure of ML-B would itself be a new obstruction result, not a known barrier).</p>
+<h2 id="8-scope-and-limitations">8. Scope and limitations<a class="heading-anchor" href="#8-scope-and-limitations" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Witnesses are abstract functions satisfying (0.1) with equality; no adversarial arithmetic sequence is constructed, and nothing is claimed about the true <span class="math-inline">\(d_2\)</span> correlations in any window (Limit 1).</li>
 <li>The barrier does not obstruct window-scale dispersion attacks — it proves such attacks are the only route; the withdrawn Theorem 1.2 of [M20] remains withdrawn and open.</li>
 <li>No power-saving fixed-shift <span class="math-inline">\(L^2\)</span> and no fixed-shift density is proved; the conditional bridge (a power-saving <span class="math-inline">\(L^2\ll X^{1-\gamma}H^2\log^4X\)</span> at some fixed <span class="math-inline">\(g_0\)</span> would imply density <span class="math-inline">\(O(X^{-\gamma})\)</span> there) is registered but no current tool produces it.</li>
 <li>No <span class="math-inline">\(\Lambda\)</span>/prime content, no parity-barrier interaction, no twin-prime implication.</li>
+<li><strong>Inventory scope (Round 93, Limit 2).</strong> The §6 classification is literature-scoped to fetchable sources: DI82a/DI82b, Meurman, Motohashi 1994 and Linnik are pre-arXiv and are anchored via fetched secondary restatements (Drappeau, Balkanova–Frolenkov, Topacogullari) and via the fetched numdam full text of Motohashi 1994 (OCR artifacts marked; quote-verification log in the Round-93 round doc). Items that could not be fetched verbatim were dropped, not classified. The inventory covers what was reachable on 2026-12-26; a single counterexample paper would falsify the "none WINDOW-SCALE" summary, and the search (arXiv API + ar5iv + numdam) is documented well enough to re-run.</li>
+<li>No claim is made that ML-B/ML-B1/ML-B2/ML-C are true; they are named open gates (ledger P241, status 开放).</li>
 </ul>
 <h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[A92] Round 92 referee audit, <code>tmp/round92/audit.md</code> (ACCEPT WITH CORRECTIONS; C-1..C-3 mandatory, C-4..C-6 minor, all landed).</li>
-<li>[D1504] B. Drappeau, <em>Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersed distribution of divisor correlations</em>, arXiv:1504.05549; Theorem B (DI82a anchor) and Theorem 2.1 (Kloosterman large sieve).</li>
-<li>[DI82] J.-M. Deshouillers and H. Iwaniec, <em>An additive divisor problem</em>, J. London Math. Soc. (2) <strong>26</strong> (1982), 1–14 (paywalled; not cited directly).</li>
+<li>[D1504] B. Drappeau, <em>Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method</em>, arXiv:1504.05549; Theorem B (DI82a anchor), Lemma 4.9/4.10 (DI82b Thm 5/7 anchors), Theorem 2.1 (Kloosterman large sieve), Theorem 5.1 (dispersion output). Archived full text <code>tmp/round89/drappeau_full.txt</code> (line anchors in §6 table).</li>
+<li>[DI82] J.-M. Deshouillers and H. Iwaniec, <em>An additive divisor problem</em>, J. London Math. Soc. (2) <strong>26</strong> (1982), 1–14; <em>Kloosterman sums and Fourier coefficients of cusp forms</em>, Invent. Math. <strong>70</strong> (1982), 219–288 (both paywalled; not cited directly — anchored via [D1504] verbatim).</li>
+<li>[Mot94] Y. Motohashi, <em>The binary additive divisor problem</em>, Ann. Sci. École Norm. Sup. (4) <strong>27</strong> (1994), 529–572; full PDF fetched from numdam 2026-12-26, <code>tmp/round93-scout/raw/motohashi1994.pdf</code> (+ <code>.txt</code>; OCR imperfect in formulas, artifacts marked).</li>
+<li>[IZ14] A. Ivić and Wenguang Zhai, <em>On the Dirichlet divisor problem in short intervals</em>, Ramanujan J. <strong>33</strong> (2014), 447–465; arXiv:1209.0872 (full text via ar5iv, <code>tmp/round93-scout/raw/ivic_zhai_full.html</code>).</li>
+<li>[QQ26] Z. Qi and R. Qiao, <em>Luo's spectral large sieve inequality on short intervals</em>, arXiv:2608.29558 (abstract fetched verbatim, <code>tmp/round93-scout/raw/abs_2608.29558.html</code>).</li>
 <li>[M20] Round 88–92 companion note: <em>An elementary short-interval lower bound for additive divisor correlations</em>, <code>docs/papers/short-interval-additive-divisor-minorant.md</code> (Theorem 1.2 withdrawn; erratum and cross-reference in its §4.4).</li>
 <li>[M25] Round 89–91 companion results: P237 (boxed averaged asymptotic, imported from PSW arXiv:2503.02962v1) and P238 (all-order averaged singular series), <code>docs/ROUND89-psw-averaged-short-interval-asymptotic.md</code>, <code>docs/ROUND91-psw-all-order-averaged-constant.md</code>.</li>
-<li>[T18] B. Topacogullari, <em>The shifted convolution of generalized divisor functions</em>, Int. Math. Res. Not. <strong>2018</strong> (2018), no. 24, 7681–7724; arXiv:1605.02364 (abstract fetched verbatim, <code>tmp/round92/src_1605.02364.xml</code>).</li>
-<li>[BF16] O. Balkanova and F. Frolenkov, arXiv:1612.01143 ("the same upper bound" on the binary ADP error term).</li>
+<li>[T18] B. Topacogullari, <em>The shifted convolution of generalized divisor functions</em>, Int. Math. Res. Not. <strong>2018</strong> (2018), no. 24, 7681–7724; arXiv:1605.02364 (full text fetched, <code>tmp/round93-scout/raw/topac_1605_full.html</code>; abstract previously fetched in Round 92).</li>
+<li>[BF16] O. Balkanova and F. Frolenkov, arXiv:1612.01143 ("the same upper bound" on the binary ADP error term; archived <code>tmp/round89/bf_full.html</code>).</li>
+<li>[W26] M. P. A. Walsh, correlation sums of divisor functions, arXiv:2610.40439 (Thm 1.1 archived <code>tmp/round89/walsh_full.txt</code>).</li>
+<li>[S93] Round 93 scout report: <code>tmp/round93-scout/report.md</code> + <code>summary.md</code>; anchor records <code>tmp/round93-scout/sources/*.md</code> (6 files); raw fetches <code>tmp/round93-scout/raw/</code> (18 files, live 2026-12-26). Quote-verification log: <code>docs/ROUND93-window-scale-tool-inventory.md</code>.</li>
 <li>[W92] Round 92 proof document <code>tmp/round92/proof.md</code> with exact-arithmetic checks <code>tmp/round92/check_p239.py</code> (13/13 PASS, <code>python -I</code>).</li>
 </ul></article></div></main>
     <footer>
