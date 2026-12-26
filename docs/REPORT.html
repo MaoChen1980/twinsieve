@@ -195,7 +195,7 @@
 </tbody>
 </table>
 <p>产线 B 的模型拒绝（口径已修正为格点零分布）与产线 C 的障碍表共同给出一个明确判断：<strong>统计证据目前完全站在猜想一边（没有任何可用的证伪信号），而"差一步"的那一步（筛法极限从 4.26645028414864191641 / 4.516 降到 2）无法靠提升分布水平补上。</strong></p>
-<p>本报告 §9 把整个工程拆成 <strong>265 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
+<p>本报告 §9 把整个工程拆成 <strong>267 条</strong>原子命题（已证 / 已证伪 / 开放 / 被阻塞，各带可复跑的证据锚点与成立范围），§9.2 给出下一层可执行拆分——<strong>这是"工程化"的落地形式</strong>：猜想本身不可判真伪地完成，但它的每一块都可以被逐条证明或证伪。</p>
 <blockquote>
 <p><strong>本轮（#14）新增内容</strong>：§2.6 构型层（第一性原理从基本命题重推，不沿既有台账路线）——障碍层级判据（标准可容许性判据的显式展开，非新定理）、mod 7 层（同一判据的算术后果）、密度分解律 <code>li_n = li_n_asympt + K_n</code>、构型计数律；台账新增<strong>组 E（E1–E16）</strong>。本轮同时<strong>推翻了一条旧结论</strong>（"HL 6-元组式高估约 2 倍"作废——口径错了约 4 倍，数据从未异常），详见 §2.6.6 与台账 E9。</p>
 <p><strong>本轮（#18）新增内容</strong>：§2.6.8「密度抵消律」（E17，从 <code>li_n</code> 展开重新求导——<strong>推翻</strong>台账 E11 的旧前提，并把 E11 重构为一个可实测的模型检验）与 §2.6.9「间距 6k 孪生对的内部结构」（E18，<strong>项目内首次实测</strong>该条件空隙因子模型（文献是否已有未查重）：算术依赖可被数据检出）；台账新增 <strong>E17、E18</strong>，并重写 E11 行（old → new）。</p>
@@ -5446,6 +5446,40 @@ T = ∏_{s₀ &lt; q ≤ Q} (q − ν_q(H)) / (q − k)
 <li>本节<strong>不构成</strong>孪生素数猜想的证明或证伪；<strong>无 DOI</strong>、<strong>未经外部评审</strong>。</li>
 </ul>
 <p>论文成稿见 <code>docs/papers/sieve-trap-antihallucination-benchmark.md</code>。</p>
+<h2>2.27 产线 Z：素性检测器的代数结构（理论工具轮，#36–#42 新增）</h2>
+<blockquote>
+<p><strong>本节的性质</strong>：这是一条<strong>理论工具</strong>产线，不是计算/实验产线。目标来自用户的直接指示：「创造类似 Stadlmann 或 Alpöge 工作的理论工具把任务弄简单」，且明确允许跨数学分支。本节按时间顺序记录<strong>做了什么、证了什么、撤了什么、还剩什么</strong>，包括失败的尝试与被推翻的中间结论——<strong>这是本产线「来时路」的完整账单</strong>。所有结论的论文成稿在 <code>docs/papers/</code>，均为<strong>未经同行评审的研究笔记</strong>。</p>
+</blockquote>
+<h3>2.27.0 起点与问题意识（#36）</h3>
+<p>用户指出：此前的「工具」多指代码工具，而想要的是<strong>理论工具</strong>（类比 Stadlmann 的混合支撑、Alpöge 的结构变换），并且批评「有理论价值的都写成论文」这一条没有做到。据此，本轮起把产出改为<strong>可证定理 + 论文</strong>，而非代码与障碍量化。</p>
+<p>出发问题是：能否在<strong>代数层</strong>上把「素数」从「合数」中分离出来，从而给孪生计数一个可用的表达式？</p>
+<h3>2.27.1 Z1–Z2：两个逐点检测器（已证，论文 D26 / Q26）</h3>
+<ul>
+<li><strong>Z1（逐点多项式检测器）</strong>：对固定 <code>C≥1</code>，<code>P_C(X)=∏_{j=3}^{2^C}(X−j)/(2−j)</code> 满足 <code>P_C(τ(n))=1</code>（素数）、<code>0</code>（合数且 <code>Ω(n)≤C</code>）。已证。</li>
+<li><strong>Z2（平方自由线性检测器）</strong>：<code>n</code> 平方自由时 <code>d_k(n)=k^{Ω(n)}</code>；取 <code>c_k=ℓ_k'(0)</code>（节点 <code>1..C+1</code> 的 Lagrange 基），则 <code>Σ_k c_k d_k(n)=1_{Ω(n)=1}</code>。已证；显式系数 <code>C=1:(−1,1)</code>、<code>C=2:(−5/2,4,−3/2)</code>；<strong>脱离平方自由后失效</strong>（<code>C=2</code> 时 <code>Σc_k d_k(p²)=1/2≠0</code>）。</li>
+<li><strong>Z3（素数幂的仿射障碍）</strong>：<code>d_k(p)=k(k+1)/2·2−k²</code> 型恒等式 <code>d_k(p)=2d_k(p²)−d_k(pq)</code> ⇒ 一般整数上<strong>不存在</strong>固定仿射线性检测器（已在 <code>C=2</code> 即被三处求值矛盾）。已证。</li>
+</ul>
+<h3>2.27.2 一次必须记录的事故：AP-Walsh 条件归约被撤回（#36 末）</h3>
+<p><strong>旧结论（已撤回）</strong>：曾提出「AP-uniform Walsh 定理 ⇒ <code>π₂(x)~C_tw x/log²x</code>」的条件归约，并写入 <code>docs/papers/divisor-moment-parity-detectors.md</code> 首版与两份内部笔记。</p>
+<p><strong>审计与撤回</strong>：独立 verifier（<code>tmp/round36/verifier2/</code>）判 <strong>REJECT</strong>，三条独立致命缺口：①误差量级不足（Walsh 只给 log 幂节省，需 <code>δ&gt;k+l</code> 而非 <code>δ&gt;0</code>）；②Selberg 权是<strong>占优函数</strong>而非求值，且筛常数≠孪生常数（<code>z=x^{1/2}</code> 处单变量密度模型给 <code>2e^{−γ}≈1.123</code> 倍，孪生类比 <code>4e^{−2γ}≈1.261</code>）；③精确矩恒等式中的抵消在逐项主项中<strong>不可见</strong>。</p>
+<p><strong>处置</strong>：公开论文重写，删去条件定理，改为「三个缺口」的显式陈述；两份 <code>tmp/</code> 内部笔记顶部加 <strong>retraction banner</strong>。这是本产线第一次「写了又撤」，按 §10.3 规则登记为 C-43。</p>
+<h3>2.27.3 Z4–Z6：层上二次检测器与其唯一性（已证，论文 Q26 / U26）</h3>
+<ul>
+<li><strong>Z4（全局恒等式）</strong>：<code>1_{n prime}=−d_{−1}(n)[s]d_s(n)</code>，<code>n≥2</code>。<strong>重要更正</strong>：<code>[s]d_s(n)=Λ(n)/log n</code>（<code>log ζ(s)</code> 的系数），故该恒等式就是<strong>经典的</strong> <code>1_{n prime}=−μ(n)Λ(n)/log n</code>；<code>d_{−1}=μ</code>。<strong>新内容不在恒等式本身，而在层上的代数包装</strong>（插值、二次分解、SOS 次数、唯一性）。已写入论文更正说明，登记为 C-44。</li>
+<li><strong>Z5（层上二次分解）</strong>：在 <code>n≥2, Ω(n)≤C</code> 上，两个因子都是 <code>d_1..d_C</code> 的有理线性组合，故素性指示函数是<strong>两个仿射线性型之积</strong>（不是 rank-one 二次型——该称呼已被审计纠正）。其平方是四次 SOS；<strong>全局非负 SOS 最小次数对每个 <code>C≥2</code> 恰为 4</strong>（下界来自 <code>Ω≤2</code> 的非负二次型零点集为仿射子空间）。已证。</li>
+<li><strong>Z6（唯一性定理，U26，#39）</strong>：<strong>对每个 <code>C≥2</code></strong>，若 <code>F</code> 是 <code>d_1..d_C</code> 的二次多项式且在层上所有合数处为 0，则 <code>F=c·Q_C</code>。⇒ 层上二次素检测器空间<strong>恰为一维</strong>。证明路线：剖面 <code>λ</code> ↔ 多项式 <code>P_λ(s)=d_s(n)</code>，<code>P=s+s(s−1)Q</code>；<code>M_C=1−q_0</code>、<code>L_C=−1+2Q(−1)</code>；合数剖面恰落在两超平面之并；再用两个「恰含一个 <code>≥2</code> 部分」的剖面族（各 <code>C(C−1)/2</code> 点 = 约化空间二次多项式维数）的 <strong>poisedness</strong>，按 <code>C</code> 归纳，顶层仿射行列式算出闭式 <code>(−1)^{⌈n/2⌉}/(n+1)!</code> 与 <code>±1/C!</code>。已证，关键步骤经精确符号计算独立复核。</li>
+</ul>
+<h3>2.27.4 Z7：Alpöge 式移植的结构性障碍（已证，论文 P26）</h3>
+<p>「轮廓常数定理」：任何只依赖素因子剖面 <code>λ(n)</code> 的算术函数，在所有素数上取值相同（素数剖面恒为 <code>(1)</code>）⇒ 一切由 <code>d_k(n),d_l(n+2)</code> 及其多项式组合构成的坐标向量，在<strong>孪生素数对上恒为常数</strong>，Gram 矩阵秩 <code>≤1</code>、<code>R≥2</code> 时行列式恒为 0。这覆盖 Walsh 型定理所能评价的<strong>全部</strong>移位除子相关。结论：除子矩坐标在结构上不可能承载 Alpöge 式 covolume/格论证；成功移植需要依赖素数本身（特征、剩余类数据等）且有独立算术下界的坐标。已证。</p>
+<h3>2.27.5 Z8：四因子相关的 Möbius 约化（已证，论文 M26）</h3>
+<p>关键引理：<code>R_{k1,k2}(x)(1−x)^{k1+k2}</code> 恒为多项式（如 <code>1−x²</code>、<code>1+x−2x²</code>）⇒ <code>d_{k1}d_{k2}(n)=Σ_{m²|n}μ(m)h(n/m²)</code>，<code>h</code> 乘性、Dirichlet 级数 <code>ζ(s)^{k1+k2}ζ(2s)G(s)</code>。由此四因子相关 = 对平方模数求和的、算术级数上的<strong>双线性</strong>相关（非空当且仅当 <code>gcd(m,m')²|h</code>）。已证并经精确计算复核（<code>(2,3,2,2),h=3,Φ=1_{(0,200]}</code> 两边同为 <code>1 041 289</code>）。这把四因子问题化为「带模数一致性的双因子问题」，并精确定位了缺失输入。</p>
+<h3>2.27.6 Z9：全局有限多项式素性检测器不存在（已证，论文 N26）</h3>
+<p><strong>定理 A</strong>：对任意 <code>m≥1</code>，不存在多项式 <code>P</code> 使 <code>P(d_1(n),…,d_m(n))=1_{n prime}</code> 对所有<strong>平方自由</strong> <code>n≥2</code> 成立（从而对全体 <code>n</code> 也不成立）。<strong>定理 B</strong>：附加 <code>μ(n)</code> 为额外变量同样不可能。<strong>定理 C</strong>：<code>(d_2(n),Λ(n))</code> 的二元多项式同样不可能（以 von Mangoldt 定义，证明依赖平方自由合数 <code>Λ(n)=0</code>）。</p>
+<p>证明要点：平方自由且 <code>Ω(n)=r</code> 时 <code>d_k(n)=k^r</code>、<code>μ(n)=(−1)^r</code> ⇒ 条件化为指数多项式 <code>Σ_λ d_λ λ^r=δ_{r,1}</code>，极点论证（Vandermonde）迫使 <code>d_λ=0</code>，与 <code>r=1</code> 处取值 1 矛盾。⇒ <strong>有界 <code>Ω</code> 限制不是构造的产物，而是此类多项式检测器的结构性必需</strong>。独立 verifier 三条全 ACCEPT（含符号处理、归并必要性、<code>Λ</code> 定义的关键依赖），并指出原稿一处过宽表述（「any algebraic detector」）已收窄为「多项式型检测器」。已证。</p>
+<h3>2.27.7 本产线的结论与天花板</h3>
+<p><strong>已证成的</strong>：层上二次检测器存在、唯一、SOS 次数尖锐；除子矩坐标在 Alpöge 移植中退化；四因子相关可约化为 AP-一致双线性相关；全局有限多项式素性检测器不存在。</p>
+<p><strong>明确没有的</strong>：孪生素数猜想的证明或证伪、任何新的 <code>H₁</code> 上界、任何 <code>π₂(x)</code> 渐近。<strong>核心解析障碍未变</strong>：检测器平方是四次 SOS，而计数所需的四因子相关超出 Walsh 的双线性定理；即便有 AP-uniform 的双因子定理，仍受制于 §2.27.2 的三条缺口（误差量级、筛常数、精确抵消不可见）。</p>
+<p><strong>外部依赖声明</strong>：本节引用的 Walsh 定理（arXiv:2610.40439v2）、Stadlmann（arXiv:2608.31126v1）、Alpöge–Claude 的 RH 证明（2026-11/12）均属<strong>外部事实</strong>，其状态与正确性本报告未独立核验；<code>docs/papers/</code> 中的成稿为<strong>未经同行评审</strong>的研究笔记。</p>
 <h2>3. 产线 C：证明路径的障碍量化</h2>
 <h3>3.1 sifting limit β₂ 的独立复算</h3>
 <p>一维线性筛在维数 κ=2（孪生对）下的筛法极限写成 <code>z = x^(1/β₂)</code>。孪生素数猜想要求 <code>z = x^(1/2)</code>，即 <strong>β₂ = 2</strong>。</p>
@@ -7574,7 +7608,7 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <li>"开放"= 目前无已知既证又证伪的答案，且本项目没有能力闭合；</li>
 <li>"被阻塞"= 结论依赖一个尚未成立的前提（该前提本身的命题状态见台账）。</li>
 </ol>
-<h3>9.1 台账（265 条）</h3>
+<h3>9.1 台账（267 条）</h3>
 <h4>组 0 — 元命题</h4>
 <table>
 <thead>
@@ -9576,13 +9610,15 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | P225 | 「真实除子相关的最大移位下界：同 P224 的 θ,ρ,δ,c_{θ,ρ}=(1−ρ)θ²/16，对充分大 X、X^θ≤H≤X/(logX)²、一切 x，有 <code>max_{g≤X^δ}Σ_I d₂(n)d₂(n+g) ≥ c_{θ,ρ} H(logX)²/ζ(2)·max_{g≤X^δ}σ_{−1}(g) = c_{θ,ρ} e^γ/ζ(2)·H(logX)²loglogX(1+o(1))</code>」 | <strong>已证</strong>（无条件；真实 d₂ 单边极值下界） | ROUND73–76（后被 P227 超越）；论文 Corollary 1.3；Gronwall + P224 | <strong>证明</strong>：P224 对所有 g 成立后取 max；Gronwall <code>max_{g≤G}σ_{−1}(g)=(e^γ+o(1))loglogG</code>，G=Xδ。<strong>限定</strong>：仅下界，无上界/渐近；不是孪生定理。 |
 | P226 | 「对偶 Gowers 上界的正确阶界：对任意长度 H 的区间 I、任意 w:I→C，<code>‖w‖_{U^{2,*}(I)} ≤ H^{1/4}‖w‖_{L²(I)}</code>（概率 L²）；P222 的 ±1 w 达 <code>U^{2,*}≥(H/6)^{1/4}</code>，故阶最优」 | <strong>已证</strong>（无条件；正的范数不等式；不依赖 P215 的假界） | ROUND77；论文 docs/papers/dual-gowers-counterexample.md §2.1 / Theorem 2.1；独立 Referee 审计 tmp/round77/audit.md | <strong>证明</strong>：|hat G|<em>4≤H^{3/4}（G=h1_I, ‖h‖U²≤1），|hat W|</em>{4/3}≤|hat W|2=H^{1/2}|w|2，Plancherel+Hölder。<strong>后果</strong>：取 w=d₂(·+g) 给 U^{2,<em>}≪H^{1/4}(logX)^{3/2}，而 P216 交叉项需 H^{1/4}X^{-c}→0；c 未显式且未必&gt;1/4，故</em><em>不恢复 P216/P219</em><em>。不是孪生定理。 |
 | P227 | 「初等除子 minorant 的短区间下界：对任意 θ∈(0,1)、0&lt;ρ&lt;1，令 δ=θρ/2；则对充分大 X、X^θ≤H≤X、一切 x∈[X,2X]、一切 1≤g≤X^δ，有 <code>Σ_I d₂(n)d₂(n+g) ≥ (1−ρ)²(θ²/4)·σ_{−1}(g)/ζ(2)·H(logX)²</code>」 | </em><em>已证</em><em>（无条件；真实 d₂ 单边下界；θ=任意&lt;1、H≤X；不依赖 P215–P226） | ROUND78；新论文 docs/papers/short-interval-additive-divisor-minorant.md；独立 Referee 审计 tmp/round78/audit.md | </em><em>证明</em><em>：g_Y(n)=∑_{d|n,d≤Y}1≤d₂(n)，Y=√H；CRT 给 <code>Σ g_Y(n)g_Y(n+g)=H T_g(Y)+O(H)</code>，<code>T_g(Y)=∑_{d|g}(1/d)S(Y/d)</code>，<code>S(Z)=(logZ)²/ζ(2)+O(logZ)</code>；g≤Y^ρ ⇒ 常数 (1−ρ)²θ²/4。ρ→0 或 ρ=1/loglogX 给 θ²/4 主常数；较 P224 常数×4、θ 从&lt;1/2到&lt;1、H 上界扩到 X。</em><em>限定</em><em>：仅下界，无上界/渐近；不是孪生定理。相关文献：Andrade–Smith 1903.01566 的长区间 minorant 下界（不同区域/量词）。 |
-| P228 | 「同 minorant 的长区间上界：对任意 δ∈(0,1/2)、充分大 X、H∈[X^{1/2+δ},X]、一切 x∈[X,2X]、一切 1≤g≤X，有 <code>Σ_I d₂(n)d₂(n+g) ≤ σ_{−1}(g)/ζ(2)·H(logX)²(1+O_δ(1/logX))</code>」 | </em><em>已证</em><em>（无条件；真实 d₂ 的匹配主常数上界；不依赖 P215–P227） | ROUND79；论文 short-interval-additive-divisor-minorant.md Theorem 1.2 / §3.1；独立 Referee 审计 tmp/round79/audit.md | </em><em>证明</em><em>：Y=2√X，m≤4X 时 d₂(m)≤2g_Y(m)（大因子 d&gt;Y 对应 m/d≤Y 的除子，≤g_Y）。故 S≤4∑g_Yg_Y=4H T_g(Y)+O(X)，T_g(Y)≤σ_{−1}/ζ(2)(logY)²+Cσ_{−1}logY。4(logY)²=(logX+O(1))²；误差 O(σ−1 HlogX)+O(X) 相对主项 O(1/logX)+O(X^{-1/2−δ}/log²)=O(1/logX)。</em><em>限定</em><em>：只给长区间 H≥X^{1/2+δ} 上界；与 P227 下界常数仍有大 gap，非渐近；不证明孪生。 |
+| P228 | 「ROUND79 的长区间匹配上界：对任意 δ∈(0,1/2)、H∈[X^{1/2+δ},X]、一切 x、1≤g≤X，<code>Σ_I d₂(n)d₂(n+g) ≤ σ_{−1}(g)/ζ(2)·H(logX)²(1+O_δ(1/logX))</code>」 | </em><em>原证失效（ROUND88）；陈述不再作为已证结果</em><em> | ROUND79 原报；ROUND88 复核 <code>tmp/round88/audit.md</code> | </em><em>错误</em><em>：Y=2√X 时 CRT 误差 O(X)，相对主项为 X/[H(logX)²]；由 H≥X^{1/2+δ} 只能得上界 X^{1/2−δ}/log²X（发散），原报误写成 X^{−1/2−δ}/log²X。故原证明不成立；本轮不宣称陈述本身被反例证伪，但撤回“已证”。</em><em>修正版见 P236</em><em>（范围缩至 H≥X/(logX)^{2−η}）。 |
 | P229 | 「高阶除子短区间下界：对任意 θ∈(0,1)、充分大 X、X^θ≤H≤X、一切 x∈[X,2X]、</em><em>一切 g≥1</em><em>，有 <code>Σ_I d₃(n)d₂(n+g) ≥ (θ³/200−o(1)) H(logX)³</code>」 | </em><em>已证</em><em>（无条件；真实 d₃d₂ 下界；不依赖 P215–P228） | ROUND80；论文 docs/papers/short-interval-higher-divisor-minorant.md；独立 Referee 审计 tmp/round80/audit.md | </em><em>证明</em><em>：g_{3,Y}(n)=Σ_{d|n,d≤Y}d₂(d)≤d₃(n)、g_{2,Y}≤d₂；Y=√H，CRT 给 Σ g₃g₂ =H T_g(Y)+O(Y²logY)，主和≥S(Y)=Σ_{(a,b)=1,a,b≤Y}d₂(a)/(ab)。union bound: A=Σd₂(a)/a~½log²Y, B~logY; A_p≤2A/p, B_p≤B/p ⇒ S≥(1−2Σ_p p^{-2})AB&gt;(0.08)AB≥(0.04−o)log³Y。logY≥θ/2 logX ⇒ 常数θ³/200。</em><em>限定</em><em>：常数小、无上界、非渐近；不是孪生定理。 |
 | P230 | 「三重除子相关短区间下界：对任意 θ∈(0,1)、充分大 X、X^θ≤H≤X、一切 x∈[X,2X]、</em><em>一切 g≥1</em><em>，有 <code>Σ_I d₃(n)d₃(n+g) ≥ (θ⁴/640)H(logX)⁴−O_θ(H(logX)³)</code>」 | </em><em>已证</em><em>（无条件；真实 d₃d₃ 下界；不依赖 P215–P229） | ROUND81；论文 docs/papers/short-interval-triple-divisor-lower-bound.md；独立 Referee 审计 tmp/round81/audit.md | </em><em>证明</em><em>：g_{3,Y}≤d₃；Y=√H，CRT 给 ≤主和 + O(Hlog²X)。S(Y)=Σ_{(a,b)=1}d₂(a)d₂(b)/(ab)=Σ_{d≤Y}μ(d)A_d(Y)²。固定 squarefree d 时 Selberg–Delange 给 A_d(Y)=c_d/2(logY)²+O_d(logY), c_d=∏_{p|d}(1−(1−1/p)²)；A_d≤2^{ω(d)}A(Y)/d 控制尾部（Σμ²4^ω/d²&lt;∞）。无穷和 =∏_p(1−c_p²)&gt;0.18，故 S(Y)≥0.1A(Y)²≥(1/40−o)log⁴Y，代回得 θ⁴/640。</em><em>限定</em><em>：单边下界、常数小；不解决 d₃d₃ 渐近问题；不是孪生定理。 |
 | P231 | 「固定移位 g=1 的精确 minorant 常数：令 C₃=∏_p(1−(2/p−1/p²)²)&gt;0.18；对任意 θ∈(0,1)、充分大 X、X^θ≤H≤X、一切 x，有 <code>Σ_I d₃(n)d₃(n+1) ≥ (C₃θ⁴/64−o(1))H(logX)⁴</code>；特别常数 &gt;9θ⁴/3200」 | </em><em>已证</em><em>（无条件；真实 d₃d₃ 固定移位下界；不依赖 P215–P230 以外的猜想） | ROUND82；论文 short-interval-triple-divisor-lower-bound.md §5 / Thm 5.1；独立 Referee 审计 tmp/round82/audit.md | </em><em>证明</em><em>：g=1 时 CRT 主和恰为 S(Y)=Σ_{(a,b)=1,a,b≤Y}d₂(a)d₂(b)/(ab)；Möbius 与固定 D 主项 + 绝对收敛尾部给 S(Y)=C₃A(Y)²(1+o)，A~½log²Y。Y=√H ⇒ (C₃/64)θ⁴Hlog⁴（C₃&gt;0.18 ⇒ 9θ⁴/3200）。</em><em>限定</em><em>：只固定移位 g=1；仍单边下界，非 d₃d₃ 渐近；不证明孪生。 |
 | P232 | 「任意固定阶 d_k d_l 的短区间一致下界：k,l≥2 固定，θ∈(0,1)，C_{k,l}=∏<em>p(1−r</em>{p,k}r_{p,l})&gt;0, r_{p,k}=1−(1−1/p)^{k−1}, c_{k,l}=C_{k,l}/(2^{k+l−2}(k−1)!(l−1)!)。则充分大 X、X^θ≤H≤X、一切 x、一切 g≥1：<code>Σ_I d_k(n)d_l(n+g) ≥ c_{k,l}θ^{k+l−2}H(logX)^{k+l−2}−o(H(logX)^{k+l−2})</code>」 | </em><em>已证</em><em>（无条件；统一 P227/P229/P230/P231；真实 d_kd_l 下界） | ROUND83；新论文 docs/papers/short-interval-all-divisor-correlations.md；独立 Referee 审计 tmp/round83/audit.md | </em><em>证明</em><em>：g_{k,Y}≤d_k，Y=√H；CRT 主和下界 S_{k,l}=Σ_{(a,b)=1}d_{k−1}(a)d_{l−1}(b)/(ab)。Möbius 展开 =Σμ(d)A_{d,k}A_{d,l}；固定 squarefree d 的 Selberg–Delange 给 A_{d,k}~c_{d,k}L^{k−1}/(k−1)!，尾项用 A_{d,k}≤(k−1)^ω(d)A_k/d 与收敛乘积。得 S~C_{k,l}A_kA_l；代回即得。</em><em>限定</em><em>：单边下界，无上界/渐近；非孪生。 |
 | P233 | 「任意阶奇异级数版：固定 k,l≥2、θ∈(0,1)、0&lt;ε&lt;1/2，δ=εθ；对充分大 X、X^θ≤H≤X、一切 x、1≤g≤X^δ，有 <code>Σ_I d_k(n)d_l(n+g) ≥ (c_{k,l}(1−2ε)^{K}θ^{K}σ_{−1}(g)−o(1))H(logX)^K</code>，K=k+l−2，c_{k,l} 同 P232」 | </em><em>已证</em><em>（无条件；真实 d_kd_l 下界；恢复奇异级数因子） | ROUND84；论文 short-interval-all-divisor-correlations.md §5 / Thm5.1；独立 Referee 审计 tmp/round84/audit.md | </em><em>证明</em><em>：按 d=(a,b)|g 分层 a=da',b=db'，(a',b')=1；d_{k−1}(da')≥d_{k−1}(a') ⇒ 主和≥Σ_{d|g}(1/d)S_{k,l}(Y/d)。g≤Y^{2ε} ⇒ Y/d≥Y^{1/2}，一致应用P232的 S 渐近；log(Y/d)≥(1−2ε)θ/2 logX，求和得σ_{−1}(g)。</em><em>限定</em><em>：shift 幂范围缩小；仍仅下界。 |
-| P234 | 「任意阶最大移位奇异级数下界：固定 k,l≥2、θ∈(0,1)、0&lt;ε&lt;1/2，δ=εθ；对充分大 X、X^θ≤H≤X、一切 x，有 <code>max_{1≤g≤X^δ}Σ_I d_k(n)d_l(n+g) ≥ c_{k,l}(1−2ε)^Kθ^K e^γ H(logX)^K loglogX (1+o(1))</code>，K=k+l−2」 | </em><em>已证</em><em>（无条件；真实 d_kd_l 极值下界） | ROUND86；论文 short-interval-all-divisor-correlations.md Cor5.2；独立 Referee 审计 tmp/round86/audit.md | </em><em>证明</em><em>：对每个 g 用 P233，取最大；Gronwall <code>max_{g≤G}σ_{−1}(g)=(e^γ+o(1))loglogG</code>，G=X^δ。</em><em>限定</em>*：仅极值下界，无上界/主项渐近。 |</p>
+| P234 | 「任意阶最大移位奇异级数下界：固定 k,l≥2、θ∈(0,1)、0&lt;ε&lt;1/2，δ=εθ；对充分大 X、X^θ≤H≤X、一切 x，有 <code>max_{1≤g≤X^δ}Σ_I d_k(n)d_l(n+g) ≥ c_{k,l}(1−2ε)^Kθ^K e^γ H(logX)^K loglogX (1+o(1))</code>，K=k+l−2」 | </em><em>已证</em><em>（无条件；真实 d_kd_l 极值下界） | ROUND86；论文 short-interval-all-divisor-correlations.md Cor5.2；独立 Referee 审计 tmp/round86/audit.md | </em><em>证明</em><em>：对每个 g 用 P233，取最大；Gronwall <code>max_{g≤G}σ_{−1}(g)=(e^γ+o(1))loglogG</code>，G=X^δ。</em><em>限定</em><em>：仅极值下界，无上界/主项渐近。 |
+| P235 | 「minorant 常数的 p-进奇异级数识别：对所有固定 k,l≥2，C_{k,l}=∏<em>p(1−r</em>{p,k}r_{p,l}) 等于移位1的局部奇异级数 𝔖_{k,l}(1)=∏<em>p(1−p^{−1})^{k+l−2}∫</em>{Z_p}d_k(p^{v_p(u)})d_l(p^{v_p(u+1)})du；故 g=1 的 minorant 下界常数等于 𝔖_{k,l}(1)/[2^K(k−1)!(l−1)!]」 | </em><em>已证</em><em>（无条件局部恒等式；不依赖 Walsh 全局渐近） | ROUND87；论文 short-interval-all-divisor-correlations.md §6 Prop6.1；独立 Referee 审计 tmp/round87/audit.md | </em><em>证明</em><em>：固定p,x=1−1/p，按u≡0, −1, 其他分类计算 p-进积分；d_k(p^a)=C(a+k−1,k−1), Σ_{a≥0}C(a+k−1,k−1)p^{-a}=x^{−k}；I_p=x^{1−k}+x^{1−l}−1；乘 x^K 得 1−r_{p,k}r_{p,l}。</em><em>意义</em><em>：精确识别截断 minorant 只保留主常数的 1/2^K，剩余缺口=大除子尾项；仍非主项渐近。 |
+| P236 | 「修正的近全长区间二元加性除数渐近：对每个固定 0&lt;η&lt;1、充分大 X、X/(logX)^{2−η}≤H≤X、一切 x∈[X,2X]、一切 1≤g≤X，有 <code>Σ_I d₂(n)d₂(n+g) = σ_{−1}(g)/ζ(2)·H(logX)²·(1+O_η((logX)^{−η}))</code>」 | </em><em>已证</em><em>（无条件；真实 d₂；仅近全长区间；修正 P228） | ROUND88；论文 short-interval-additive-divisor-minorant.md Theorem 1.2' / (1.5')；审计 tmp/round88/audit.md | </em><em>证明</em><em>：取 D₋=√X、D₊=2√X。m&gt;X 时 d₂(m)≥2g_{D₋}(m)（d≤D₋&lt;√m 的除子成对）；m≤4X 时 d₂(m)≤2g_{D₊}(m)（d&gt;D₊ 映到 m/d≤D₊）。故 4g_{D₋}(n)g_{D₋}(n+g)≤d₂(n)d₂(n+g)≤4g_{D₊}(n)g_{D₊}(n+g)。对任一 D∈[D₋,D₊]，CRT 给 ∑g_Dg_D=H T_g(D)+O(D²)，T_g(D)=Σ_{d|g}(1/d)S(D/d)，S(Z)=(logZ)²/ζ2+O(1+logZ)。取 K&gt;2C、δ=K/loglogX，用 τ(g)≤exp(C logX/loglogX) 控制 d&gt;D^δ 尾项，得 T_g(D)=(σ(g)/ζ2)(logD)²(1+o)+O(σ(g)logX)，一致于 D∈[D₋,D₊]。用 logD=½logX+O(1)，上下分别取 D₋、D₊，得 S=σ(g)/ζ2·H(logX)²(1+o)+O(X)。当 H≥X/(logX)^{2−η} 时 X/[H(logX)²]≤(logX)^{η−2}，被吸收进 O_η((logX)^{−η})。</em><em>限定</em>*：不覆盖 P228 原称的 H≥X^{1/2+δ}；不使用谱/Kloosterman 相消，不构成突破、不证明孪生。 |</p>
 <h3>9.2 台账的推进路线（把"开放"再拆一层）</h3>
 <p>每条开放/被阻塞命题的<strong>下一步原子拆分</strong>——这是继续推进的施工图：</p>
 <table>
@@ -10109,7 +10145,8 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 | 阶段十三：文档准确性校准 | #41（本轮） | 把「文档本身」当成需要验收的产物：逐行核对 §0 / §6 / §7 / §10 / §12 与 README / REPRODUCE 的项数、算式与口径，把失配点修正并固化为永久守卫 | <code>docs/REPORT.md</code>、<code>README.md</code>、<code>docs/REPRODUCE.md</code>；<code>tests/test_report_consistency.py</code>（21 → 24 项） | 台账 182 → <strong>182 条</strong>（<strong>未改动任何台账状态</strong>）；全量测试 612 → <strong>615</strong>；失配点修复：§7「其余 581」→「591」、§0 Y 行算式、X / Y 行快照口径、L16 快照清单补齐 |
 | 阶段十四：多箱联合覆盖与优化器 + 工具论文 | #42（本轮） | 把「双线性箱」从<strong>单箱</strong>推进到<strong>多箱联合</strong>：给出空真性界（X12.0）、双覆盖算术限制（X12.1）、三阶容斥恒等式（X12.2）与贪心 / 受限池穷举优化器（X13）；并把成果写成英文工具论文（<code>docs/papers/</code>） | <code>twinsieve/multibox.py</code>（540 行）、<code>run_multibox.py</code>、<code>tests/test_multibox.py</code>（14 项）、<code>results/multibox.json</code>、<code>docs/papers/multibox-buchstab-optimizer.md</code> | 台账 182 → <strong>187</strong>，全量 615 → <strong>632</strong> |
 | 阶段十五：装置可达域 / 盲区 / 代价 + 论文 | #43（本轮） | 把「双线性箱」从<strong>重数层陈述</strong>推进到<strong>装置语义层</strong>：先给认证语义与可达界（X14.1，<strong>证书单边</strong>），再给 tier-<code>(a−1)</code> 锐证书的<strong>充要刻画</strong>（X14.2），再给保证区 / 可达界（X14.3）与<strong>盲区刻画</strong>（X14.4），最后算<strong>代价</strong>（X14.5）与<strong>成本趋势</strong>（X14.6，观测级）；并把成果写成英文论文（<code>docs/papers/</code>） | <code>twinsieve/leverage.py</code>（586 行）、<code>run_leverage.py</code>、<code>tests/test_leverage.py</code>（19 项）、<code>results/leverage.json</code>、<code>docs/papers/parity-device-reach-and-blind-spot.md</code> | 台账 187 → <strong>194</strong>，全量 632 → <strong>654</strong> |
-| 阶段十六：异形簇极值（宽度增益 / 紧素数压缩）+ 论文 | #44（本轮） | 把「放宽跨度 ⇒ 密度暴增」这一 <strong>Y2 观测</strong>推进到<strong>可判真伪的组合命题</strong>：给出宽度增益的<strong>精确分解</strong>（core / tail，尾部永不亏损，M2c.1）、<strong>一例外</strong>剩余类的判定式（M2c.2）、<strong>碰撞素数集合的三条界</strong>与尾部可计算上界（M2c.3）、<strong>紧素数压缩</strong>的有限范围证据（M2c.4，状态「开放」）、<strong>跨度匹配对照</strong>证明增益是宽度效应而非搜索假象（M2c.5）、tight 素数的 <strong>CRT 扩张密度定理</strong>（M2c.6）、以及增益的 <strong>core/tail 占据剖面</strong>（M2c.7）；成果写成英文论文（<code>docs/papers/</code>） | <code>twinsieve/widthgain.py</code>（1024 行）、<code>run_widthgain.py</code>、<code>tests/test_widthgain.py</code>（22 项）、<code>results/widthgain.json</code>、<code>docs/papers/width-gain-tight-prime-compression.md</code> | 台账 194 → <strong>201</strong>，全量 654 → <strong>679</strong> |</p>
+| 阶段十六：异形簇极值（宽度增益 / 紧素数压缩）+ 论文 | #44（本轮） | 把「放宽跨度 ⇒ 密度暴增」这一 <strong>Y2 观测</strong>推进到<strong>可判真伪的组合命题</strong>：给出宽度增益的<strong>精确分解</strong>（core / tail，尾部永不亏损，M2c.1）、<strong>一例外</strong>剩余类的判定式（M2c.2）、<strong>碰撞素数集合的三条界</strong>与尾部可计算上界（M2c.3）、<strong>紧素数压缩</strong>的有限范围证据（M2c.4，状态「开放」）、<strong>跨度匹配对照</strong>证明增益是宽度效应而非搜索假象（M2c.5）、tight 素数的 <strong>CRT 扩张密度定理</strong>（M2c.6）、以及增益的 <strong>core/tail 占据剖面</strong>（M2c.7）；成果写成英文论文（<code>docs/papers/</code>） | <code>twinsieve/widthgain.py</code>（1024 行）、<code>run_widthgain.py</code>、<code>tests/test_widthgain.py</code>（22 项）、<code>results/widthgain.json</code>、<code>docs/papers/width-gain-tight-prime-compression.md</code> | 台账 194 → <strong>201</strong>，全量 654 → <strong>679</strong> |
+| 阶段十七：理论工具轮——素性检测器的代数结构（目标轮次 #36–#42；<strong>注意编号不同源</strong>，本表的 <code>#NN</code> 是报告自身轮次，目标轮次由 goal 驱动器计数） | 目标轮次 #36–#42 | 用户明确纠正方向：「工具」指<strong>理论工具</strong>（类比 Stadlmann / Alpöge），不是代码工具，且要求「有理论价值的都写成论文」。本阶段产出改为<strong>可证定理 + 论文</strong>：两个逐点检测器 → 层上二次检测器 <code>Q_C</code> 与 SOS 次数尖锐性 → 唯一性定理 → Alpöge 移植的轮廓常数障碍 → 四因子相关的 Möbius 约化 → 全局有限多项式素检测器不存在。<strong>含一次重要撤回</strong>（AP-Walsh 条件归约，独立审计 REJECT）与两次口径更正（<code>[s]d_s(n)=Λ(n)/log n</code> 是经典的；「rank-one 二次型」称呼错误） | 论文：<code>docs/papers/divisor-moment-parity-detectors.md</code>（含撤回）、<code>quadratic-divisor-prime-detector.md</code>、<code>unique-quadratic-prime-detector.md</code>、<code>alpoge-transplant-profile-obstruction.md</code>、<code>mobius-reduction-fourfold-divisor-correlations.md</code>、<code>no-global-polynomial-prime-detector.md</code>；独立审计目录 <code>tmp/round36/verifier2/</code>、<code>tmp/round37/verifier/</code>、<code>tmp/round38/verifier/</code>、<code>tmp/round42/verifier/</code>；§2.27 产线 Z | <strong>没有</strong>孪生素数或 <code>H₁</code> 进展；核心解析障碍未变；台账新增 Z 线结论（见 §11.5） |</p>
 <h3>10.2 推导节点链表</h3>
 <p>每条产线的「起点基本命题 → 关键推导节点 → 结论 → 台账锚点 → 证据位置」。<strong>这是接手时最该先读的一段</strong>：它给出每条产线到底是从什么出发推出来的，而不是只给结果。</p>
 <p><strong>A 线（计数底座）</strong>
@@ -10481,6 +10518,24 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td>X14.5 的 <code>ratio = total/direct</code> 被读成「装置在小 <code>z</code> 时比直接筛法便宜」（C-33 同口径）</td>
 <td><strong>口径收窄</strong>：<code>total</code> 只含<strong>后处理试除</strong>，<code>direct = x·log log x</code> 是<strong>整段筛法</strong>，分子不含生成 <code>S(z,x)</code> 的筛除代价 <code>x·Σ_{p≤z}1/p</code>；计入后 <code>z = 7</code> 行由 <code>0.816062</code> 变为 <code>(1,176,190 + 2,142,810)/2,625,792 = 1.264</code>，六行<strong>全部 &gt; 1</strong> ⇒ <code>ratio &lt; 1</code> 只能读作后处理阶段的相对算量比，<strong>不构成整体筛法加速</strong>（「装置不是捷径」的结论反而被加强）</td>
 <td>§2.23.7 口径框与结论行、§0 产线 X 行、§9.1 组 X（X14.5 行）</td>
+</tr>
+<tr>
+<td>C-43</td>
+<td>「AP-uniform Walsh 定理 ⇒ <code>π₂(x)~C_tw x/log²x</code>」的<strong>条件归约</strong>（#36 曾写入 <code>docs/papers/divisor-moment-parity-detectors.md</code> 首版与两份 <code>tmp/</code> 内部笔记）</td>
+<td><strong>已撤回（独立审计判 REJECT）</strong>：三条独立致命缺口——①误差量级不足（需 <code>δ&gt;k+l</code>，非 <code>δ&gt;0</code>）；②Selberg 权是<strong>占优函数</strong>而非求值，且筛常数≠孪生常数；③精确矩恒等式的抵消在逐项主项中不可见。公开论文重写为「三个缺口」的显式陈述，两份内部笔记顶部加 retraction banner</td>
+<td>§2.27.2；<code>tmp/round36/verifier2/audit_round36.md</code> 与 <code>resolution_audit.md</code></td>
+</tr>
+<tr>
+<td>C-44</td>
+<td>「全局恒等式 <code>1_{n prime}=−d_{−1}(n)[s]d_s(n)</code> 是本轮新发现」的<strong>显著性表述</strong>（#38 论文与摘要）</td>
+<td><strong>更正为经典</strong>：<code>[s]d_s(n)=Λ(n)/log n</code>（<code>log ζ(s)</code> 的系数），<code>d_{−1}=μ</code> ⇒ 该恒等式即 <code>1_{n prime}=−μ(n)Λ(n)/log n</code>，是经典的。<strong>新内容收窄为层上的代数包装</strong>：插值、二次分解、SOS 次数、唯一性定理</td>
+<td>§2.27.3；<code>docs/papers/quadratic-divisor-prime-detector.md</code> 的 Correction 段与 (1.5a)；<code>unique-quadratic-prime-detector.md</code> 的 Remark</td>
+</tr>
+<tr>
+<td>C-45</td>
+<td>二次检测器的结构称呼「rank-one quadratic detector」（#38 首版）</td>
+<td><strong>更正为「两个仿射线性型之积」</strong>：齐次二次部分对 <code>C≥3</code> 秩为 2（<code>C=3</code> 时行列式 <code>−1/144</code>），而 rank-one 二次型是平方、会与「最小 SOS 次数 4」矛盾</td>
+<td>§2.27.3；<code>docs/papers/quadratic-divisor-prime-detector.md</code> §2 标题与正文</td>
 </tr>
 </tbody>
 </table>
@@ -10938,6 +10993,26 @@ results/  logs/  docs/REPORT.md  docs/REPRODUCE.md
 <td><strong>三个对外接口</strong>（Y 组）</td>
 <td>把 X 线的表示重数翻译成解析筛法的条件式扣除项（Y1）、高维可容许形状生成器（Y2）、陷阱命题双盲基准集（Y3）</td>
 <td>已执行（Y1–Y3；单进程前台）；Y1 <strong>未压低任何经典上界常数</strong>，Y3 <strong>未做第三方验证</strong></td>
+</tr>
+<tr>
+<td><strong>层上二次素检测器 <code>Q_C</code> 及其唯一性</strong>（Z 线）</td>
+<td>在 <code>Ω(n)≤C</code> 的层上素性指示函数是 <code>d_1..d_C</code> 的<strong>两个仿射线性型之积</strong>；其平方是四次 SOS，全局非负 SOS 最小次数恒为 4；且<strong>唯一</strong>：任何在层上合数处为 0 的二次型必为 <code>c·Q_C</code></td>
+<td>已证（含顶层仿射行列式闭式 <code>(−1)^{⌈n/2⌉}/(n+1)!</code>、<code>±1/C!</code>，归纳证明）；<strong>只在有界 Ω 层上成立</strong>，见下一行</td>
+</tr>
+<tr>
+<td><strong>全局有限多项式素检测器不存在</strong>（Z 线）</td>
+<td>不存在多项式 <code>P(d_1..d_m)</code> 在全体平方自由整数上等于素性指示（附加 <code>μ(n)</code>、或 <code>(d_2(n),Λ(n))</code> 亦然）；证明：平方自由时 <code>d_k(n)=k^r</code> ⇒ 指数多项式 <code>Σd_λλ^r=δ_{r,1}</code>，极点论证给出矛盾</td>
+<td>已证（独立 verifier 三条 ACCEPT）；⇒ 有界 <code>Ω</code> 限制是<strong>结构性必需</strong>，不是构造产物；<strong>纯代数陈述，不是筛法奇偶定理</strong></td>
+</tr>
+<tr>
+<td><strong>Alpöge 移植的轮廓常数障碍</strong>（Z 线）</td>
+<td>任何只依赖素因子剖面的函数在素数上恒为常数 ⇒ 除子矩坐标在孪生对上恒定，Gram 矩阵秩 <code>≤1</code>、行列式恒为 0</td>
+<td>已证；覆盖 Walsh 型定理评价的全部移位除子相关；⇒ 成功移植需依赖素数本身的坐标</td>
+</tr>
+<tr>
+<td><strong>四因子相关的 Möbius 约化</strong>（Z 线）</td>
+<td><code>d_{k1}d_{k2}(n)=Σ_{m²|n}μ(m)h(n/m²)</code>，<code>h</code> 乘性、Dirichlet 级数 <code>ζ(s)^{k1+k2}ζ(2s)G(s)</code>；四因子相关 = 算术级数上的双线性相关之和</td>
+<td>已证并经精确计算复核；⇒ 四因子问题化为「带模数一致性的双因子问题」；<strong>未证明</strong>该双因子定理，<strong>未给出</strong>任何孪生素数渐近</td>
 </tr>
 </tbody>
 </table>

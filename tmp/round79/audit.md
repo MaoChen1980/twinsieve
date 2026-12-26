@@ -2,6 +2,12 @@
 
 **Verdict: ACCEPT WITH CORRECTIONS.**
 
+> **ROUND88 note:** this audit missed the reversed inequality on line 37 below.
+> Since \(H\ge X^{1/2+\delta}\), \(X/(H\log^2X)\le X^{1/2-\delta}/\log^2X\)
+> tends to infinity, not zero. The original P228 proof is therefore invalid;
+> the corrected near-full-range statement is P236 in
+> `docs/ROUND88-p228-erratum-nearfull-asymptotic.md`.
+
 The theorem is correct. There is one harmless but genuine gap in (3.9): the
 estimate from Lemma 2.1 was invoked for \(1\le Y/d<2\), where the lemma's
 \(Z\ge2\) hypothesis does not apply. For example, at \(Y/d=1\), \(S(1)=1\)

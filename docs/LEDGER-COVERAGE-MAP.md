@@ -38,6 +38,8 @@
 | 任意固定阶 d_kd_l 统一短区间下界（P232，新） | ROUND83；论文 short-interval-all-divisor-correlations.md | 对 k,l≥2、θ∈(0,1)，H∈[X^θ,X]、一切 x、一切 g≥1：`Σ d_k(n)d_l(n+g) ≥ c_{k,l}θ^{k+l−2}H(logX)^{k+l−2}−O(...H(logX)^{k+l−3})`，`C_{k,l}=∏_p(1−r_{p,k}r_{p,l})>0`；统一 P227/P229/P230/P231；仍仅单边下界 |
 | 任意阶奇异级数版短区间下界（P233，新） | ROUND84；论文 short-interval-all-divisor-correlations.md §5 | k,l≥2, θ∈(0,1), 0<ε<1/4, δ=εθ; X^θ≤H≤X、一切x、1≤g≤X^δ：`Σ d_k(n)d_l(n+g) ≥ (c_{k,l}(1−2ε)^K θ^K σ_{−1}(g)−o(1))H(logX)^K`；由 gcd 分层恢复奇异级数因子；缩小 shift 范围；仍单边 |
 | 任意阶最大移位下界（P234，新） | ROUND86；论文 short-interval-all-divisor-correlations.md Cor5.2 | P233 参数下 `max_{g≤X^δ}Σ d_k(n)d_l(n+g) ≥ c_{k,l}(1−2ε)^Kθ^Ke^γH(logX)^KloglogX(1+o)`；Gronwall 极值；仍只下界 |
+| minorant 常数的局部奇异级数识别（P235，新） | ROUND87；论文 short-interval-all-divisor-correlations.md §6 | 对所有固定 k,l≥2，`C_{k,l}=∏_p(1−r_{p,k}r_{p,l})=𝔖_{k,l}(1)`（移位1局部 p-进奇异级数）；故 g=1 的 minorant 下界常数=𝔖_{k,l}(1)/[2^K(k−1)!(l−1)!]，相对预期主常数少2^{−K}；局部恒等式无条件 |
+| 近全长区间二元加性除数渐近（P236，新） | ROUND88；论文 short-interval-additive-divisor-minorant.md Thm 1.2' | 对固定 0<η<1、H≥X/(logX)^{2−η}、一切 x∈[X,2X]、1≤g≤X：`Σ_I d₂(n)d₂(n+g)=σ_{−1}(g)/ζ(2)·H(logX)²(1+O_η((logX)^{−η}))`；**P228 的 H≥X^{1/2+δ} 原证失效已撤回**；P236 只覆盖近全长区间，不使用谱/指数和相消，不构成突破 |
 | θ-传输律 | P194 | 谱/指数和贡献必经 θ 入账；常数 = f(θ, β₂(κ))（标准 Selberg 框架内） |
 | 均匀性闸门 U0–U3 + U0′ | P191 | 新桥预检：通道存在 / **阿基米德必要性** / 复杂度一致 / 有效 / 指数预算 |
 | 权重边界判据 + 两轴表 | P192/P193/P204 | 除子型可传输（P 型主项 + G 型主项[Walsh]）；±1 零均值可给上界/零主项渐近；**Λ 不可（孪生级）** |

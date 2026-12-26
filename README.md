@@ -22,9 +22,7 @@
 \[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\ge (1-\rho)^2\frac{\theta^2}{4}\,\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.\]
 令 \(\rho\to0\) 常数任意接近 \(\theta^2/(4\zeta(2))\)；较 P224 常数×4、\(\theta\) 扩到任意 <1、H 上界扩到 X。ρ=1/loglogX 给参数无关版。见 [`ROUND78-elementary-minorant-lower-bound.md`](docs/ROUND78-elementary-minorant-lower-bound.md) 与 [`docs/papers/short-interval-additive-divisor-minorant.md`](docs/papers/short-interval-additive-divisor-minorant.md)。
 
-**#79 长区间匹配上界（P228）**：同一 minorant \(g_Y\) 还给出真实 \(d_2\) 的上界：取 \(Y=2\sqrt X\)，\(m\le4X\) 时 \(d_2(m)\le2g_Y(m)\)。于是对所有充分大 X、\(X^{1/2+\delta}\le H\le X\)、一切 x、一切 1≤g≤X，
-\[\sum_{x<n\le x+H}d_2(n)d_2(n+g)\le\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\left(1+O_\delta(\frac1{\log X})\right).\]
-这与 P227 下界同主常数方向，但下界常数远小于 1，故仍非渐近；只覆盖长区间。见 [`ROUND79-long-interval-upper-bound.md`](docs/ROUND79-long-interval-upper-bound.md)。
+**#79 长区间上界（P228，原范围已撤回）**：原报称取 \(Y=2\sqrt X\) 可对 \(H\ge X^{1/2+\delta}\) 得 P228 上界。ROUND88 复核发现 CRT 误差 \(O(X)\) 与主项的比值是 \(X/[H(\log X)^2]\)，由该下界只能得到 \(X^{1/2-\delta}/\log^2X\)（发散），原报把方向写反，故原证明失效、该范围撤回。见 [`ROUND88-p228-erratum-nearfull-asymptotic.md`](docs/ROUND88-p228-erratum-nearfull-asymptotic.md)。
 
 **#80 高阶除子下界（P229）**：用截断卷积 minorant \(g_{3,Y}(n)=\sum_{d|n,d\le Y}d_2(d)\le d_3(n)\) 与 \(g_{2,Y}\)，对任意固定 \(\theta\in(0,1)\)、所有 \(X^\theta\le H\le X\)、一切 x∈[X,2X]、**一切 g≥1**，得到
 \[\sum_{x<n\le x+H}d_3(n)d_2(n+g)\ge(\theta^3/200-o(1))H(\log X)^3.\]
@@ -49,6 +47,12 @@
 **#86 任意阶最大移位下界（P234）**：在 P233 参数下，
 \[\max_{1\le g\le X^\delta}\sum d_k(n)d_l(n+g)\ge c_{k,l}(1-2\varepsilon)^K\theta^K e^\gamma H(\log X)^K\log\log X(1+o(1)).\]
 由 P233 + Gronwall 得；是极值下界，仍非主项渐近。见 [`ROUND86-max-shift-singular-series.md`](docs/ROUND86-max-shift-singular-series.md)。
+
+**#87 局部奇异级数识别（P235）**：对所有固定 \(k,l\ge2\)，P232 的 Euler 常数 \(C_{k,l}=\prod_p(1-r_{p,k}r_{p,l})\) 恰好等于移位1的局部奇异级数 \(\mathfrak S_{k,l}(1)=\prod_p(1-p^{-1})^{K}\int_{\mathbb Z_p}d_k(p^{v_p(u)})d_l(p^{v_p(u+1)})du\)。因此 g=1 的 minorant 下界常数正是 \(\mathfrak S_{k,l}(1)/[2^K(k-1)!(l-1)!]\)，相对预期主常数少 \(2^{-K}\)。由局部计算证明，不依赖 Walsh 的全局渐近。见 [`ROUND87-local-singular-series-identification.md`](docs/ROUND87-local-singular-series-identification.md)。
+
+**#88 P228 误差修正与 P236**：撤回 P228 在 \(H\ge X^{1/2+\delta}\) 的已证状态（CRT 误差方向写反）。用上下两个截断 \(D_-=\sqrt X,D_+=2\sqrt X\) 做除子配对，得到一个正确的近全长区间两侧渐近（P236）：对固定 \(0<\eta<1\)、\(H\ge X/(\log X)^{2-\eta}\)、一切 \(x\in[X,2X]\)、\(1\le g\le X\)，
+\[\sum_{x<n\le x+H}d_2(n)d_2(n+g)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\left(1+O_\eta((\log X)^{-\eta})\right).\]
+这不触及大除子相消，只是修正原证明错误；见 [`ROUND88-p228-erratum-nearfull-asymptotic.md`](docs/ROUND88-p228-erratum-nearfull-asymptotic.md)。
 
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
@@ -227,7 +231,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **265 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **267 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -355,7 +359,7 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND77-sharp-dual-gowers-bound.md`](docs/ROUND77-sharp-dual-gowers-bound.md) | #77 轮报：正确阶的对偶 Gowers 上界 P226（带 H^{1/4}，不恢复 P216） |
 | [`docs/papers/short-interval-additive-divisor-minorant.md`](docs/papers/short-interval-additive-divisor-minorant.md) | 新论文（英文，P227）：初等截断除子 minorant 的短区间加性除子下界 |
 | [`docs/ROUND78-elementary-minorant-lower-bound.md`](docs/ROUND78-elementary-minorant-lower-bound.md) | #78 轮报：P227——常数 θ²/4、θ<1、H≤X 的初等下界 |
-| [`docs/ROUND79-long-interval-upper-bound.md`](docs/ROUND79-long-interval-upper-bound.md) | #79 轮报：P228——长区间 H≥X^{1/2+δ} 的匹配主常数上界 |
+| [`docs/ROUND79-long-interval-upper-bound.md`](docs/ROUND79-long-interval-upper-bound.md) | #79 轮报：P228——**原范围已撤回**（ROUND88）；保留作错误留档 |
 | [`docs/papers/short-interval-higher-divisor-minorant.md`](docs/papers/short-interval-higher-divisor-minorant.md) | 新论文（英文，P229）：d₃(n)d₂(n+g) 的短区间 minorant 下界 |
 | [`docs/ROUND80-higher-divisor-minorant-lower-bound.md`](docs/ROUND80-higher-divisor-minorant-lower-bound.md) | #80 轮报：P229——高阶除子短区间下界 θ³/200 |
 | [`docs/papers/short-interval-triple-divisor-lower-bound.md`](docs/papers/short-interval-triple-divisor-lower-bound.md) | 新论文（英文，P230）：d₃(n)d₃(n+g) 的短区间下界 θ⁴/640 |
@@ -366,6 +370,8 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND84-singular-series-all-order.md`](docs/ROUND84-singular-series-all-order.md) | #84 轮报：P233——任意阶奇异级数因子恢复 |
 | [`docs/ROUND85-p233-full-range.md`](docs/ROUND85-p233-full-range.md) | #85 轮报：P233 移位范围扩至 ε<1/2，覆盖 P227 全部 ρ<1 |
 | [`docs/ROUND86-max-shift-singular-series.md`](docs/ROUND86-max-shift-singular-series.md) | #86 轮报：P234——任意阶最大移位相关下界（Gronwall 极值） |
+| [`docs/ROUND87-local-singular-series-identification.md`](docs/ROUND87-local-singular-series-identification.md) | #87 轮报：P235——minorant 常数=局部奇异级数（p-adic 恒等式） |
+| [`docs/ROUND88-p228-erratum-nearfull-asymptotic.md`](docs/ROUND88-p228-erratum-nearfull-asymptotic.md) | #88 轮报：P228 指数方向错误撤回；P236 近全长区间两侧渐近 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）
