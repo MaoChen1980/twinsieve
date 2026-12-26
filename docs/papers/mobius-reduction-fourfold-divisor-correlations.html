@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions — Twinsieve</title>
+  <meta name="description" content="An analytic object arising from the quadratic prime detector of [Q26] is the fourfold divisor correlation \[ S(x)=\sum_n\Phi(n/x)\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h), \qquad h\ne0, \] which is outside the scope of Walsh's theorem [W26] for shifted convolutions of two divisor functions. We prove an exact…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/mobius-reduction-fourfold-divisor-correlations.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,215 +36,253 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-26 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-26</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/mobius-reduction-fourfold-divisor-correlations.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions</h1>
-<p><strong>Twinsieve Working Group</strong></p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-26. This note proves an exact
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-the-object-and-its-role">1. The object and its role</a></li><li class="level-2"><a href="#2-the-euler-factor-of-a-product-of-two-divisor-functions">2. The Euler factor of a product of two divisor functions</a></li><li class="level-2"><a href="#3-möbius-inversion">3. Möbius inversion</a></li><li class="level-2"><a href="#4-the-reduction-theorem">4. The reduction theorem</a></li><li class="level-2"><a href="#5-what-this-buys-and-what-remains">5. What this buys, and what remains</a></li><li class="level-2"><a href="#6-verification">6. Verification</a></li><li class="level-2"><a href="#7-summary">7. Summary</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p class="source-author">Twinsieve Working Group</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26. This note proves an exact
 structural reduction for fourfold divisor correlations. It does not prove the
-twin-prime conjecture and gives no new (H_1) bound.</p>
-<h2>Abstract</h2>
+twin-prime conjecture and gives no new <span class="math-inline">\(H_1\)</span> bound.</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>An analytic object arising from the quadratic prime detector of [Q26] is the
-fourfold divisor correlation
-[
- S(x)=\sum_n\Phi(n/x)\,
- d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h),
- \qquad h\ne0,
-]
-which is outside the scope of Walsh's theorem [W26] for shifted convolutions
+fourfold divisor correlation</p>
+<div class="math-display">\[S(x)=\sum_n\Phi(n/x)\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h), \qquad h\ne0,\]</div>
+<p>which is outside the scope of Walsh's theorem [W26] for shifted convolutions
 of two divisor functions. We prove an exact reduction: every such fourfold
 correlation is a sum over pairs of square moduli of <strong>bilinear</strong> correlations
 of Selberg–Delange type multiplicative functions restricted to arithmetic
-progressions. The key identity is a Möbius inversion,
-[
- d_{k_1}(n)d_{k_2}(n)=\sum_{m^2\mid n}\mu(m)\,h_{k_1,k_2}(n/m^2),
-]
-where (h_{k_1,k_2}) is multiplicative with Dirichlet series
-(\zeta(s)^{k_1+k_2}\zeta(2s)G(s)), (G) absolutely convergent for
-(\sigma&gt;1) and nonzero for (\sigma&gt;0). Consequently an arithmetic-progression
+progressions. The key identity is a Möbius inversion,</p>
+<div class="math-display">\[d_{k_1}(n)d_{k_2}(n)=\sum_{m^2\mid n}\mu(m)\,h_{k_1,k_2}(n/m^2),\]</div>
+<p>where <span class="math-inline">\(h_{k_1,k_2}\)</span> is multiplicative with Dirichlet series
+<span class="math-inline">\(\zeta(s)^{k_1+k_2}\zeta(2s)G(s)\)</span>, <span class="math-inline">\(G\)</span> absolutely convergent for
+<span class="math-inline">\(\sigma&gt;1\)</span> and nonzero for <span class="math-inline">\(\sigma&gt;0\)</span>. Consequently an arithmetic-progression
 uniform Walsh-type theorem for bilinear correlations of this family would
 yield the fourfold asymptotic. We also record the precise form of the
 remaining gap and verify all identities by exact computation. (The
 unrestricted fourfold correlation is one route through the detector; the
 squarefree-layer route uses only two-point correlations, see [S26].)</p>
-<h2>1. The object and its role</h2>
-<p>Fix integers (k_1,k_2,l_1,l_2\ge1), a nonzero integer (h), and
-(\Phi\in C_c^\infty((0,\infty))). Put
-[
- S(x)=\sum_{n\ge1}\Phi(n/x)\,
- d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h).
- \tag{1.1}
-]
-Since (d_k\ge1) and (\Phi) has compact support, (S(x)) is a finite sum.
+</section><h2 id="1-the-object-and-its-role">1. The object and its role<a class="heading-anchor" href="#1-the-object-and-its-role" aria-label="Link to this section">#</a></h2>
+<p>Fix integers <span class="math-inline">\(k_1,k_2,l_1,l_2\ge1\)</span>, a nonzero integer <span class="math-inline">\(h\)</span>, and
+<span class="math-inline">\(\Phi\in C_c^\infty((0,\infty))\)</span>. Put</p>
+<div class="math-display">\[S(x)=\sum_{n\ge1}\Phi(n/x)\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h). \tag{1.1}\]</div>
+<p>Since <span class="math-inline">\(d_k\ge1\)</span> and <span class="math-inline">\(\Phi\)</span> has compact support, <span class="math-inline">\(S(x)\)</span> is a finite sum.
 Walsh's theorem [W26, Theorem 1.1] covers only the two-factor case
-(d_k(n)d_l(n+h)), so (1.1) is not directly accessible from it.</p>
+<span class="math-inline">\(d_k(n)d_l(n+h)\)</span>, so (1.1) is not directly accessible from it.</p>
 <p>Two remarks on the role of (1.1) in the twin-prime problem, one of which
 corrects an earlier formulation. First, if one uses the detector
-(Q_C) of [Q26] <em>without</em> imposing squarefreeness, then
-(Q_C(n)Q_C(n+2)) does expand into a linear combination of the fourfold
-correlations (1.1), one for each quadruple ((k_1,k_2,l_1,l_2)\le C).
+<span class="math-inline">\(Q_C\)</span> of [Q26] <em>without</em> imposing squarefreeness, then
+<span class="math-inline">\(Q_C(n)Q_C(n+2)\)</span> does expand into a linear combination of the fourfold
+correlations (1.1), one for each quadruple <span class="math-inline">\((k_1,k_2,l_1,l_2)\le C\)</span>.
 Second — and this is the correction — that unrestricted route is <strong>not</strong>
 what the detector framework requires. On the squarefree layer, where
-(Q_C=\mathbf1_{\rm prime}) holds, products of divisor functions collapse
-((d_k(n)=k^{\Omega(n)}) gives (d_{k_1}d_{k_2}=d_{k_1k_2})), and the
+<span class="math-inline">\(Q_C=\mathbf1_{\rm prime}\)</span> holds, products of divisor functions collapse
+(<span class="math-inline">\(d_k(n)=k^{\Omega(n)}\)</span> gives <span class="math-inline">\(d_{k_1}d_{k_2}=d_{k_1k_2}\)</span>), and the
 twin-prime count reduces to a finite combination of <em>two-point</em> correlations
 on a rough squarefree layer; see [S26, Theorem 3.1]. Evaluating (1.1) is
 therefore one available route, not a necessary step. The present note proves
 the exact reduction (4.1) for the unrestricted fourfold correlation, which
 remains true in its own right.</p>
-<p>Throughout, (\mu) is the Möbius function and all sums over (m,m') range
+<p>Throughout, <span class="math-inline">\(\mu\)</span> is the Möbius function and all sums over <span class="math-inline">\(m,m'\)</span> range
 over positive integers.</p>
-<h2>2. The Euler factor of a product of two divisor functions</h2>
-<p>For (a\ge0) and (k\ge1) write (\binom{k+a-1}{a}) for the usual
-binomial coefficient, and for (x) in the open unit disc put
-[
- R_{k_1,k_2}(x)=\sum_{a\ge0}\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}x^a.
- \tag{2.1}
-]</p>
-<p><strong>Lemma 2.1.</strong> For all (k_1,k_2\ge1),
-[
- R_{k_1,k_2}(x)\,(1-x)^{k_1+k_2}\quad\text{is a polynomial in }x,
- \tag{2.2}
-]
-with value (1) at (x=0).</p>
-<p><em>Proof.</em> First,
-[
- \binom{k+a-1}{a}=\frac{(a+1)(a+2)\cdots(a+k-1)}{(k-1)!}
- \tag{2.3}
-]
-is a polynomial in (a) of degree (k-1) (equal to (1) when (k=1)). Hence
-(P(a):=\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}) is a polynomial in (a) of
-degree (k_1+k_2-2). It is classical that for any polynomial (P) of degree
-(m), (\sum_{a\ge0}P(a)x^a=N(x)/(1-x)^{m+1}) with (N) a polynomial;
-applying this with (m=k_1+k_2-2) gives
-(R_{k_1,k_2}(x)=N(x)/(1-x)^{k_1+k_2-1}), so multiplying by
-((1-x)^{k_1+k_2}) yields the polynomial (N(x)(1-x)). At (x=0) the
-series (2.1) begins (1+\cdots) and ((1-x)^{k_1+k_2}=1+\cdots), so the
-value is (1). (\square)</p>
-<p>For example, (R_{2,2}(x)(1-x)^4=1-x^2) and (R_{2,3}(x)(1-x)^5=1+x-2x^2).</p>
-<p><strong>Lemma 2.2.</strong> Let (g(n)=d_{k_1}(n)d_{k_2}(n)). Then (g) is multiplicative
-and its Dirichlet series is
-[
- G(s)=\sum_{n\ge1}\frac{g(n)}{n^s}
-     =\prod_pR_{k_1,k_2}(p^{-s}).
- \tag{2.4}
-]
-Consequently
-[
- G(s)=\zeta(s)^{k_1+k_2}\,\mathcal G(s),
- \qquad \mathcal G(s)=\prod_pP(p^{-s}),
- \tag{2.5}
-]
-where (P(x)=R_{k_1,k_2}(x)(1-x)^{k_1+k_2}) is the polynomial of Lemma 2.1
-with (P(0)=1). The product (\mathcal G(s)) converges absolutely for
-(\sigma&gt;1), is analytic and nonzero for (\sigma&gt;0) apart from at most
+<h2 id="2-the-euler-factor-of-a-product-of-two-divisor-functions">2. The Euler factor of a product of two divisor functions<a class="heading-anchor" href="#2-the-euler-factor-of-a-product-of-two-divisor-functions" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(a\ge0\)</span> and <span class="math-inline">\(k\ge1\)</span> write <span class="math-inline">\(\binom{k+a-1}{a}\)</span> for the usual
+binomial coefficient, and for <span class="math-inline">\(x\)</span> in the open unit disc put</p>
+<div class="math-display">\[R_{k_1,k_2}(x)=\sum_{a\ge0}\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}x^a. \tag{2.1}\]</div>
+<p class="theorem"><strong>Lemma 2.1.</strong> For all <span class="math-inline">\(k_1,k_2\ge1\)</span>,</p>
+<div class="math-display">\[R_{k_1,k_2}(x)\,(1-x)^{k_1+k_2}\quad\text{is a polynomial in }x, \tag{2.2}\]</div>
+<p>with value <span class="math-inline">\(1\)</span> at <span class="math-inline">\(x=0\)</span>.</p>
+<p class="proof"><em>Proof.</em> First,</p>
+<div class="math-display">\[\binom{k+a-1}{a}=\frac{(a+1)(a+2)\cdots(a+k-1)}{(k-1)!} \tag{2.3}\]</div>
+<p>is a polynomial in <span class="math-inline">\(a\)</span> of degree <span class="math-inline">\(k-1\)</span> (equal to <span class="math-inline">\(1\)</span> when <span class="math-inline">\(k=1\)</span>). Hence
+<span class="math-inline">\(P(a):=\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}\)</span> is a polynomial in <span class="math-inline">\(a\)</span> of
+degree <span class="math-inline">\(k_1+k_2-2\)</span>. It is classical that for any polynomial <span class="math-inline">\(P\)</span> of degree
+<span class="math-inline">\(m\)</span>, <span class="math-inline">\(\sum_{a\ge0}P(a)x^a=N(x)/(1-x)^{m+1}\)</span> with <span class="math-inline">\(N\)</span> a polynomial;
+applying this with <span class="math-inline">\(m=k_1+k_2-2\)</span> gives
+<span class="math-inline">\(R_{k_1,k_2}(x)=N(x)/(1-x)^{k_1+k_2-1}\)</span>, so multiplying by
+<span class="math-inline">\((1-x)^{k_1+k_2}\)</span> yields the polynomial <span class="math-inline">\(N(x)(1-x)\)</span>. At <span class="math-inline">\(x=0\)</span> the
+series (2.1) begins <span class="math-inline">\(1+\cdots\)</span> and <span class="math-inline">\((1-x)^{k_1+k_2}=1+\cdots\)</span>, so the
+value is <span class="math-inline">\(1\)</span>. <span class="math-inline">\(\square\)</span></p>
+<p>For example, <span class="math-inline">\(R_{2,2}(x)(1-x)^4=1-x^2\)</span> and <span class="math-inline">\(R_{2,3}(x)(1-x)^5=1+x-2x^2\)</span>.</p>
+<p class="theorem"><strong>Lemma 2.2.</strong> Let <span class="math-inline">\(g(n)=d_{k_1}(n)d_{k_2}(n)\)</span>. Then <span class="math-inline">\(g\)</span> is multiplicative
+and its Dirichlet series is</p>
+<div class="math-display">\[G(s)=\sum_{n\ge1}\frac{g(n)}{n^s} =\prod_pR_{k_1,k_2}(p^{-s}). \tag{2.4}\]</div>
+<p>Consequently</p>
+<div class="math-display">\[G(s)=\zeta(s)^{k_1+k_2}\,\mathcal G(s), \qquad \mathcal G(s)=\prod_pP(p^{-s}), \tag{2.5}\]</div>
+<p>where <span class="math-inline">\(P(x)=R_{k_1,k_2}(x)(1-x)^{k_1+k_2}\)</span> is the polynomial of Lemma 2.1
+with <span class="math-inline">\(P(0)=1\)</span>. The product <span class="math-inline">\(\mathcal G(s)\)</span> converges absolutely for
+<span class="math-inline">\(\sigma&gt;1\)</span>, is analytic and nonzero for <span class="math-inline">\(\sigma&gt;0\)</span> apart from at most
 finitely many possible zeros.</p>
-<p><em>Proof.</em> Multiplicativity of (g) is clear, and for a prime (p)
-(g(p^a)=\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}), so the Euler factor of (G)
-is (2.1) with (x=p^{-s}). By Lemma 2.1,
-(R_{k_1,k_2}(p^{-s})=P(p^{-s})/(1-p^{-s})^{k_1+k_2}), and
-((1-p^{-s})^{-(k_1+k_2)}) is the Euler factor of (\zeta(s)^{k_1+k_2}).
-Since (P) is a polynomial with (P(0)=1), we have
-(P(p^{-s})=1+O(p^{-\sigma})), so (\prod_pP(p^{-s})) converges absolutely
-for (\sigma&gt;1); and (P(p^{-s})\ne0) for all but finitely many primes
-when (\sigma&gt;0), because (P(x)\to P(0)=1) as (x\to0). (\square)</p>
-<h2>3. Möbius inversion</h2>
-<p><strong>Proposition 3.1.</strong> Let (g) be a multiplicative arithmetic function with
-Dirichlet series (G(s)), and let (h) be the multiplicative function whose
-Dirichlet series is (H(s)=G(s)\zeta(2s)). Then for every (n\ge1),
-[
- g(n)=\sum_{m^2\mid n}\mu(m)\,h(n/m^2).
- \tag{3.1}
-]
-Conversely this identity determines (h) uniquely.</p>
-<p><em>Proof.</em> The right-hand side has Dirichlet series
-[
- \Bigl(\sum_m\frac{\mu(m)}{m^{2s}}\Bigr)H(s)
- =\frac{1}{\zeta(2s)}G(s)\zeta(2s)=G(s),
-]
-and both sides are multiplicative, so they agree coefficient by coefficient.
-(\square)</p>
-<p>Applying this to (g=d_{k_1}d_{k_2}) gives the promised identity.</p>
-<p><strong>Theorem 3.2.</strong> Put
-[
- h=h_{k_1,k_2},
- \qquad
- \sum_{n\ge1}\frac{h(n)}{n^s}
- =G(s)\zeta(2s)
- =\zeta(s)^{k_1+k_2}\zeta(2s)\,\mathcal G(s),
- \tag{3.2}
-]
-with (G,\mathcal G) as in Lemma 2.2. Then (h) is multiplicative and
-[
- \boxed{\ d_{k_1}(n)d_{k_2}(n)=\sum_{m^2\mid n}\mu(m)\,h(n/m^2)\ }
- \qquad(n\ge1).
- \tag{3.3}
-]</p>
-<p><em>Proof.</em> Immediate from Proposition 3.1 and Lemma 2.2. (\square)</p>
-<p>For instance (h_{2,2}=d_4), and (3.3) is the familiar identity
-(\tau(n)^2=\sum_{m^2\mid n}\mu(m)d_4(n/m^2)).</p>
-<h2>4. The reduction theorem</h2>
-<p><strong>Theorem 4.1.</strong> Let (h=h_{k_1,k_2}) and (h'=h_{l_1,l_2}) be as in
-Theorem 3.2. Then for every (x&gt;0),
-[
- S(x)=\sum_{m,m'\ge1}\mu(m)\mu(m')
- \sum_{\substack{n\ge1\ m^2\mid n,\ m'^2\mid(n+h)}}
- \Phi(n/x)\,h(n/m^2)\,h'\bigl((n+h)/m'^2\bigr).
- \tag{4.1}
-]
-The inner sum is empty unless (\gcd(m,m')^2\mid h); when it is nonempty it
-runs over a single arithmetic progression (n\equiv a\bmod\operatorname{lcm}(m^2,m'^2)),
-and the summand is a product of one value of (h) and one of (h').</p>
-<p><em>Proof.</em> Insert (3.3) for (n) and for (n+h) into (1.1) and interchange
-the order of summation; all sums are finite because (\Phi) has compact
-support. The congruence conditions (n\equiv0\pmod{m^2}) and
-(n\equiv-h\pmod{m'^2}) are compatible exactly when
-(\gcd(m^2,m'^2)\mid h), i.e. (\gcd(m,m')^2\mid h), in which case their
-solution set is a single class modulo (\operatorname{lcm}(m^2,m'^2)).
-(\square)</p>
-<h2>5. What this buys, and what remains</h2>
-<p><strong>Corollary 5.1.</strong> Suppose that for all multiplicative (f,f') whose
+<p class="proof"><em>Proof.</em> Multiplicativity of <span class="math-inline">\(g\)</span> is clear, and for a prime <span class="math-inline">\(p\)</span>
+<span class="math-inline">\(g(p^a)=\binom{k_1+a-1}{a}\binom{k_2+a-1}{a}\)</span>, so the Euler factor of <span class="math-inline">\(G\)</span>
+is (2.1) with <span class="math-inline">\(x=p^{-s}\)</span>. By Lemma 2.1,
+<span class="math-inline">\(R_{k_1,k_2}(p^{-s})=P(p^{-s})/(1-p^{-s})^{k_1+k_2}\)</span>, and
+<span class="math-inline">\((1-p^{-s})^{-(k_1+k_2)}\)</span> is the Euler factor of <span class="math-inline">\(\zeta(s)^{k_1+k_2}\)</span>.
+Since <span class="math-inline">\(P\)</span> is a polynomial with <span class="math-inline">\(P(0)=1\)</span>, we have
+<span class="math-inline">\(P(p^{-s})=1+O(p^{-\sigma})\)</span>, so <span class="math-inline">\(\prod_pP(p^{-s})\)</span> converges absolutely
+for <span class="math-inline">\(\sigma&gt;1\)</span>; and <span class="math-inline">\(P(p^{-s})\ne0\)</span> for all but finitely many primes
+when <span class="math-inline">\(\sigma&gt;0\)</span>, because <span class="math-inline">\(P(x)\to P(0)=1\)</span> as <span class="math-inline">\(x\to0\)</span>. <span class="math-inline">\(\square\)</span></p>
+<h2 id="3-möbius-inversion">3. Möbius inversion<a class="heading-anchor" href="#3-möbius-inversion" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Proposition 3.1.</strong> Let <span class="math-inline">\(g\)</span> be a multiplicative arithmetic function with
+Dirichlet series <span class="math-inline">\(G(s)\)</span>, and let <span class="math-inline">\(h\)</span> be the multiplicative function whose
+Dirichlet series is <span class="math-inline">\(H(s)=G(s)\zeta(2s)\)</span>. Then for every <span class="math-inline">\(n\ge1\)</span>,</p>
+<div class="math-display">\[g(n)=\sum_{m^2\mid n}\mu(m)\,h(n/m^2). \tag{3.1}\]</div>
+<p>Conversely this identity determines <span class="math-inline">\(h\)</span> uniquely.</p>
+<p class="proof"><em>Proof.</em> The right-hand side has Dirichlet series</p>
+<div class="math-display">\[\Bigl(\sum_m\frac{\mu(m)}{m^{2s}}\Bigr)H(s) =\frac{1}{\zeta(2s)}G(s)\zeta(2s)=G(s),\]</div>
+<p>and both sides are multiplicative, so they agree coefficient by coefficient.
+<span class="math-inline">\(\square\)</span></p>
+<p>Applying this to <span class="math-inline">\(g=d_{k_1}d_{k_2}\)</span> gives the promised identity.</p>
+<p class="theorem"><strong>Theorem 3.2.</strong> Put</p>
+<div class="math-display">\[h=h_{k_1,k_2}, \qquad \sum_{n\ge1}\frac{h(n)}{n^s} =G(s)\zeta(2s) =\zeta(s)^{k_1+k_2}\zeta(2s)\,\mathcal G(s), \tag{3.2}\]</div>
+<p>with <span class="math-inline">\(G,\mathcal G\)</span> as in Lemma 2.2. Then <span class="math-inline">\(h\)</span> is multiplicative and</p>
+<div class="math-display">\[\boxed{\ d_{k_1}(n)d_{k_2}(n)=\sum_{m^2\mid n}\mu(m)\,h(n/m^2)\ } \qquad(n\ge1). \tag{3.3}\]</div>
+<p class="proof"><em>Proof.</em> Immediate from Proposition 3.1 and Lemma 2.2. <span class="math-inline">\(\square\)</span></p>
+<p>For instance <span class="math-inline">\(h_{2,2}=d_4\)</span>, and (3.3) is the familiar identity
+<span class="math-inline">\(\tau(n)^2=\sum_{m^2\mid n}\mu(m)d_4(n/m^2)\)</span>.</p>
+<h2 id="4-the-reduction-theorem">4. The reduction theorem<a class="heading-anchor" href="#4-the-reduction-theorem" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Theorem 4.1.</strong> Let <span class="math-inline">\(h=h_{k_1,k_2}\)</span> and <span class="math-inline">\(h'=h_{l_1,l_2}\)</span> be as in
+Theorem 3.2. Then for every <span class="math-inline">\(x&gt;0\)</span>,</p>
+<div class="math-display">\[S(x)=\sum_{m,m'\ge1}\mu(m)\mu(m') \sum_{\substack{n\ge1\\ m^2\mid n,\ m'^2\mid(n+h)}} \Phi(n/x)\,h(n/m^2)\,h'\bigl((n+h)/m'^2\bigr). \tag{4.1}\]</div>
+<p>The inner sum is empty unless <span class="math-inline">\(\gcd(m,m')^2\mid h\)</span>; when it is nonempty it
+runs over a single arithmetic progression <span class="math-inline">\(n\equiv a\bmod\operatorname{lcm}(m^2,m'^2)\)</span>,
+and the summand is a product of one value of <span class="math-inline">\(h\)</span> and one of <span class="math-inline">\(h'\)</span>.</p>
+<p class="proof"><em>Proof.</em> Insert (3.3) for <span class="math-inline">\(n\)</span> and for <span class="math-inline">\(n+h\)</span> into (1.1) and interchange
+the order of summation; all sums are finite because <span class="math-inline">\(\Phi\)</span> has compact
+support. The congruence conditions <span class="math-inline">\(n\equiv0\pmod{m^2}\)</span> and
+<span class="math-inline">\(n\equiv-h\pmod{m'^2}\)</span> are compatible exactly when
+<span class="math-inline">\(\gcd(m^2,m'^2)\mid h\)</span>, i.e. <span class="math-inline">\(\gcd(m,m')^2\mid h\)</span>, in which case their
+solution set is a single class modulo <span class="math-inline">\(\operatorname{lcm}(m^2,m'^2)\)</span>.
+<span class="math-inline">\(\square\)</span></p>
+<h2 id="5-what-this-buys-and-what-remains">5. What this buys, and what remains<a class="heading-anchor" href="#5-what-this-buys-and-what-remains" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Corollary 5.1.</strong> Suppose that for all multiplicative <span class="math-inline">\(f,f'\)</span> whose
 Dirichlet series are of the form
-(\zeta(s)^{A}\zeta(2s)\mathcal G_f(s)) with (A&gt;0) and (\mathcal G_f)
-absolutely convergent for (\sigma&gt;1) and nonzero for (\sigma&gt;0), the
+<span class="math-inline">\(\zeta(s)^{A}\zeta(2s)\mathcal G_f(s)\)</span> with <span class="math-inline">\(A&gt;0\)</span> and <span class="math-inline">\(\mathcal G_f\)</span>
+absolutely convergent for <span class="math-inline">\(\sigma&gt;1\)</span> and nonzero for <span class="math-inline">\(\sigma&gt;0\)</span>, the
 following arithmetic-progression uniform shifted-correlation estimate holds:
-for every fixed (\theta&gt;0), every (q\le x^\theta), every admissible class
-(a\bmod q), and every (\Phi\in C_c^\infty((0,\infty))),
-[
- \sum_{\substack{n\ge1\ n\equiv a\bmod q}}
- \Phi(n/x)f(n)f'(n+h)
- =\mathfrak M(q,a)\,x(\log x)^{A+A'-2}\int_0^\infty\Phi
- +O\bigl(x(\log x)^{A+A'-2-\eta}\bigr)
- \tag{5.1}
-]
-with (\eta&gt;0) independent of the indicated data and with the errors
-summable in the quadratic form appearing in (4.1). Then
-[
- S(x)=c_{k_1,k_2,l_1,l_2}\,x(\log x)^{k_1+k_2+l_1+l_2-2}
- \int_0^\infty\Phi+o\bigl(x(\log x)^{k_1+k_2+l_1+l_2-2}\bigr)
- \tag{5.2}
-]
-with (c_{k_1,k_2,l_1,l_2}) an explicit product of Euler factors determined by
+for every fixed <span class="math-inline">\(\theta&gt;0\)</span>, every <span class="math-inline">\(q\le x^\theta\)</span>, every admissible class
+<span class="math-inline">\(a\bmod q\)</span>, and every <span class="math-inline">\(\Phi\in C_c^\infty((0,\infty))\)</span>,</p>
+<div class="math-display">\[\sum_{\substack{n\ge1\\ n\equiv a\bmod q}} \Phi(n/x)f(n)f'(n+h) =\mathfrak M(q,a)\,x(\log x)^{A+A'-2}\int_0^\infty\Phi +O\bigl(x(\log x)^{A+A'-2-\eta}\bigr) \tag{5.1}\]</div>
+<p>with <span class="math-inline">\(\eta&gt;0\)</span> independent of the indicated data and with the errors
+summable in the quadratic form appearing in (4.1). Then</p>
+<div class="math-display">\[S(x)=c_{k_1,k_2,l_1,l_2}\,x(\log x)^{k_1+k_2+l_1+l_2-2} \int_0^\infty\Phi+o\bigl(x(\log x)^{k_1+k_2+l_1+l_2-2}\bigr) \tag{5.2}\]</div>
+<p>with <span class="math-inline">\(c_{k_1,k_2,l_1,l_2}\)</span> an explicit product of Euler factors determined by
 the local densities of the two functions.</p>
 <p>The corollary records the shape of a sufficient input. We do <strong>not</strong> prove
 (5.1), and we do not prove (5.2); the point of Theorem 4.1 is that the
@@ -252,48 +291,54 @@ problem for a specific and explicitly described family of multiplicative
 functions.</p>
 <p><strong>Remarks on the gap.</strong></p>
 <ol>
-<li>The moduli occurring in (4.1) are squares (m^2,m'^2) with
-   (m^2\le x,\ m'^2\le x+h), and (\gcd(m,m')^2\mid h) for the inner sum
+<li>
+<p>The moduli occurring in (4.1) are squares <span class="math-inline">\(m^2,m'^2\)</span> with
+   <span class="math-inline">\(m^2\le x,\ m'^2\le x+h\)</span>, and <span class="math-inline">\(\gcd(m,m')^2\mid h\)</span> for the inner sum
    to be nonempty. So the required uniformity is over moduli
-   (\operatorname{lcm}(m^2,m'^2)\ll x^2) in principle, although the
-   compatibility condition and the decay of the summand in (m,m') are
-   essential and must be quantified.</li>
-<li>Each inner sum is a bilinear shifted correlation in an arithmetic
+   <span class="math-inline">\(\operatorname{lcm}(m^2,m'^2)\ll x^2\)</span> in principle, although the
+   compatibility condition and the decay of the summand in <span class="math-inline">\(m,m'\)</span> are
+   essential and must be quantified.</p>
+</li>
+<li>
+<p>Each inner sum is a bilinear shifted correlation in an arithmetic
    progression, which is precisely the kind of statement missing from
-   [W26]; see the gap analysis in [D26, §5].</li>
-<li>For the twin-prime application, the correlation actually needed is the
+   [W26]; see the gap analysis in [D26, §5].</p>
+</li>
+<li>
+<p>For the twin-prime application, the correlation actually needed is the
    layer-restricted one, and there the three independent obstructions
    recorded in [D26, §5] (error size, sieve constant, and loss of the exact
    moment cancellation) remain. Thus Theorem 4.1 is a structural reduction of
    the <em>unrestricted</em> fourfold correlation and does not by itself yield a
-   twin-prime asymptotic.</li>
+   twin-prime asymptotic.</p>
+</li>
 </ol>
-<h2>6. Verification</h2>
+<h2 id="6-verification">6. Verification<a class="heading-anchor" href="#6-verification" aria-label="Link to this section">#</a></h2>
 <p>All identities used here were checked by exact rational computation, without
 floating point:</p>
 <ul>
-<li>Lemma 2.2 was checked for ((k_1,k_2)\in{(2,2),(2,3),(3,3),(2,4),(3,4)}):
-  in each case (R_{k_1,k_2}(x)(1-x)^{k_1+k_2}) is a polynomial, namely
-  (1-x^2), (1+x-2x^2), (1+3x-3x^2-x^3), (1+2x-3x^2) and
-  (1+5x-3x^2-3x^3).</li>
-<li>Theorem 3.2 was checked on all (n&lt;2000) for
-  ((k_1,k_2)\in{(2,2),(2,3),(3,3),(2,4)}), with no counterexample; for
-  ((2,2)) it reproduces (\tau(n)^2=\sum_{m^2\mid n}\mu(m)d_4(n/m^2)).</li>
-<li>Theorem 4.1 was checked for ((k_1,k_2,l_1,l_2)=(2,3,2,2)), (h=3),
-  (\Phi=\mathbf1_{(0,200]}): both sides equal (1\,041\,289).</li>
+<li>Lemma 2.2 was checked for <span class="math-inline">\((k_1,k_2)\in\{(2,2),(2,3),(3,3),(2,4),(3,4)\}\)</span>:
+  in each case <span class="math-inline">\(R_{k_1,k_2}(x)(1-x)^{k_1+k_2}\)</span> is a polynomial, namely
+  <span class="math-inline">\(1-x^2\)</span>, <span class="math-inline">\(1+x-2x^2\)</span>, <span class="math-inline">\(1+3x-3x^2-x^3\)</span>, <span class="math-inline">\(1+2x-3x^2\)</span> and
+  <span class="math-inline">\(1+5x-3x^2-3x^3\)</span>.</li>
+<li>Theorem 3.2 was checked on all <span class="math-inline">\(n&lt;2000\)</span> for
+  <span class="math-inline">\((k_1,k_2)\in\{(2,2),(2,3),(3,3),(2,4)\}\)</span>, with no counterexample; for
+  <span class="math-inline">\((2,2)\)</span> it reproduces <span class="math-inline">\(\tau(n)^2=\sum_{m^2\mid n}\mu(m)d_4(n/m^2)\)</span>.</li>
+<li>Theorem 4.1 was checked for <span class="math-inline">\((k_1,k_2,l_1,l_2)=(2,3,2,2)\)</span>, <span class="math-inline">\(h=3\)</span>,
+  <span class="math-inline">\(\Phi=\mathbf1_{(0,200]}\)</span>: both sides equal <span class="math-inline">\(1\,041\,289\)</span>.</li>
 </ul>
-<h2>7. Summary</h2>
+<h2 id="7-summary">7. Summary<a class="heading-anchor" href="#7-summary" aria-label="Link to this section">#</a></h2>
 <p>The fourfold divisor correlations generated by the quadratic prime detector
 are exactly sums over square moduli of bilinear correlations, in arithmetic
 progressions, of multiplicative functions with Dirichlet series
-(\zeta(s)^A\zeta(2s)\mathcal G(s)). This converts a four-factor problem
+<span class="math-inline">\(\zeta(s)^A\zeta(2s)\mathcal G(s)\)</span>. This converts a four-factor problem
 into a two-factor problem with modulus uniformity, and identifies precisely
 the analytic statement that is missing. No unconditional asymptotic for (1.1)
 is claimed.</p>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[Q26] Twinsieve Working Group, <em>A quadratic prime detector in divisor
-  functions on every bounded-(\Omega) layer</em>, this repository (2026).</li>
+  functions on every bounded-<span class="math-inline">\(\Omega\)</span> layer</em>, this repository (2026).</li>
 <li>[D26] Twinsieve Working Group, <em>Divisor-moment parity detectors: squarefree
   interpolation, prime-power obstruction, and a sieve-constant barrier</em>,
   this repository (2026).</li>
@@ -304,10 +349,10 @@ is claimed.</p>
 <li>[S59] A. Selberg, <em>Note on a paper by L. G. Sathe</em>, J. Indian Math. Soc.
   <strong>18</strong> (1954), 83--87; H. Delange, <em>Sur des formules dues à Atle Selberg</em>,
   Bull. Sci. Math. (2) <strong>82</strong> (1958), 101--102.</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/mobius-reduction-fourfold-divisor-correlations.md">docs/papers/mobius-reduction-fourfold-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/mobius-reduction-fourfold-divisor-correlations.md">docs/papers/mobius-reduction-fourfold-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Short-interval lower bounds for \(d_3(n)d_3(n+g)\) by a weighted minorant and Möbius inversion — Twinsieve</title>
+  <meta name="description" content="Let \(d_3(n)=\sum_{abc=n}1\). For every fixed \(0&lt;\theta&lt;1\), we prove that for all sufficiently large \(X\), all \[ X^\theta\le H\le X, \] all \(x\in[X,2X]\), and all integers \(g\ge1\), \[ \sum_{x&lt;n\le x+H}d_3(n)d_3(n+g) \ge \left(\frac{\theta^4}{640}-o(1)\right)H(\log X)^4. \tag{0.1} \] The proof uses the…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-triple-divisor-lower-bound.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,260 +36,255 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Short-interval lower bounds for \(d_3(n)d_3(n+g)\) by a weighted minorant and Möbius inversion</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Short-interval lower bounds for \(d_3(n)d_3(n+g)\) by a weighted minorant and Möbius inversion</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-25</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-triple-divisor-lower-bound.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Short-interval lower bounds for (d_3(n)d_3(n+g)) by a weighted minorant and Möbius inversion</h1>
-<p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-25 (Round 81). Unconditional lower bound for true divisor functions. It does not prove or disprove the twin prime conjecture, and does not solve the (d_3d_3) additive divisor problem.</p>
-<h2>Abstract</h2>
-<p>Let (d_3(n)=\sum_{abc=n}1). For every fixed (0&lt;\theta&lt;1), we prove that
-for all sufficiently large (X), all
-[
- X^\theta\le H\le X,
-]
-all (x\in[X,2X]), and all integers (g\ge1),
-[
- \sum_{x<n\le x+H}d_3(n)d_3(n+g)
- \ge \left(\frac{\theta^4}{640}-o(1)\right)H(\log X)^4.
- \tag{0.1}
-\]
-The proof uses the truncated convolution minorants
-\[
- g_{3,Y}(n):=\sum_{\substack{d\mid n\\d\le Y}}d_2(d)\le d_3(n),
-\]
-CRT, Möbius inversion for the coprime weighted divisor sum, and the
-Selberg–Delange asymptotics for \(\sum_{n\le Z,d\mid n}d_2(n)/n\).
-The constant \(1/640\) is explicit and not optimized.
-For the fixed shift \(g=1\), the Möbius computation is two-sided and
-improves the constant to \(C_3\theta^4/64>9\theta^4/3200), where
-(C_3=\prod_p(1-(2/p-1/p^2)^2)).</p>
-<h2>1. Statement</h2>
-<p>Recall (d_3(n)=\sum_{d\mid n}d_2(d)). For (Y\ge1), define
-[
- g_{3,Y}(n):=\sum_{\substack{d\mid n\d\le Y}}d_2(d).
-]
-Then (0\le g_{3,Y}(n)\le d_3(n)).</p>
-<p><strong>Theorem 1.1.</strong> Fix (0&lt;\theta&lt;1). Then for every sufficiently large
-(X), every (H) satisfying
-[
- X^\theta\le H\le X,
-]
-every (x\in[X,2X]), and every integer (g\ge1),
-[
- \sum_{x&lt;n\le x+H}d_3(n)d_3(n+g)
- \ge \frac{\theta^4}{640}\,H(\log X)^4
- -O_\theta!\left(H(\log X)^3\right).
- \tag{1.1}
-]</p>
-<p>The result is uniform in (x,H), and (g\ge1) is unrestricted.
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-statement">1. Statement</a></li><li class="level-2"><a href="#2-the-weighted-coprime-sum">2. The weighted coprime sum</a></li><li class="level-3"><a href="#21-selbergdelange-input">2.1 Selberg–Delange input</a></li><li class="level-3"><a href="#22-lower-bound-for-sy">2.2 Lower bound for S(Y)</a></li><li class="level-2"><a href="#3-proof-of-theorem-11">3. Proof of Theorem 1.1</a></li><li class="level-2"><a href="#4-scope">4. Scope</a></li><li class="level-2"><a href="#5-exact-leading-constant-of-the-fixed-shift-minorant-g1">5. Exact leading constant of the fixed-shift minorant (g=1)</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-25 (Round 81). Unconditional lower bound for true divisor functions. It does not prove or disprove the twin prime conjecture, and does not solve the <span class="math-inline">\(d_3d_3\)</span> additive divisor problem.</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(d_3(n)=\sum_{abc=n}1\)</span>. For every fixed <span class="math-inline">\(0&lt;\theta&lt;1\)</span>, we prove that
+for all sufficiently large <span class="math-inline">\(X\)</span>, all</p>
+<div class="math-display">\[X^\theta\le H\le X,\]</div>
+<p>all <span class="math-inline">\(x\in[X,2X]\)</span>, and all integers <span class="math-inline">\(g\ge1\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_3(n)d_3(n+g) \ge \left(\frac{\theta^4}{640}-o(1)\right)H(\log X)^4. \tag{0.1}\]</div>
+<p>The proof uses the truncated convolution minorants</p>
+<div class="math-display">\[g_{3,Y}(n):=\sum_{\substack{d\mid n\\d\le Y}}d_2(d)\le d_3(n),\]</div>
+<p>CRT, Möbius inversion for the coprime weighted divisor sum, and the
+Selberg–Delange asymptotics for <span class="math-inline">\(\sum_{n\le Z,d\mid n}d_2(n)/n\)</span>.
+The constant <span class="math-inline">\(1/640\)</span> is explicit and not optimized.
+For the fixed shift <span class="math-inline">\(g=1\)</span>, the Möbius computation is two-sided and
+improves the constant to <span class="math-inline">\(C_3\theta^4/64&gt;9\theta^4/3200\)</span>, where
+<span class="math-inline">\(C_3=\prod_p(1-(2/p-1/p^2)^2)\)</span>.</p>
+</section><h2 id="1-statement">1. Statement<a class="heading-anchor" href="#1-statement" aria-label="Link to this section">#</a></h2>
+<p>Recall <span class="math-inline">\(d_3(n)=\sum_{d\mid n}d_2(d)\)</span>. For <span class="math-inline">\(Y\ge1\)</span>, define</p>
+<div class="math-display">\[g_{3,Y}(n):=\sum_{\substack{d\mid n\\d\le Y}}d_2(d).\]</div>
+<p>Then <span class="math-inline">\(0\le g_{3,Y}(n)\le d_3(n)\)</span>.</p>
+<p class="theorem"><strong>Theorem 1.1.</strong> Fix <span class="math-inline">\(0&lt;\theta&lt;1\)</span>. Then for every sufficiently large
+<span class="math-inline">\(X\)</span>, every <span class="math-inline">\(H\)</span> satisfying</p>
+<div class="math-display">\[X^\theta\le H\le X,\]</div>
+<p>every <span class="math-inline">\(x\in[X,2X]\)</span>, and every integer <span class="math-inline">\(g\ge1\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_3(n)d_3(n+g) \ge \frac{\theta^4}{640}\,H(\log X)^4 -O_\theta\!\left(H(\log X)^3\right). \tag{1.1}\]</div>
+<p>The result is uniform in <span class="math-inline">\(x,H\)</span>, and <span class="math-inline">\(g\ge1\)</span> is unrestricted.
 No unproved conjecture is used.</p>
-<h2>2. The weighted coprime sum</h2>
-<p>For (Y\ge2), put
-[
- A(Y):=\sum_{a\le Y}\frac{d_2(a)}a,\qquad
- S(Y):=\sum_{\substack{a,b\le Y\(a,b)=1}}
-       \frac{d_2(a)d_2(b)}{ab}.
- \tag{2.1}
-]
-We first show that (S(Y)) has the same order ((\log Y)^4) as (A(Y)^2).</p>
-<p>For squarefree (d), define
-[
- A_d(Y):=\sum_{\substack{a\le Y\d\mid a}}\frac{d_2(a)}a,
- \qquad
- r_p:=1-\left(1-\frac1p\right)^2=\frac2p-\frac1{p^2},
- \qquad
- c_d:=\prod_{p\mid d}r_p.
- \tag{2.2}
-]</p>
-<h3>2.1 Selberg–Delange input</h3>
-<p>The Dirichlet series (\sum_{d\mid n}d_2(n)n^{-s}) has Euler product
-[
- \zeta(s)^2\prod_{p\mid d}
- \bigl(1-(1-p^{-s})^2\bigr).
-]
-Since the Euler factor at a fixed prime (p) is
-(1-(1-p^{-s})^2=r_p+O(p^{-1}.(s-1))), the standard
-Selberg–Delange theorem for a double pole at (s=1) and partial
-summation give, for each fixed squarefree (d),
-[
- A_d(Y)=\frac{c_d}{2}(\log Y)^2+O_d(\log Y),
- \qquad
- A(Y)=\frac12(\log Y)^2+O(\log Y).
- \tag{2.3}
-]
-In particular (A_d(Y)/A(Y)\to c_d) for fixed (d).</p>
-<h3>2.2 Lower bound for (S(Y))</h3>
-<p>By Möbius inversion,
-[
- S(Y)=\sum_{d\le Y}\mu(d)A_d(Y)^2.
- \tag{2.4}
-]
-For squarefree (d), the bound (d_2(pm)\le2d_2(m)) (if
-(p^a\parallel m), the ratio is ((a+2)/(a+1)\le3/2&lt;2)) iterated gives
-[
- A_d(Y)\le\frac{2^{\omega(d)}}d A(Y).
- \tag{2.5}
-]
-Consequently the tail of (2.4) satisfies
-[
- \sum_{d&gt;D}\mu^2(d)A_d(Y)^2
- \le A(Y)^2\sum_{d&gt;D}\frac{\mu^2(d)4^{\omega(d)}}{d^2},
- \tag{2.6}
-]
-and the last series converges absolutely since
-[
- \sum_{d\ge1}\frac{\mu^2(d)4^{\omega(d)}}{d^2}
- =\prod_p\left(1+\frac4{p^2}\right)&lt;\infty.
- ]
-For fixed (D), (2.3) gives
-[
- \sum_{d\le D}\mu(d)A_d(Y)^2
- =\left(\sum_{d\le D}\mu(d)c_d^2\right)A(Y)^2(1+o_D(1)).
- \tag{2.7}
-]
-Let (D\to\infty). The absolutely convergent series
-(\sum_d\mu(d)c_d^2) equals the Euler product
-[
- C:=\prod_p(1-r_p^2)&gt;0.
- \tag{2.8}
-]
-It is positive: already the primes (2,3,5,7,11,13,17,19,23) give
-[
- \prod_{p\le23}(1-r_p^2)&gt;0.225,
-]
-and the tail is at least
-(1-4\sum_{n&gt;23}n^{-2}&gt;1-\frac4{23}&gt;0.8).
-Thus (C&gt;0.18). Choosing first (D) large enough in (2.6)–(2.7),
-and then (Y) large enough, gives
-[
- S(Y)\ge \frac{0.1}{1}\,A(Y)^2
- \quad(Y\ge Y_0),
- \qquad\text{hence}\qquad
- S(Y)\ge \frac1{40}(\log Y)^4-O\bigl((\log Y)^3\bigr).
- \tag{2.9}
-]</p>
-<h2>3. Proof of Theorem 1.1</h2>
-<p>Let (I=(x,x+H]), (Y:=\sqrt H). Since (g_{3,Y}\le d_3),
-[
- \sum_{n\in I}d_3(n)d_3(n+g)
- \ge\sum_{n\in I}g_{3,Y}(n)g_{3,Y}(n+g).
- \tag{3.1}
-]
-For (a,b\le Y), the CRT congruence
-(n\equiv0\pmod a,\ n\equiv g\pmod b) has
-(H(a,b)/(ab)+O(1)) solutions if ((a,b)\mid g), and none otherwise.
-Hence
-[
- \sum_{n\in I}g_{3,Y}(n)g_{3,Y}(n+g)
- =H\sum_{\substack{a,b\le Y\(a,b)\mid g}}
-       \frac{(a,b)}{ab}d_2(a)d_2(b)
-   +O\left(\left(\sum_{a\le Y}d_2(a)\right)^2\right).
- \tag{3.2}
-]
-The last error is (O(Y^2\log^2Y)=O(H(\log X)^2)). The sum over
-((a,b)\mid g) contains all coprime pairs, so it is at least (S(Y)).
-Therefore
-[
- \sum_{n\in I}d_3(n)d_3(n+g)
- \ge H S(Y)-O(H(\log X)^2).
- \tag{3.3}
-]
-Using (Y=\sqrt H\ge X^{\theta/2}) in (2.9),
-[
- H S(Y)\ge \frac1{40}\left(\frac{\theta}{2}\right)^4
- H(\log X)^4
- =\frac{\theta^4}{640}H(\log X)^4.
- ]
-The error (O(H(\log X)^2)) is absorbed into
-(O_\theta(H(\log X)^3)). This proves (1.1). (\square)</p>
-<h2>4. Scope</h2>
+<h2 id="2-the-weighted-coprime-sum">2. The weighted coprime sum<a class="heading-anchor" href="#2-the-weighted-coprime-sum" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(Y\ge2\)</span>, put</p>
+<div class="math-display">\[A(Y):=\sum_{a\le Y}\frac{d_2(a)}a,\qquad S(Y):=\sum_{\substack{a,b\le Y\\(a,b)=1}} \frac{d_2(a)d_2(b)}{ab}. \tag{2.1}\]</div>
+<p>We first show that <span class="math-inline">\(S(Y)\)</span> has the same order <span class="math-inline">\((\log Y)^4\)</span> as <span class="math-inline">\(A(Y)^2\)</span>.</p>
+<p>For squarefree <span class="math-inline">\(d\)</span>, define</p>
+<div class="math-display">\[A_d(Y):=\sum_{\substack{a\le Y\\d\mid a}}\frac{d_2(a)}a, \qquad r_p:=1-\left(1-\frac1p\right)^2=\frac2p-\frac1{p^2}, \qquad c_d:=\prod_{p\mid d}r_p. \tag{2.2}\]</div>
+<h3 id="21-selbergdelange-input">2.1 Selberg–Delange input<a class="heading-anchor" href="#21-selbergdelange-input" aria-label="Link to this section">#</a></h3>
+<p>The Dirichlet series <span class="math-inline">\(\sum_{d\mid n}d_2(n)n^{-s}\)</span> has Euler product</p>
+<div class="math-display">\[\zeta(s)^2\prod_{p\mid d} \bigl(1-(1-p^{-s})^2\bigr).\]</div>
+<p>Since the Euler factor at a fixed prime <span class="math-inline">\(p\)</span> is
+<span class="math-inline">\(1-(1-p^{-s})^2=r_p+O(p^{-1}.(s-1))\)</span>, the standard
+Selberg–Delange theorem for a double pole at <span class="math-inline">\(s=1\)</span> and partial
+summation give, for each fixed squarefree <span class="math-inline">\(d\)</span>,</p>
+<div class="math-display">\[A_d(Y)=\frac{c_d}{2}(\log Y)^2+O_d(\log Y), \qquad A(Y)=\frac12(\log Y)^2+O(\log Y). \tag{2.3}\]</div>
+<p>In particular <span class="math-inline">\(A_d(Y)/A(Y)\to c_d\)</span> for fixed <span class="math-inline">\(d\)</span>.</p>
+<h3 id="22-lower-bound-for-sy">2.2 Lower bound for <span class="math-inline">\(S(Y)\)</span><a class="heading-anchor" href="#22-lower-bound-for-sy" aria-label="Link to this section">#</a></h3>
+<p>By Möbius inversion,</p>
+<div class="math-display">\[S(Y)=\sum_{d\le Y}\mu(d)A_d(Y)^2. \tag{2.4}\]</div>
+<p>For squarefree <span class="math-inline">\(d\)</span>, the bound <span class="math-inline">\(d_2(pm)\le2d_2(m)\)</span> (if
+<span class="math-inline">\(p^a\parallel m\)</span>, the ratio is <span class="math-inline">\((a+2)/(a+1)\le3/2&lt;2\)</span>) iterated gives</p>
+<div class="math-display">\[A_d(Y)\le\frac{2^{\omega(d)}}d A(Y). \tag{2.5}\]</div>
+<p>Consequently the tail of (2.4) satisfies</p>
+<div class="math-display">\[\sum_{d&gt;D}\mu^2(d)A_d(Y)^2 \le A(Y)^2\sum_{d&gt;D}\frac{\mu^2(d)4^{\omega(d)}}{d^2}, \tag{2.6}\]</div>
+<p>and the last series converges absolutely since</p>
+<div class="math-display">\[\sum_{d\ge1}\frac{\mu^2(d)4^{\omega(d)}}{d^2} =\prod_p\left(1+\frac4{p^2}\right)&lt;\infty.\]</div>
+<p>For fixed <span class="math-inline">\(D\)</span>, (2.3) gives</p>
+<div class="math-display">\[\sum_{d\le D}\mu(d)A_d(Y)^2 =\left(\sum_{d\le D}\mu(d)c_d^2\right)A(Y)^2(1+o_D(1)). \tag{2.7}\]</div>
+<p>Let <span class="math-inline">\(D\to\infty\)</span>. The absolutely convergent series
+<span class="math-inline">\(\sum_d\mu(d)c_d^2\)</span> equals the Euler product</p>
+<div class="math-display">\[C:=\prod_p(1-r_p^2)&gt;0. \tag{2.8}\]</div>
+<p>It is positive: already the primes <span class="math-inline">\(2,3,5,7,11,13,17,19,23\)</span> give</p>
+<div class="math-display">\[\prod_{p\le23}(1-r_p^2)&gt;0.225,\]</div>
+<p>and the tail is at least
+<span class="math-inline">\(1-4\sum_{n&gt;23}n^{-2}&gt;1-\frac4{23}&gt;0.8\)</span>.
+Thus <span class="math-inline">\(C&gt;0.18\)</span>. Choosing first <span class="math-inline">\(D\)</span> large enough in (2.6)–(2.7),
+and then <span class="math-inline">\(Y\)</span> large enough, gives</p>
+<div class="math-display">\[S(Y)\ge \frac{0.1}{1}\,A(Y)^2 \quad(Y\ge Y_0), \qquad\text{hence}\qquad S(Y)\ge \frac1{40}(\log Y)^4-O\bigl((\log Y)^3\bigr). \tag{2.9}\]</div>
+<h2 id="3-proof-of-theorem-11">3. Proof of Theorem 1.1<a class="heading-anchor" href="#3-proof-of-theorem-11" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(I=(x,x+H]\)</span>, <span class="math-inline">\(Y:=\sqrt H\)</span>. Since <span class="math-inline">\(g_{3,Y}\le d_3\)</span>,</p>
+<div class="math-display">\[\sum_{n\in I}d_3(n)d_3(n+g) \ge\sum_{n\in I}g_{3,Y}(n)g_{3,Y}(n+g). \tag{3.1}\]</div>
+<p>For <span class="math-inline">\(a,b\le Y\)</span>, the CRT congruence
+<span class="math-inline">\(n\equiv0\pmod a,\ n\equiv g\pmod b\)</span> has
+<span class="math-inline">\(H(a,b)/(ab)+O(1)\)</span> solutions if <span class="math-inline">\((a,b)\mid g\)</span>, and none otherwise.
+Hence</p>
+<div class="math-display">\[\sum_{n\in I}g_{3,Y}(n)g_{3,Y}(n+g) =H\sum_{\substack{a,b\le Y\\(a,b)\mid g}} \frac{(a,b)}{ab}d_2(a)d_2(b) +O\left(\left(\sum_{a\le Y}d_2(a)\right)^2\right). \tag{3.2}\]</div>
+<p>The last error is <span class="math-inline">\(O(Y^2\log^2Y)=O(H(\log X)^2)\)</span>. The sum over
+<span class="math-inline">\((a,b)\mid g\)</span> contains all coprime pairs, so it is at least <span class="math-inline">\(S(Y)\)</span>.
+Therefore</p>
+<div class="math-display">\[\sum_{n\in I}d_3(n)d_3(n+g) \ge H S(Y)-O(H(\log X)^2). \tag{3.3}\]</div>
+<p>Using <span class="math-inline">\(Y=\sqrt H\ge X^{\theta/2}\)</span> in (2.9),</p>
+<div class="math-display">\[H S(Y)\ge \frac1{40}\left(\frac{\theta}{2}\right)^4 H(\log X)^4 =\frac{\theta^4}{640}H(\log X)^4.\]</div>
+<p>The error <span class="math-inline">\(O(H(\log X)^2)\)</span> is absorbed into
+<span class="math-inline">\(O_\theta(H(\log X)^3)\)</span>. This proves (1.1). <span class="math-inline">\(\square\)</span></p>
+<h2 id="4-scope">4. Scope<a class="heading-anchor" href="#4-scope" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>This is an unconditional lower bound of the expected order
-  (H(\log X)^4) for (d_3(n)d_3(n+g)), uniformly for every
-  (g\ge1) and all (x) in a short interval of any polynomial
-  length (H\ge X^\theta).</li>
+  <span class="math-inline">\(H(\log X)^4\)</span> for <span class="math-inline">\(d_3(n)d_3(n+g)\)</span>, uniformly for every
+  <span class="math-inline">\(g\ge1\)</span> and all <span class="math-inline">\(x\)</span> in a short interval of any polynomial
+  length <span class="math-inline">\(H\ge X^\theta\)</span>.</li>
 <li>It is one-sided and the constant is small; no upper bound, no
   asymptotic formula, and no parity-breaking statement are claimed.</li>
-<li>The (d_3d_3) additive divisor problem remains open; the method only
-  captures the contribution of divisors (\le\sqrt H).</li>
+<li>The <span class="math-inline">\(d_3d_3\)</span> additive divisor problem remains open; the method only
+  captures the contribution of divisors <span class="math-inline">\(\le\sqrt H\)</span>.</li>
 <li>The long-range minorant lower-bound strategy is that of
   Andrade–Smith [AS]; the present short-interval Möbius-unweighted
   uniform version appears to be new, but no priority claim is made.</li>
 </ul>
-<h2>5. Exact leading constant of the fixed-shift minorant ((g=1))</h2>
-<p>For (g=1) the coprime condition ((a,b)\mid1) is exactly
-((a,b)=1), so the lower-bound main term of §3 equals (H S(Y)) and
+<h2 id="5-exact-leading-constant-of-the-fixed-shift-minorant-g1">5. Exact leading constant of the fixed-shift minorant (<span class="math-inline">\(g=1\)</span>)<a class="heading-anchor" href="#5-exact-leading-constant-of-the-fixed-shift-minorant-g1" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(g=1\)</span> the coprime condition <span class="math-inline">\((a,b)\mid1\)</span> is exactly
+<span class="math-inline">\((a,b)=1\)</span>, so the lower-bound main term of §3 equals <span class="math-inline">\(H S(Y)\)</span> and
 the Möbius computation gives the true asymptotic of the minorant
 correlation. The constant below is the exact leading constant of this
-truncated minorant at (Y=\sqrt H); it is not claimed to be the sharp
-constant for the true (d_3d_3) argument (for (H\asymp X), the
+truncated minorant at <span class="math-inline">\(Y=\sqrt H\)</span>; it is not claimed to be the sharp
+constant for the true <span class="math-inline">\(d_3d_3\)</span> argument (for <span class="math-inline">\(H\asymp X\)</span>, the
 long-range result [AS, Cor. 1.5] gives a larger constant).</p>
-<p><strong>Theorem 5.1.</strong> Put
-[
- C_3:=\prod_p\left(1-\left(\frac2p-\frac1{p^2}\right)^2\right)&gt;0.18.
- \tag{5.1}
-]
-For every fixed (0&lt;\theta&lt;1), all sufficiently large (X), all
-(X^\theta\le H\le X) and all (x\in[X,2X]),
-[
- \sum_{x<n\le x+H}d_3(n)d_3(n+1)
- \ge \left(\frac{C_3\theta^4}{64}-o(1)\right)H(\log X)^4.
- \tag{5.2}
-\]
-In particular, using \(C_3>0.18), the constant (\theta^4/640) of
-(1.1) can be replaced by (9\theta^4/3200) for the fixed shift
-(g=1).</p>
-<p><em>Proof.</em> The argument of §2, keeping both sides, shows
-[
- S(Y)=C_3 A(Y)^2(1+o(1)),\qquad A(Y)=\tfrac12(\log Y)^2+O(\log Y).
- \tag{5.3}
-]
-Indeed, for fixed (D),
-[
- \Bigl|S(Y)-\sum_{d\le D}\mu(d)A_d(Y)^2\Bigr|
- \le A(Y)^2\sum_{d&gt;D}\frac{\mu^2(d)4^{\omega(d)}}{d^2},
-]
-[
- \sum_{d\le D}\mu(d)A_d(Y)^2
- =\Bigl(\sum_{d\le D}\mu(d)c_d^2\Bigr)A(Y)^2(1+o_D(1)),
-]
-and (\sum_{d\le D}\mu(d)c_d^2\to C_3) absolutely. For (g=1),
-(3.2) and (2.4) give
-[
- \sum_{n\in I}g_{3,Y}(n)g_{3,Y}(n+1)
- =H S(Y)+O(Y^2\log^2Y).
-]
-Using (S(Y)\sim C_3/4(\log Y)^4(1+o)), (Y=\sqrt H) and
-(\log Y\ge\frac\theta2\log X) proves (5.2). (\square)</p>
-<h2>References</h2>
+<p class="theorem"><strong>Theorem 5.1.</strong> Put</p>
+<div class="math-display">\[C_3:=\prod_p\left(1-\left(\frac2p-\frac1{p^2}\right)^2\right)&gt;0.18. \tag{5.1}\]</div>
+<p>For every fixed <span class="math-inline">\(0&lt;\theta&lt;1\)</span>, all sufficiently large <span class="math-inline">\(X\)</span>, all
+<span class="math-inline">\(X^\theta\le H\le X\)</span> and all <span class="math-inline">\(x\in[X,2X]\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_3(n)d_3(n+1) \ge \left(\frac{C_3\theta^4}{64}-o(1)\right)H(\log X)^4. \tag{5.2}\]</div>
+<p>In particular, using <span class="math-inline">\(C_3&gt;0.18\)</span>, the constant <span class="math-inline">\(\theta^4/640\)</span> of
+(1.1) can be replaced by <span class="math-inline">\(9\theta^4/3200\)</span> for the fixed shift
+<span class="math-inline">\(g=1\)</span>.</p>
+<p class="proof"><em>Proof.</em> The argument of §2, keeping both sides, shows</p>
+<div class="math-display">\[S(Y)=C_3 A(Y)^2(1+o(1)),\qquad A(Y)=\tfrac12(\log Y)^2+O(\log Y). \tag{5.3}\]</div>
+<p>Indeed, for fixed <span class="math-inline">\(D\)</span>,</p>
+<div class="math-display">\[\Bigl|S(Y)-\sum_{d\le D}\mu(d)A_d(Y)^2\Bigr| \le A(Y)^2\sum_{d&gt;D}\frac{\mu^2(d)4^{\omega(d)}}{d^2},\]</div>
+<div class="math-display">\[\sum_{d\le D}\mu(d)A_d(Y)^2 =\Bigl(\sum_{d\le D}\mu(d)c_d^2\Bigr)A(Y)^2(1+o_D(1)),\]</div>
+<p>and <span class="math-inline">\(\sum_{d\le D}\mu(d)c_d^2\to C_3\)</span> absolutely. For <span class="math-inline">\(g=1\)</span>,
+(3.2) and (2.4) give</p>
+<div class="math-display">\[\sum_{n\in I}g_{3,Y}(n)g_{3,Y}(n+1) =H S(Y)+O(Y^2\log^2Y).\]</div>
+<p>Using <span class="math-inline">\(S(Y)\sim C_3/4(\log Y)^4(1+o)\)</span>, <span class="math-inline">\(Y=\sqrt H\)</span> and
+<span class="math-inline">\(\log Y\ge\frac\theta2\log X\)</span> proves (5.2). <span class="math-inline">\(\square\)</span></p>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[AS] J. C. Andrade and K. Smith, <em>The additive divisor problem and minorants of divisor functions</em>, arXiv:1903.01566.</li>
 <li>[SD] H. Delange, <em>Sur des formules de Atle Selberg</em>, Acta Arith. <strong>19</strong> (1971), 105–146 (standard Selberg–Delange asymptotics for Dirichlet-convolution weights).</li>
-<li>[P229] Twinsieve project, <code>docs/papers/short-interval-higher-divisor-minorant.md</code> — the (d_3d_2) minorant lower bound.</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-triple-divisor-lower-bound.md">docs/papers/short-interval-triple-divisor-lower-bound.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+<li>[P229] Twinsieve project, <code>docs/papers/short-interval-higher-divisor-minorant.md</code> — the <span class="math-inline">\(d_3d_2\)</span> minorant lower bound.</li>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-triple-divisor-lower-bound.md">docs/papers/short-interval-triple-divisor-lower-bound.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

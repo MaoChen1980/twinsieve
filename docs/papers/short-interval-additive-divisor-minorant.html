@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>An elementary short-interval lower bound for additive divisor correlations — Twinsieve</title>
+  <meta name="description" content="Let \(d_2(n)=\sum_{d\mid n}1\). We prove an elementary, completely unconditional lower bound for the shifted additive divisor correlation in short intervals. For every fixed \(\theta\in(0,1)\) and \(0&lt;\rho&lt;1\), putting \[ \delta:=\frac{\theta\rho}{2} \] one has, for all sufficiently large \(X\), all \[ X^\theta\le…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-additive-divisor-minorant.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,347 +36,302 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>An elementary short-interval lower bound for additive divisor correlations</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>An elementary short-interval lower bound for additive divisor correlations</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-25</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-additive-divisor-minorant.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>An elementary short-interval lower bound for additive divisor correlations</h1>
-<p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-25 (Rounds 78–79; corrected in Round 88). Unconditional short-interval lower bound for the true divisor function, plus a two-sided asymptotic in near-full intervals. Does not prove or disprove the twin prime conjecture.</p>
-<p><strong>Erratum (Round 88).</strong> The range (H\ge X^{1/2+\delta}) in the previous Theorem 1.2 is not justified. With (Y=2\sqrt X), the CRT error in (3.8) is (O(X)), and
-[
- \frac{X}{H(\log X)^2}\le \frac{X^{1/2-\delta}}{(\log X)^2},
-]
-which grows, rather than decays, as (X\to\infty). Thus the old Theorem 1.2 is withdrawn as stated. The corrected result, Theorem 1.2' below, uses the range (H\ge X/(\log X)^{2-\eta}); in that range the same error is (O((\log X)^{-\eta})).</p>
-<h2>Abstract</h2>
-<p>Let (d_2(n)=\sum_{d\mid n}1). We prove an elementary, completely unconditional lower bound for the shifted additive divisor correlation in short intervals. For every fixed (\theta\in(0,1)) and (0&lt;\rho&lt;1), putting
-[
- \delta:=\frac{\theta\rho}{2}
-]
-one has, for all sufficiently large (X), all
-[
- X^\theta\le H\le X,
-]
-all (x\in[X,2X]), and all integers (1\le g\le X^\delta),
-[
- \sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)
- \ge (1-\rho)^2\frac{\theta^2}{4}\,
- \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
- -o!\left(H(\log X)^2\right).
- \tag{0.1}
-]
-Letting (\rho\to0) makes the leading constant arbitrarily close to
-(\theta^2/(4\zeta(2))) in front of (\sigma_{-1}(g)H(\log X)^2).
-This improves the previous (\theta^2/16) constant and extends the allowed
-exponent from (\theta&lt;1/2) to every (\theta&lt;1). The proof uses only the
-pointwise minorant
-[
- g_Y(n):=\sum_{\substack{d\mid n\d\le Y}}1\le d_2(n),
-]
-the Chinese remainder theorem, and the elementary coprime-harmonic-sum
-estimate
-[
- \sum_{\substack{a,b\le Z\(a,b)=1}}\frac1{ab}
- =\frac{(\log Z)^2}{\zeta(2)}+O(\log Z).
-]
-The method is a short-interval analogue of the minorant lower-bound method
-of Andrade–Smith [AS], who treated the long-range problem (\sum_{n\le x}).</p>
-<p>The same divisor-pairing argument (with two different cutoffs) gives a two-sided asymptotic
-[
- \sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)
- = \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
- \left(1+O_\eta!\left(\frac1{(\log X)^\eta}\right)\right)
-]
-for every fixed (0&lt;\eta&lt;1), all
-(X/(\log X)^{2-\eta}\le H\le X), every (x\in[X,2X]) and every
-(1\le g\le X). This is a near-full-interval statement. It does not cover
-(H=X^{1/2+\delta}) with fixed (\delta&gt;0), and the former claim in that
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-statement">1. Statement</a></li><li class="level-2"><a href="#2-the-coprime-harmonic-sum">2. The coprime harmonic sum</a></li><li class="level-2"><a href="#3-the-short-interval-minorant-correlation">3. The short-interval minorant correlation</a></li><li class="level-3"><a href="#31-proof-of-the-corrected-theorem-theorem-12">3.1 Proof of the corrected theorem (Theorem 1.2&#x27;)</a></li><li class="level-2"><a href="#4-comparison-with-previous-bounds-and-literature">4. Comparison with previous bounds and literature</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-25 (Rounds 78–79; corrected in Round 88). Unconditional short-interval lower bound for the true divisor function, plus a two-sided asymptotic in near-full intervals. Does not prove or disprove the twin prime conjecture.</p>
+<p><strong>Erratum (Round 88).</strong> The range <span class="math-inline">\(H\ge X^{1/2+\delta}\)</span> in the previous Theorem 1.2 is not justified. With <span class="math-inline">\(Y=2\sqrt X\)</span>, the CRT error in (3.8) is <span class="math-inline">\(O(X)\)</span>, and</p>
+<div class="math-display">\[\frac{X}{H(\log X)^2}\le \frac{X^{1/2-\delta}}{(\log X)^2},\]</div>
+<p>which grows, rather than decays, as <span class="math-inline">\(X\to\infty\)</span>. Thus the old Theorem 1.2 is withdrawn as stated. The corrected result, Theorem 1.2' below, uses the range <span class="math-inline">\(H\ge X/(\log X)^{2-\eta}\)</span>; in that range the same error is <span class="math-inline">\(O((\log X)^{-\eta})\)</span>.</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(d_2(n)=\sum_{d\mid n}1\)</span>. We prove an elementary, completely unconditional lower bound for the shifted additive divisor correlation in short intervals. For every fixed <span class="math-inline">\(\theta\in(0,1)\)</span> and <span class="math-inline">\(0&lt;\rho&lt;1\)</span>, putting</p>
+<div class="math-display">\[\delta:=\frac{\theta\rho}{2}\]</div>
+<p>one has, for all sufficiently large <span class="math-inline">\(X\)</span>, all</p>
+<div class="math-display">\[X^\theta\le H\le X,\]</div>
+<p>all <span class="math-inline">\(x\in[X,2X]\)</span>, and all integers <span class="math-inline">\(1\le g\le X^\delta\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) \ge (1-\rho)^2\frac{\theta^2}{4}\, \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 -o\!\left(H(\log X)^2\right). \tag{0.1}\]</div>
+<p>Letting <span class="math-inline">\(\rho\to0\)</span> makes the leading constant arbitrarily close to
+<span class="math-inline">\(\theta^2/(4\zeta(2))\)</span> in front of <span class="math-inline">\(\sigma_{-1}(g)H(\log X)^2\)</span>.
+This improves the previous <span class="math-inline">\(\theta^2/16\)</span> constant and extends the allowed
+exponent from <span class="math-inline">\(\theta&lt;1/2\)</span> to every <span class="math-inline">\(\theta&lt;1\)</span>. The proof uses only the
+pointwise minorant</p>
+<div class="math-display">\[g_Y(n):=\sum_{\substack{d\mid n\\d\le Y}}1\le d_2(n),\]</div>
+<p>the Chinese remainder theorem, and the elementary coprime-harmonic-sum
+estimate</p>
+<div class="math-display">\[\sum_{\substack{a,b\le Z\\(a,b)=1}}\frac1{ab} =\frac{(\log Z)^2}{\zeta(2)}+O(\log Z).\]</div>
+<p>The method is a short-interval analogue of the minorant lower-bound method
+of Andrade–Smith [AS], who treated the long-range problem <span class="math-inline">\(\sum_{n\le x}\)</span>.</p>
+<p>The same divisor-pairing argument (with two different cutoffs) gives a two-sided asymptotic</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) = \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 \left(1+O_\eta\!\left(\frac1{(\log X)^\eta}\right)\right)\]</div>
+<p>for every fixed <span class="math-inline">\(0&lt;\eta&lt;1\)</span>, all
+<span class="math-inline">\(X/(\log X)^{2-\eta}\le H\le X\)</span>, every <span class="math-inline">\(x\in[X,2X]\)</span> and every
+<span class="math-inline">\(1\le g\le X\)</span>. This is a near-full-interval statement. It does not cover
+<span class="math-inline">\(H=X^{1/2+\delta}\)</span> with fixed <span class="math-inline">\(\delta&gt;0\)</span>, and the former claim in that
 range is withdrawn.</p>
-<h2>1. Statement</h2>
-<p>For an integer (Y\ge1), define the divisor minorant
-[
- g_Y(n):=\sum_{\substack{d\mid n\d\le Y}}1.
- \tag{1.1}
-]
-Clearly (0\le g_Y(n)\le d_2(n)) for every (n\ge1).</p>
-<p><strong>Theorem 1.1.</strong> Fix (0&lt;\theta&lt;1) and (0&lt;\rho&lt;1), and put
-[
- \delta:=\frac{\theta\rho}{2}.
-]
-Then there is (X_0=X_0(\theta,\rho)) such that for every (X\ge X_0),
-every integer (H) with
-[
- X^\theta\le H\le X,
-]
-every (x\in[X,2X]), and every integer (1\le g\le X^\delta), one has
-[
- \sum_{x<n\le x+H}d_2(n)d_2(n+g)
- \ge (1-\rho)^2\frac{\theta^2}{4}\,
- \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
- -o\!\left(H(\log X)^2\right).
- \tag{1.2}
-\]
-The factor \((1-\rho)^2\) can be replaced by \(1-o(1)\) by choosing
-\(\rho=\rho(X)\to0\) slowly; then \(\delta=\theta\rho(X)/2\) is a
-subpower shift range. For fixed \(\rho>0), (\delta) is a positive
-constant depending only on ((\theta,\rho)).</p>
-<p><strong>Consequence.</strong> For every fixed (\theta\in(0,1)),
-[
- \sup_{0&lt;\rho&lt;1}\ \liminf_{X\to\infty}
- \min_{\substack{X^\theta\le H\le X\x,\;1\le g\le X^{\theta\rho/2}}}
- \frac{\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)}
-      {H(\log X)^2\sigma_{-1}(g)}
- \ge \frac{\theta^2}{4\zeta(2)}.
- \tag{1.3}
-]</p>
-<p>Taking (\rho=\rho(X)=1/\log\log X\to0) gives a parameter-free form:
-for every fixed (\theta\in(0,1)), for all sufficiently large (X),
-all (X^\theta\le H\le X), all (x\in[X,2X]) and all
-(1\le g\le X^{\theta/(2\log\log X)}),
-[
- \sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)
- \ge (1-o(1))\frac{\theta^2}{4}\,
- \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2.
-\tag{1.4}
-]</p>
-<p><strong>Theorem 1.2' (corrected near-full-interval asymptotic).</strong>
-For every fixed (0&lt;\eta&lt;1), all sufficiently large (X), all
-(x\in[X,2X]), all
-[
- \frac{X}{(\log X)^{2-\eta}}\le H\le X,
-]
-and all integers (1\le g\le X),
-[
- \sum_{x<n\le x+H}d_2(n)d_2(n+g)
- = \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
- \left(1+O_\eta\!\left(\frac1{(\log X)^\eta}\right)\right).
- \tag{1.5'}
-\]
-The implied constant is independent of \(x,H,g\). This is an asymptotic
+</section><h2 id="1-statement">1. Statement<a class="heading-anchor" href="#1-statement" aria-label="Link to this section">#</a></h2>
+<p>For an integer <span class="math-inline">\(Y\ge1\)</span>, define the divisor minorant</p>
+<div class="math-display">\[g_Y(n):=\sum_{\substack{d\mid n\\d\le Y}}1. \tag{1.1}\]</div>
+<p>Clearly <span class="math-inline">\(0\le g_Y(n)\le d_2(n)\)</span> for every <span class="math-inline">\(n\ge1\)</span>.</p>
+<p class="theorem"><strong>Theorem 1.1.</strong> Fix <span class="math-inline">\(0&lt;\theta&lt;1\)</span> and <span class="math-inline">\(0&lt;\rho&lt;1\)</span>, and put</p>
+<div class="math-display">\[\delta:=\frac{\theta\rho}{2}.\]</div>
+<p>Then there is <span class="math-inline">\(X_0=X_0(\theta,\rho)\)</span> such that for every <span class="math-inline">\(X\ge X_0\)</span>,
+every integer <span class="math-inline">\(H\)</span> with</p>
+<div class="math-display">\[X^\theta\le H\le X,\]</div>
+<p>every <span class="math-inline">\(x\in[X,2X]\)</span>, and every integer <span class="math-inline">\(1\le g\le X^\delta\)</span>, one has</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) \ge (1-\rho)^2\frac{\theta^2}{4}\, \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 -o\!\left(H(\log X)^2\right). \tag{1.2}\]</div>
+<p>The factor <span class="math-inline">\((1-\rho)^2\)</span> can be replaced by <span class="math-inline">\(1-o(1)\)</span> by choosing
+<span class="math-inline">\(\rho=\rho(X)\to0\)</span> slowly; then <span class="math-inline">\(\delta=\theta\rho(X)/2\)</span> is a
+subpower shift range. For fixed <span class="math-inline">\(\rho&gt;0\)</span>, <span class="math-inline">\(\delta\)</span> is a positive
+constant depending only on <span class="math-inline">\((\theta,\rho)\)</span>.</p>
+<p><strong>Consequence.</strong> For every fixed <span class="math-inline">\(\theta\in(0,1)\)</span>,</p>
+<div class="math-display">\[\sup_{0&lt;\rho&lt;1}\ \liminf_{X\to\infty} \min_{\substack{X^\theta\le H\le X\\x,\;1\le g\le X^{\theta\rho/2}}} \frac{\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)} {H(\log X)^2\sigma_{-1}(g)} \ge \frac{\theta^2}{4\zeta(2)}. \tag{1.3}\]</div>
+<p>Taking <span class="math-inline">\(\rho=\rho(X)=1/\log\log X\to0\)</span> gives a parameter-free form:
+for every fixed <span class="math-inline">\(\theta\in(0,1)\)</span>, for all sufficiently large <span class="math-inline">\(X\)</span>,
+all <span class="math-inline">\(X^\theta\le H\le X\)</span>, all <span class="math-inline">\(x\in[X,2X]\)</span> and all
+<span class="math-inline">\(1\le g\le X^{\theta/(2\log\log X)}\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) \ge (1-o(1))\frac{\theta^2}{4}\, \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2. \tag{1.4}\]</div>
+<p class="theorem"><strong>Theorem 1.2' (corrected near-full-interval asymptotic).</strong>
+For every fixed <span class="math-inline">\(0&lt;\eta&lt;1\)</span>, all sufficiently large <span class="math-inline">\(X\)</span>, all
+<span class="math-inline">\(x\in[X,2X]\)</span>, all</p>
+<div class="math-display">\[\frac{X}{(\log X)^{2-\eta}}\le H\le X,\]</div>
+<p>and all integers <span class="math-inline">\(1\le g\le X\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) = \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 \left(1+O_\eta\!\left(\frac1{(\log X)^\eta}\right)\right). \tag{1.5'}\]</div>
+<p>The implied constant is independent of <span class="math-inline">\(x,H,g\)</span>. This is an asymptotic
 formula for the true shifted correlation, but only for intervals of length
-at least \(X/(\log X)^{2-\eta}\). It does not assert anything for
-\(H=X^{1/2+\delta}\) with fixed \(\delta>0).</p>
-<h2>2. The coprime harmonic sum</h2>
-<p>For (Z\ge1), put
-[
- S(Z):=\sum_{\substack{a,b\le Z\(a,b)=1}}\frac1{ab},
- \qquad L:=\log Z.
- \tag{2.1}
-]</p>
-<p><strong>Lemma 2.1.</strong> There is an absolute constant (C&gt;0) such that
-[
- S(Z)=\frac1{\zeta(2)}L^2+O(1+L).
- \tag{2.2}
-]</p>
-<p><em>Proof.</em> Let (\mathcal H(M):=\sum_{m\le M}1/m). By Möbius inversion,
-[
- S(Z)=\sum_{n\le Z}\frac{\mu(n)}{n^2}\mathcal H\bigl(Z/n\bigr)^2.
-]
-Using (\mathcal H(y)=\log y+\gamma+O(1/y)) and
-(\sum_{n\ge1}\mu(n)n^{-2}=1/\zeta(2)), together with absolute convergence of
-(\sum_{n\ge1}\mu(n)(\log n)n^{-2}), gives
-[
- S(Z)=\sum_{n\ge1}\frac{\mu(n)}{n^2}
-   (L+\gamma-\log n)^2+O(L)
- =L^2\sum_{n\ge1}\frac{\mu(n)}{n^2}+O(L)
- =\frac{L^2}{\zeta(2)}+O(L).
-]
-The extension of the finite sum to (n\ge1) costs
-(O(\sum_{n&gt;Z}(\log n)^2/n^2)=O(L^2/Z)). (\square)</p>
-<h2>3. The short-interval minorant correlation</h2>
-<p>Let (I=(x,x+H]), (x\in[X,2X]), and take
-[
- Y:=\sqrt H.
- \tag{3.1}
-]
-Since (H\ge X^\theta), (\log Y\ge\frac\theta2\log X). Also
-(g\le X^\delta=X^{\theta\rho/2}\le Y^\rho).</p>
-<p>By CRT, for (a,b\le Y) the congruence
-(n\equiv0\pmod a,\ n\equiv g\pmod b) is solvable if and only if
-((a,b)\mid g); in that case it has
-[
- H\frac{(a,b)}{ab}+O(1)
- \tag{3.2}
-]
-solutions in (I). Hence
-[
- \sum_{n\in I}g_Y(n)g_Y(n+g)
- =H\sum_{\substack{a,b\le Y\(a,b)\mid g}}\frac{(a,b)}{ab}
- +O(Y^2).
- \tag{3.3}
-]
-Write the double sum as
-[
- T_g(Y):=\sum_{\substack{a,b\le Y\(a,b)\mid g}}\frac{(a,b)}{ab}
- =\sum_{d\mid g}\frac1d
-   \sum_{\substack{a',b'\le Y/d\(a',b')=1}}\frac1{a'b'}
- =\sum_{d\mid g}\frac1d S(Y/d).
- \tag{3.4}
-]
-For (d\mid g) we have (d\le g\le Y^\rho), so
-(\log(Y/d)\ge(1-\rho)\log Y). Lemma 2.1 therefore yields
-[
- \begin{aligned}
- T_g(Y)
- &amp;\ge \frac1{\zeta(2)}\sum_{d\mid g}\frac{(\log(Y/d))^2}{d}
-     -C\sum_{d\mid g}\frac{\log(Y/d)}d\
- &amp;\ge \frac{(1-\rho)^2}{\zeta(2)}(\log Y)^2\sigma_{-1}(g)
-     -C\sigma_{-1}(g)\log Y.
- \end{aligned}
- \tag{3.5}
-]
-The estimate (g_Y(n)\le d_2(n)) and (3.3) now give
-[
- \sum_{I}d_2(n)d_2(n+g)
- \ge \frac{(1-\rho)^2}{\zeta(2)}
-   (\log Y)^2\sigma_{-1}(g)H
- -C\sigma_{-1}(g)H\log Y-C H.
- \tag{3.6}
-]
-Here we used (Y^2=H). Since
-[
- \log Y=\tfrac12\log H\ge\tfrac\theta2\log X,
- \qquad
- \sigma_{-1}(g)\le\prod_{p\mid g}\frac1{1-1/p}\ll1+\log g\ll\log X,
-]
-the last two terms are (o(H(\log X)^2)), uniformly in
-(x,g,H). This proves (1.2).</p>
-<h3>3.1 Proof of the corrected theorem (Theorem 1.2')</h3>
-<p>Set
-[
- D_-:=\sqrt X,\qquad D_+:=2\sqrt X.
- \tag{3.7}
-]
-For (n\in I=(x,x+H]) with (x\ge X), both (n) and (n+g) exceed
-(X), so every divisor (d\le D_-) of either number is strictly below
-its square root. Pairing (d) with (m/d) shows
-[
- d_2(m)\ge2g_{D_-}(m)\qquad(m=n\text{ or }n+g).
-]
-On the other hand, (n+g\le4X=D_+^2). Divisors (d&gt;D_+) map injectively
-to (m/d\le D_+), so
-[
- d_2(m)\le2g_{D_+}(m)\qquad(m=n\text{ or }n+g).
-]
-Consequently,
-[
- 4g_{D_-}(n)g_{D_-}(n+g)
- \le d_2(n)d_2(n+g)
- \le4g_{D_+}(n)g_{D_+}(n+g).
- \tag{3.8}
-]</p>
-<p>For (D\in[D_-,D_+]) and (g\le X), the CRT identity (3.3) gives
-[
- \sum_{I}g_D(n)g_D(n+g)=H\,T_g(D)+O(D^2),
- \qquad
- T_g(D)=\sum_{d\mid g}\frac1d S(D/d).
- \tag{3.9}
-]
-The error is (O(X)). We evaluate (T_g(D)) uniformly in
-(D_-\le D\le D_+). Put (L_d:=\log(D/d)). By (2.2), for (d\le D),
-[
- S(D/d)=\frac{L_d^2}{\zeta(2)}+O(1+L_d),
-]
-while (S(D/d)=0) for (d&gt;D). Hence
-[
- T_g(D)=\frac1{\zeta(2)}
- \sum_{\substack{d\mid g\d\le D}}\frac{L_d^2}{d}
- +O\bigl(\sigma_{-1}(g)(1+\log X)\bigr).
- \tag{3.10}
-]
-The sum is at most ((\log D)^2\sigma_{-1}(g)). Fix an absolute
-constant (C) such that (\tau(g)\le\exp(C\log X/\log\log X)) for
-(g\le X). For the lower bound, choose (K&gt;2C) and put
-(\delta:=K/\log\log X). If
-(d\le D^\delta), then (L_d\ge(1-\delta)\log D). Moreover,
-[
- \sum_{\substack{d\mid g\d&gt;D^\delta}}\frac1d
- \le\frac{\tau(g)}{D^\delta}=o(1),
-]
-because (\log D\ge\tfrac12\log X), (\log\tau(g)\le
-C\log X/\log\log X), and (K&gt;2C). Therefore
-[
-\begin{aligned}
- \sum_{\substack{d\mid g\d\le D}}\frac{L_d^2}{d}
- &amp;\ge(1-\delta)^2(\log D)^2
-   \sum_{\substack{d\mid g\d\le D^\delta}}\frac1d\
- &amp;=(1-o(1))(\log D)^2\sigma_{-1}(g).
-\end{aligned}
-]
-Combining the upper and lower bounds, uniformly for
-(D_-\le D\le D_+) and (g\le X),
-[
- T_g(D)=\frac{\sigma_{-1}(g)}{\zeta(2)}(\log D)^2(1+o(1))
- +O\bigl(\sigma_{-1}(g)\log X\bigr).
- \tag{3.11}
-]
-Since (\log D=\tfrac12\log X+O(1)),
-[
- 4(\log D)^2=(\log X)^2(1+O(1/\log X)).
-]
-Inserting (3.11) into (3.9), with (D=D_-) for the lower bound and
-(D=D_+) for the upper bound, yields
-[
- \sum_{I}d_2(n)d_2(n+g)
- =\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+o(1))
- +O(X).
-]
-Finally, (H\ge X/(\log X)^{2-\eta}) implies
-[
- \frac{X}{H(\log X)^2}\le(\log X)^{\eta-2}.
-]
-Since (0&lt;\eta&lt;1), this is (O_\eta((\log X)^{-\eta})). This proves
-(1.5'), uniformly in (g\le X). (\square)</p>
-<h2>4. Comparison with previous bounds and literature</h2>
+at least <span class="math-inline">\(X/(\log X)^{2-\eta}\)</span>. It does not assert anything for
+<span class="math-inline">\(H=X^{1/2+\delta}\)</span> with fixed <span class="math-inline">\(\delta&gt;0\)</span>.</p>
+<h2 id="2-the-coprime-harmonic-sum">2. The coprime harmonic sum<a class="heading-anchor" href="#2-the-coprime-harmonic-sum" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(Z\ge1\)</span>, put</p>
+<div class="math-display">\[S(Z):=\sum_{\substack{a,b\le Z\\(a,b)=1}}\frac1{ab}, \qquad L:=\log Z. \tag{2.1}\]</div>
+<p class="theorem"><strong>Lemma 2.1.</strong> There is an absolute constant <span class="math-inline">\(C&gt;0\)</span> such that</p>
+<div class="math-display">\[S(Z)=\frac1{\zeta(2)}L^2+O(1+L). \tag{2.2}\]</div>
+<p class="proof"><em>Proof.</em> Let <span class="math-inline">\(\mathcal H(M):=\sum_{m\le M}1/m\)</span>. By Möbius inversion,</p>
+<div class="math-display">\[S(Z)=\sum_{n\le Z}\frac{\mu(n)}{n^2}\mathcal H\bigl(Z/n\bigr)^2.\]</div>
+<p>Using <span class="math-inline">\(\mathcal H(y)=\log y+\gamma+O(1/y)\)</span> and
+<span class="math-inline">\(\sum_{n\ge1}\mu(n)n^{-2}=1/\zeta(2)\)</span>, together with absolute convergence of
+<span class="math-inline">\(\sum_{n\ge1}\mu(n)(\log n)n^{-2}\)</span>, gives</p>
+<div class="math-display">\[S(Z)=\sum_{n\ge1}\frac{\mu(n)}{n^2} (L+\gamma-\log n)^2+O(L) =L^2\sum_{n\ge1}\frac{\mu(n)}{n^2}+O(L) =\frac{L^2}{\zeta(2)}+O(L).\]</div>
+<p>The extension of the finite sum to <span class="math-inline">\(n\ge1\)</span> costs
+<span class="math-inline">\(O(\sum_{n&gt;Z}(\log n)^2/n^2)=O(L^2/Z)\)</span>. <span class="math-inline">\(\square\)</span></p>
+<h2 id="3-the-short-interval-minorant-correlation">3. The short-interval minorant correlation<a class="heading-anchor" href="#3-the-short-interval-minorant-correlation" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(I=(x,x+H]\)</span>, <span class="math-inline">\(x\in[X,2X]\)</span>, and take</p>
+<div class="math-display">\[Y:=\sqrt H. \tag{3.1}\]</div>
+<p>Since <span class="math-inline">\(H\ge X^\theta\)</span>, <span class="math-inline">\(\log Y\ge\frac\theta2\log X\)</span>. Also
+<span class="math-inline">\(g\le X^\delta=X^{\theta\rho/2}\le Y^\rho\)</span>.</p>
+<p>By CRT, for <span class="math-inline">\(a,b\le Y\)</span> the congruence
+<span class="math-inline">\(n\equiv0\pmod a,\ n\equiv g\pmod b\)</span> is solvable if and only if
+<span class="math-inline">\((a,b)\mid g\)</span>; in that case it has</p>
+<div class="math-display">\[H\frac{(a,b)}{ab}+O(1) \tag{3.2}\]</div>
+<p>solutions in <span class="math-inline">\(I\)</span>. Hence</p>
+<div class="math-display">\[\sum_{n\in I}g_Y(n)g_Y(n+g) =H\sum_{\substack{a,b\le Y\\(a,b)\mid g}}\frac{(a,b)}{ab} +O(Y^2). \tag{3.3}\]</div>
+<p>Write the double sum as</p>
+<div class="math-display">\[T_g(Y):=\sum_{\substack{a,b\le Y\\(a,b)\mid g}}\frac{(a,b)}{ab} =\sum_{d\mid g}\frac1d \sum_{\substack{a',b'\le Y/d\\(a',b')=1}}\frac1{a'b'} =\sum_{d\mid g}\frac1d S(Y/d). \tag{3.4}\]</div>
+<p>For <span class="math-inline">\(d\mid g\)</span> we have <span class="math-inline">\(d\le g\le Y^\rho\)</span>, so
+<span class="math-inline">\(\log(Y/d)\ge(1-\rho)\log Y\)</span>. Lemma 2.1 therefore yields</p>
+<div class="math-display">\[\begin{aligned} T_g(Y) &amp;\ge \frac1{\zeta(2)}\sum_{d\mid g}\frac{(\log(Y/d))^2}{d} -C\sum_{d\mid g}\frac{\log(Y/d)}d\\ &amp;\ge \frac{(1-\rho)^2}{\zeta(2)}(\log Y)^2\sigma_{-1}(g) -C\sigma_{-1}(g)\log Y. \end{aligned} \tag{3.5}\]</div>
+<p>The estimate <span class="math-inline">\(g_Y(n)\le d_2(n)\)</span> and (3.3) now give</p>
+<div class="math-display">\[\sum_{I}d_2(n)d_2(n+g) \ge \frac{(1-\rho)^2}{\zeta(2)} (\log Y)^2\sigma_{-1}(g)H -C\sigma_{-1}(g)H\log Y-C H. \tag{3.6}\]</div>
+<p>Here we used <span class="math-inline">\(Y^2=H\)</span>. Since</p>
+<div class="math-display">\[\log Y=\tfrac12\log H\ge\tfrac\theta2\log X, \qquad \sigma_{-1}(g)\le\prod_{p\mid g}\frac1{1-1/p}\ll1+\log g\ll\log X,\]</div>
+<p>the last two terms are <span class="math-inline">\(o(H(\log X)^2)\)</span>, uniformly in
+<span class="math-inline">\(x,g,H\)</span>. This proves (1.2).</p>
+<h3 id="31-proof-of-the-corrected-theorem-theorem-12">3.1 Proof of the corrected theorem (Theorem 1.2')<a class="heading-anchor" href="#31-proof-of-the-corrected-theorem-theorem-12" aria-label="Link to this section">#</a></h3>
+<p>Set</p>
+<div class="math-display">\[D_-:=\sqrt X,\qquad D_+:=2\sqrt X. \tag{3.7}\]</div>
+<p>For <span class="math-inline">\(n\in I=(x,x+H]\)</span> with <span class="math-inline">\(x\ge X\)</span>, both <span class="math-inline">\(n\)</span> and <span class="math-inline">\(n+g\)</span> exceed
+<span class="math-inline">\(X\)</span>, so every divisor <span class="math-inline">\(d\le D_-\)</span> of either number is strictly below
+its square root. Pairing <span class="math-inline">\(d\)</span> with <span class="math-inline">\(m/d\)</span> shows</p>
+<div class="math-display">\[d_2(m)\ge2g_{D_-}(m)\qquad(m=n\text{ or }n+g).\]</div>
+<p>On the other hand, <span class="math-inline">\(n+g\le4X=D_+^2\)</span>. Divisors <span class="math-inline">\(d&gt;D_+\)</span> map injectively
+to <span class="math-inline">\(m/d\le D_+\)</span>, so</p>
+<div class="math-display">\[d_2(m)\le2g_{D_+}(m)\qquad(m=n\text{ or }n+g).\]</div>
+<p>Consequently,</p>
+<div class="math-display">\[4g_{D_-}(n)g_{D_-}(n+g) \le d_2(n)d_2(n+g) \le4g_{D_+}(n)g_{D_+}(n+g). \tag{3.8}\]</div>
+<p>For <span class="math-inline">\(D\in[D_-,D_+]\)</span> and <span class="math-inline">\(g\le X\)</span>, the CRT identity (3.3) gives</p>
+<div class="math-display">\[\sum_{I}g_D(n)g_D(n+g)=H\,T_g(D)+O(D^2), \qquad T_g(D)=\sum_{d\mid g}\frac1d S(D/d). \tag{3.9}\]</div>
+<p>The error is <span class="math-inline">\(O(X)\)</span>. We evaluate <span class="math-inline">\(T_g(D)\)</span> uniformly in
+<span class="math-inline">\(D_-\le D\le D_+\)</span>. Put <span class="math-inline">\(L_d:=\log(D/d)\)</span>. By (2.2), for <span class="math-inline">\(d\le D\)</span>,</p>
+<div class="math-display">\[S(D/d)=\frac{L_d^2}{\zeta(2)}+O(1+L_d),\]</div>
+<p>while <span class="math-inline">\(S(D/d)=0\)</span> for <span class="math-inline">\(d&gt;D\)</span>. Hence</p>
+<div class="math-display">\[T_g(D)=\frac1{\zeta(2)} \sum_{\substack{d\mid g\\d\le D}}\frac{L_d^2}{d} +O\bigl(\sigma_{-1}(g)(1+\log X)\bigr). \tag{3.10}\]</div>
+<p>The sum is at most <span class="math-inline">\((\log D)^2\sigma_{-1}(g)\)</span>. Fix an absolute
+constant <span class="math-inline">\(C\)</span> such that <span class="math-inline">\(\tau(g)\le\exp(C\log X/\log\log X)\)</span> for
+<span class="math-inline">\(g\le X\)</span>. For the lower bound, choose <span class="math-inline">\(K&gt;2C\)</span> and put
+<span class="math-inline">\(\delta:=K/\log\log X\)</span>. If
+<span class="math-inline">\(d\le D^\delta\)</span>, then <span class="math-inline">\(L_d\ge(1-\delta)\log D\)</span>. Moreover,</p>
+<div class="math-display">\[\sum_{\substack{d\mid g\\d&gt;D^\delta}}\frac1d \le\frac{\tau(g)}{D^\delta}=o(1),\]</div>
+<p>because <span class="math-inline">\(\log D\ge\tfrac12\log X\)</span>, <span class="math-inline">\(\log\tau(g)\le C\log X/\log\log X\)</span>, and <span class="math-inline">\(K&gt;2C\)</span>. Therefore</p>
+<div class="math-display">\[\begin{aligned} \sum_{\substack{d\mid g\\d\le D}}\frac{L_d^2}{d} &amp;\ge(1-\delta)^2(\log D)^2 \sum_{\substack{d\mid g\\d\le D^\delta}}\frac1d\\ &amp;=(1-o(1))(\log D)^2\sigma_{-1}(g). \end{aligned}\]</div>
+<p>Combining the upper and lower bounds, uniformly for
+<span class="math-inline">\(D_-\le D\le D_+\)</span> and <span class="math-inline">\(g\le X\)</span>,</p>
+<div class="math-display">\[T_g(D)=\frac{\sigma_{-1}(g)}{\zeta(2)}(\log D)^2(1+o(1)) +O\bigl(\sigma_{-1}(g)\log X\bigr). \tag{3.11}\]</div>
+<p>Since <span class="math-inline">\(\log D=\tfrac12\log X+O(1)\)</span>,</p>
+<div class="math-display">\[4(\log D)^2=(\log X)^2(1+O(1/\log X)).\]</div>
+<p>Inserting (3.11) into (3.9), with <span class="math-inline">\(D=D_-\)</span> for the lower bound and
+<span class="math-inline">\(D=D_+\)</span> for the upper bound, yields</p>
+<div class="math-display">\[\sum_{I}d_2(n)d_2(n+g) =\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+o(1)) +O(X).\]</div>
+<p>Finally, <span class="math-inline">\(H\ge X/(\log X)^{2-\eta}\)</span> implies</p>
+<div class="math-display">\[\frac{X}{H(\log X)^2}\le(\log X)^{\eta-2}.\]</div>
+<p>Since <span class="math-inline">\(0&lt;\eta&lt;1\)</span>, this is <span class="math-inline">\(O_\eta((\log X)^{-\eta})\)</span>. This proves
+(1.5'), uniformly in <span class="math-inline">\(g\le X\)</span>. <span class="math-inline">\(\square\)</span></p>
+<h2 id="4-comparison-with-previous-bounds-and-literature">4. Comparison with previous bounds and literature<a class="heading-anchor" href="#4-comparison-with-previous-bounds-and-literature" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>The earlier model-based lower bound P224 gave
-   (c=\theta^2/16) in front of
-   (\sigma_{-1}(g)/\zeta(2)\,H(\log X)^2) for (\theta&lt;1/2). The minorant
-   argument above gives ((1-\rho)^2\theta^2/4), i.e. up to four times
-   the constant, and allows every fixed (\theta\in(0,1)). It is also
-   elementary: no MRSTT approximant or second-moment input is needed.</li>
-<li>Andrade–Smith [AS] study the long-range sums (\sum_{n\le x}) and use
-   the minorants (d_k(n,A)=\sum_{m\mid n,m\le n^A}d_{k-1}(m)); in
+<li>
+<p>The earlier model-based lower bound P224 gave
+   <span class="math-inline">\(c=\theta^2/16\)</span> in front of
+   <span class="math-inline">\(\sigma_{-1}(g)/\zeta(2)\,H(\log X)^2\)</span> for <span class="math-inline">\(\theta&lt;1/2\)</span>. The minorant
+   argument above gives <span class="math-inline">\((1-\rho)^2\theta^2/4\)</span>, i.e. up to four times
+   the constant, and allows every fixed <span class="math-inline">\(\theta\in(0,1)\)</span>. It is also
+   elementary: no MRSTT approximant or second-moment input is needed.</p>
+</li>
+<li>
+<p>Andrade–Smith [AS] study the long-range sums <span class="math-inline">\(\sum_{n\le x}\)</span> and use
+   the minorants <span class="math-inline">\(d_k(n,A)=\sum_{m\mid n,m\le n^A}d_{k-1}(m)\)</span>; in
    particular their Corollary 1.5 yields full-range lower bounds. The
    present theorem concerns arbitrary short intervals and uniform
-   polynomial shift ranges, and uses the fixed-cutoff minorant (g_Y).</li>
-<li>The short-interval lower bound (1.2) is one-sided. The corrected
+   polynomial shift ranges, and uses the fixed-cutoff minorant <span class="math-inline">\(g_Y\)</span>.</p>
+</li>
+<li>
+<p>The short-interval lower bound (1.2) is one-sided. The corrected
    Theorem 1.2' is a two-sided asymptotic, but only for near-full
-   intervals (H\ge X/(\log X)^{2-\eta}). Neither result approaches the
-   twin-prime problem.</li>
-<li>The constant (\theta^2/4) is the natural limit of the minorant
-   argument with (Y=H^{1/2}): the mean of (g_Y) is about
-   (\log Y=\frac12\log X), so its square gives (1/4). Taking
-   (Y&gt;H^{1/2}) makes the CRT error (Y^2) dominate for fixed
-   (H=X^\theta) with (\theta&lt;1). The corrected Theorem 1.2' uses
-   the two cutoffs (D_-=\sqrt X) and (D_+=2\sqrt X), which is
-   legitimate only in the near-full range where (X=o(H(\log X)^2)).</li>
+   intervals <span class="math-inline">\(H\ge X/(\log X)^{2-\eta}\)</span>. Neither result approaches the
+   twin-prime problem.</p>
+</li>
+<li>
+<p>The constant <span class="math-inline">\(\theta^2/4\)</span> is the natural limit of the minorant
+   argument with <span class="math-inline">\(Y=H^{1/2}\)</span>: the mean of <span class="math-inline">\(g_Y\)</span> is about
+   <span class="math-inline">\(\log Y=\frac12\log X\)</span>, so its square gives <span class="math-inline">\(1/4\)</span>. Taking
+   <span class="math-inline">\(Y&gt;H^{1/2}\)</span> makes the CRT error <span class="math-inline">\(Y^2\)</span> dominate for fixed
+   <span class="math-inline">\(H=X^\theta\)</span> with <span class="math-inline">\(\theta&lt;1\)</span>. The corrected Theorem 1.2' uses
+   the two cutoffs <span class="math-inline">\(D_-=\sqrt X\)</span> and <span class="math-inline">\(D_+=2\sqrt X\)</span>, which is
+   legitimate only in the near-full range where <span class="math-inline">\(X=o(H(\log X)^2)\)</span>.</p>
+</li>
 </ol>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[AS] J. C. Andrade and K. Smith, <em>The additive divisor problem and minorants of divisor functions</em>, arXiv:1903.01566; in particular Theorem 1.4 and Corollary 1.5 for the long-range minorant method.</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-additive-divisor-minorant.md">docs/papers/short-interval-additive-divisor-minorant.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-additive-divisor-minorant.md">docs/papers/short-interval-additive-divisor-minorant.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

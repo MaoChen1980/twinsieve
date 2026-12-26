@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A counterexample to the dual-Gowers bound for local \(U^2\) — Twinsieve</title>
+  <meta name="description" content="Let \(I\subset\mathbb Z\) be an interval of length \(H\), let \(U^2(I)\) be the local Gowers norm obtained by zero-extension, and let \(U^{2,*}(I)\) be its dual norm. We prove that there is no absolute constant \(C\) such that \[ \|w\|_{U^{2,*}(I)}\le C\|w\|_{L^4(I)} \] for all intervals and all \(w:I\to\mathbb C\).…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/dual-gowers-counterexample.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,206 +36,236 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>A counterexample to the dual-Gowers bound for local \(U^2\)</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>A counterexample to the dual-Gowers bound for local \(U^2\)</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-25</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/dual-gowers-counterexample.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>A counterexample to the dual-Gowers bound for local (U^2)</h1>
-<p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
-<p><strong>Status:</strong> short correction note, 2026-12-25 (Round 70). Unreviewed; no DOI. This note refutes the universal auxiliary lemma used in the proof of P215 in the withdrawn preprint <code>short-interval-fixed-shift-correlations.md</code>.</p>
-<h2>Abstract</h2>
-<p>Let (I\subset\mathbb Z) be an interval of length (H), let (U^2(I)) be the local Gowers norm obtained by zero-extension, and let (U^{2,<em>}(I)) be its dual norm. We prove that there is </em><em>no absolute constant</em><em> (C) such that
-[
- |w|_{U^{2,</em>}(I)}\le C|w|<em>{L^4(I)}
-]
-for all intervals and all (w:I\to\mathbb C). In fact, for every (H\ge1) there is (w:I\to{\pm1}) with
-[
- |w|</em>{U^2(I)}^4\le \frac6H,\qquad
- |w|<em>{L^4(I)}=1,\qquad
- |w|</em>{U^{2,<em>}(I)}\ge (H/6)^{1/4}.
-]
-The proof is a four-line fourth-moment computation for independent Rademacher variables. The erroneous in-repository proof applied Hausdorff–Young outside its range (1\le p\le2). This note records the counterexample and the resulting withdrawal of the proofs of P215/P216/P219–P221 in this repository. The (d_2)-specific estimate stated as P215(U) is </em><em>not</em>* refuted by this counterexample; it loses its proof and is now open.</p>
-<h2>1. Definitions</h2>
-<p>For a finitely supported (f:\mathbb Z\to\mathbb C), following [MRTT-I, §1.2], put
-[
- |f|<em>{U^2(\mathbb Z)}^4
- :=\sum</em>{\substack{n_1,n_2,n_3,n_4\in\operatorname{supp}f\
-                   n_1+n_2=n_3+n_4}}
-   f(n_1)f(n_2)\overline{f(n_3)f(n_4)}.
-]
-For an interval (I) of length (H) and (w:I\to\mathbb C), extend (w1_I) and (1_I) by zero to (\mathbb Z), and define
-[
- |w|<em>{U^2(I)}:=\frac{|w1_I|</em>{U^2(\mathbb Z)}}{|1_I|<em>{U^2(\mathbb Z)}},
- \qquad
- |w|</em>{L^4(I)}^4:=\frac1H\sum_{n\in I}|w(n)|^4,
-]
-[
- |w|<em>{U^{2,<em>}(I)}
- :=\sup_{|h|<em>{U^2(I)}\le1}
-   \left|\frac1H\sum</em>{n\in I}h(n)\overline{w(n)}\right|.
-]
-The proof of P215 used the universal assertion that (|w|_{U^{2,</em>}(I)}\le C|w|</em>{L^4(I)}) with an absolute (C) for all finite (I,w). We refute this universal assertion.</p>
-<h2>2. The counterexample</h2>
-<p><strong>Theorem.</strong> For every (H\ge1), let (I={1,\dots,H}). There exists (w:I\to{\pm1}) such that
-[
- |w|<em>{U^2(I)}^4\le\frac6H,
- \qquad
- |w|</em>{U^{2,*}(I)}\ge\left(\frac H6\right)^{1/4}.
- \tag{2.1}
-]</p>
-<p><em>Proof.</em> Let (w(n)) be independent random signs (\mathbb P(w(n)=\pm1)=1/2). Put
-[
- T:={(a,b,c,d)\in I^4:a+b=c+d},\qquad N:=|T|.
-]
-For (2\le s\le H+1), the equation (a+b=s) has (s-1) solutions in (I).
-Therefore
-[
- N=\sum_{s=2}^{2H}r(s)^2
- \ge\sum_{s=2}^{H+1}(s-1)^2
- =\frac{H(H+1)(2H+1)}6
- \ge \frac{H^3}{3}.
- \tag{2.2}
-]
-By definition,
-[
- |w1_I|<em>{U^2(\mathbb Z)}^4
- =\sum</em>{(a,b,c,d)\in T}w(a)w(b)w(c)w(d).
-]
-For independent signs, the expectation of this product is (1) precisely when
-each index occurs an even number of times. Under (a+b=c+d), this is
-equivalent to the multiset equality ({a,b}={c,d}). The number of such
-quadruples is
-[
- M=2H^2-H,
- \tag{2.3}
-]
-because either ((c,d)=(a,b)) or ((c,d)=(b,a)), and the intersection
-(a=b=c=d) has been counted twice. Consequently,
-[
- \mathbb E|w1_I|<em>{U^2(\mathbb Z)}^4=M,\qquad
- |1_I|</em>{U^2(\mathbb Z)}^4=N,
-]
-and hence
-[
- \mathbb E|w|<em>{U^2(I)}^4
- =\frac{M}{N}\le\frac{2H^2}{H^3/3}=\frac6H.
-]
-Since a nonnegative random variable has expectation at most (6/H), some
-sign vector (w) satisfies (|w|</em>{U^2(I)}^4\le6/H). It also satisfies
-(|w|<em>{L^4(I)}=1). Put (h:=w/|w|</em>{U^2(I)}). Then
-(|h|<em>{U^2(I)}=1), so
-[
- |w|</em>{U^{2,*}(I)}
- \ge\left|\frac1H\sum_{n\in I}h(n)w(n)\right|
- =\frac1{|w|_{U^2(I)}}
- \ge\left(\frac H6\right)^{1/4}.
-]
-This proves (2.1). (\square)</p>
-<p>For (H=3,4,5), exhaustive enumeration of all (2^H) sign vectors confirms
-(\mathbb E|w|_{U^2(I)}^4=M/N=15/19,28/44,45/85), respectively.</p>
-<h2>2.1 The sharp-order valid dual bound</h2>
-<p>The failure of the absolute (L^4)-bound leaves a correct dual estimate
-with an explicit loss of (H^{1/4}). With probability-normalised (L^2),</p>
-<p><strong>Theorem 2.1.</strong> For every finite interval (I) of length (H\ge1) and
-every (w:I\to\mathbb C),
-[
- |w|_{U^{2,<em>}(I)}\le H^{1/4}|w|<em>{L^2(I)}.
- \tag{2.4}
-]
-Moreover, the exponent (1/4) and the factor (H^{1/4}) are sharp up to
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-definitions">1. Definitions</a></li><li class="level-2"><a href="#2-the-counterexample">2. The counterexample</a></li><li class="level-2"><a href="#21-the-sharp-order-valid-dual-bound">2.1 The sharp-order valid dual bound</a></li><li class="level-2"><a href="#3-where-the-former-proof-failed">3. Where the former proof failed</a></li><li class="level-2"><a href="#4-consequences">4. Consequences</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p class="source-status"><strong>Status:</strong> short correction note, 2026-12-25 (Round 70). Unreviewed; no DOI. This note refutes the universal auxiliary lemma used in the proof of P215 in the withdrawn preprint <code>short-interval-fixed-shift-correlations.md</code>.</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(I\subset\mathbb Z\)</span> be an interval of length <span class="math-inline">\(H\)</span>, let <span class="math-inline">\(U^2(I)\)</span> be the local Gowers norm obtained by zero-extension, and let <span class="math-inline">\(U^{2,*}(I)\)</span> be its dual norm. We prove that there is <strong>no absolute constant</strong> <span class="math-inline">\(C\)</span> such that</p>
+<div class="math-display">\[\|w\|_{U^{2,*}(I)}\le C\|w\|_{L^4(I)}\]</div>
+<p>for all intervals and all <span class="math-inline">\(w:I\to\mathbb C\)</span>. In fact, for every <span class="math-inline">\(H\ge1\)</span> there is <span class="math-inline">\(w:I\to\{\pm1\}\)</span> with</p>
+<div class="math-display">\[\|w\|_{U^2(I)}^4\le \frac6H,\qquad \|w\|_{L^4(I)}=1,\qquad \|w\|_{U^{2,*}(I)}\ge (H/6)^{1/4}.\]</div>
+<p>The proof is a four-line fourth-moment computation for independent Rademacher variables. The erroneous in-repository proof applied Hausdorff–Young outside its range <span class="math-inline">\(1\le p\le2\)</span>. This note records the counterexample and the resulting withdrawal of the proofs of P215/P216/P219–P221 in this repository. The <span class="math-inline">\(d_2\)</span>-specific estimate stated as P215(U) is <strong>not</strong> refuted by this counterexample; it loses its proof and is now open.</p>
+</section><h2 id="1-definitions">1. Definitions<a class="heading-anchor" href="#1-definitions" aria-label="Link to this section">#</a></h2>
+<p>For a finitely supported <span class="math-inline">\(f:\mathbb Z\to\mathbb C\)</span>, following [MRTT-I, §1.2], put</p>
+<div class="math-display">\[\|f\|_{U^2(\mathbb Z)}^4 :=\sum_{\substack{n_1,n_2,n_3,n_4\in\operatorname{supp}f\\ n_1+n_2=n_3+n_4}} f(n_1)f(n_2)\overline{f(n_3)f(n_4)}.\]</div>
+<p>For an interval <span class="math-inline">\(I\)</span> of length <span class="math-inline">\(H\)</span> and <span class="math-inline">\(w:I\to\mathbb C\)</span>, extend <span class="math-inline">\(w1_I\)</span> and <span class="math-inline">\(1_I\)</span> by zero to <span class="math-inline">\(\mathbb Z\)</span>, and define</p>
+<div class="math-display">\[\|w\|_{U^2(I)}:=\frac{\|w1_I\|_{U^2(\mathbb Z)}}{\|1_I\|_{U^2(\mathbb Z)}}, \qquad \|w\|_{L^4(I)}^4:=\frac1H\sum_{n\in I}|w(n)|^4,\]</div>
+<div class="math-display">\[\|w\|_{U^{2,*}(I)} :=\sup_{\|h\|_{U^2(I)}\le1} \left|\frac1H\sum_{n\in I}h(n)\overline{w(n)}\right|.\]</div>
+<p>The proof of P215 used the universal assertion that <span class="math-inline">\(\|w\|_{U^{2,*}(I)}\le C\|w\|_{L^4(I)}\)</span> with an absolute <span class="math-inline">\(C\)</span> for all finite <span class="math-inline">\(I,w\)</span>. We refute this universal assertion.</p>
+<h2 id="2-the-counterexample">2. The counterexample<a class="heading-anchor" href="#2-the-counterexample" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Theorem.</strong> For every <span class="math-inline">\(H\ge1\)</span>, let <span class="math-inline">\(I=\{1,\dots,H\}\)</span>. There exists <span class="math-inline">\(w:I\to\{\pm1\}\)</span> such that</p>
+<div class="math-display">\[\|w\|_{U^2(I)}^4\le\frac6H, \qquad \|w\|_{U^{2,*}(I)}\ge\left(\frac H6\right)^{1/4}. \tag{2.1}\]</div>
+<p class="proof"><em>Proof.</em> Let <span class="math-inline">\(w(n)\)</span> be independent random signs <span class="math-inline">\(\mathbb P(w(n)=\pm1)=1/2\)</span>. Put</p>
+<div class="math-display">\[T:=\{(a,b,c,d)\in I^4:a+b=c+d\},\qquad N:=|T|.\]</div>
+<p>For <span class="math-inline">\(2\le s\le H+1\)</span>, the equation <span class="math-inline">\(a+b=s\)</span> has <span class="math-inline">\(s-1\)</span> solutions in <span class="math-inline">\(I\)</span>.
+Therefore</p>
+<div class="math-display">\[N=\sum_{s=2}^{2H}r(s)^2 \ge\sum_{s=2}^{H+1}(s-1)^2 =\frac{H(H+1)(2H+1)}6 \ge \frac{H^3}{3}. \tag{2.2}\]</div>
+<p>By definition,</p>
+<div class="math-display">\[\|w1_I\|_{U^2(\mathbb Z)}^4 =\sum_{(a,b,c,d)\in T}w(a)w(b)w(c)w(d).\]</div>
+<p>For independent signs, the expectation of this product is <span class="math-inline">\(1\)</span> precisely when
+each index occurs an even number of times. Under <span class="math-inline">\(a+b=c+d\)</span>, this is
+equivalent to the multiset equality <span class="math-inline">\(\{a,b\}=\{c,d\}\)</span>. The number of such
+quadruples is</p>
+<div class="math-display">\[M=2H^2-H, \tag{2.3}\]</div>
+<p>because either <span class="math-inline">\((c,d)=(a,b)\)</span> or <span class="math-inline">\((c,d)=(b,a)\)</span>, and the intersection
+<span class="math-inline">\(a=b=c=d\)</span> has been counted twice. Consequently,</p>
+<div class="math-display">\[\mathbb E\|w1_I\|_{U^2(\mathbb Z)}^4=M,\qquad \|1_I\|_{U^2(\mathbb Z)}^4=N,\]</div>
+<p>and hence</p>
+<div class="math-display">\[\mathbb E\|w\|_{U^2(I)}^4 =\frac{M}{N}\le\frac{2H^2}{H^3/3}=\frac6H.\]</div>
+<p>Since a nonnegative random variable has expectation at most <span class="math-inline">\(6/H\)</span>, some
+sign vector <span class="math-inline">\(w\)</span> satisfies <span class="math-inline">\(\|w\|_{U^2(I)}^4\le6/H\)</span>. It also satisfies
+<span class="math-inline">\(\|w\|_{L^4(I)}=1\)</span>. Put <span class="math-inline">\(h:=w/\|w\|_{U^2(I)}\)</span>. Then
+<span class="math-inline">\(\|h\|_{U^2(I)}=1\)</span>, so</p>
+<div class="math-display">\[\|w\|_{U^{2,*}(I)} \ge\left|\frac1H\sum_{n\in I}h(n)w(n)\right| =\frac1{\|w\|_{U^2(I)}} \ge\left(\frac H6\right)^{1/4}.\]</div>
+<p>This proves (2.1). <span class="math-inline">\(\square\)</span></p>
+<p>For <span class="math-inline">\(H=3,4,5\)</span>, exhaustive enumeration of all <span class="math-inline">\(2^H\)</span> sign vectors confirms
+<span class="math-inline">\(\mathbb E\|w\|_{U^2(I)}^4=M/N=15/19,28/44,45/85\)</span>, respectively.</p>
+<h2 id="21-the-sharp-order-valid-dual-bound">2.1 The sharp-order valid dual bound<a class="heading-anchor" href="#21-the-sharp-order-valid-dual-bound" aria-label="Link to this section">#</a></h2>
+<p>The failure of the absolute <span class="math-inline">\(L^4\)</span>-bound leaves a correct dual estimate
+with an explicit loss of <span class="math-inline">\(H^{1/4}\)</span>. With probability-normalised <span class="math-inline">\(L^2\)</span>,</p>
+<p class="theorem"><strong>Theorem 2.1.</strong> For every finite interval <span class="math-inline">\(I\)</span> of length <span class="math-inline">\(H\ge1\)</span> and
+every <span class="math-inline">\(w:I\to\mathbb C\)</span>,</p>
+<div class="math-display">\[\|w\|_{U^{2,*}(I)}\le H^{1/4}\|w\|_{L^2(I)}. \tag{2.4}\]</div>
+<p>Moreover, the exponent <span class="math-inline">\(1/4\)</span> and the factor <span class="math-inline">\(H^{1/4}\)</span> are sharp up to
 an absolute constant: the sign vector from §2 has
-(|w|</em>{L^2(I)}=1) and
-(|w|_{U^{2,</em>}(I)}\ge(H/6)^{1/4}).</p>
-<p><em>Proof.</em> Let (|h|<em>{U^2(I)}\le1), and let (G=h1_I), (W=w1_I).
-The definition of the local Gowers norm gives
-[
- |\widehat G|</em>{L^4(\mathbb T)}
- =|G|<em>{U^2(\mathbb Z)}
- \le|1_I|</em>{U^2(\mathbb Z)}
- \le H^{3/4}.
-]
-By Plancherel, Hölder and the monotonicity of (L^p)-norms on the
-probability space (\mathbb T),
-[
- \begin{aligned}
- \left|\frac1H\sum_{n\in I}h(n)\overline{w(n)}\right|
- &amp;=\frac1H\left|\int_{\mathbb T}
-   \widehat G(\alpha)\overline{\widehat W(\alpha)}\,d\alpha\right|\
- &amp;\le\frac1H|\widehat G|<em>{L^4(\mathbb T)}
-              |\widehat W|</em>{L^{4/3}(\mathbb T)}\
- &amp;\le\frac1H H^{3/4}|\widehat W|<em>{L^2(\mathbb T)}\
- &amp;=\frac1H H^{3/4}\left(\sum</em>{n\in I}|w(n)|^2\right)^{1/2}
- =H^{1/4}|w|_{L^2(I)}.
- \end{aligned}
-]
-Taking the supremum over (h) proves (2.4). (\square)</p>
-<p>The bound is too weak to restore P216 blindly: for (w=d_2(\cdot+g)),
-Shiu's upper bound gives (|w|_{L^2(I)}\ll(\log X)^{3/2}), so (2.4)
-only gives a dual bound (O(H^{1/4}(\log X)^{3/2})); a matching
-(\asymp) is not asserted (it would require a uniform short-interval
+<span class="math-inline">\(\|w\|_{L^2(I)}=1\)</span> and
+<span class="math-inline">\(\|w\|_{U^{2,*}(I)}\ge(H/6)^{1/4}\)</span>.</p>
+<p class="proof"><em>Proof.</em> Let <span class="math-inline">\(\|h\|_{U^2(I)}\le1\)</span>, and let <span class="math-inline">\(G=h1_I\)</span>, <span class="math-inline">\(W=w1_I\)</span>.
+The definition of the local Gowers norm gives</p>
+<div class="math-display">\[\|\widehat G\|_{L^4(\mathbb T)} =\|G\|_{U^2(\mathbb Z)} \le\|1_I\|_{U^2(\mathbb Z)} \le H^{3/4}.\]</div>
+<p>By Plancherel, Hölder and the monotonicity of <span class="math-inline">\(L^p\)</span>-norms on the
+probability space <span class="math-inline">\(\mathbb T\)</span>,</p>
+<div class="math-display">\[\begin{aligned} \left|\frac1H\sum_{n\in I}h(n)\overline{w(n)}\right| &amp;=\frac1H\left|\int_{\mathbb T} \widehat G(\alpha)\overline{\widehat W(\alpha)}\,d\alpha\right|\\ &amp;\le\frac1H\|\widehat G\|_{L^4(\mathbb T)} \|\widehat W\|_{L^{4/3}(\mathbb T)}\\ &amp;\le\frac1H H^{3/4}\|\widehat W\|_{L^2(\mathbb T)}\\ &amp;=\frac1H H^{3/4}\left(\sum_{n\in I}|w(n)|^2\right)^{1/2} =H^{1/4}\|w\|_{L^2(I)}. \end{aligned}\]</div>
+<p>Taking the supremum over <span class="math-inline">\(h\)</span> proves (2.4). <span class="math-inline">\(\square\)</span></p>
+<p>The bound is too weak to restore P216 blindly: for <span class="math-inline">\(w=d_2(\cdot+g)\)</span>,
+Shiu's upper bound gives <span class="math-inline">\(\|w\|_{L^2(I)}\ll(\log X)^{3/2}\)</span>, so (2.4)
+only gives a dual bound <span class="math-inline">\(O(H^{1/4}(\log X)^{3/2})\)</span>; a matching
+<span class="math-inline">\(\asymp\)</span> is not asserted (it would require a uniform short-interval
 lower second moment not supplied by Shiu). Thus (2.4) loses a factor
-(H^{1/4}), whereas the withdrawn argument claimed a polylogarithmic
+<span class="math-inline">\(H^{1/4}\)</span>, whereas the withdrawn argument claimed a polylogarithmic
 dual norm.</p>
-<h2>3. Where the former proof failed</h2>
-<p>The argument for P215 reached
-[
- \left|\mathbb E_{I}h w\right|
- \le H^{-1}|\widehat{h1_I}|<em>{L^4(\mathbb T)}
-       |\widehat{w1_I}|</em>{L^{4/3}(\mathbb T)}
-]
-and then claimed
-[
- |\widehat{w1_I}|<em>{L^{4/3}(\mathbb T)}\ll |w|</em>{\ell^4(I)}.
- \tag{3.1}
-]
-The Hausdorff–Young theorem on (\mathbb Z) is valid only for
-(1\le p\le2) and gives (\widehat f\in L^{p'}) for (f\in\ell^p),
-(p'=p/(p-1)). At (p=4) it yields the opposite-direction statement
-(\ell^{4/3}\to L^4), not (\ell^4\to L^{4/3}). Thus (3.1) is invalid.
-The counterexample above shows that no possible constant (C) repairs it.</p>
-<h2>4. Consequences</h2>
+<h2 id="3-where-the-former-proof-failed">3. Where the former proof failed<a class="heading-anchor" href="#3-where-the-former-proof-failed" aria-label="Link to this section">#</a></h2>
+<p>The argument for P215 reached</p>
+<div class="math-display">\[\left|\mathbb E_{I}h w\right| \le H^{-1}\|\widehat{h1_I}\|_{L^4(\mathbb T)} \|\widehat{w1_I}\|_{L^{4/3}(\mathbb T)}\]</div>
+<p>and then claimed</p>
+<div class="math-display">\[\|\widehat{w1_I}\|_{L^{4/3}(\mathbb T)}\ll \|w\|_{\ell^4(I)}. \tag{3.1}\]</div>
+<p>The Hausdorff–Young theorem on <span class="math-inline">\(\mathbb Z\)</span> is valid only for
+<span class="math-inline">\(1\le p\le2\)</span> and gives <span class="math-inline">\(\widehat f\in L^{p'}\)</span> for <span class="math-inline">\(f\in\ell^p\)</span>,
+<span class="math-inline">\(p'=p/(p-1)\)</span>. At <span class="math-inline">\(p=4\)</span> it yields the opposite-direction statement
+<span class="math-inline">\(\ell^{4/3}\to L^4\)</span>, not <span class="math-inline">\(\ell^4\to L^{4/3}\)</span>. Thus (3.1) is invalid.
+The counterexample above shows that no possible constant <span class="math-inline">\(C\)</span> repairs it.</p>
+<h2 id="4-consequences">4. Consequences<a class="heading-anchor" href="#4-consequences" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>The universal dual-Gowers assertion used in the proof of P215 is false. (The (d_2)-specific estimate recorded as P215(U) is not refuted by this counterexample; its former proof is withdrawn and the estimate is open.)</li>
-<li>The proof of P215 used this assertion as the sole estimate for the two
+<li>
+<p>The universal dual-Gowers assertion used in the proof of P215 is false. (The <span class="math-inline">\(d_2\)</span>-specific estimate recorded as P215(U) is not refuted by this counterexample; its former proof is withdrawn and the estimate is open.)</p>
+</li>
+<li>
+<p>The proof of P215 used this assertion as the sole estimate for the two
    cross terms in P216; accordingly P216 and its corollaries P219, P220 and
    P221 are withdrawn as unproved. Their stated conclusions have not been
-   disproved by this note; they are open.</li>
-<li>The model computation P212, the (U^2)-discorrelation input of
+   disproved by this note; they are open.</p>
+</li>
+<li>
+<p>The model computation P212, the <span class="math-inline">\(U^2\)</span>-discorrelation input of
    Matomäki–Radziwiłł–Shao–Tao–Teräväinen, and unrelated results such as
-   P213, P214 and P218 are not affected by this particular error.</li>
-<li>A replacement estimate for
-   (\sum_{n\in I}(d_2(n)-d_2^\sharp(n))d_2(n+g))
+   P213, P214 and P218 are not affected by this particular error.</p>
+</li>
+<li>
+<p>A replacement estimate for
+   <span class="math-inline">\(\sum_{n\in I}(d_2(n)-d_2^\sharp(n))d_2(n+g)\)</span>
    must use arithmetic structure (for instance divisor/hyperbola
    decompositions, Type I/II estimates, or maximal Gowers estimates), not a
-   bound by (|d_2(\cdot+g)|_{L^4}).</li>
+   bound by <span class="math-inline">\(\|d_2(\cdot+g)\|_{L^4}\)</span>.</p>
+</li>
 </ol>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>[MRTT-I] K. Matomäki, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals I. All intervals</em>, Forum Math. Pi <strong>11</strong> (2023), e29; arXiv:2204.03754 — local (U^s) normalisation.</li>
+<li>[MRTT-I] K. Matomäki, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals I. All intervals</em>, Forum Math. Pi <strong>11</strong> (2023), e29; arXiv:2204.03754 — local <span class="math-inline">\(U^s\)</span> normalisation.</li>
 <li>[P215] Twinsieve project, Round 59 audit, <code>docs/ROUND59-cross-term-and-triage.md</code> — the now-refuted dual-Gowers argument.</li>
 <li>[ROUND70] Twinsieve project, <code>docs/ROUND70-retraction-dual-gowers.md</code> — full retraction record and ledger changes.</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/dual-gowers-counterexample.md">docs/papers/dual-gowers-counterexample.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/dual-gowers-counterexample.md">docs/papers/dual-gowers-counterexample.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

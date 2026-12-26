@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simultaneous small-shift divisor correlations in almost all short intervals — Twinsieve</title>
+  <meta name="description" content="Let \(d_2(n)=\sum_{d\mid n}1\). We prove a simultaneous-in-shift version of the short-interval divisor correlation theorem. For every fixed \(\varepsilon&gt;0\) and every \(\kappa&gt;0\) there exist constants \(\delta=\delta(\varepsilon,\kappa)&gt;0\) and \(\tau=\tau(\varepsilon,\kappa)&gt;0\) such that, for all sufficiently…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/simultaneous-small-shift-divisor-correlations.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,668 +36,480 @@
   "creativeWorkStatus": "Retracted preprint (unreviewed; withdrawn)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Simultaneous small-shift divisor correlations in almost all short intervals</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Retracted preprint (unreviewed; withdrawn)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Simultaneous small-shift divisor correlations in almost all short intervals</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-25</span>
+        <span><strong>Status</strong> Retracted preprint (unreviewed; withdrawn)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/simultaneous-small-shift-divisor-correlations.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
       <strong>Retraction Notice:</strong> This document has been withdrawn. It is retained for provenance only and must not be cited as a current result.<br>
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Simultaneous small-shift divisor correlations in almost all short intervals</h1>
-<blockquote>
-<p><strong>RETRACTED — 2026-12-25 (Round 70 / C-48).</strong> The proofs of Theorems 1.1, 1.2 and 1.3 (and all abstract claims) depend on the dual-Gowers inequality P215, which is <strong>false</strong>. The proof misapplies Hausdorff–Young to (p=4&gt;2); an explicit Rademacher counterexample family is proved in <a href="../ROUND70-retraction-dual-gowers.md">ROUND70</a>. The theorem statements here are withdrawn as unproved (not disproved). This file is retained for provenance.</p>
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-introduction-and-statement">1. Introduction and statement</a></li><li class="level-3"><a href="#11-context">1.1 Context</a></li><li class="level-3"><a href="#12-main-theorem">1.2 Main theorem</a></li><li class="level-3"><a href="#13-scope">1.3 Scope</a></li><li class="level-2"><a href="#2-notation-and-external-inputs">2. Notation and external inputs</a></li><li class="level-3"><a href="#21-the-divisor-approximant">2.1 The divisor approximant</a></li><li class="level-3"><a href="#22-quantitative-u2-input">2.2 Quantitative U^2 input</a></li><li class="level-3"><a href="#23-shius-moment-bounds">2.3 Shiu&#x27;s moment bounds</a></li><li class="level-2"><a href="#3-two-auxiliary-lemmas">3. Two auxiliary lemmas</a></li><li class="level-3"><a href="#31-dual-gowers-bound">3.1 Dual-Gowers bound</a></li><li class="level-3"><a href="#32-uniform-modelmodel-euler-sum">3.2 Uniform model–model Euler sum</a></li><li class="level-2"><a href="#4-proof-of-theorem-11">4. Proof of Theorem 1.1</a></li><li class="level-3"><a href="#41-the-two-cross-terms">4.1 The two cross terms</a></li><li class="level-3"><a href="#42-freezing-the-approximant-at-the-left-endpoint">4.2 Freezing the approximant at the left endpoint</a></li><li class="level-3"><a href="#43-the-frozen-model-term">4.3 The frozen model term</a></li><li class="level-3"><a href="#44-conclusion">4.4 Conclusion</a></li><li class="level-3"><a href="#45-proof-of-theorem-12">4.5 Proof of Theorem 1.2</a></li><li class="level-3"><a href="#46-proof-of-theorem-13">4.6 Proof of Theorem 1.3</a></li><li class="level-2"><a href="#5-remarks-on-the-proof">5. Remarks on the proof</a></li><li class="level-2"><a href="#6-positioning-and-limits-of-the-search">6. Positioning and limits of the search</a></li><li class="level-2"><a href="#references">References</a></li><li class="level-2"><a href="#7-scope-statement">7. Scope statement</a></li></ol></aside><article class="paper-body"><blockquote>
+<p><strong>RETRACTED — 2026-12-25 (Round 70 / C-48).</strong> The proofs of Theorems 1.1, 1.2 and 1.3 (and all abstract claims) depend on the dual-Gowers inequality P215, which is <strong>false</strong>. The proof misapplies Hausdorff–Young to <span class="math-inline">\(p=4&gt;2\)</span>; an explicit Rademacher counterexample family is proved in <a href="../ROUND70-retraction-dual-gowers.md">ROUND70</a>. The theorem statements here are withdrawn as unproved (not disproved). This file is retained for provenance.</p>
 </blockquote>
 <p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
 <p><strong>Keywords:</strong> divisor correlation; short intervals; almost all x; simultaneous shifts; Gowers norm; dual norm; singular series</p>
 <p><strong>2010 Mathematics Subject Classification:</strong> 11N37 (primary); 11N25; 11P32 (context only).</p>
-<p><strong>Status:</strong> <strong>RETRACTED</strong> — Theorems 1.1–1.3 are withdrawn (C-48); see the notice above. Formerly an unreviewed preprint, no DOI. Companion Chinese round reports: <code>docs/ROUND67</code>–<code>docs/ROUND70</code>; the retraction is recorded in <code>docs/REPORT.md</code> §10.3 (C-48).</p>
+<p class="source-status"><strong>Status:</strong> <strong>RETRACTED</strong> — Theorems 1.1–1.3 are withdrawn (C-48); see the notice above. Formerly an unreviewed preprint, no DOI. Companion Chinese round reports: <code>docs/ROUND67</code>–<code>docs/ROUND70</code>; the retraction is recorded in <code>docs/REPORT.md</code> §10.3 (C-48).</p>
 <hr />
-<h2>Abstract</h2>
-<p>Let (d_2(n)=\sum_{d\mid n}1). We prove a simultaneous-in-shift version of the short-interval divisor correlation theorem. For every fixed (\varepsilon&gt;0) and every (\kappa&gt;0) there exist constants (\delta=\delta(\varepsilon,\kappa)&gt;0) and (\tau=\tau(\varepsilon,\kappa)&gt;0) such that, for all sufficiently large (X), all (H) with
-[
- X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon},
-]
-and all (x\in[X,2X]) outside one exceptional set (E=E(X,\varepsilon,\kappa,H)) of measure (O_{\varepsilon,\kappa}(X^{1-\tau})), one has, <strong>uniformly for every integer (1\le g\le X^{\delta})</strong>,
-[
- \sum_{x<n\le x+H}d_2(n)d_2(n+g)
-   = \frac{\sigma_{-1}(g)}{\zeta(2)}\,H(\log X)^2\bigl(1+O(\kappa)\bigr),
- \qquad \sigma_{-1}(g)=\sum_{d\mid g}\frac1d .
- \tag{0.1}
-\]
-The proof produces an absolute implied constant in the last \(O(\kappa)\) error (equivalently, for every \(\kappa>0) the relative error can be made at most (\kappa)). The constant is independent of (x,H,g,X). In earlier fixed-shift work the exceptional set was allowed to depend on (g); here the union bound is absorbed by a power-saving shift range (g\le X^\delta). The proof combines (i) the quantitative (U^2)-discorrelation estimate for the Matomäki–Radziwiłł–Shao–Tao–Teräväinen divisor approximant, (ii) a dual-Gowers bound ( |w|<em>{U^{2,*}(I)}\ll |w|</em>{L^4(I)}), (iii) a uniform version of the exact model–model Euler sum, and (iv) Shiu's second/fourth moment bounds in short intervals. All inputs are unconditional. No result here proves or disproves the twin prime conjecture.</p>
-<p>As a quantitative consequence, we prove a two-sided asymptotic for the <strong>maximal</strong> correlation over all (1\le g\le X^\delta): it is asymptotic to ((e^\gamma/\zeta(2))H(\log X)^2\log\log X), whereas the minimum is ((1/\zeta(2))H(\log X)^2) and the average over shifts is ((1+o(1))H(\log X)^2). Thus the uniform shift range sees the full extremal range of the singular series.</p>
-<p>The same proof gives an explicit rate-range trade-off. For example, for every (0&lt;\alpha&lt;1), the correlation formula holds uniformly for all (1\le g\le \exp((\log X)^{1-\alpha})) with relative error (O_{\varepsilon,\alpha}((\log X)^{-\alpha})); for every (A&gt;0), it holds for all (1\le g\le X^{1/(\log\log X)^A}) with relative error (O_{\varepsilon,A}((\log\log X)^{-A})).</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(d_2(n)=\sum_{d\mid n}1\)</span>. We prove a simultaneous-in-shift version of the short-interval divisor correlation theorem. For every fixed <span class="math-inline">\(\varepsilon&gt;0\)</span> and every <span class="math-inline">\(\kappa&gt;0\)</span> there exist constants <span class="math-inline">\(\delta=\delta(\varepsilon,\kappa)&gt;0\)</span> and <span class="math-inline">\(\tau=\tau(\varepsilon,\kappa)&gt;0\)</span> such that, for all sufficiently large <span class="math-inline">\(X\)</span>, all <span class="math-inline">\(H\)</span> with</p>
+<div class="math-display">\[X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon},\]</div>
+<p>and all <span class="math-inline">\(x\in[X,2X]\)</span> outside one exceptional set <span class="math-inline">\(E=E(X,\varepsilon,\kappa,H)\)</span> of measure <span class="math-inline">\(O_{\varepsilon,\kappa}(X^{1-\tau})\)</span>, one has, <strong>uniformly for every integer <span class="math-inline">\(1\le g\le X^{\delta}\)</span></strong>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) = \frac{\sigma_{-1}(g)}{\zeta(2)}\,H(\log X)^2\bigl(1+O(\kappa)\bigr), \qquad \sigma_{-1}(g)=\sum_{d\mid g}\frac1d . \tag{0.1}\]</div>
+<p>The proof produces an absolute implied constant in the last <span class="math-inline">\(O(\kappa)\)</span> error (equivalently, for every <span class="math-inline">\(\kappa&gt;0\)</span> the relative error can be made at most <span class="math-inline">\(\kappa\)</span>). The constant is independent of <span class="math-inline">\(x,H,g,X\)</span>. In earlier fixed-shift work the exceptional set was allowed to depend on <span class="math-inline">\(g\)</span>; here the union bound is absorbed by a power-saving shift range <span class="math-inline">\(g\le X^\delta\)</span>. The proof combines (i) the quantitative <span class="math-inline">\(U^2\)</span>-discorrelation estimate for the Matomäki–Radziwiłł–Shao–Tao–Teräväinen divisor approximant, (ii) a dual-Gowers bound <span class="math-inline">\(\|w\|_{U^{2,*}(I)}\ll \|w\|_{L^4(I)}\)</span>, (iii) a uniform version of the exact model–model Euler sum, and (iv) Shiu's second/fourth moment bounds in short intervals. All inputs are unconditional. No result here proves or disproves the twin prime conjecture.</p>
+<p>As a quantitative consequence, we prove a two-sided asymptotic for the <strong>maximal</strong> correlation over all <span class="math-inline">\(1\le g\le X^\delta\)</span>: it is asymptotic to <span class="math-inline">\((e^\gamma/\zeta(2))H(\log X)^2\log\log X\)</span>, whereas the minimum is <span class="math-inline">\((1/\zeta(2))H(\log X)^2\)</span> and the average over shifts is <span class="math-inline">\((1+o(1))H(\log X)^2\)</span>. Thus the uniform shift range sees the full extremal range of the singular series.</p>
+<p>The same proof gives an explicit rate-range trade-off. For example, for every <span class="math-inline">\(0&lt;\alpha&lt;1\)</span>, the correlation formula holds uniformly for all <span class="math-inline">\(1\le g\le \exp((\log X)^{1-\alpha})\)</span> with relative error <span class="math-inline">\(O_{\varepsilon,\alpha}((\log X)^{-\alpha})\)</span>; for every <span class="math-inline">\(A&gt;0\)</span>, it holds for all <span class="math-inline">\(1\le g\le X^{1/(\log\log X)^A}\)</span> with relative error <span class="math-inline">\(O_{\varepsilon,A}((\log\log X)^{-A})\)</span>.</p>
 <hr />
-<h2>1. Introduction and statement</h2>
-<h3>1.1 Context</h3>
-<p>For a fixed nonzero integer (g), the divisor-correlation conjecture predicts the full-range asymptotic
-[
- \sum_{n\le X}d_2(n)d_2(n+g)
- \sim \frac{\sigma_{-1}(g)}{\zeta(2)}X(\log X)^2.
-]
-The short-interval version with a fixed shift (g) and almost all window positions (x) in the range (H\ge X^{1/3+\varepsilon}) was established in the companion preprint [P216]:
-[
- \sum_{x&lt;n\le x+H} d_2(n)d_2(n+g)
- = \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+o(1)),
- \qquad |E_g|=O(X^{1-c}).
- \tag{1.1}
-]
-The exceptional set in (1.1) is allowed to depend on the fixed shift (g). The main point of the present paper is that the quantitative (U^2) input holds after translation of the window, so a union bound upgrades (1.1) to one exceptional set that works for <strong>all</strong> (g) in a polynomial range.</p>
-<p>Two adjacent results frame the quantifiers. Pliego–Sun–Wang [PSW] prove an asymptotic for almost all (x) <strong>and</strong> almost all shifts (h\le H_2\le H_1^{1-\varepsilon}); their conclusion does not assert control for every shift in a range at a given (x). Matomäki–Radziwiłł–Shao–Tao–Teräväinen [MRTT-II, Theorem 1.6] prove full-range divisor correlations for almost all shifts (or a proportion of shifts). Neither statement is simultaneous over all (g\le X^\delta) for a fixed window. Conversely, our window range is the same as [P216] and is much longer than that of [PSW]; we do not claim an improvement in window length, and we make no claim of priority beyond the searches recorded in §6.</p>
-<h3>1.2 Main theorem</h3>
-<p><strong>Theorem 1.1.</strong> For every fixed (0&lt;\varepsilon&lt;1/10) and every
-(\kappa&gt;0) there exist
-(\delta=\delta(\varepsilon,\kappa)&gt;0) and
-(\tau=\tau(\varepsilon,\kappa)&gt;0) such that,
-for all sufficiently large (X), for every
-[
- X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon},
-]
-there is a set (E\subset[X,2X]) of Lebesgue measure
-(O_{\varepsilon,\kappa}(X^{1-\tau})) with the following property: for every
-(x\in[X,2X]\setminus E) and every integer (1\le g\le X^\delta),
-[
- \sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)
-   =\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
-     \bigl(1+O(\kappa)\bigr).
- \tag{1.2}
-]
-The implied constant is absolute and independent of (x,H,g,X).</p>
-<p>The power (\delta) is qualitative: it depends on the unspecified positive
-exponent (c(\varepsilon,\eta)) in the quantitative (U^2) estimate (2.1).
-No explicit numerical value of (c) is needed.</p>
-<p><strong>Theorem 1.2 (extremal and average small-shift correlations).</strong> For every
-(0&lt;\varepsilon&lt;1/10) and every (\kappa&gt;0) there exist
-(\delta,\tau&gt;0) such that, for all sufficiently large (X), all
-(X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}), there is a set
-(E\subset[X,2X]) of measure (O_{\varepsilon,\kappa}(X^{1-\tau})) such
-that, for every (x\in[X,2X]\setminus E), writing
-(A_g(x,H):=\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)),
-[
- \begin{aligned}
- \min_{1\le g\le X^\delta} A_g(x,H)
-   &amp;=\bigl(1+O(\kappa)\bigr)\frac{H(\log X)^2}{\zeta(2)},\
- \frac1{\lfloor X^\delta\rfloor}\sum_{g=1}^{\lfloor X^\delta\rfloor}A_g(x,H)
-   &amp;=\bigl(1+O(\kappa)\bigr)H(\log X)^2,\
- \max_{1\le g\le X^\delta} A_g(x,H)
-   &amp;=\bigl(1+O(\kappa)\bigr)\frac{e^\gamma}{\zeta(2)}
-     H(\log X)^2\log\log X .
- \end{aligned}
- \tag{1.3}
-]
-The implied constants in the three (O(\kappa)) terms are absolute.
+</section><h2 id="1-introduction-and-statement">1. Introduction and statement<a class="heading-anchor" href="#1-introduction-and-statement" aria-label="Link to this section">#</a></h2>
+<h3 id="11-context">1.1 Context<a class="heading-anchor" href="#11-context" aria-label="Link to this section">#</a></h3>
+<p>For a fixed nonzero integer <span class="math-inline">\(g\)</span>, the divisor-correlation conjecture predicts the full-range asymptotic</p>
+<div class="math-display">\[\sum_{n\le X}d_2(n)d_2(n+g) \sim \frac{\sigma_{-1}(g)}{\zeta(2)}X(\log X)^2.\]</div>
+<p>The short-interval version with a fixed shift <span class="math-inline">\(g\)</span> and almost all window positions <span class="math-inline">\(x\)</span> in the range <span class="math-inline">\(H\ge X^{1/3+\varepsilon}\)</span> was established in the companion preprint [P216]:</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H} d_2(n)d_2(n+g) = \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2(1+o(1)), \qquad |E_g|=O(X^{1-c}). \tag{1.1}\]</div>
+<p>The exceptional set in (1.1) is allowed to depend on the fixed shift <span class="math-inline">\(g\)</span>. The main point of the present paper is that the quantitative <span class="math-inline">\(U^2\)</span> input holds after translation of the window, so a union bound upgrades (1.1) to one exceptional set that works for <strong>all</strong> <span class="math-inline">\(g\)</span> in a polynomial range.</p>
+<p>Two adjacent results frame the quantifiers. Pliego–Sun–Wang [PSW] prove an asymptotic for almost all <span class="math-inline">\(x\)</span> <strong>and</strong> almost all shifts <span class="math-inline">\(h\le H_2\le H_1^{1-\varepsilon}\)</span>; their conclusion does not assert control for every shift in a range at a given <span class="math-inline">\(x\)</span>. Matomäki–Radziwiłł–Shao–Tao–Teräväinen [MRTT-II, Theorem 1.6] prove full-range divisor correlations for almost all shifts (or a proportion of shifts). Neither statement is simultaneous over all <span class="math-inline">\(g\le X^\delta\)</span> for a fixed window. Conversely, our window range is the same as [P216] and is much longer than that of [PSW]; we do not claim an improvement in window length, and we make no claim of priority beyond the searches recorded in §6.</p>
+<h3 id="12-main-theorem">1.2 Main theorem<a class="heading-anchor" href="#12-main-theorem" aria-label="Link to this section">#</a></h3>
+<p class="theorem"><strong>Theorem 1.1.</strong> For every fixed <span class="math-inline">\(0&lt;\varepsilon&lt;1/10\)</span> and every
+<span class="math-inline">\(\kappa&gt;0\)</span> there exist
+<span class="math-inline">\(\delta=\delta(\varepsilon,\kappa)&gt;0\)</span> and
+<span class="math-inline">\(\tau=\tau(\varepsilon,\kappa)&gt;0\)</span> such that,
+for all sufficiently large <span class="math-inline">\(X\)</span>, for every</p>
+<div class="math-display">\[X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon},\]</div>
+<p>there is a set <span class="math-inline">\(E\subset[X,2X]\)</span> of Lebesgue measure
+<span class="math-inline">\(O_{\varepsilon,\kappa}(X^{1-\tau})\)</span> with the following property: for every
+<span class="math-inline">\(x\in[X,2X]\setminus E\)</span> and every integer <span class="math-inline">\(1\le g\le X^\delta\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g) =\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 \bigl(1+O(\kappa)\bigr). \tag{1.2}\]</div>
+<p>The implied constant is absolute and independent of <span class="math-inline">\(x,H,g,X\)</span>.</p>
+<p>The power <span class="math-inline">\(\delta\)</span> is qualitative: it depends on the unspecified positive
+exponent <span class="math-inline">\(c(\varepsilon,\eta)\)</span> in the quantitative <span class="math-inline">\(U^2\)</span> estimate (2.1).
+No explicit numerical value of <span class="math-inline">\(c\)</span> is needed.</p>
+<p class="theorem"><strong>Theorem 1.2 (extremal and average small-shift correlations).</strong> For every
+<span class="math-inline">\(0&lt;\varepsilon&lt;1/10\)</span> and every <span class="math-inline">\(\kappa&gt;0\)</span> there exist
+<span class="math-inline">\(\delta,\tau&gt;0\)</span> such that, for all sufficiently large <span class="math-inline">\(X\)</span>, all
+<span class="math-inline">\(X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}\)</span>, there is a set
+<span class="math-inline">\(E\subset[X,2X]\)</span> of measure <span class="math-inline">\(O_{\varepsilon,\kappa}(X^{1-\tau})\)</span> such
+that, for every <span class="math-inline">\(x\in[X,2X]\setminus E\)</span>, writing
+<span class="math-inline">\(A_g(x,H):=\sum_{x&lt;n\le x+H}d_2(n)d_2(n+g)\)</span>,</p>
+<div class="math-display">\[\begin{aligned} \min_{1\le g\le X^\delta} A_g(x,H) &amp;=\bigl(1+O(\kappa)\bigr)\frac{H(\log X)^2}{\zeta(2)},\\ \frac1{\lfloor X^\delta\rfloor}\sum_{g=1}^{\lfloor X^\delta\rfloor}A_g(x,H) &amp;=\bigl(1+O(\kappa)\bigr)H(\log X)^2,\\ \max_{1\le g\le X^\delta} A_g(x,H) &amp;=\bigl(1+O(\kappa)\bigr)\frac{e^\gamma}{\zeta(2)} H(\log X)^2\log\log X . \end{aligned} \tag{1.3}\]</div>
+<p>The implied constants in the three <span class="math-inline">\(O(\kappa)\)</span> terms are absolute.
 The theorem is an immediate but sharp corollary of Theorem 1.1:
 Gronwall's theorem
-(\limsup_{m\to\infty}\sigma_{-1}(m)/(e^\gamma\log\log m)=1)
-gives (\max_{g\le X^\delta}\sigma_{-1}(g)
-\sim e^\gamma\log\log(X^\delta)
-\sim e^\gamma\log\log X), while
-(\sigma_{-1}(g)\ge1=\sigma_{-1}(1)). The average uses
-(\sum_{g\le G}\sigma_{-1}(g)=\zeta(2)G+O(\log G)). The parameter
-(\kappa) may be chosen arbitrarily small (at the cost of shrinking the
-power range (\delta)).</p>
-<p><strong>Theorem 1.3 (rate-range trade-off).</strong> Fix (0&lt;\varepsilon&lt;1/10), put
-(\eta=\varepsilon/40), let (c=c(\varepsilon,\eta)&gt;0) be the exponent in
-(I1), and put (c_<em>=\min(c,1/2)). Then there is
-(c_0=c_0(\varepsilon)&gt;0) such that the following holds. Let
-(\delta:(1,\infty)\to(0,c_0]) be any positive function with
-(\delta(X)\to0) as (X\to\infty), and put (G(X)=X^{\delta(X)}). For
-all sufficiently large (X), all
-(X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}), there is a set
-(E\subset[X,2X]) of measure (O_\varepsilon(X^{1-c_</em>/2})) such that,
-uniformly for (x\in[X,2X]\setminus E) and (1\le g\le G(X)),
-[
- A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
- \left(1+O\bigl(\delta(X)\bigr)+O_\varepsilon!\left(\frac1{\log X}\right)\right).
- \tag{1.4}
-]
-The implied constant in the (O(\delta(X))) term is absolute. In
-particular:
-[
- \begin{aligned}
- 0&lt;\alpha&lt;1:\quad &amp;G(X)=\exp{(\log X)^{1-\alpha}},\
- &amp; A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
-   \left(1+O_{\varepsilon,\alpha}!\left((\log X)^{-\alpha}\right)\right);\[1mm]
- A&gt;0:\quad &amp;G(X)=X^{1/(\log\log X)^A},\
- &amp; A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
-   \left(1+O_{\varepsilon,A}!\left((\log\log X)^{-A}\right)\right).
- \end{aligned}
- \tag{1.5}
-]
-Thus the power-saving shift range of Theorem 1.1 can be traded for an
+<span class="math-inline">\(\limsup_{m\to\infty}\sigma_{-1}(m)/(e^\gamma\log\log m)=1\)</span>
+gives <span class="math-inline">\(\max_{g\le X^\delta}\sigma_{-1}(g) \sim e^\gamma\log\log(X^\delta) \sim e^\gamma\log\log X\)</span>, while
+<span class="math-inline">\(\sigma_{-1}(g)\ge1=\sigma_{-1}(1)\)</span>. The average uses
+<span class="math-inline">\(\sum_{g\le G}\sigma_{-1}(g)=\zeta(2)G+O(\log G)\)</span>. The parameter
+<span class="math-inline">\(\kappa\)</span> may be chosen arbitrarily small (at the cost of shrinking the
+power range <span class="math-inline">\(\delta\)</span>).</p>
+<p class="theorem"><strong>Theorem 1.3 (rate-range trade-off).</strong> Fix <span class="math-inline">\(0&lt;\varepsilon&lt;1/10\)</span>, put
+<span class="math-inline">\(\eta=\varepsilon/40\)</span>, let <span class="math-inline">\(c=c(\varepsilon,\eta)&gt;0\)</span> be the exponent in
+(I1), and put <span class="math-inline">\(c_*=\min(c,1/2)\)</span>. Then there is
+<span class="math-inline">\(c_0=c_0(\varepsilon)&gt;0\)</span> such that the following holds. Let
+<span class="math-inline">\(\delta:(1,\infty)\to(0,c_0]\)</span> be any positive function with
+<span class="math-inline">\(\delta(X)\to0\)</span> as <span class="math-inline">\(X\to\infty\)</span>, and put <span class="math-inline">\(G(X)=X^{\delta(X)}\)</span>. For
+all sufficiently large <span class="math-inline">\(X\)</span>, all
+<span class="math-inline">\(X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}\)</span>, there is a set
+<span class="math-inline">\(E\subset[X,2X]\)</span> of measure <span class="math-inline">\(O_\varepsilon(X^{1-c_*/2})\)</span> such that,
+uniformly for <span class="math-inline">\(x\in[X,2X]\setminus E\)</span> and <span class="math-inline">\(1\le g\le G(X)\)</span>,</p>
+<div class="math-display">\[A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 \left(1+O\bigl(\delta(X)\bigr)+O_\varepsilon\!\left(\frac1{\log X}\right)\right). \tag{1.4}\]</div>
+<p>The implied constant in the <span class="math-inline">\(O(\delta(X))\)</span> term is absolute. In
+particular:</p>
+<div class="math-display">\[\begin{aligned} 0&lt;\alpha&lt;1:\quad &amp;G(X)=\exp\{(\log X)^{1-\alpha}\},\\ &amp; A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 \left(1+O_{\varepsilon,\alpha}\!\left((\log X)^{-\alpha}\right)\right);\\[1mm] A&gt;0:\quad &amp;G(X)=X^{1/(\log\log X)^A},\\ &amp; A_g(x,H)=\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 \left(1+O_{\varepsilon,A}\!\left((\log\log X)^{-A}\right)\right). \end{aligned} \tag{1.5}\]</div>
+<p>Thus the power-saving shift range of Theorem 1.1 can be traded for an
 arbitrary logarithmic or log-logarithmic error rate.</p>
-<h3>1.3 Scope</h3>
-<p>Theorem 1.1 concerns (d_2), not the prime indicator. The factor
-(\sigma_{-1}(g)/\zeta(2)) is the standard singular-series constant of the
+<h3 id="13-scope">1.3 Scope<a class="heading-anchor" href="#13-scope" aria-label="Link to this section">#</a></h3>
+<p>Theorem 1.1 concerns <span class="math-inline">\(d_2\)</span>, not the prime indicator. The factor
+<span class="math-inline">\(\sigma_{-1}(g)/\zeta(2)\)</span> is the standard singular-series constant of the
 divisor correlation. Having a uniform main term for all small shifts does not
 create a lower bound for twin primes, and no parity-breaking assertion is made.</p>
 <hr />
-<h2>2. Notation and external inputs</h2>
-<p>For an interval (I) of length (H), set
-[
- |w|<em>{L^p(I)}:=\left(\frac1H\sum</em>{n\in I}|w(n)|^p\right)^{1/p},
-]
-and use the probability-normalised Gowers norms (|\cdot|<em>{U^s(I)}) and the dual norm
-[
- |w|</em>{U^{2,*}(I)}
- :=\sup_{|h|<em>{U^2(I)}\le1}
-   \left|\frac1H\sum</em>{n\in I}h(n)w(n)\right|
- \tag{2.0}
-]
-from [MRTT-II, §1.2]. All logarithmic powers in estimates are in base (e).
-Put (\tau(n)=\sum_{d\mid n}1=d_2(n)) when convenient.</p>
-<h3>2.1 The divisor approximant</h3>
-<p>For any fixed
-[
- 0&lt;\eta\le\frac1{20},
-]
-put
-[
- r=\eta\log X,\qquad R=X^\eta=e^r,
- \tag{2.1}
-]
-and define
-[
- P_m(t):=
- \begin{cases}
- 2,&amp;m\le R,\[2mm]
- \dfrac{t}{r}-2,&amp;R<m\le R^2,\\[2mm]
- 0,&m>R^2,
- \end{cases}
- \qquad
- d_2^\sharp(n):=\sum_{\substack{m\mid n\m\le R^2}}P_m(\log n).
- \tag{2.2}
-]
-This is the (k=2) case of [MRTT-I, (1.2)–(1.3)]. In particular, for
-(n\in[X,3X]),
-[
- 0\le d_2^\sharp(n)\ll_\eta d_2(n),\qquad
- P_m(t)\asymp_\eta1\quad(m\le R^2,\ t\asymp\log X).
- \tag{2.3}
-]
-[MRTT-I] states after (1.3) that its correlation estimates for
-(d_k-d_k^\sharp) remain valid for a general fixed
-(0&lt;\eta\le1/(10k)), with implied constants depending on (\eta). For
-(k=2), this gives the range (2.1). [MRTT-II] attributes its
-(k=2), (\theta=1/3) discorrelation estimate to [MRTT-I].</p>
-<h3>2.2 Quantitative (U^2) input</h3>
+<h2 id="2-notation-and-external-inputs">2. Notation and external inputs<a class="heading-anchor" href="#2-notation-and-external-inputs" aria-label="Link to this section">#</a></h2>
+<p>For an interval <span class="math-inline">\(I\)</span> of length <span class="math-inline">\(H\)</span>, set</p>
+<div class="math-display">\[\|w\|_{L^p(I)}:=\left(\frac1H\sum_{n\in I}|w(n)|^p\right)^{1/p},\]</div>
+<p>and use the probability-normalised Gowers norms <span class="math-inline">\(\|\cdot\|_{U^s(I)}\)</span> and the dual norm</p>
+<div class="math-display">\[\|w\|_{U^{2,*}(I)} :=\sup_{\|h\|_{U^2(I)}\le1} \left|\frac1H\sum_{n\in I}h(n)w(n)\right| \tag{2.0}\]</div>
+<p>from [MRTT-II, §1.2]. All logarithmic powers in estimates are in base <span class="math-inline">\(e\)</span>.
+Put <span class="math-inline">\(\tau(n)=\sum_{d\mid n}1=d_2(n)\)</span> when convenient.</p>
+<h3 id="21-the-divisor-approximant">2.1 The divisor approximant<a class="heading-anchor" href="#21-the-divisor-approximant" aria-label="Link to this section">#</a></h3>
+<p>For any fixed</p>
+<div class="math-display">\[0&lt;\eta\le\frac1{20},\]</div>
+<p>put</p>
+<div class="math-display">\[r=\eta\log X,\qquad R=X^\eta=e^r, \tag{2.1}\]</div>
+<p>and define</p>
+<div class="math-display">\[P_m(t):= \begin{cases} 2,&amp;m\le R,\\[2mm] \dfrac{t}{r}-2,&amp;R&lt;m\le R^2,\\[2mm] 0,&amp;m&gt;R^2, \end{cases} \qquad d_2^\sharp(n):=\sum_{\substack{m\mid n\\m\le R^2}}P_m(\log n). \tag{2.2}\]</div>
+<p>This is the <span class="math-inline">\(k=2\)</span> case of [MRTT-I, (1.2)–(1.3)]. In particular, for
+<span class="math-inline">\(n\in[X,3X]\)</span>,</p>
+<div class="math-display">\[0\le d_2^\sharp(n)\ll_\eta d_2(n),\qquad P_m(t)\asymp_\eta1\quad(m\le R^2,\ t\asymp\log X). \tag{2.3}\]</div>
+<p>[MRTT-I] states after (1.3) that its correlation estimates for
+<span class="math-inline">\(d_k-d_k^\sharp\)</span> remain valid for a general fixed
+<span class="math-inline">\(0&lt;\eta\le1/(10k)\)</span>, with implied constants depending on <span class="math-inline">\(\eta\)</span>. For
+<span class="math-inline">\(k=2\)</span>, this gives the range (2.1). [MRTT-II] attributes its
+<span class="math-inline">\(k=2\)</span>, <span class="math-inline">\(\theta=1/3\)</span> discorrelation estimate to [MRTT-I].</p>
+<h3 id="22-quantitative-u2-input">2.2 Quantitative <span class="math-inline">\(U^2\)</span> input<a class="heading-anchor" href="#22-quantitative-u2-input" aria-label="Link to this section">#</a></h3>
 <p>We use the following consequence of [MRTT-II, Theorem 1.1(iii) and the
 paragraph after Theorem 1.3].</p>
-<p><strong>(I1)</strong> Fix (\varepsilon&gt;0), (0&lt;\eta\le1/20), and let (d_2^\sharp) be as
-in (2.2). There is (c=c(\varepsilon,\eta)&gt;0) such that for
-[
- X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}
-]
-there is a set (E_0=E_0(X,\varepsilon,H,\eta)\subset[X,2X]) with
-[
- |E_0|=O_{\varepsilon,\eta}(X^{1-c})
- \tag{2.4}
-]
-and, for every (x\in[X,2X]\setminus E_0),
-[
- |d_2-d_2^\sharp|_{U^2(x,x+H]}\le X^{-c}.
- \tag{2.5}
-]
-The locality of (2.5) in the interval is essential below: it will be applied
-at both (x) and (x+g).</p>
-<h3>2.3 Shiu's moment bounds</h3>
+<p><strong>(I1)</strong> Fix <span class="math-inline">\(\varepsilon&gt;0\)</span>, <span class="math-inline">\(0&lt;\eta\le1/20\)</span>, and let <span class="math-inline">\(d_2^\sharp\)</span> be as
+in (2.2). There is <span class="math-inline">\(c=c(\varepsilon,\eta)&gt;0\)</span> such that for</p>
+<div class="math-display">\[X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}\]</div>
+<p>there is a set <span class="math-inline">\(E_0=E_0(X,\varepsilon,H,\eta)\subset[X,2X]\)</span> with</p>
+<div class="math-display">\[|E_0|=O_{\varepsilon,\eta}(X^{1-c}) \tag{2.4}\]</div>
+<p>and, for every <span class="math-inline">\(x\in[X,2X]\setminus E_0\)</span>,</p>
+<div class="math-display">\[\|d_2-d_2^\sharp\|_{U^2(x,x+H]}\le X^{-c}. \tag{2.5}\]</div>
+<p>The locality of (2.5) in the interval is essential below: it will be applied
+at both <span class="math-inline">\(x\)</span> and <span class="math-inline">\(x+g\)</span>.</p>
+<h3 id="23-shius-moment-bounds">2.3 Shiu's moment bounds<a class="heading-anchor" href="#23-shius-moment-bounds" aria-label="Link to this section">#</a></h3>
 <p>We use Shiu's theorem in the following immediate forms. If
-(X\le y\le3X) and (X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}), then
-[
- \sum_{y&lt;n\le y+H}d_2(n)^2\ll H(\log X)^3,\qquad
- \sum_{y&lt;n\le y+H}d_2(n)^4\ll H(\log X)^{15}.
- \tag{2.6}
-]
-These are Shiu's bound applied to the nonnegative multiplicative functions
-(f=d_2^2) and (f=d_2^4), using
-(f(p)=4), respectively (16), and
-(\sum_{p\le x}1/p=\log\log x+O(1)). The condition
-(H\ge X^{1/3+\varepsilon}) is well inside Shiu's permitted range.</p>
+<span class="math-inline">\(X\le y\le3X\)</span> and <span class="math-inline">\(X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}\)</span>, then</p>
+<div class="math-display">\[\sum_{y&lt;n\le y+H}d_2(n)^2\ll H(\log X)^3,\qquad \sum_{y&lt;n\le y+H}d_2(n)^4\ll H(\log X)^{15}. \tag{2.6}\]</div>
+<p>These are Shiu's bound applied to the nonnegative multiplicative functions
+<span class="math-inline">\(f=d_2^2\)</span> and <span class="math-inline">\(f=d_2^4\)</span>, using
+<span class="math-inline">\(f(p)=4\)</span>, respectively <span class="math-inline">\(16\)</span>, and
+<span class="math-inline">\(\sum_{p\le x}1/p=\log\log x+O(1)\)</span>. The condition
+<span class="math-inline">\(H\ge X^{1/3+\varepsilon}\)</span> is well inside Shiu's permitted range.</p>
 <hr />
-<h2>3. Two auxiliary lemmas</h2>
-<h3>3.1 Dual-Gowers bound</h3>
-<p><strong>Lemma 3.1.</strong> For every finite integer interval (I) and every function
-(w:I\to\mathbb C),
-[
- |w|<em>{U^{2,*}(I)}
- \ll \left(\frac1{|I|}\sum</em>{n\in I}|w(n)|^4\right)^{1/4}
- =|w|_{L^4(I)} .
- \tag{3.1}
-]</p>
-<p><em>Proof.</em> Let (|h|<em>{U^2(I)}\le1), extend (h) by zero to (\mathbb Z),
-and put (H=|I|), (Hh=h1_I). By Plancherel on (\mathbb Z),
+<h2 id="3-two-auxiliary-lemmas">3. Two auxiliary lemmas<a class="heading-anchor" href="#3-two-auxiliary-lemmas" aria-label="Link to this section">#</a></h2>
+<h3 id="31-dual-gowers-bound">3.1 Dual-Gowers bound<a class="heading-anchor" href="#31-dual-gowers-bound" aria-label="Link to this section">#</a></h3>
+<p class="theorem"><strong>Lemma 3.1.</strong> For every finite integer interval <span class="math-inline">\(I\)</span> and every function
+<span class="math-inline">\(w:I\to\mathbb C\)</span>,</p>
+<div class="math-display">\[\|w\|_{U^{2,*}(I)} \ll \left(\frac1{|I|}\sum_{n\in I}|w(n)|^4\right)^{1/4} =\|w\|_{L^4(I)} . \tag{3.1}\]</div>
+<p class="proof"><em>Proof.</em> Let <span class="math-inline">\(\|h\|_{U^2(I)}\le1\)</span>, extend <span class="math-inline">\(h\)</span> by zero to <span class="math-inline">\(\mathbb Z\)</span>,
+and put <span class="math-inline">\(H=|I|\)</span>, <span class="math-inline">\(Hh=h1_I\)</span>. By Plancherel on <span class="math-inline">\(\mathbb Z\)</span>,
 Hölder, the Fourier identity
-(|\widehat{Hh}|</em>{L^4(\mathbb T)}=|Hh|<em>{U^2(\mathbb Z)}), and
-Hausdorff–Young ((4/3)),
-[
- \begin{aligned}
- \left|\frac1H\sum</em>{n\in I}h(n)w(n)\right|
- &amp;=\frac1H\left|\int_{\mathbb T}
-   \widehat{Hh}(\alpha)\,
-   \overline{\widehat{w1_I}(\alpha)}\,d\alpha\right|\
- &amp;\le\frac1H|\widehat{Hh}|<em>4\,
-            |\widehat{w1_I}|</em>{4/3}\
- &amp;\le\frac1H|Hh|<em>{U^2(\mathbb Z)}
-            \left(\sum</em>{n\in I}|w(n)|^4\right)^{1/4}\
- &amp;\ll H^{-1}\cdot H^{3/4}\cdot
-     \left(\sum_{n\in I}|w(n)|^4\right)^{1/4}.
- \end{aligned}
-]
-Taking the supremum over (h) gives (3.1). (\square)</p>
-<h3>3.2 Uniform model–model Euler sum</h3>
-<p>Let (t=\log x) with (X\le x\le2X), let (0&lt;\eta\le1/20), and let
-(0&lt;\delta&lt;\eta/2). Define
-[
- S_g(t):=\sum_{\substack{m,m'\le R^2\(m,m')\mid g}}
- P_m(t)P_{m'}(t)\frac{(m,m')}{mm'},
- \qquad \sigma_0(g):=\sum_{d\mid g}1.
- \tag{3.2}
-]</p>
-<p><strong>Lemma 3.2 (uniform model lemma).</strong> Uniformly for (X\le x\le2X) and
-(1\le g\le X^\delta),
-[
- S_g(t)=
- \frac{\sigma_{-1}(g)}{\zeta(2)}\,t^2
- \left(1+O(\delta)+O_\eta!\left(\frac{\sigma_0(g)}{R}\right)
- +O!\left(\frac1t\right)\right).
- \tag{3.3}
-]</p>
-<p><em>Proof.</em> Write (m=da), (m'=db) with (a,b) coprime, so that
-(d=(m,m')\mid g). Using
-(1_{(a,b)=1}=\sum_{e\mid(a,b)}\mu(e)), we obtain, exactly as in the
-(k=2) model computation,
-[
- S_g(t)=\sum_{d\mid g}\frac1d\sum_{e\ge1}\mu(e)B_d(e)^2,
- \qquad
- B_d(e):=\sum_{a\ge1}\frac{P_{dea}(t)}{a}.
- \tag{3.4}
-]
-The sums terminate at (de\le R^2). Put (v:=t/r-2\asymp_\eta1).
-If (de\le R), the standard harmonic-sum bound gives
-[
- \begin{aligned}
- B_d(e)
- &amp;=\frac1e\left[
-   2\sum_{a\le R/(de)}\frac1a
-   +v\sum_{R/(de)&lt;a\le R^2/(de)}\frac1a
-   \right]\
- &amp;=\frac1e\left[
-   2{\log(R/(de))+\gamma+O(de/R)}
-   +v{\log R+O(de/R)}
-   \right]\
- &amp;=\frac1e\left[t-2\log(de)+2\gamma+O_\eta(de/R)\right].
- \end{aligned}
- \tag{3.5}
-]
-Here we used (2r+vr=t). If (R&lt;de\le R^2), there is no first harmonic
-block, and
-[
- B_d(e)=\frac{v}{e}
- \left(\log\frac{R^2}{de}+\gamma+O(de/R^2)\right)
- =O_\eta!\left(\frac{t}{e}\right).
- \tag{3.6}
-]</p>
-<p>Fix (d) and set (A_d:=t-2\log d+2\gamma). Splitting the (e)-sum at
-(e=R/d), using (3.5) in the first range and (3.6) in the second, gives
-[
- \sum_{e\ge1}\mu(e)B_d(e)^2
- =\sum_{e\le R/d}\frac{\mu(e)}{e^2}
-   \left(A_d-2\log e+O_\eta(de/R)\right)^2
-   +O_\eta!\left(\frac{t^2d}{R}\right).
- \tag{3.7}
-]
-Extending the finite first sum to all (e\ge1) changes it by
-(O(t^2d/R)), because
-(\sum_{e&gt;R/d}e^{-2}(A_d-2\log e)^2\ll t^2d/R). By the absolutely
-convergent sums
-[
- \sum_{e\ge1}\frac{\mu(e)}{e^2}=\frac1{\zeta(2)},\quad
- \sum_{e\ge1}\frac{\mu(e)\log e}{e^2}
-   =-\frac{\zeta'(2)}{\zeta(2)^2},\quad
- \sum_{e\ge1}\frac{\mu(e)(\log e)^2}{e^2}&lt;\infty,
-]
-and (|A_d|\ll t), the main part of the first sum equals
-[
- \frac{A_d^2}{\zeta(2)}+O(t).
- \tag{3.8}
-]
-The (O_\eta(de/R)) perturbation in (3.7) contributes at most
-[
- O_\eta!\left(\sum_{e\le R/d}
-   \frac{(|A_d|+\log e)de/R+(de/R)^2}{e^2}\right)
- =O_\eta!\left(\frac{t^2d}{R}\right).
-]
-Consequently,
-[
- S_g(t)=\frac1{\zeta(2)}\sum_{d\mid g}\frac{A_d^2}{d}
- +O_\eta!\left(\frac{t^2}{R}\sum_{d\mid g}1\right)
- +O!\left(t\sum_{d\mid g}\frac1d\right).
- \tag{3.9}
-]
-Since (d\le g\le X^\delta), we have (\log d\le\delta t), and hence
-[
- A_d^2=t^2-4t(\log d-\gamma)+O(\delta^2t^2).
-]
-It follows that
-[
- \sum_{d\mid g}\frac{A_d^2}{d}
- =t^2\sigma_{-1}(g){1+O(\delta)}
-  +O(t\sigma_{-1}(g)).
- \tag{3.10}
-]
-Since (R=X^\eta) and (\delta&lt;\eta/2), (t^2/R=o(t)). Dividing (3.9)
-by (t^2\sigma_{-1}(g)/\zeta(2)) and using
-(\sigma_0(g)\ge\sigma_{-1}(g)\ge1) gives
-(1+O(\delta)+O_\eta(\sigma_0(g)/R)+O(1/t)), which is (3.3). (\square)</p>
-<p>Finally, the divisor-function bound
-[
- \sigma_0(g)\le
- \exp!\bigl(O(\log X/\log\log X)\bigr)=X^{o(1)}
- \quad(1\le g\le X^\delta)
- \tag{3.11}
-]
-makes (O_\eta(\sigma_0(g)/t)=o(1)) uniform in (g\le X^\delta).</p>
+<span class="math-inline">\(\|\widehat{Hh}\|_{L^4(\mathbb T)}=\|Hh\|_{U^2(\mathbb Z)}\)</span>, and
+Hausdorff–Young (<span class="math-inline">\(4/3\)</span>),</p>
+<div class="math-display">\[\begin{aligned} \left|\frac1H\sum_{n\in I}h(n)w(n)\right| &amp;=\frac1H\left|\int_{\mathbb T} \widehat{Hh}(\alpha)\, \overline{\widehat{w1_I}(\alpha)}\,d\alpha\right|\\ &amp;\le\frac1H\|\widehat{Hh}\|_4\, \|\widehat{w1_I}\|_{4/3}\\ &amp;\le\frac1H\|Hh\|_{U^2(\mathbb Z)} \left(\sum_{n\in I}|w(n)|^4\right)^{1/4}\\ &amp;\ll H^{-1}\cdot H^{3/4}\cdot \left(\sum_{n\in I}|w(n)|^4\right)^{1/4}. \end{aligned}\]</div>
+<p>Taking the supremum over <span class="math-inline">\(h\)</span> gives (3.1). <span class="math-inline">\(\square\)</span></p>
+<h3 id="32-uniform-modelmodel-euler-sum">3.2 Uniform model–model Euler sum<a class="heading-anchor" href="#32-uniform-modelmodel-euler-sum" aria-label="Link to this section">#</a></h3>
+<p>Let <span class="math-inline">\(t=\log x\)</span> with <span class="math-inline">\(X\le x\le2X\)</span>, let <span class="math-inline">\(0&lt;\eta\le1/20\)</span>, and let
+<span class="math-inline">\(0&lt;\delta&lt;\eta/2\)</span>. Define</p>
+<div class="math-display">\[S_g(t):=\sum_{\substack{m,m'\le R^2\\(m,m')\mid g}} P_m(t)P_{m'}(t)\frac{(m,m')}{mm'}, \qquad \sigma_0(g):=\sum_{d\mid g}1. \tag{3.2}\]</div>
+<p class="theorem"><strong>Lemma 3.2 (uniform model lemma).</strong> Uniformly for <span class="math-inline">\(X\le x\le2X\)</span> and
+<span class="math-inline">\(1\le g\le X^\delta\)</span>,</p>
+<div class="math-display">\[S_g(t)= \frac{\sigma_{-1}(g)}{\zeta(2)}\,t^2 \left(1+O(\delta)+O_\eta\!\left(\frac{\sigma_0(g)}{R}\right) +O\!\left(\frac1t\right)\right). \tag{3.3}\]</div>
+<p class="proof"><em>Proof.</em> Write <span class="math-inline">\(m=da\)</span>, <span class="math-inline">\(m'=db\)</span> with <span class="math-inline">\(a,b\)</span> coprime, so that
+<span class="math-inline">\(d=(m,m')\mid g\)</span>. Using
+<span class="math-inline">\(1_{(a,b)=1}=\sum_{e\mid(a,b)}\mu(e)\)</span>, we obtain, exactly as in the
+<span class="math-inline">\(k=2\)</span> model computation,</p>
+<div class="math-display">\[S_g(t)=\sum_{d\mid g}\frac1d\sum_{e\ge1}\mu(e)B_d(e)^2, \qquad B_d(e):=\sum_{a\ge1}\frac{P_{dea}(t)}{a}. \tag{3.4}\]</div>
+<p>The sums terminate at <span class="math-inline">\(de\le R^2\)</span>. Put <span class="math-inline">\(v:=t/r-2\asymp_\eta1\)</span>.
+If <span class="math-inline">\(de\le R\)</span>, the standard harmonic-sum bound gives</p>
+<div class="math-display">\[\begin{aligned} B_d(e) &amp;=\frac1e\left[ 2\sum_{a\le R/(de)}\frac1a +v\sum_{R/(de)&lt;a\le R^2/(de)}\frac1a \right]\\ &amp;=\frac1e\left[ 2\{\log(R/(de))+\gamma+O(de/R)\} +v\{\log R+O(de/R)\} \right]\\ &amp;=\frac1e\left[t-2\log(de)+2\gamma+O_\eta(de/R)\right]. \end{aligned} \tag{3.5}\]</div>
+<p>Here we used <span class="math-inline">\(2r+vr=t\)</span>. If <span class="math-inline">\(R&lt;de\le R^2\)</span>, there is no first harmonic
+block, and</p>
+<div class="math-display">\[B_d(e)=\frac{v}{e} \left(\log\frac{R^2}{de}+\gamma+O(de/R^2)\right) =O_\eta\!\left(\frac{t}{e}\right). \tag{3.6}\]</div>
+<p>Fix <span class="math-inline">\(d\)</span> and set <span class="math-inline">\(A_d:=t-2\log d+2\gamma\)</span>. Splitting the <span class="math-inline">\(e\)</span>-sum at
+<span class="math-inline">\(e=R/d\)</span>, using (3.5) in the first range and (3.6) in the second, gives</p>
+<div class="math-display">\[\sum_{e\ge1}\mu(e)B_d(e)^2 =\sum_{e\le R/d}\frac{\mu(e)}{e^2} \left(A_d-2\log e+O_\eta(de/R)\right)^2 +O_\eta\!\left(\frac{t^2d}{R}\right). \tag{3.7}\]</div>
+<p>Extending the finite first sum to all <span class="math-inline">\(e\ge1\)</span> changes it by
+<span class="math-inline">\(O(t^2d/R)\)</span>, because
+<span class="math-inline">\(\sum_{e&gt;R/d}e^{-2}(A_d-2\log e)^2\ll t^2d/R\)</span>. By the absolutely
+convergent sums</p>
+<div class="math-display">\[\sum_{e\ge1}\frac{\mu(e)}{e^2}=\frac1{\zeta(2)},\quad \sum_{e\ge1}\frac{\mu(e)\log e}{e^2} =-\frac{\zeta'(2)}{\zeta(2)^2},\quad \sum_{e\ge1}\frac{\mu(e)(\log e)^2}{e^2}&lt;\infty,\]</div>
+<p>and <span class="math-inline">\(|A_d|\ll t\)</span>, the main part of the first sum equals</p>
+<div class="math-display">\[\frac{A_d^2}{\zeta(2)}+O(t). \tag{3.8}\]</div>
+<p>The <span class="math-inline">\(O_\eta(de/R)\)</span> perturbation in (3.7) contributes at most</p>
+<div class="math-display">\[O_\eta\!\left(\sum_{e\le R/d} \frac{(|A_d|+\log e)de/R+(de/R)^2}{e^2}\right) =O_\eta\!\left(\frac{t^2d}{R}\right).\]</div>
+<p>Consequently,</p>
+<div class="math-display">\[S_g(t)=\frac1{\zeta(2)}\sum_{d\mid g}\frac{A_d^2}{d} +O_\eta\!\left(\frac{t^2}{R}\sum_{d\mid g}1\right) +O\!\left(t\sum_{d\mid g}\frac1d\right). \tag{3.9}\]</div>
+<p>Since <span class="math-inline">\(d\le g\le X^\delta\)</span>, we have <span class="math-inline">\(\log d\le\delta t\)</span>, and hence</p>
+<div class="math-display">\[A_d^2=t^2-4t(\log d-\gamma)+O(\delta^2t^2).\]</div>
+<p>It follows that</p>
+<div class="math-display">\[\sum_{d\mid g}\frac{A_d^2}{d} =t^2\sigma_{-1}(g)\{1+O(\delta)\} +O(t\sigma_{-1}(g)). \tag{3.10}\]</div>
+<p>Since <span class="math-inline">\(R=X^\eta\)</span> and <span class="math-inline">\(\delta&lt;\eta/2\)</span>, <span class="math-inline">\(t^2/R=o(t)\)</span>. Dividing (3.9)
+by <span class="math-inline">\(t^2\sigma_{-1}(g)/\zeta(2)\)</span> and using
+<span class="math-inline">\(\sigma_0(g)\ge\sigma_{-1}(g)\ge1\)</span> gives
+<span class="math-inline">\(1+O(\delta)+O_\eta(\sigma_0(g)/R)+O(1/t)\)</span>, which is (3.3). <span class="math-inline">\(\square\)</span></p>
+<p>Finally, the divisor-function bound</p>
+<div class="math-display">\[\sigma_0(g)\le \exp\!\bigl(O(\log X/\log\log X)\bigr)=X^{o(1)} \quad(1\le g\le X^\delta) \tag{3.11}\]</div>
+<p>makes <span class="math-inline">\(O_\eta(\sigma_0(g)/t)=o(1)\)</span> uniform in <span class="math-inline">\(g\le X^\delta\)</span>.</p>
 <hr />
-<h2>4. Proof of Theorem 1.1</h2>
-<p>Let (0&lt;\varepsilon&lt;1/10) and (\kappa&gt;0). Choose
-[
- \eta:=\frac{\varepsilon}{40}\quad\left(\le\frac1{20}\right),
- \tag{4.1}
-]
-let (c=c(\varepsilon,\eta)&gt;0) be the exponent in (I1) for this (\eta),
-and put (c_<em>:=\min(c,1/2)). Define
-[
- \delta:=\min\left{
-   \frac{c_</em>}{8},\,\frac{\eta}{4},\,\frac{\kappa}{100}
- \right}&gt;0,
- \qquad
- \tau:=\frac{c_<em>}{2}.
- \tag{4.2}
-]
-Let (E_0\subset[X,2X]) be the exceptional set in (2.4). Set
-[
- E:=\Bigl([2X-X^\delta,2X]\Bigr)
- \ \cup\
- \bigcup_{\substack{0\le g\le X^\delta\g\in\mathbb Z}}
-   \bigl((E_0-g)\cap[X,2X]\bigr).
- \tag{4.3}
-]
-Translation preserves Lebesgue measure. From (\delta&lt;c_</em>/2) and
-(\delta\le1-c_*/2),
-[
- |E|\ll X^\delta+(1+X^\delta)|E_0|
-       \ll X^\delta+X^{1-c+\delta}
-       =O_{\varepsilon,\kappa}(X^{1-\tau}).
- \tag{4.4}
-]</p>
-<p>Fix (x\in[X,2X]\setminus E), (X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}),
-and (1\le g\le X^\delta). Put (I=(x,x+H]). By (4.3), both (x) and
-(x+g) lie in ([X,2X]) and avoid (E_0). Write (f:=d_2-d_2^\sharp).
-Then
-[
- \sum_{n\in I}d_2(n)d_2(n+g)
- =\sum_{n\in I}d_2^\sharp(n)d_2^\sharp(n+g)
-  +\sum_{n\in I}f(n)d_2(n+g)
-  +\sum_{n\in I}d_2^\sharp(n)f(n+g).
- \tag{4.5}
-]</p>
-<h3>4.1 The two cross terms</h3>
-<p>By (2.5) at the starting points (x) and (x+g),
-[
- |f|<em>{U^2(I)}\le X^{-c},\qquad
- |f(\cdot+g)|</em>{U^2(I)}=|f|<em>{U^2(I+g)}\le X^{-c}.
- \tag{4.6}
-]
-Shiu's fourth moment (2.6) and (2.3) show that
-[
- |d_2(\cdot+g)|</em>{L^4(I)}\le
- \left(\frac1H\sum_{n\in I}d_2(n+g)^4\right)^{1/4}
- \ll(\log X)^{15/4},
-]
-and similarly (|d_2^\sharp|<em>{L^4(I)}\ll(\log X)^{15/4}). Lemma 3.1
-therefore gives
-[
- \begin{aligned}
- \left|\sum</em>{n\in I}f(n)d_2(n+g)\right|
- &amp;\le H|f|<em>{U^2(I)}|d_2(\cdot+g)|</em>{U^{2,<em>}(I)}
-   \ll H X^{-c}(\log X)^{15/4},\
- \left|\sum_{n\in I}d_2^\sharp(n)f(n+g)\right|
- &amp;\le H|d_2^\sharp|_{U^{2,</em>}(I)}
-      |f(\cdot+g)|_{U^2(I)}
-   \ll H X^{-c}(\log X)^{15/4}.
- \end{aligned}
- \tag{4.7}
-]
-Both are (o(H\log^2X)) for large (X), uniformly in (g\le X^\delta).</p>
-<h3>4.2 Freezing the approximant at the left endpoint</h3>
-<p>Define
-[
- d_{2,x}^\sharp(n):=
- \sum_{\substack{m\mid n\m\le R^2}}P_m(\log x)
- \qquad(n\ge1).
- \tag{4.8}
-]
-For (n\in I), only the range (R&lt;m\le R^2) contributes to the
-difference (d_2^\sharp(n)-d_{2,x}^\sharp(n)), and
-(P_m(\log n)-P_m(\log x)=(\log n-\log x)/r). Thus
-[
- |d_2^\sharp(n)-d_{2,x}^\sharp(n)|
- \le\frac{\log(n/x)}r\sum_{\substack{m\mid n\R&lt;m\le R^2}}1
- \ll_\eta\frac{H}{Xr}\,\tau(n).
- \tag{4.9}
-]
-For the shifted factor, (g\le X^\delta\le H), so
-(\log((n+g)/x)\le2H/X), and hence
-[
- |d_2^\sharp(n+g)-d_{2,x}^\sharp(n+g)|
- \ll_\eta\frac{H}{Xr}\,\tau(n+g).
- \tag{4.10}
-]
-Also (0\le d_2^\sharp(n),d_{2,x}^\sharp(n)\ll_\eta\tau(n)).
+<h2 id="4-proof-of-theorem-11">4. Proof of Theorem 1.1<a class="heading-anchor" href="#4-proof-of-theorem-11" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(0&lt;\varepsilon&lt;1/10\)</span> and <span class="math-inline">\(\kappa&gt;0\)</span>. Choose</p>
+<div class="math-display">\[\eta:=\frac{\varepsilon}{40}\quad\left(\le\frac1{20}\right), \tag{4.1}\]</div>
+<p>let <span class="math-inline">\(c=c(\varepsilon,\eta)&gt;0\)</span> be the exponent in (I1) for this <span class="math-inline">\(\eta\)</span>,
+and put <span class="math-inline">\(c_*:=\min(c,1/2)\)</span>. Define</p>
+<div class="math-display">\[\delta:=\min\left\{ \frac{c_*}{8},\,\frac{\eta}{4},\,\frac{\kappa}{100} \right\}&gt;0, \qquad \tau:=\frac{c_*}{2}. \tag{4.2}\]</div>
+<p>Let <span class="math-inline">\(E_0\subset[X,2X]\)</span> be the exceptional set in (2.4). Set</p>
+<div class="math-display">\[E:=\Bigl([2X-X^\delta,2X]\Bigr) \ \cup\ \bigcup_{\substack{0\le g\le X^\delta\\g\in\mathbb Z}} \bigl((E_0-g)\cap[X,2X]\bigr). \tag{4.3}\]</div>
+<p>Translation preserves Lebesgue measure. From <span class="math-inline">\(\delta&lt;c_*/2\)</span> and
+<span class="math-inline">\(\delta\le1-c_*/2\)</span>,</p>
+<div class="math-display">\[|E|\ll X^\delta+(1+X^\delta)|E_0| \ll X^\delta+X^{1-c+\delta} =O_{\varepsilon,\kappa}(X^{1-\tau}). \tag{4.4}\]</div>
+<p>Fix <span class="math-inline">\(x\in[X,2X]\setminus E\)</span>, <span class="math-inline">\(X^{1/3+\varepsilon}\le H\le X^{1-\varepsilon}\)</span>,
+and <span class="math-inline">\(1\le g\le X^\delta\)</span>. Put <span class="math-inline">\(I=(x,x+H]\)</span>. By (4.3), both <span class="math-inline">\(x\)</span> and
+<span class="math-inline">\(x+g\)</span> lie in <span class="math-inline">\([X,2X]\)</span> and avoid <span class="math-inline">\(E_0\)</span>. Write <span class="math-inline">\(f:=d_2-d_2^\sharp\)</span>.
+Then</p>
+<div class="math-display">\[\sum_{n\in I}d_2(n)d_2(n+g) =\sum_{n\in I}d_2^\sharp(n)d_2^\sharp(n+g) +\sum_{n\in I}f(n)d_2(n+g) +\sum_{n\in I}d_2^\sharp(n)f(n+g). \tag{4.5}\]</div>
+<h3 id="41-the-two-cross-terms">4.1 The two cross terms<a class="heading-anchor" href="#41-the-two-cross-terms" aria-label="Link to this section">#</a></h3>
+<p>By (2.5) at the starting points <span class="math-inline">\(x\)</span> and <span class="math-inline">\(x+g\)</span>,</p>
+<div class="math-display">\[\|f\|_{U^2(I)}\le X^{-c},\qquad \|f(\cdot+g)\|_{U^2(I)}=\|f\|_{U^2(I+g)}\le X^{-c}. \tag{4.6}\]</div>
+<p>Shiu's fourth moment (2.6) and (2.3) show that</p>
+<div class="math-display">\[\|d_2(\cdot+g)\|_{L^4(I)}\le \left(\frac1H\sum_{n\in I}d_2(n+g)^4\right)^{1/4} \ll(\log X)^{15/4},\]</div>
+<p>and similarly <span class="math-inline">\(\|d_2^\sharp\|_{L^4(I)}\ll(\log X)^{15/4}\)</span>. Lemma 3.1
+therefore gives</p>
+<div class="math-display">\[\begin{aligned} \left|\sum_{n\in I}f(n)d_2(n+g)\right| &amp;\le H\|f\|_{U^2(I)}\|d_2(\cdot+g)\|_{U^{2,*}(I)} \ll H X^{-c}(\log X)^{15/4},\\ \left|\sum_{n\in I}d_2^\sharp(n)f(n+g)\right| &amp;\le H\|d_2^\sharp\|_{U^{2,*}(I)} \|f(\cdot+g)\|_{U^2(I)} \ll H X^{-c}(\log X)^{15/4}. \end{aligned} \tag{4.7}\]</div>
+<p>Both are <span class="math-inline">\(o(H\log^2X)\)</span> for large <span class="math-inline">\(X\)</span>, uniformly in <span class="math-inline">\(g\le X^\delta\)</span>.</p>
+<h3 id="42-freezing-the-approximant-at-the-left-endpoint">4.2 Freezing the approximant at the left endpoint<a class="heading-anchor" href="#42-freezing-the-approximant-at-the-left-endpoint" aria-label="Link to this section">#</a></h3>
+<p>Define</p>
+<div class="math-display">\[d_{2,x}^\sharp(n):= \sum_{\substack{m\mid n\\m\le R^2}}P_m(\log x) \qquad(n\ge1). \tag{4.8}\]</div>
+<p>For <span class="math-inline">\(n\in I\)</span>, only the range <span class="math-inline">\(R&lt;m\le R^2\)</span> contributes to the
+difference <span class="math-inline">\(d_2^\sharp(n)-d_{2,x}^\sharp(n)\)</span>, and
+<span class="math-inline">\(P_m(\log n)-P_m(\log x)=(\log n-\log x)/r\)</span>. Thus</p>
+<div class="math-display">\[|d_2^\sharp(n)-d_{2,x}^\sharp(n)| \le\frac{\log(n/x)}r\sum_{\substack{m\mid n\\R&lt;m\le R^2}}1 \ll_\eta\frac{H}{Xr}\,\tau(n). \tag{4.9}\]</div>
+<p>For the shifted factor, <span class="math-inline">\(g\le X^\delta\le H\)</span>, so
+<span class="math-inline">\(\log((n+g)/x)\le2H/X\)</span>, and hence</p>
+<div class="math-display">\[|d_2^\sharp(n+g)-d_{2,x}^\sharp(n+g)| \ll_\eta\frac{H}{Xr}\,\tau(n+g). \tag{4.10}\]</div>
+<p>Also <span class="math-inline">\(0\le d_2^\sharp(n),d_{2,x}^\sharp(n)\ll_\eta\tau(n)\)</span>.
 Using Cauchy–Schwarz, (2.6) for both moment sums, and symmetry of the
-shifted interval,
-[
- \begin{aligned}
- &amp;\left|\sum_{n\in I}
-   d_2^\sharp(n)d_2^\sharp(n+g)
-   -d_{2,x}^\sharp(n)d_{2,x}^\sharp(n+g)\right|\
- &amp;\qquad\ll_\eta
-   \frac{H}{Xr}\sum_{n\in I}\tau(n)\tau(n+g)
-   \ll_\eta
-   \frac{H}{Xr}\left(\sum_{n\in I}\tau(n)^2\right)^{1/2}
-                \left(\sum_{n\in I}\tau(n+g)^2\right)^{1/2}\
- &amp;\qquad\ll_\eta\frac{H^2(\log X)^3}{X\eta\log X}
-   =O_\eta!\left(\frac{H^2(\log X)^2}{X\eta}\right)
-   =o\bigl(H(\log X)^2\bigr),
- \end{aligned}
- \tag{4.11}
-]
-uniformly in (g\le X^\delta), because (H\le X^{1-\varepsilon}) and
-(\eta=\varepsilon/40).</p>
-<h3>4.3 The frozen model term</h3>
-<p>Let (M_g(x):=\sum_{n\in I}d_{2,x}^\sharp(n)d_{2,x}^\sharp(n+g)). Expanding,
-[
- M_g(x)=
- \sum_{m,m'\le R^2}
-   P_m(\log x)P_{m'}(\log x)\,
-   #{n\in I:m\mid n,\ m'\mid n+g}.
- \tag{4.12}
-]
-The congruence (n\equiv0\pmod m,\ n\equiv g\pmod{m'}) is solvable if and
-only if ((m,m')\mid g). In that case the number of its solutions in an
-interval of length (H) is
-[
- H\frac{(m,m')}{mm'}+O(1),
- \tag{4.13}
-]
-and it is zero otherwise. Inserting (4.13) into (4.12),
-[
- M_g(x)=H\,S_g(\log x)+O(R^4)
- \qquad(R^4=X^{4\eta}=X^{\varepsilon/10}).
- \tag{4.14}
-]
-Since (H\ge X^{1/3+\varepsilon}), the boundary term (O(X^{\varepsilon/10}))
-is (o(H)).</p>
-<p>Apply Lemma 3.2 with (t=\log x) and use
-(\sigma_0(g)=X^{o(1)}) uniformly, (3.11), together with
-(\log x=\log X+O(1)). We obtain
-[
- M_g(x)=
- \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2
- \bigl(1+O(\delta)+o(1)+O(1/\log X)\bigr),
- \tag{4.15}
-]
-where the (o(1)) is uniform in (g\le X^\delta).</p>
-<h3>4.4 Conclusion</h3>
+shifted interval,</p>
+<div class="math-display">\[\begin{aligned} &amp;\left|\sum_{n\in I} d_2^\sharp(n)d_2^\sharp(n+g) -d_{2,x}^\sharp(n)d_{2,x}^\sharp(n+g)\right|\\ &amp;\qquad\ll_\eta \frac{H}{Xr}\sum_{n\in I}\tau(n)\tau(n+g) \ll_\eta \frac{H}{Xr}\left(\sum_{n\in I}\tau(n)^2\right)^{1/2} \left(\sum_{n\in I}\tau(n+g)^2\right)^{1/2}\\ &amp;\qquad\ll_\eta\frac{H^2(\log X)^3}{X\eta\log X} =O_\eta\!\left(\frac{H^2(\log X)^2}{X\eta}\right) =o\bigl(H(\log X)^2\bigr), \end{aligned} \tag{4.11}\]</div>
+<p>uniformly in <span class="math-inline">\(g\le X^\delta\)</span>, because <span class="math-inline">\(H\le X^{1-\varepsilon}\)</span> and
+<span class="math-inline">\(\eta=\varepsilon/40\)</span>.</p>
+<h3 id="43-the-frozen-model-term">4.3 The frozen model term<a class="heading-anchor" href="#43-the-frozen-model-term" aria-label="Link to this section">#</a></h3>
+<p>Let <span class="math-inline">\(M_g(x):=\sum_{n\in I}d_{2,x}^\sharp(n)d_{2,x}^\sharp(n+g)\)</span>. Expanding,</p>
+<div class="math-display">\[M_g(x)= \sum_{m,m'\le R^2} P_m(\log x)P_{m'}(\log x)\, \#\{n\in I:m\mid n,\ m'\mid n+g\}. \tag{4.12}\]</div>
+<p>The congruence <span class="math-inline">\(n\equiv0\pmod m,\ n\equiv g\pmod{m'}\)</span> is solvable if and
+only if <span class="math-inline">\((m,m')\mid g\)</span>. In that case the number of its solutions in an
+interval of length <span class="math-inline">\(H\)</span> is</p>
+<div class="math-display">\[H\frac{(m,m')}{mm'}+O(1), \tag{4.13}\]</div>
+<p>and it is zero otherwise. Inserting (4.13) into (4.12),</p>
+<div class="math-display">\[M_g(x)=H\,S_g(\log x)+O(R^4) \qquad(R^4=X^{4\eta}=X^{\varepsilon/10}). \tag{4.14}\]</div>
+<p>Since <span class="math-inline">\(H\ge X^{1/3+\varepsilon}\)</span>, the boundary term <span class="math-inline">\(O(X^{\varepsilon/10})\)</span>
+is <span class="math-inline">\(o(H)\)</span>.</p>
+<p>Apply Lemma 3.2 with <span class="math-inline">\(t=\log x\)</span> and use
+<span class="math-inline">\(\sigma_0(g)=X^{o(1)}\)</span> uniformly, (3.11), together with
+<span class="math-inline">\(\log x=\log X+O(1)\)</span>. We obtain</p>
+<div class="math-display">\[M_g(x)= \frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2 \bigl(1+O(\delta)+o(1)+O(1/\log X)\bigr), \tag{4.15}\]</div>
+<p>where the <span class="math-inline">\(o(1)\)</span> is uniform in <span class="math-inline">\(g\le X^\delta\)</span>.</p>
+<h3 id="44-conclusion">4.4 Conclusion<a class="heading-anchor" href="#44-conclusion" aria-label="Link to this section">#</a></h3>
 <p>Insert (4.7), (4.11) and (4.15) into (4.5). Since
-(\delta\le\kappa/100), the term (O(\delta)) is (O(\kappa)) with an
-absolute implied constant. The remaining (o(1)) terms in (4.7), (4.11),
+<span class="math-inline">\(\delta\le\kappa/100\)</span>, the term <span class="math-inline">\(O(\delta)\)</span> is <span class="math-inline">\(O(\kappa)\)</span> with an
+absolute implied constant. The remaining <span class="math-inline">\(o(1)\)</span> terms in (4.7), (4.11),
 (4.15) and in the divisor-function bound (3.11) can be made at most
-(\kappa) by taking (X) sufficiently large (for the fixed
-(\varepsilon,\kappa)). Hence all error terms are bounded by
-(C\kappa H(\log X)^2) for some absolute (C), for all sufficiently large
-(X). This proves (1.2), with one exceptional set (E) of measure (4.4).
-(\square)</p>
-<h3>4.5 Proof of Theorem 1.2</h3>
-<p>Apply Theorem 1.1 with the same (\varepsilon) and with
-(\kappa/4) in place of (\kappa); let (\delta,\tau,E) be the resulting
-parameters. Then, for every (x\in[X,2X]\setminus E) and every
-(1\le g\le G:=\lfloor X^\delta\rfloor),
-[
- A_g(x,H)=C(g)H(\log X)^2\left(1+O(\kappa)\right),
- \qquad C(g):=\frac{\sigma_{-1}(g)}{\zeta(2)}.
- \tag{4.16}
-]
-Since (\sigma_{-1}(g)\ge1) with equality at (g=1), we have
-(\min_{g\le G}C(g)=1/\zeta(2)). Taking the minimum in (4.16) gives the
+<span class="math-inline">\(\kappa\)</span> by taking <span class="math-inline">\(X\)</span> sufficiently large (for the fixed
+<span class="math-inline">\(\varepsilon,\kappa\)</span>). Hence all error terms are bounded by
+<span class="math-inline">\(C\kappa H(\log X)^2\)</span> for some absolute <span class="math-inline">\(C\)</span>, for all sufficiently large
+<span class="math-inline">\(X\)</span>. This proves (1.2), with one exceptional set <span class="math-inline">\(E\)</span> of measure (4.4).
+<span class="math-inline">\(\square\)</span></p>
+<h3 id="45-proof-of-theorem-12">4.5 Proof of Theorem 1.2<a class="heading-anchor" href="#45-proof-of-theorem-12" aria-label="Link to this section">#</a></h3>
+<p>Apply Theorem 1.1 with the same <span class="math-inline">\(\varepsilon\)</span> and with
+<span class="math-inline">\(\kappa/4\)</span> in place of <span class="math-inline">\(\kappa\)</span>; let <span class="math-inline">\(\delta,\tau,E\)</span> be the resulting
+parameters. Then, for every <span class="math-inline">\(x\in[X,2X]\setminus E\)</span> and every
+<span class="math-inline">\(1\le g\le G:=\lfloor X^\delta\rfloor\)</span>,</p>
+<div class="math-display">\[A_g(x,H)=C(g)H(\log X)^2\left(1+O(\kappa)\right), \qquad C(g):=\frac{\sigma_{-1}(g)}{\zeta(2)}. \tag{4.16}\]</div>
+<p>Since <span class="math-inline">\(\sigma_{-1}(g)\ge1\)</span> with equality at <span class="math-inline">\(g=1\)</span>, we have
+<span class="math-inline">\(\min_{g\le G}C(g)=1/\zeta(2)\)</span>. Taking the minimum in (4.16) gives the
 first assertion of (1.3).</p>
-<p>For the average, use
-[
- \sum_{g\le G}\sigma_{-1}(g)
- =\sum_{d\le G}\frac1d\left\lfloor\frac Gd\right\rfloor
- =G\sum_{d\le G}\frac1{d^2}+O(\log G)
- =\zeta(2)G+O(\log G).
-]
-Thus (G^{-1}\sum_{g\le G}C(g)=1+O(\log G/G)), and averaging (4.16)
+<p>For the average, use</p>
+<div class="math-display">\[\sum_{g\le G}\sigma_{-1}(g) =\sum_{d\le G}\frac1d\left\lfloor\frac Gd\right\rfloor =G\sum_{d\le G}\frac1{d^2}+O(\log G) =\zeta(2)G+O(\log G).\]</div>
+<p>Thus <span class="math-inline">\(G^{-1}\sum_{g\le G}C(g)=1+O(\log G/G)\)</span>, and averaging (4.16)
 gives the second assertion.</p>
-<p>Finally, Gronwall's theorem gives
-[
- \max_{g\le G}\sigma_{-1}(g)
- =(e^\gamma+o(1))\log\log G
- =e^\gamma\log\log X\,(1+o(1)),
- \qquad G=X^\delta,
-]
-because (\delta&gt;0) is fixed and
-(\log\log G=\log\log(X^\delta)=\log\log X+O(1)).
+<p>Finally, Gronwall's theorem gives</p>
+<div class="math-display">\[\max_{g\le G}\sigma_{-1}(g) =(e^\gamma+o(1))\log\log G =e^\gamma\log\log X\,(1+o(1)), \qquad G=X^\delta,\]</div>
+<p>because <span class="math-inline">\(\delta&gt;0\)</span> is fixed and
+<span class="math-inline">\(\log\log G=\log\log(X^\delta)=\log\log X+O(1)\)</span>.
 Taking the maximum in (4.16) therefore
-gives the third assertion of (1.3). The same exceptional set (E) works
-for all three assertions. (\square)</p>
-<h3>4.6 Proof of Theorem 1.3</h3>
-<p>Put (c_0:=\min(c_<em>/8,\eta/4)). Let (\delta_X=\delta(X)\le c_0) with
-(\delta_X\to0), and repeat the decomposition (4.5) and the estimates
-(4.7), (4.11), (4.14)–(4.15) with (\delta=\delta_X). The union bound is
-unchanged:
-[
- |E|\ll X^{\delta_X}+X^{\delta_X}|E_0|
- \le X^{\delta_X}+X^{1-c+\delta_X}
- =O_\varepsilon(X^{1-c_</em>/2}),
-]
-since (\delta_X\le c_*/8). The cross terms and the freezing error are
-(o(H/\log X)), as before and uniformly in (g\le X^{\delta_X}).</p>
-<p>The only new point is to bound the (\sigma_0(g))-term in the refined
+gives the third assertion of (1.3). The same exceptional set <span class="math-inline">\(E\)</span> works
+for all three assertions. <span class="math-inline">\(\square\)</span></p>
+<h3 id="46-proof-of-theorem-13">4.6 Proof of Theorem 1.3<a class="heading-anchor" href="#46-proof-of-theorem-13" aria-label="Link to this section">#</a></h3>
+<p>Put <span class="math-inline">\(c_0:=\min(c_*/8,\eta/4)\)</span>. Let <span class="math-inline">\(\delta_X=\delta(X)\le c_0\)</span> with
+<span class="math-inline">\(\delta_X\to0\)</span>, and repeat the decomposition (4.5) and the estimates
+(4.7), (4.11), (4.14)–(4.15) with <span class="math-inline">\(\delta=\delta_X\)</span>. The union bound is
+unchanged:</p>
+<div class="math-display">\[|E|\ll X^{\delta_X}+X^{\delta_X}|E_0| \le X^{\delta_X}+X^{1-c+\delta_X} =O_\varepsilon(X^{1-c_*/2}),\]</div>
+<p>since <span class="math-inline">\(\delta_X\le c_*/8\)</span>. The cross terms and the freezing error are
+<span class="math-inline">\(o(H/\log X)\)</span>, as before and uniformly in <span class="math-inline">\(g\le X^{\delta_X}\)</span>.</p>
+<p>The only new point is to bound the <span class="math-inline">\(\sigma_0(g)\)</span>-term in the refined
 model lemma (3.3). We use the elementary uniform bound
-(\sigma_0(g)\le2\sqrt g). Since (g\le X^{\delta_X}) and
-(\delta_X\le c_0\le\eta/4),
-[
- \sigma_0(g)\le2X^{\delta_X/2}\le2X^{\eta/8},
- \qquad
- \frac{\sigma_0(g)}{R}\le2X^{-7\eta/8}\le \frac1{\log X}
-]
-for all sufficiently large (X). This bound does not require
-(\delta_X\log X\to\infty) and is uniform down to (\delta_X\to0);
-note that the divisor estimate (\sigma_0(g)\le
-\exp(O(\log g/\log\log g))) would not be uniform for very small (g).
-The (O(1/t)) in (3.3) is also (\ll1/\log X), and the CRT boundary term
-(R^4=X^{4\eta}=o(H/\log X)). The remaining non-absorbed model error is
-(O(\delta_X)) with an absolute implied constant. This proves (1.4).</p>
-<p>For the first line of (1.5), take (\delta_X=(\log X)^{-\alpha}) with
-(0&lt;\alpha&lt;1): then (X^{\delta_X}=\exp((\log X)^{1-\alpha})) and
-(O(\delta_X)+O_\varepsilon(1/\log X)
-=O_{\varepsilon,\alpha}((\log X)^{-\alpha})).
-For the second line take (\delta_X=(\log\log X)^{-A}), (A&gt;0): then
-(X^{\delta_X}=X^{1/(\log\log X)^A}) and
-(O(\delta_X)+O_\varepsilon(1/\log X)
-=O_{\varepsilon,A}((\log\log X)^{-A})). (\square)</p>
+<span class="math-inline">\(\sigma_0(g)\le2\sqrt g\)</span>. Since <span class="math-inline">\(g\le X^{\delta_X}\)</span> and
+<span class="math-inline">\(\delta_X\le c_0\le\eta/4\)</span>,</p>
+<div class="math-display">\[\sigma_0(g)\le2X^{\delta_X/2}\le2X^{\eta/8}, \qquad \frac{\sigma_0(g)}{R}\le2X^{-7\eta/8}\le \frac1{\log X}\]</div>
+<p>for all sufficiently large <span class="math-inline">\(X\)</span>. This bound does not require
+<span class="math-inline">\(\delta_X\log X\to\infty\)</span> and is uniform down to <span class="math-inline">\(\delta_X\to0\)</span>;
+note that the divisor estimate <span class="math-inline">\(\sigma_0(g)\le \exp(O(\log g/\log\log g))\)</span> would not be uniform for very small <span class="math-inline">\(g\)</span>.
+The <span class="math-inline">\(O(1/t)\)</span> in (3.3) is also <span class="math-inline">\(\ll1/\log X\)</span>, and the CRT boundary term
+<span class="math-inline">\(R^4=X^{4\eta}=o(H/\log X)\)</span>. The remaining non-absorbed model error is
+<span class="math-inline">\(O(\delta_X)\)</span> with an absolute implied constant. This proves (1.4).</p>
+<p>For the first line of (1.5), take <span class="math-inline">\(\delta_X=(\log X)^{-\alpha}\)</span> with
+<span class="math-inline">\(0&lt;\alpha&lt;1\)</span>: then <span class="math-inline">\(X^{\delta_X}=\exp((\log X)^{1-\alpha})\)</span> and
+<span class="math-inline">\(O(\delta_X)+O_\varepsilon(1/\log X) =O_{\varepsilon,\alpha}((\log X)^{-\alpha})\)</span>.
+For the second line take <span class="math-inline">\(\delta_X=(\log\log X)^{-A}\)</span>, <span class="math-inline">\(A&gt;0\)</span>: then
+<span class="math-inline">\(X^{\delta_X}=X^{1/(\log\log X)^A}\)</span> and
+<span class="math-inline">\(O(\delta_X)+O_\varepsilon(1/\log X) =O_{\varepsilon,A}((\log\log X)^{-A})\)</span>. <span class="math-inline">\(\square\)</span></p>
 <hr />
-<h2>5. Remarks on the proof</h2>
+<h2 id="5-remarks-on-the-proof">5. Remarks on the proof<a class="heading-anchor" href="#5-remarks-on-the-proof" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>Why one exceptional set can cover all shifts.</strong> The quantitative
-   (U^2) estimate (2.5) is local and holds at every starting point outside
-   (E_0) within ([X,2X]). For a given (g\le X^\delta) it is applied at
-   (x) and at (x+g); the bad set is a translate (E_0-g). Taking the
-   union over at most (X^\delta) shifts costs (X^\delta|E_0|), which is
-   still (o(X)) because (\delta&lt;c_*/2). The model computation in Lemma
-   3.2 is deterministic and already uniform in (g\le X^\delta); its error
-   has an explicit dependence on (\sigma_0(g)) and (\delta).</li>
-<li><strong>Why (\eta=\varepsilon/40) is legitimate.</strong> [MRTT-I] permits any fixed
-   (0&lt;\eta\le1/(10k)); [MRTT-II] attributes the (k=2), (\theta=1/3)
+<li>
+<p><strong>Why one exceptional set can cover all shifts.</strong> The quantitative
+   <span class="math-inline">\(U^2\)</span> estimate (2.5) is local and holds at every starting point outside
+   <span class="math-inline">\(E_0\)</span> within <span class="math-inline">\([X,2X]\)</span>. For a given <span class="math-inline">\(g\le X^\delta\)</span> it is applied at
+   <span class="math-inline">\(x\)</span> and at <span class="math-inline">\(x+g\)</span>; the bad set is a translate <span class="math-inline">\(E_0-g\)</span>. Taking the
+   union over at most <span class="math-inline">\(X^\delta\)</span> shifts costs <span class="math-inline">\(X^\delta|E_0|\)</span>, which is
+   still <span class="math-inline">\(o(X)\)</span> because <span class="math-inline">\(\delta&lt;c_*/2\)</span>. The model computation in Lemma
+   3.2 is deterministic and already uniform in <span class="math-inline">\(g\le X^\delta\)</span>; its error
+   has an explicit dependence on <span class="math-inline">\(\sigma_0(g)\)</span> and <span class="math-inline">\(\delta\)</span>.</p>
+</li>
+<li>
+<p><strong>Why <span class="math-inline">\(\eta=\varepsilon/40\)</span> is legitimate.</strong> [MRTT-I] permits any fixed
+   <span class="math-inline">\(0&lt;\eta\le1/(10k)\)</span>; [MRTT-II] attributes the <span class="math-inline">\(k=2\)</span>, <span class="math-inline">\(\theta=1/3\)</span>
    discorrelation estimate to [MRTT-I]. Thus the implied constants and the
-   positive exponent (c) may depend on the chosen (\eta); this is exactly
-   what (4.2) accommodates.</li>
-<li><strong>No averaging in (g).</strong> The theorem states that at a fixed (x) outside
-   one ((H,\varepsilon))-dependent exceptional set, the formula holds for
-   <strong>every</strong> (g) in the range. It cannot be obtained by averaging a
-   fixed-(g) theorem over (g).</li>
-<li><strong>No effect on twin primes.</strong> The singular series
-   (\sigma_{-1}(g)/\zeta(2)) is a divisor-correlation constant. The theorem
-   neither assumes nor implies the Hardy–Littlewood twin-prime conjecture.</li>
+   positive exponent <span class="math-inline">\(c\)</span> may depend on the chosen <span class="math-inline">\(\eta\)</span>; this is exactly
+   what (4.2) accommodates.</p>
+</li>
+<li>
+<p><strong>No averaging in <span class="math-inline">\(g\)</span>.</strong> The theorem states that at a fixed <span class="math-inline">\(x\)</span> outside
+   one <span class="math-inline">\((H,\varepsilon)\)</span>-dependent exceptional set, the formula holds for
+   <strong>every</strong> <span class="math-inline">\(g\)</span> in the range. It cannot be obtained by averaging a
+   fixed-<span class="math-inline">\(g\)</span> theorem over <span class="math-inline">\(g\)</span>.</p>
+</li>
+<li>
+<p><strong>No effect on twin primes.</strong> The singular series
+   <span class="math-inline">\(\sigma_{-1}(g)/\zeta(2)\)</span> is a divisor-correlation constant. The theorem
+   neither assumes nor implies the Hardy–Littlewood twin-prime conjecture.</p>
+</li>
 </ol>
 <hr />
-<h2>6. Positioning and limits of the search</h2>
+<h2 id="6-positioning-and-limits-of-the-search">6. Positioning and limits of the search<a class="heading-anchor" href="#6-positioning-and-limits-of-the-search" aria-label="Link to this section">#</a></h2>
 <p>A literature check was run on arXiv metadata (query terms included
 <code>divisor correlations</code> + <code>almost all</code>, <code>shifted divisor</code> + <code>almost all x</code>,
 <code>uniformly</code> + <code>divisor correlations</code> + <code>short intervals</code>). The closest hits
-were [PSW] and [MRTT-II]. [PSW] averages over both (x) and (h) (with
-(h\le H_2\le H_1^{1-\varepsilon})); [MRTT-II] is full-range in (n) and
+were [PSW] and [MRTT-II]. [PSW] averages over both <span class="math-inline">\(x\)</span> and <span class="math-inline">\(h\)</span> (with
+<span class="math-inline">\(h\le H_2\le H_1^{1-\varepsilon}\)</span>); [MRTT-II] is full-range in <span class="math-inline">\(n\)</span> and
 averages over a proportion of shifts. No prior statement located in this
-search has the quantifier “one exceptional set in (x), simultaneously all
-(1\le g\le X^\delta)” in a short interval. This is a search-limited
+search has the quantifier “one exceptional set in <span class="math-inline">\(x\)</span>, simultaneously all
+<span class="math-inline">\(1\le g\le X^\delta\)</span>” in a short interval. This is a search-limited
 statement, not a priority claim. General web searches and citation-network
-checks were not exhaustive. The fixed-(g) theorem itself is the companion
+checks were not exhaustive. The fixed-<span class="math-inline">\(g\)</span> theorem itself is the companion
 preprint [P216] of this project, not a published result at the time of
 writing.</p>
-<p>The exponent range (H\ge X^{1/3+\varepsilon}) is inherited unchanged from
-[MRTT-II]/[P216]. The new contribution is the uniformity in (g), not an
-extension below the (1/3) barrier. The range (H&lt;X^{1/3+\varepsilon})
-remains a separate open problem about quantitative (U^2) smallness for
+<p>The exponent range <span class="math-inline">\(H\ge X^{1/3+\varepsilon}\)</span> is inherited unchanged from
+[MRTT-II]/[P216]. The new contribution is the uniformity in <span class="math-inline">\(g\)</span>, not an
+extension below the <span class="math-inline">\(1/3\)</span> barrier. The range <span class="math-inline">\(H&lt;X^{1/3+\varepsilon}\)</span>
+remains a separate open problem about quantitative <span class="math-inline">\(U^2\)</span> smallness for
 divisor approximants.</p>
 <hr />
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>[MRTT-I]</strong> K. Matomäki, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals I. All intervals</em>, Forum Math. Pi <strong>11</strong> (2023), e29; arXiv:2204.03754. Definition (1.2)–(1.3) of (d_k^\sharp); statement that the estimates allow any fixed (0&lt;\eta\le1/(10k)); (3.14) (d_k^\sharp\ll d_k).</li>
-<li><strong>[MRTT-II]</strong> K. Matomäki, M. Radziwiłł, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals II. Almost all intervals</em>, arXiv:2411.05770 (2024; published in <em>Invent. Math.</em> <strong>244</strong> (2026), 967–1091, doi:10.1007/s00222-026-01408-6). Theorem 1.1(iii), the paragraph after Theorem 1.3 giving quantitative (U^2)-discorrelation at (H\ge X^{1/3+\varepsilon}), and §1.2 norms.</li>
-<li><strong>[PSW]</strong> J. Pliego, Y.-C. Sun, M. Wang, <em>Local divisor correlations in almost all short intervals</em>, arXiv:2503.02962 — double average over (x) and (h).</li>
+<li><strong>[MRTT-I]</strong> K. Matomäki, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals I. All intervals</em>, Forum Math. Pi <strong>11</strong> (2023), e29; arXiv:2204.03754. Definition (1.2)–(1.3) of <span class="math-inline">\(d_k^\sharp\)</span>; statement that the estimates allow any fixed <span class="math-inline">\(0&lt;\eta\le1/(10k)\)</span>; (3.14) <span class="math-inline">\(d_k^\sharp\ll d_k\)</span>.</li>
+<li><strong>[MRTT-II]</strong> K. Matomäki, M. Radziwiłł, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals II. Almost all intervals</em>, arXiv:2411.05770 (2024; published in <em>Invent. Math.</em> <strong>244</strong> (2026), 967–1091, doi:10.1007/s00222-026-01408-6). Theorem 1.1(iii), the paragraph after Theorem 1.3 giving quantitative <span class="math-inline">\(U^2\)</span>-discorrelation at <span class="math-inline">\(H\ge X^{1/3+\varepsilon}\)</span>, and §1.2 norms.</li>
+<li><strong>[PSW]</strong> J. Pliego, Y.-C. Sun, M. Wang, <em>Local divisor correlations in almost all short intervals</em>, arXiv:2503.02962 — double average over <span class="math-inline">\(x\)</span> and <span class="math-inline">\(h\)</span>.</li>
 <li><strong>[Shiu]</strong> P. Shiu, <em>A Brun–Titchmarsh theorem for multiplicative functions</em>, J. reine angew. Math. <strong>313</strong> (1980), 161–170 — short-interval moment bounds (2.6).</li>
-<li><strong>[P216]</strong> Twinsieve Working Group, <em>Fixed-shift divisor correlations in almost all short intervals, a dual Gowers bound, and a sieve closure for the Cramér model</em>, repository preprint <code>docs/papers/short-interval-fixed-shift-correlations.md</code> — the fixed-(g) predecessor, and the source of the dual-Gowers lemma and the k=2 model computation.</li>
-<li><strong>[P212 proof pack]</strong> unpublished project proof archive <code>tmp/ref14/lmm_proof.md</code> — the model–model computation in the fixed-(g) case, extended here to the uniform range.</li>
+<li><strong>[P216]</strong> Twinsieve Working Group, <em>Fixed-shift divisor correlations in almost all short intervals, a dual Gowers bound, and a sieve closure for the Cramér model</em>, repository preprint <code>docs/papers/short-interval-fixed-shift-correlations.md</code> — the fixed-<span class="math-inline">\(g\)</span> predecessor, and the source of the dual-Gowers lemma and the k=2 model computation.</li>
+<li><strong>[P212 proof pack]</strong> unpublished project proof archive <code>tmp/ref14/lmm_proof.md</code> — the model–model computation in the fixed-<span class="math-inline">\(g\)</span> case, extended here to the uniform range.</li>
 </ul>
 <hr />
-<h2>7. Scope statement</h2>
+<h2 id="7-scope-statement">7. Scope statement<a class="heading-anchor" href="#7-scope-statement" aria-label="Link to this section">#</a></h2>
 <p>This preprint proves Theorem 1.1 unconditionally. It does not prove or disprove
 the twin prime conjecture, does not give a lower bound for twin primes, and
 does not improve the best known upper bound for prime gaps. The value of the
@@ -704,10 +517,10 @@ result is a new simultaneous small-shift range for an explicit, unconditional
 short-interval divisor correlation theorem. The proof was checked for logical
 completeness by an independent fresh-context referee; all mandatory corrections
 from that report have been incorporated. The paper is not externally peer
-reviewed and has no DOI.</p>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/simultaneous-small-shift-divisor-correlations.md">docs/papers/simultaneous-small-shift-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+reviewed and has no DOI.</p></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/simultaneous-small-shift-divisor-correlations.md">docs/papers/simultaneous-small-shift-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

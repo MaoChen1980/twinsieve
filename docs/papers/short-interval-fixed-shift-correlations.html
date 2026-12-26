@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fixed-shift divisor correlations in almost all short intervals, a dual Gowers bound, and a sieve closure for the Cramér model — Twinsieve</title>
+  <meta name="description" content="We prove three results about correlations of arithmetic functions in short intervals, each closed by an independent adversarial referee.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-fixed-shift-correlations.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,38 +36,135 @@
   "creativeWorkStatus": "Retracted preprint (unreviewed; withdrawn)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Fixed-shift divisor correlations in almost all short intervals, a dual Gowers bound, and a sieve closure for the Cramér model</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Retracted preprint (unreviewed; withdrawn)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Fixed-shift divisor correlations in almost all short intervals, a dual Gowers bound, and a sieve closure for the Cramér model</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-25</span>
+        <span><strong>Status</strong> Retracted preprint (unreviewed; withdrawn)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-fixed-shift-correlations.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
       <strong>Retraction Notice:</strong> This document has been withdrawn. It is retained for provenance only and must not be cited as a current result.<br>
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Fixed-shift divisor correlations in almost all short intervals, a dual Gowers bound, and a sieve closure for the Cramér model</h1>
-<blockquote>
-<p><strong>RETRACTED — 2026-12-25 (Round 70 / C-48).</strong> The proof of Theorem A uses Lemma B (P215), the claimed universal bound (|w|_{U^{2,<em>}(I)}\ll|w|_{L^4(I)}). That inequality is </em><em>false</em>*: the proof applies Hausdorff–Young outside its range (1\le p\le2), and a Rademacher counterexample family is proved in <a href="../ROUND70-retraction-dual-gowers.md">ROUND70</a>. Theorem A and Lemma B are withdrawn; the fixed-shift theorem is open, not disproved by this error. Other parts are retained for provenance only and have not been re-audited as a consequence of this retraction.</p>
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-introduction">1. Introduction</a></li><li class="level-3"><a href="#11-the-landscape">1.1 The landscape</a></li><li class="level-3"><a href="#12-statement-of-results">1.2 Statement of results</a></li><li class="level-3"><a href="#13-novelty-and-positioning-verified">1.3 Novelty and positioning (verified)</a></li><li class="level-2"><a href="#2-notation-and-the-models">2. Notation and the models</a></li><li class="level-2"><a href="#3-lemma-b-the-dual-gowers-bound">3. Lemma B: the dual Gowers bound</a></li><li class="level-2"><a href="#4-proposition-c-the-modelmodel-identity">4. Proposition C: the model–model identity</a></li><li class="level-2"><a href="#5-proof-of-theorem-a">5. Proof of Theorem A</a></li><li class="level-2"><a href="#6-proof-of-theorem-d">6. Proof of Theorem D</a></li><li class="level-2"><a href="#7-references">7. References</a></li><li class="level-2"><a href="#8-scope-statement">8. Scope statement</a></li></ol></aside><article class="paper-body"><blockquote>
+<p><strong>RETRACTED — 2026-12-25 (Round 70 / C-48).</strong> The proof of Theorem A uses Lemma B (P215), the claimed universal bound <span class="math-inline">\(\|w\|_{U^{2,*}(I)}\ll\|w\|_{L^4(I)}\)</span>. That inequality is <strong>false</strong>: the proof applies Hausdorff–Young outside its range <span class="math-inline">\(1\le p\le2\)</span>, and a Rademacher counterexample family is proved in <a href="../ROUND70-retraction-dual-gowers.md">ROUND70</a>. Theorem A and Lemma B are withdrawn; the fixed-shift theorem is open, not disproved by this error. Other parts are retained for provenance only and have not been re-audited as a consequence of this retraction.</p>
 </blockquote>
 <p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
 <p><strong>Keywords:</strong> divisor correlation; short intervals; almost all x; fixed shift; Gowers norm; dual norm; Cramér model; Hardy–Littlewood constant; Siegel–Walfisz; Bonferroni sieve</p>
 <p><strong>2010 Mathematics Subject Classification:</strong> 11N37 (divisor functions); 11N25 (distribution of primes in short intervals); 11N30 (Jacobi theta functions and Maass forms — none); 11M06 (ζ(s) and L(s,χ) — none); 11N45 (asymptotic results related to binomial coefficients; none) — primary: <strong>11N37, 11N25, 11A25</strong>.</p>
-<p><strong>Status:</strong> <strong>RETRACTED</strong> — Theorem A and Lemma B are withdrawn (C-48); see the notice above. Formerly an unreviewed preprint with no DOI. Companion round reports: docs/ROUND58–ROUND64; the retraction is recorded in docs/ROUND70 and docs/REPORT.md §10.3 (C-48).</p>
+<p class="source-status"><strong>Status:</strong> <strong>RETRACTED</strong> — Theorem A and Lemma B are withdrawn (C-48); see the notice above. Formerly an unreviewed preprint with no DOI. Companion round reports: docs/ROUND58–ROUND64; the retraction is recorded in docs/ROUND70 and docs/REPORT.md §10.3 (C-48).</p>
 <hr />
-<h2>Abstract</h2>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>We prove three results about correlations of arithmetic functions in short intervals, each closed by an independent adversarial referee.</p>
 <ol>
 <li>
@@ -92,36 +190,36 @@
 </ol>
 <p>Honesty boundary: none of these results proves or disproves the twin prime conjecture. The fixed-shift theorem concerns d₂ (divisors), not primes; the Cramér cross-term sits in a chain whose irreducible core is the conjecture itself.</p>
 <hr />
-<h2>1. Introduction</h2>
-<h3>1.1 The landscape</h3>
+</section><h2 id="1-introduction">1. Introduction<a class="heading-anchor" href="#1-introduction" aria-label="Link to this section">#</a></h2>
+<h3 id="11-the-landscape">1.1 The landscape<a class="heading-anchor" href="#11-the-landscape" aria-label="Link to this section">#</a></h3>
 <p>Let d₂ = d be the divisor function. The <strong>divisor correlation conjecture</strong> predicts, for each fixed shift h,</p>
 <p>Σ_{n≤X} d(n)d(n+h) = C(h)·X·(log X)² + o(X(log X)²),</p>
 <p>with an Euler-product constant C(h). In the full range this is classical at the level of existence of a main term (Ingham-type error terms O(X^{2/3}log^A) for k = ℓ = 2), and MRSTT [MRTT] prove asymptotics "for proportion 1−o(1) of h ≤ H". In <strong>short intervals</strong> the modern state of the art is Pliego–Sun–Wang [PSW]: for windows H₁ ≥ (log X)^{Φ(X)} they prove an asymptotic for Σ_{x&lt;n≤x+H₁} d_k(n)d_l(n+h) for <strong>almost all x ∈ [X,2X] and almost all h</strong> — a double average. A <strong>single prescribed shift g</strong>, in short windows, almost all x, is not covered by [PSW], by MRT [MRT1, MRT2] (full range, a.e. h), or by [MRTT, Thm 1.6] (full range, proportion of h). This paper fills that quantifier gap in the range H ≥ X^{1/3+ε}.</p>
 <p>The engine behind our proof is the approximant d_k^♯ of [MRTT]: an explicit, nonnegative, type-I sum designed so that d_k − d_k^♯ is discorrelated against nilsequences in short windows for almost every x. Two properties are used: a <strong>quantitative U² saving</strong> in the range H ≥ X^{1/3+ε} [MRTT, Thm 1.1(iii) and the remark following it], and an <strong>exact lattice computation</strong> of the model–model correlation (result 3). Result 2 supplies the missing bridge: it converts U²-smallness of the difference into a correlation bound against the <em>unbounded</em> weight d₂(·+g), which is not a nilsequence and not bounded.</p>
 <p>A second thread (result 4) concerns the von Mangoldt analogue Λ♯ (the Cramér–Granville model). In the model-transfer approach to the twin prime autocorrelation [round reports ROUND56, ROUND58], the expansion of Σ(Λ−Λ♯)(n)(Λ−Λ♯)(n+2) produces mixed terms; we close both mixed terms by classical sieves. What remains, Σ_n (Λ−Λ♯)(n)(Λ−Λ♯)(n+2) = o(N), is shown in [round report ROUND56] to be <em>equivalent</em> to the Hardy–Littlewood twin asymptotic once the model–model and prime–rough pieces are computed — so this thread reduces nothing, but it discharges two of the four terms exactly and documents where the irreducible difficulty sits.</p>
-<h3>1.2 Statement of results</h3>
+<h3 id="12-statement-of-results">1.2 Statement of results<a class="heading-anchor" href="#12-statement-of-results" aria-label="Link to this section">#</a></h3>
 <p>Throughout, ε ∈ (0,1/300) is fixed; X → ∞; I = (x, x+H] with x ∈ [X,2X]; ‖·‖<em>{U^s(I)} is the probability-normalised Gowers norm of [MRTT, §1.2]; f̂(α) = Σ</em>{n∈I} f(n)e(−nα).</p>
-<p><strong>Theorem A (fixed shift, almost all x, partial range).</strong> Fix g ≠ 0. There is c = c(ε) &gt; 0 such that for X^{1/3+ε} ≤ H ≤ X^{1−ε}, for all x ∈ [X,2X] outside a set of measure O_ε(X^{1−c}),</p>
+<p class="theorem"><strong>Theorem A (fixed shift, almost all x, partial range).</strong> Fix g ≠ 0. There is c = c(ε) &gt; 0 such that for X^{1/3+ε} ≤ H ≤ X^{1−ε}, for all x ∈ [X,2X] outside a set of measure O_ε(X^{1−c}),</p>
 <pre><code>Σ_{x&lt;n≤x+H} d₂(n)d₂(n+g) = (σ_{−1}(g)/ζ(2))·(log X)²·H·(1 + o(1)).
 </code></pre>
-<p><strong>Lemma B (dual Gowers bound).</strong> There is an absolute constant C such that for every finite I ⊂ ℤ and every function w : I → ℂ,</p>
+<p class="theorem"><strong>Lemma B (dual Gowers bound).</strong> There is an absolute constant C such that for every finite I ⊂ ℤ and every function w : I → ℂ,</p>
 <pre><code>‖w‖_{U^{2,*}(I)} ≤ C·‖w‖_{L⁴(I)}.
 </code></pre>
-<p><strong>Proposition C (the model–model identity, k = 2).</strong> Let η ∈ (0, 1/20] be fixed, R = X^η, M₀ = R², t = log X, and let P_m be the degree-1 polynomials of [MRTT, (1.3)] at k = 2:</p>
+<p class="theorem"><strong>Proposition C (the model–model identity, k = 2).</strong> Let η ∈ (0, 1/20] be fixed, R = X^η, M₀ = R², t = log X, and let P_m be the degree-1 polynomials of [MRTT, (1.3)] at k = 2:</p>
 <pre><code>P_m(t) = 2·1_{m ≤ R}  +  ((t − 2 log R)/log R)·1_{R &lt; m ≤ R²}.
 </code></pre>
 <p>Then</p>
 <pre><code>Σ_{m,m′ ≤ M₀, gcd(m,m′)|g} P_m(t)·P_{m′}(t)·gcd(m,m′)/(mm′) = (σ_{−1}(g)/ζ(2))·t²·(1+o(1)),
 </code></pre>
 <p>and the total error this contributes to a window sum of length H ≥ X^ε is O(X^{4η}) = o(H) when η ≤ ε/20.</p>
-<p><strong>Theorem D (Cramér cross-term).</strong> For every fixed A &gt; 0 and every window I = (x, x+H] with H ≥ X^{7/12+ε},</p>
+<p class="theorem"><strong>Theorem D (Cramér cross-term).</strong> For every fixed A &gt; 0 and every window I = (x, x+H] with H ≥ X^{7/12+ε},</p>
 <pre><code>|Σ_{n∈I} (Λ(n) − Λ♯(n))·Λ♯(n+2)| ≪ H/(log X)^A,
 </code></pre>
 <p>and likewise with the roles of the two factors exchanged.</p>
-<h3>1.3 Novelty and positioning (verified)</h3>
+<h3 id="13-novelty-and-positioning-verified">1.3 Novelty and positioning (verified)<a class="heading-anchor" href="#13-novelty-and-positioning-verified" aria-label="Link to this section">#</a></h3>
 <p>A dedicated referee search (arXiv metadata + full texts, with the general web unavailable) established: [PSW, Thm 1.2] is a <strong>double average</strong> o(X·H₁·H₂·(log X)^{k+l−2}) over (x,h) pairs — <em>not</em> fixed h; MRT [MRT1, MRT2] are full-range with a.e. h; [MRTT, Thm 1.6] is full range with proportion of h. Fixed-shift short-interval a.e.-x statements returned zero hits in arXiv metadata searches; the classical fixed-h results are full-range. <strong>Conditions of use:</strong> (i) the difference from [PSW] is the fixed shift and the explicit constant, <em>not</em> the window length ([PSW]'s windows are shorter — do not phrase this as "stronger than PSW"); (ii) search coverage has limits (general engines were unavailable); (iii) the citation network of [PSW] was not checked (rate-limited). Lemma B is presented as a technical tool: its Fourier identity is a definition-level standard fact and we did not locate an explicit prior statement of the dual bound (search-limited) — we claim neither novelty nor folklore status for it. Theorem D's assembly appears unpublished in the searched corpus ("parts classical, assembly unseen").</p>
 <hr />
-<h2>2. Notation and the models</h2>
+<h2 id="2-notation-and-the-models">2. Notation and the models<a class="heading-anchor" href="#2-notation-and-the-models" aria-label="Link to this section">#</a></h2>
 <p>d_k(n) = Σ_{n₁···n_k = n} 1 is the k-fold divisor function; d = d₂. For the model we follow [MRTT, (1.2)–(1.3)]:</p>
 <pre><code>d_k^♯(n) = Σ_{m ≤ R_k^{2k−2}, m|n} P_m(log n),   R_k = X^{η_k},  η_k = 1/(10k),
 P_m(t) = Σ_{j=0}^{k−1} C(k,j) Σ_{n₁..n_j ≤ R_k &lt; n_{j+1}..n_{k−1} ≤ R_k², n₁···n_{k−1}=m}
@@ -136,7 +234,7 @@ P_m(t) = Σ_{j=0}^{k−1} C(k,j) Σ_{n₁..n_j ≤ R_k &lt; n_{j+1}..n_{k−1} �
 <pre><code>C(g,2,2) = σ_{−1}(g)/ζ(2).                                    (2.2)
 </code></pre>
 <hr />
-<h2>3. Lemma B: the dual Gowers bound</h2>
+<h2 id="3-lemma-b-the-dual-gowers-bound">3. Lemma B: the dual Gowers bound<a class="heading-anchor" href="#3-lemma-b-the-dual-gowers-bound" aria-label="Link to this section">#</a></h2>
 <p><strong>Proof of Lemma B.</strong> Write E_I = H^{−1}Σ_{n∈I}. For ‖g‖<em>{U²(I)} ≤ 1 set G = g·1_I and Ŵ(α) = Σ</em>{n∈I} w(n)e(−nα) (Fourier transform on ℤ, α ∈𝕋). Then:</p>
 <ol>
 <li>
@@ -157,15 +255,15 @@ P_m(t) = Σ_{j=0}^{k−1} C(k,j) Σ_{n₁..n_j ≤ R_k &lt; n_{j+1}..n_{k−1} �
    ‖w‖<em>{U^{2,*}(I)} ≪ H^{−1}·H^{3/4}·(H·E_I|w|⁴)^{1/4} = (E_I|w|⁴)^{1/4} = ‖w‖</em>{L⁴(I)}.  ∎</p>
 </li>
 </ol>
-<p><strong>Corollary B′ (the weight we need).</strong> For w(n) = d₂(n+g) on any window I ⊂ [X, 2X+g] of length H,</p>
+<p class="theorem"><strong>Corollary B′ (the weight we need).</strong> For w(n) = d₂(n+g) on any window I ⊂ [X, 2X+g] of length H,</p>
 <pre><code>‖w‖_{U^{2,*}(I)} ≪ (log X)^{15/4}.
 </code></pre>
 <p>Indeed, by Shiu's theorem applied to the multiplicative nonnegative function d₂⁴ (d₂(p) = 2 so f(p) = 16, f(p^k) = (k+1)^4 ≤ 16^k),
 Σ_{n∈I} d₂(n+g)⁴ ≪ (H/log X)·exp(16 Σ_{p≤2X} 1/p) ≪ H·(log X)^{15},
 and (·)^{1/4} gives the bound. The same argument bounds ‖d₂^♯‖_{U^{2,*}(I)} via the pointwise bound d₂^♯ ≪ d₂ ([MRTT1, (3.14)]).</p>
-<p><strong>Remark.</strong> The naive attempt ‖w‖<em>{U^{2,<em>}} ≤ ‖w‖_{L^{4/3}} is </em>false<em>: U² ≤ L⁴ by AM–GM, so the dual inequality runs the other way; the counterexample I = {1,2,3,4}, w = 1_{{1,2}} gives U^{2,</em>}(w) ≥ E[w²]/U²(w) = 0.903 &gt; 0.595 = ‖w‖</em>{4/3}. The correct sandwich is L^{4/3} ≤ ‖·‖_{U^{2,*}} ≪ L⁴, both ends sharp (point indicators and constants). This correction (referee C-44) is what makes Theorem A's cross-term estimate work.</p>
+<p class="theorem"><strong>Remark.</strong> The naive attempt ‖w‖<em>{U^{2,<em>}} ≤ ‖w‖_{L^{4/3}} is </em>false<em>: U² ≤ L⁴ by AM–GM, so the dual inequality runs the other way; the counterexample I = {1,2,3,4}, w = 1_{{1,2}} gives U^{2,</em>}(w) ≥ E[w²]/U²(w) = 0.903 &gt; 0.595 = ‖w‖</em>{4/3}. The correct sandwich is L^{4/3} ≤ ‖·‖_{U^{2,*}} ≪ L⁴, both ends sharp (point indicators and constants). This correction (referee C-44) is what makes Theorem A's cross-term estimate work.</p>
 <hr />
-<h2>4. Proposition C: the model–model identity</h2>
+<h2 id="4-proposition-c-the-modelmodel-identity">4. Proposition C: the model–model identity<a class="heading-anchor" href="#4-proposition-c-the-modelmodel-identity" aria-label="Link to this section">#</a></h2>
 <p>Let t = log X, r = log R = ηt, M₀ = R², and P_m as in (2.1). The lattice count behind the proposition is elementary: for fixed m, m′, the system n ≡ 0 (m), n ≡ −g (m′) is solvable iff d := gcd(m,m′) | g, and then the solutions form one class mod lcm(m,m′) = mm′/d, so</p>
 <pre><code>#{n ∈ (x, x+H] : m|n, m′|(n+g)} = H·d/(mm′) + O(1),          (4.1)
 </code></pre>
@@ -204,9 +302,9 @@ with K₂ = Σ μ(e)(log e)²/e² absolutely convergent. On R/d &lt; e ≤ R²/d
 <pre><code>C(g,2,2) = ∏_p(1−1/p²)·∏_{p^γ‖g, γ≥1}(1+1/p+…+1/p^γ) = σ_{−1}(g)/ζ(2).      (4.4)
 </code></pre>
 <p>Together with (4.2), Proposition C follows; with η ≤ ε/20 the boundary error O(X^{4η}) = O(X^{ε/5}) = o(H) for H ≥ X^ε. ∎</p>
-<p><strong>Remark (design strength).</strong> A referee audit of the same computation at the level of full-range two-point correlations found that the cross constant of d₂ with d₂^♯ is <em>also</em> σ_{−1}(d)/ζ(2): the apparent mismatch (Σ_m P_m/m = t + 2γ vs. the gcd constant) is repaired by the arithmetic-progression density φ(m)/m and the weight W(m,d) of the class sum. Structurally: [MRTT]'s one-point congruence matching, valid for every modulus and every class simultaneously, convolves via Σ_m P_m into two-point matching. All four blocks of C_f(d) = Σ_n f(n)f(n+d), f = d₂ − d₂^♯, then cancel at order X(log X)², leaving C_f(d) ≪ X^{1+o(1)}. (Recorded in ROUND62; the constant-level identity (4.4) is what Theorem A uses.)</p>
+<p class="theorem"><strong>Remark (design strength).</strong> A referee audit of the same computation at the level of full-range two-point correlations found that the cross constant of d₂ with d₂^♯ is <em>also</em> σ_{−1}(d)/ζ(2): the apparent mismatch (Σ_m P_m/m = t + 2γ vs. the gcd constant) is repaired by the arithmetic-progression density φ(m)/m and the weight W(m,d) of the class sum. Structurally: [MRTT]'s one-point congruence matching, valid for every modulus and every class simultaneously, convolves via Σ_m P_m into two-point matching. All four blocks of C_f(d) = Σ_n f(n)f(n+d), f = d₂ − d₂^♯, then cancel at order X(log X)², leaving C_f(d) ≪ X^{1+o(1)}. (Recorded in ROUND62; the constant-level identity (4.4) is what Theorem A uses.)</p>
 <hr />
-<h2>5. Proof of Theorem A</h2>
+<h2 id="5-proof-of-theorem-a">5. Proof of Theorem A<a class="heading-anchor" href="#5-proof-of-theorem-a" aria-label="Link to this section">#</a></h2>
 <p>Let c = c_{2,ε} &gt; 0 be the exponent from [MRTT, remark after Theorem 1.1(iii)] at k = 2. Write f = d₂ − d₂^♯ and I = (x, x+H]. Then</p>
 <pre><code>Σ_I d₂(n)d₂(n+g) = Σ_I d₂^♯(n)d₂^♯(n+g) + Σ_I f(n)d₂(n+g) + Σ_I d₂^♯(n)f(n+g).   (5.1)
 </code></pre>
@@ -222,9 +320,9 @@ with K₂ = Σ μ(e)(log e)²/e² absolutely convergent. On R/d &lt; e ≤ R²/d
 <pre><code>Σ_I d₂(n)d₂(n+g) = (σ_{−1}(g)/ζ(2))·(log X)²·H·(1 + o(1)).
 </code></pre>
 <p>which is Theorem A. ∎</p>
-<p><strong>Remark (why this does not reach primes).</strong> d₂ is not 1_ℙ; Theorem A is a divisor statement. Its value is twofold: it settles the fixed-shift quantifier gap against [PSW] in its range with an explicit constant, and it validates the three-part synthesis (quantitative U² × dual bound × exact model computation) that would be reusable for other weights.</p>
+<p class="theorem"><strong>Remark (why this does not reach primes).</strong> d₂ is not 1_ℙ; Theorem A is a divisor statement. Its value is twofold: it settles the fixed-shift quantifier gap against [PSW] in its range with an explicit constant, and it validates the three-part synthesis (quantitative U² × dual bound × exact model computation) that would be reusable for other weights.</p>
 <hr />
-<h2>6. Proof of Theorem D</h2>
+<h2 id="6-proof-of-theorem-d">6. Proof of Theorem D<a class="heading-anchor" href="#6-proof-of-theorem-d" aria-label="Link to this section">#</a></h2>
 <p>Write N = |I| = H ≥ X^{7/12+ε}, e = Λ − Λ♯, and c_R = P(R)/φ(P(R)) ~ e^γ log R (Mertens). Both mixed terms are handled identically; we bound T = Σ_{n∈I} e(n)·Λ♯(n+2) = c_R·[Σ_{n∈I} Λ(n)1_{(n+2,P(R))=1} − c_R·Σ_{n∈I} 1_{(n,P)=1}1_{(n+2,P)=1}] (the no-shift analogue is elementary: all primes in I exceed R, so Σ_{n∈I,(n,P)=1}Λ(n) = θ(I) = N + O(N exp(−c₀√log N)) for an absolute constant c₀ &gt; 0, and the rough-count follows from the fundamental lemma with s = log N / log R → ∞).</p>
 <p>For the shifted piece T′ = Σ_{p∈I, (p+2,P)=1} log p:</p>
 <ol>
@@ -239,9 +337,9 @@ with K₂ = Σ μ(e)(log e)²/e² absolutely convergent. On R/d &lt; e ≤ R²/d
 </li>
 </ol>
 <p>Every error is ≪ N/(log N)^A; the short-interval PNT input (Ingham, H ≥ X^{7/12+ε}) covers the window range used. ∎</p>
-<p><strong>Remark (honest boundary).</strong> Theorem D discharges the two mixed terms of the model-transfer expansion; the core term Σ_n e(n)e(n+2) = o(N) is, by the Selberg-sieve computations of [round report ROUND56], <em>equivalent</em> to the Hardy–Littlewood twin asymptotic ΛΛ = 2C₂N + o(N). No reduction of the twin prime conjecture is claimed.</p>
+<p class="theorem"><strong>Remark (honest boundary).</strong> Theorem D discharges the two mixed terms of the model-transfer expansion; the core term Σ_n e(n)e(n+2) = o(N) is, by the Selberg-sieve computations of [round report ROUND56], <em>equivalent</em> to the Hardy–Littlewood twin asymptotic ΛΛ = 2C₂N + o(N). No reduction of the twin prime conjecture is claimed.</p>
 <hr />
-<h2>7. References</h2>
+<h2 id="7-references">7. References<a class="heading-anchor" href="#7-references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[MRTT] K. Matomäki, M. Radziwiłł, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals II. Almost all intervals</em>, arXiv:2411.05770; Invent. Math. 244 (2026), 967–1091 — Theorem 1.1(iii) remark (quantitative U², H ≥ X^{1/3+ε}); (1.2)–(1.3) models; (1.4) maximal convention; (1.12) constants; Prop. 8.1/Cor. 8.2.</li>
 <li>[MRTT1] K. Matomäki, X. Shao, T. Tao, J. Teräväinen, <em>Higher uniformity of arithmetic functions in short intervals I. All intervals</em>, Forum Math. Pi 11 (2023), e29; arXiv:2204.03754 — Λ♯ = Cramér model; (3.14) d_k^♯ ≪ d_k; (3.16)–(3.17) congruence main terms.</li>
@@ -256,11 +354,11 @@ with K₂ = Σ μ(e)(log e)²/e² absolutely convergent. On R/d &lt; e ≤ R²/d
 </ul>
 <p>Companion round reports (Chinese, with verbatim referee verdicts): docs/ROUND58 (L_mm), ROUND59 (P213/P214/P215/P216 + novelty), ROUND60–64 (small-H track, closed as blocked; C-46).</p>
 <hr />
-<h2>8. Scope statement</h2>
-<p>This preprint does not prove or disprove the twin prime conjecture. Theorem A concerns the divisor function; Theorem D closes two terms of a chain whose remaining core is equivalent to the conjecture. All constants and ranges above were audited by independent fresh-context referees; corrections to earlier drafts (the dual-norm direction, the design-cancellation bookkeeping, the η-range of the error budget) are recorded in docs/REPORT.md §10.3.</p>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-fixed-shift-correlations.md">docs/papers/short-interval-fixed-shift-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+<h2 id="8-scope-statement">8. Scope statement<a class="heading-anchor" href="#8-scope-statement" aria-label="Link to this section">#</a></h2>
+<p>This preprint does not prove or disprove the twin prime conjecture. Theorem A concerns the divisor function; Theorem D closes two terms of a chain whose remaining core is equivalent to the conjecture. All constants and ranges above were audited by independent fresh-context referees; corrections to earlier drafts (the dual-norm direction, the design-cancellation bookkeeping, the η-range of the error budget) are recorded in docs/REPORT.md §10.3.</p></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-fixed-shift-correlations.md">docs/papers/short-interval-fixed-shift-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

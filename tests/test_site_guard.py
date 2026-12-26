@@ -118,6 +118,11 @@ def test_every_source_doc_has_sibling_html_with_citation_metadata():
             "%s 的 JSON-LD 不是 ScholarlyArticle：%r" % (html_rel, obj.get("@type"))
         assert obj.get("headline") == title, \
             "%s 的 JSON-LD headline 与源文档首行标题不一致" % html_rel
+        assert html.count("<h1>") == 1, "%s 不得重复显示论文一级标题" % html_rel
+        assert 'class="paper-layout"' in html, "%s 缺阅读版布局" % html_rel
+        assert 'class="toc"' in html, "%s 缺章节目录" % html_rel
+        assert 'tex-chtml.js' in html and "window.MathJax" in html, \
+            "%s 缺数学公式渲染支持" % html_rel
 
 
 def test_index_and_sitemap_link_html_not_md():
@@ -215,3 +220,14 @@ def test_index_jsonld_parses_and_articles_point_at_html():
     operators = by_url[_site_url("docs/papers/operator-cluster-boundary-audit.html")]
     assert operators["description"].startswith("We audit two operator clusters"), \
         "**Abstract.** 的首句不得被丢弃"
+
+    squarefree_html = _read(
+        os.path.join(ROOT, "docs/papers/squarefree-collapse-layer-reduction.html")
+    )
+    assert '<span class="math-inline">\\(Q_C\\)</span>' in squarefree_html, \
+        "行内 TeX 必须完整进入 MathJax，不得退化为 (Q_C)"
+    assert '<div class="math-display">\\[d_{k_1}(n)d_{k_2}(n)=d_{k_1k_2}(n) \\tag{1.1}\\]</div>' in squarefree_html, \
+        "显示公式必须保留定界符和编号"
+    assert "c'_<em>" not in squarefree_html and "M^<em>_" not in squarefree_html, \
+        "公式内的下划线不得被 Markdown 当作斜体"
+    assert 'id="3-exact-layer-reduction"' in squarefree_html, "章节必须可直接链接"

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Archimedean gate and spectral reciprocity: a No-Go theorem for purely non-Archimedean bridges, an automorphic-period test at shift two, and a GL(3)×GL(2) reciprocity audit of the balanced ternary barrier — Twinsieve</title>
+  <meta name="description" content="Round #46 continues the pure-theory mode of round #45 with one structural asset carried forward: a cross-domain bridge into the shifted sieve must contain an Archimedean spectral component to carry the additive shift. Three propositions are audited under the four-step cycle, adjudicated by an independent referee:">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/archimedean-gate-and-reciprocity.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,36 +36,133 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>The Archimedean gate and spectral reciprocity: a No-Go theorem for purely non-Archimedean bridges, an automorphic-period test at shift two, and a GL(3)×GL(2) reciprocity audit of the balanced ternary barrier</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>The Archimedean gate and spectral reciprocity: a No-Go theorem for purely non-Archimedean bridges, an automorphic-period test at shift two, and a GL(3)×GL(2) reciprocity audit of the balanced ternary barrier</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-24</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/archimedean-gate-and-reciprocity.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>The Archimedean gate and spectral reciprocity: a No-Go theorem for purely non-Archimedean bridges, an automorphic-period test at shift two, and a GL(3)×GL(2) reciprocity audit of the balanced ternary barrier</h1>
-<p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-setup-and-protocol">1. Setup and protocol</a></li><li class="level-2"><a href="#2-p191-the-no-go-theorem-and-the-u0-axiom">2. P191 — the No-Go theorem and the U0′ axiom</a></li><li class="level-2"><a href="#3-p192-the-period-bridge-at-shift-two">3. P192 — the period bridge at shift two</a></li><li class="level-2"><a href="#4-p193-spectral-reciprocity-at-the-balanced-barrier">4. P193 — spectral reciprocity at the balanced barrier</a></li><li class="level-2"><a href="#5-the-updated-gate-u0u3-and-the-weight-boundary-criterion">5. The updated gate (U0′–U3) and the weight-boundary criterion</a></li><li class="level-2"><a href="#6-scope-statement">6. Scope statement</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
 <p><em>Unreviewed preprint (round #46 of the twinsieve ledger; companion Chinese round report: docs/ROUND46-archimedean-bridges.md). No DOI, no peer review. An independent adversarial referee agent (fresh context) blind-verified every literature anchor through arXiv/Springer/Numdam fetches and re-audited all exponent ledgers; its raw verdicts are quoted verbatim in the round report. Three literature mismatches in the Prover's first draft were caught and replaced by the referee (recorded in §4 and the round report's correction log).</em></p>
 <blockquote>
 <p><strong>Positioning note (added after author review, 2026-12-24):</strong> This document is a <em>systematization and engineering audit</em> — a faithful organisation of classical analytic number-theoretic principles and of this project's own prior results, with adversarial verification of external anchors. It is intended as an AI-assisted research-workflow and pitfall-avoidance reference; the authors do <strong>not</strong> claim it as original pure-number-theory research. The genuinely new mathematical content of this program is concentrated in the companion paper <em>A perturbation calculus for the singular series of admissible tuples</em> (docs/papers/singular-series-calculus.md), which contains the perturbation ratio formula, the dilation law, and the non-monotonicity theorem for admissible superset extension.</p>
 </blockquote>
 <hr />
-<h2>Abstract</h2>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>Round #46 continues the pure-theory mode of round #45 with one structural asset carried forward: a cross-domain bridge into the shifted sieve <strong>must contain an Archimedean spectral component</strong> to carry the additive shift. Three propositions are audited under the four-step cycle, adjudicated by an independent referee:</p>
 <ol>
 <li>
@@ -80,23 +178,23 @@
 <p>The round updates the Uniformity Gate to <strong>U0′–U3</strong> and generates the next batch (P194–P196, executed in round #47, awaiting human confirmation per the circuit-breaker discipline).</p>
 <p>Nothing here improves any classical upper-bound constant, and nothing constitutes a proof or disproof of the twin prime conjecture.</p>
 <hr />
-<h2>1. Setup and protocol</h2>
+</section><h2 id="1-setup-and-protocol">1. Setup and protocol<a class="heading-anchor" href="#1-setup-and-protocol" aria-label="Link to this section">#</a></h2>
 <p>Ruler unchanged (progress = change the set of provable propositions). Four mandatory steps per proposition; the adversarial audit is adjudicated by an independent referee subagent in a fresh context, which fetched primary sources itself and re-computed the ledgers; referee corrections are adopted in full (§ correction log of the round report). Carried forward from round #45 (confirmed): P188 falsified; P189 blocked; P190 blocked (block list replaced by this round's special ruling); the gate U0–U3.</p>
-<h2>2. P191 — the No-Go theorem and the U0′ axiom</h2>
+<h2 id="2-p191-the-no-go-theorem-and-the-u0-axiom">2. P191 — the No-Go theorem and the U0′ axiom<a class="heading-anchor" href="#2-p191-the-no-go-theorem-and-the-u0-axiom" aria-label="Link to this section">#</a></h2>
 <p><strong>Category.</strong> A <em>sieve-transmission functor</em> T maps residue-class data functionals on the survivor set to sieve weights, subject to: (i) linearity; (ii) place-locality, T = ∏_{p∈P} T_p with T_p a linear functional on functions on Z/pZ; (iii) preservation of the place-wise trace pairing.</p>
-<p><strong>Theorem P191 (No-Go).</strong> For every T in this category, the additive-shift transmission channel is identically zero.</p>
-<p><em>Proof.</em> Place-locality restricts T's information content to finite-quotient data, on which the shift acts as a permutation of Z/pZ (Pontryagin duality: discrete torsion dual; no continuous translation parameter). J1/R1 (machine-checked) shows all such data vectors are identical on the Ω-even and Ω-odd halves: T's output cannot separate them. Local class field theory (H¹(G_{Q_p}, Q_p) = 0 <strong>with discrete coefficients</strong>) closes the deformation loophole. ∎</p>
-<p><strong>Corollary (U0′).</strong> Any shift-relevant bridge whose transmission map lacks an Archimedean factor has Δ = 0.</p>
+<p class="theorem"><strong>Theorem P191 (No-Go).</strong> For every T in this category, the additive-shift transmission channel is identically zero.</p>
+<p class="proof"><em>Proof.</em> Place-locality restricts T's information content to finite-quotient data, on which the shift acts as a permutation of Z/pZ (Pontryagin duality: discrete torsion dual; no continuous translation parameter). J1/R1 (machine-checked) shows all such data vectors are identical on the Ω-even and Ω-odd halves: T's output cannot separate them. Local class field theory (H¹(G_{Q_p}, Q_p) = 0 <strong>with discrete coefficients</strong>) closes the deformation loophole. ∎</p>
+<p class="theorem"><strong>Corollary (U0′).</strong> Any shift-relevant bridge whose transmission map lacks an Archimedean factor has Δ = 0.</p>
 <p><strong>Scope and referee-mandated annotations.</strong> (i) The category is a formalisation choice; the theorem is an assembly of standard facts and in-project theorems, not new analytic number theory. (ii) Its marginal content is the categorical compression of W10, J1/R1, and the round-#45 AS/Kummer dichotomy; it must not be cited downstream as an independent constraint. (iii) U0′ is a pre-check filter: it excludes the entire class of purely non-Archimedean shift-transport bridges (including adelic-deformation variants that claim mere transport rather than a mirror isomorphism), but has no force against bridges whose Archimedean component degenerates.</p>
-<h2>3. P192 — the period bridge at shift two</h2>
+<h2 id="3-p192-the-period-bridge-at-shift-two">3. P192 — the period bridge at shift two<a class="heading-anchor" href="#3-p192-the-period-bridge-at-shift-two" aria-label="Link to this section">#</a></h2>
 <p><strong>The Λ half (blocked; block point corrected by the referee).</strong> Λ = coefficients of −ζ′/ζ, so the weight is in the automorphic premise class; the Kuznetsov/Poincaré channel carries the shift through the Archimedean phase 4π√(nh)/c (U0′ satisfied). Writing Λ = μ ∗ log turns the correlation into a (d, e)-double divisor sum with μ(d)μ(e) weights: each fixed (d, e) layer is transported with power saving by the Motohashi mechanism (Ann. Sci. ÉNS (4) 27 (1994), 529–572 — the binary additive divisor problem), but the <strong>outer μ-weighted spectral average has no theorem</strong> — that layer is exactly the sieve-parity blind zone (J1/R1). Via the explicit formula the correlation unfolds into four-fold correlations of ζ-zeroes; closing the main term requires <strong>zero-pair-correlation (GUE-grade) cancellation</strong> — the density hypothesis controls N(σ,T) and neither implies nor corresponds to this. Verdict: <strong>blocked</strong> (zero-correlation-grade input; our draft's "density-hypothesis level" was rejected as a mis-location). Hard framing fact (elementary, checked): an asymptotic Σ Λ(n)Λ(n+2) = 2C₂·x + o(x) implies infinitely many twin primes, so every channel faces twin-grade hardness.</p>
 <p><strong>The μ half (falsified as a main-term channel).</strong> Two independent mechanisms, both recorded: (i) 1/ζ is not the L-function of any GL(n)/Q automorphic form (automorphic local factors are inverse polynomials; 1−p^{−s} is a polynomial — folk lemma, cited with that attribution); (ii) period formulas contain <strong>no fixed additive shift</strong>: Hecke-theoretic objects do not see the translation, so the transmission map is empty at the domain definition. This is a U0 failure (the channel's domain is empty), stronger than an exponent failure. Boundary note: the falsification kills only the automorphic-period channel for μ×μ; the problem itself is Chowla-grade (best published: Tao's log-weighted o(log x); Lichtman-grade unweighted bounds are preprints, not adopted here).</p>
 <p><strong>Boundary criterion (with published anchors).</strong> Divisor-type convolution weights pass unconditionally: Motohashi (binary); Topacogullari Q. J. Math. 67 (2016), 331–363 (<strong>ternary</strong> Σ d₃(n)d(n+h), power saving, uniform in the shift); Acta Arith. 181 (2017); IMRN 2018 (d_k×d, k ≥ 4). Primitive weights do not pass (Λ: zero-correlation-grade; μ: outside the premise class).</p>
-<h2>4. P193 — spectral reciprocity at the balanced barrier</h2>
+<h2 id="4-p193-spectral-reciprocity-at-the-balanced-barrier">4. P193 — spectral reciprocity at the balanced barrier<a class="heading-anchor" href="#4-p193-spectral-reciprocity-at-the-balanced-barrier" aria-label="Link to this section">#</a></h2>
 <p><strong>Mechanism and corrected literature.</strong> Transfer the dual side of the balanced ternary shifted convolution from GL(3) to GL(2) spectral averages. Our draft's supporting chain (Blomer–Khan GL(3)×GL(2) subconvexity; Zacharias as GL(3)×GL(2) reciprocity; Nelson) does not survive blind fetches and is withdrawn. The fetched chain supporting the mechanism: <strong>Huang–Xu</strong>, Alg. Number Th. 17 (2023), 1715–1752 (unconditional hybrid subconvexity for twists of GL(3)×GL(2), prime-modulus multiplicative characters); <strong>Kumar–Mallesham–Singh</strong>, arXiv:2006.07819 (GL(3)-spectral aspect, degenerate window only); <strong>Han</strong>, arXiv:2612.09870 (preprint: GL(2)-spectral aspect, L(1/2, π⊗f) ≪_{π,ε} k^{9/7+ε}, via δ-method variants and two-dimensional oscillatory integrations). None of these carries Ramanujan/GRC-grade inputs on its critical path (verified to abstract-and-mechanism precision).</p>
 <p><strong>Ledger (post-referee).</strong> With unconditional inputs, the balanced-stratum error exponent is ≥ the main-term exponent. But the obstruction is restructured into three theorem-shaped gaps: <strong>(α)</strong> sieve-compatible balanced ternary shifted-convolution spectral theory (well-factorable weights, composite moduli, u/u+g pairing — Topacogullari's published ternary asymptotic is a pure convolution statement and does not cover the sieve stratum); <strong>(β)</strong> GL(3)-parameter-uniform GL(2)-spectral-aspect subconvexity (the fixed-π constant is insufficient for the Type III spectral average; larger than a pure Archimedean-derivative lemma; strongest anchor is a preprint); <strong>(γ)</strong> the Λ weight boundary. <strong>Special ruling: the demotion holds conditionally</strong> — GRC exits the critical path (mechanism supported by the fetched chain), overturning round #45's "the Ramanujan gap is the sole main bottleneck"; the price is one conjecture-grade gap replaced by three theorem-shaped gaps. Verdict: <strong>blocked (demoted block)</strong>, recorded as old → new in the change history.</p>
-<h2>5. The updated gate (U0′–U3) and the weight-boundary criterion</h2>
-<table>
+<h2 id="5-the-updated-gate-u0u3-and-the-weight-boundary-criterion">5. The updated gate (U0′–U3) and the weight-boundary criterion<a class="heading-anchor" href="#5-the-updated-gate-u0u3-and-the-weight-boundary-criterion" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Bridge</th>
@@ -164,32 +262,62 @@
 <td><strong>blocked (demoted block)</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Weight-boundary criterion (with published anchors):</strong> divisor-type convolution weights pass unconditionally (Motohashi ÉNS 1994; Topacogullari QJM 2016, IMRN 2018); primitive weights do not (Λ: zero-correlation-grade ledger; μ: outside the automorphic premise class). This criterion generates the next batch (P194–P196, round #47).</p>
-<h2>6. Scope statement</h2>
+<h2 id="6-scope-statement">6. Scope statement<a class="heading-anchor" href="#6-scope-statement" aria-label="Link to this section">#</a></h2>
 <p>No new sieve; no classical upper-bound constant improved; no numerical computation in this round; no claim toward proving or disproving the twin prime conjecture. P191's status is a theorem within a stated category, carrying the referee-mandated annotations. Three literature mismatches in our own draft were caught by the independent referee and replaced; the referee's own errata (two mis-remembered arXiv IDs, discarded on fetch) are recorded in the round report — the double-sided lesson: <em>fetch, never recall</em>.</p>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <p>(all blind-verified by the referee; full fetch table in docs/ROUND46-archimedean-bridges.md §6–7)</p>
 <ol>
-<li>H. Iwaniec, E. Kowalski, <em>Spectral Methods of Automorphic Forms</em> (Kuznetsov formula).</li>
-<li>Y. Motohashi, <em>The binary additive divisor problem</em>, Ann. Sci. ÉNS (4) 27 (1994), 529–572.</li>
-<li>B. Topacogullari, <em>The shifted convolution of divisor functions</em>, Q. J. Math. 67 (2016), 331–363 (arXiv:1506.02608); <em>On a certain additive divisor problem</em>, Acta Arith. 181 (2017), 143–172 (arXiv:1512.05770); <em>The shifted convolution of generalized divisor functions</em>, IMRN 2018, 7681–7724 (arXiv:1605.02364).</li>
-<li>J.-L. Waldspurger, Compositio Math. 54 (1985), 173–242 (central L-values and toric periods; MR783012; not on arXiv).</li>
-<li>A. Ichino, T. Ikeda, <em>On the periods of automorphic forms on special orthogonal groups and the Gross–Prasad conjecture</em>, Geom. Funct. Anal. 19 (2010), 1378–1425.</li>
-<li>P. Michel, A. Venkatesh, <em>The subconvexity problem for GL₂</em>, Publ. Math. IHÉS 111 (2010), 171–280.</li>
-<li>B. Huang, Z. Xu, <em>Hybrid subconvexity for twists of GL(3)×GL(2) L-functions</em>, Alg. Number Th. 17 (2023), 1715–1752 (arXiv:2103.11361).</li>
-<li>R. Kumar, N. Mallesham, A. Singh, <em>GL(3)×GL(2) L-functions in the GL(3) spectral aspect</em>, arXiv:2006.07819 (preprint).</li>
-<li>H. Han, <em>GL(3)×GL(2) L-functions in the GL(2) spectral aspect</em>, arXiv:2612.09870 (preprint, 2026).</li>
-<li>V. Blomer, R. Khan, <em>Twisted moments of L-functions and spectral reciprocity</em>, Duke Math. J. 168 (2019), 1109–1177 (arXiv:1706.01245) — GL(2) objects; recorded as the correction of our draft's mismatch.</li>
-<li>R. Zacharias, <em>Periods and reciprocity I/II</em>, arXiv:1809.10593 / arXiv:1912.01512 (triple-product GL(2)³) — same correction record.</li>
-<li>S. Drappeau, <em>Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method</em>, Proc. London Math. Soc. 114 (2017), 684–732 (arXiv:1504.05549).</li>
-<li>T. Leng, A. Sah, M. Sawhney, <em>Quasipolynomial bounds on the inverse theorem for the Gowers U^{s+1}[N]-norm</em>, arXiv:2402.17994 (preprint).</li>
-<li>H. H. Kim, appendix by H. Kim, P. Sarnak, J. Amer. Math. Soc. 16 (2003), 139–183 (appendix 2: pp. 175–183; the 7/64 bound; not on arXiv).</li>
-<li>T. Tao, <em>The logarithmically averaged Chowla and Elliott conjectures for two-point correlations</em>, Forum of Math., Pi 4 (2016) e8 (arXiv:1509.05422).</li>
-</ol>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/archimedean-gate-and-reciprocity.md">docs/papers/archimedean-gate-and-reciprocity.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+<li>
+<p>H. Iwaniec, E. Kowalski, <em>Spectral Methods of Automorphic Forms</em> (Kuznetsov formula).</p>
+</li>
+<li>
+<p>Y. Motohashi, <em>The binary additive divisor problem</em>, Ann. Sci. ÉNS (4) 27 (1994), 529–572.</p>
+</li>
+<li>
+<p>B. Topacogullari, <em>The shifted convolution of divisor functions</em>, Q. J. Math. 67 (2016), 331–363 (arXiv:1506.02608); <em>On a certain additive divisor problem</em>, Acta Arith. 181 (2017), 143–172 (arXiv:1512.05770); <em>The shifted convolution of generalized divisor functions</em>, IMRN 2018, 7681–7724 (arXiv:1605.02364).</p>
+</li>
+<li>
+<p>J.-L. Waldspurger, Compositio Math. 54 (1985), 173–242 (central L-values and toric periods; MR783012; not on arXiv).</p>
+</li>
+<li>
+<p>A. Ichino, T. Ikeda, <em>On the periods of automorphic forms on special orthogonal groups and the Gross–Prasad conjecture</em>, Geom. Funct. Anal. 19 (2010), 1378–1425.</p>
+</li>
+<li>
+<p>P. Michel, A. Venkatesh, <em>The subconvexity problem for GL₂</em>, Publ. Math. IHÉS 111 (2010), 171–280.</p>
+</li>
+<li>
+<p>B. Huang, Z. Xu, <em>Hybrid subconvexity for twists of GL(3)×GL(2) L-functions</em>, Alg. Number Th. 17 (2023), 1715–1752 (arXiv:2103.11361).</p>
+</li>
+<li>
+<p>R. Kumar, N. Mallesham, A. Singh, <em>GL(3)×GL(2) L-functions in the GL(3) spectral aspect</em>, arXiv:2006.07819 (preprint).</p>
+</li>
+<li>
+<p>H. Han, <em>GL(3)×GL(2) L-functions in the GL(2) spectral aspect</em>, arXiv:2612.09870 (preprint, 2026).</p>
+</li>
+<li>
+<p>V. Blomer, R. Khan, <em>Twisted moments of L-functions and spectral reciprocity</em>, Duke Math. J. 168 (2019), 1109–1177 (arXiv:1706.01245) — GL(2) objects; recorded as the correction of our draft's mismatch.</p>
+</li>
+<li>
+<p>R. Zacharias, <em>Periods and reciprocity I/II</em>, arXiv:1809.10593 / arXiv:1912.01512 (triple-product GL(2)³) — same correction record.</p>
+</li>
+<li>
+<p>S. Drappeau, <em>Sums of Kloosterman sums in arithmetic progressions, and the error term in the dispersion method</em>, Proc. London Math. Soc. 114 (2017), 684–732 (arXiv:1504.05549).</p>
+</li>
+<li>
+<p>T. Leng, A. Sah, M. Sawhney, <em>Quasipolynomial bounds on the inverse theorem for the Gowers U^{s+1}[N]-norm</em>, arXiv:2402.17994 (preprint).</p>
+</li>
+<li>
+<p>H. H. Kim, appendix by H. Kim, P. Sarnak, J. Amer. Math. Soc. 16 (2003), 139–183 (appendix 2: pp. 175–183; the 7/64 bound; not on arXiv).</p>
+</li>
+<li>
+<p>T. Tao, <em>The logarithmically averaged Chowla and Elliott conjectures for two-point correlations</em>, Forum of Math., Pi 4 (2016) e8 (arXiv:1509.05422).</p>
+</li>
+</ol></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/archimedean-gate-and-reciprocity.md">docs/papers/archimedean-gate-and-reciprocity.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

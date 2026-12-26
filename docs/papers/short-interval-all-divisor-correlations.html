@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Short-interval lower bounds for all fixed-order shifted divisor correlations — Twinsieve</title>
+  <meta name="description" content="Let \(d_k\) denote the \(k\)-fold divisor function. For every fixed \(k,\ell\ge2\) and \(0&lt;\theta&lt;1\), we prove that for all sufficiently large \(X\), all \[ X^\theta\le H\le X, \] all \(x\in[X,2X]\), and every integer \(g\ge1\), \[ \sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g) \ge c_{k,\ell}\,\theta^{k+\ell-2} H(\log…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/short-interval-all-divisor-correlations.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,360 +36,318 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Short-interval lower bounds for all fixed-order shifted divisor correlations</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-25 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Short-interval lower bounds for all fixed-order shifted divisor correlations</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-25</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-all-divisor-correlations.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Short-interval lower bounds for all fixed-order shifted divisor correlations</h1>
-<p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-25 (Round 83). Unconditional lower bounds for all fixed (k,\ell\ge2), all shifts (g\ge1). No unproved hypothesis. It does not prove any asymptotic formula or the twin prime conjecture.</p>
-<h2>Abstract</h2>
-<p>Let (d_k) denote the (k)-fold divisor function. For every fixed
-(k,\ell\ge2) and (0&lt;\theta&lt;1), we prove that for all sufficiently
-large (X), all
-[
- X^\theta\le H\le X,
-]
-all (x\in[X,2X]), and every integer (g\ge1),
-[
- \sum_{x<n\le x+H}d_k(n)d_\ell(n+g)
- \ge
- c_{k,\ell}\,\theta^{k+\ell-2}
- H(\log X)^{k+\ell-2}(1-o(1)),
- \tag{0.1}
-\]
-where
-\[
- c_{k,\ell}:=\frac1{2^{k+\ell-2}(k-1)!(\ell-1)!}
- \prod_p\Bigl(1-r_{p,k}r_{p,\ell}\Bigr)>0,
- \qquad
- r_{p,k}:=1-\Bigl(1-\frac1p\Bigr)^{k-1}.
- \tag{0.2}
-]
-For (g=1) the constant is an exact leading constant for the
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-statement-and-minorants">1. Statement and minorants</a></li><li class="level-2"><a href="#2-weighted-coprime-sums">2. Weighted coprime sums</a></li><li class="level-2"><a href="#3-proof-of-theorem-11">3. Proof of Theorem 1.1</a></li><li class="level-2"><a href="#4-corollaries-and-comparison">4. Corollaries and comparison</a></li><li class="level-2"><a href="#5-general-shifts-and-the-singular-series-factor">5. General shifts and the singular-series factor</a></li><li class="level-2"><a href="#6-identification-of-the-g1-constant-with-the-local-singular-series">6. Identification of the g=1 constant with the local singular series</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Mao Chen</strong> (Twinsieve Working Group; software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-25 (Round 83). Unconditional lower bounds for all fixed <span class="math-inline">\(k,\ell\ge2\)</span>, all shifts <span class="math-inline">\(g\ge1\)</span>. No unproved hypothesis. It does not prove any asymptotic formula or the twin prime conjecture.</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(d_k\)</span> denote the <span class="math-inline">\(k\)</span>-fold divisor function. For every fixed
+<span class="math-inline">\(k,\ell\ge2\)</span> and <span class="math-inline">\(0&lt;\theta&lt;1\)</span>, we prove that for all sufficiently
+large <span class="math-inline">\(X\)</span>, all</p>
+<div class="math-display">\[X^\theta\le H\le X,\]</div>
+<p>all <span class="math-inline">\(x\in[X,2X]\)</span>, and every integer <span class="math-inline">\(g\ge1\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g) \ge c_{k,\ell}\,\theta^{k+\ell-2} H(\log X)^{k+\ell-2}(1-o(1)), \tag{0.1}\]</div>
+<p>where</p>
+<div class="math-display">\[c_{k,\ell}:=\frac1{2^{k+\ell-2}(k-1)!(\ell-1)!} \prod_p\Bigl(1-r_{p,k}r_{p,\ell}\Bigr)&gt;0, \qquad r_{p,k}:=1-\Bigl(1-\frac1p\Bigr)^{k-1}. \tag{0.2}\]</div>
+<p>For <span class="math-inline">\(g=1\)</span> the constant is an exact leading constant for the
 truncated minorant. The proof combines truncated convolution minorants,
 CRT, Möbius inversion, Selberg–Delange asymptotics and absolute
-convergence of an Euler product. For (g=1) the case (k=\ell=2)
-recovers the sharp limiting constant of P227; for general (g), P227
-has the extra factor (\sigma_{-1}(g)) and is stronger there.
-The cases (k=3,\ell=2) and (k=\ell=3) improve P229 and P230.
-For shifts restricted to (1\le g\le X^{\varepsilon\theta}) with
-(0&lt;\varepsilon&lt;1/2), a gcd decomposition of the CRT main sum restores
-the arithmetic factor (\sigma_{-1}(g)) for every fixed (k,\ell\ge2).</p>
-<h2>1. Statement and minorants</h2>
-<p>For (k\ge2) and (Y\ge1), define
-[
- g_{k,Y}(n):=\sum_{\substack{d\mid n\d\le Y}}d_{k-1}(d).
- \tag{1.1}
-]
-Since (d_k=1*d_{k-1}),
-[
- 0\le g_{k,Y}(n)\le\sum_{d\mid n}d_{k-1}(d)=d_k(n).
- \tag{1.2}
-]</p>
-<p><strong>Theorem 1.1.</strong> Let (k,\ell\ge2) be fixed and let
-(0&lt;\theta&lt;1). Then for all sufficiently large (X), all
-(X^\theta\le H\le X), all (x\in[X,2X]) and all integers (g\ge1),
-[
- \sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g)
- \ge c_{k,\ell}\theta^{k+\ell-2}
- H(\log X)^{k+\ell-2}
- -o!\left(H(\log X)^{k+\ell-2}\right),
- \tag{1.3}
-]
-with (c_{k,\ell}) as in (0.2).</p>
-<p>In particular (0.1) holds. The result is uniform in (x,H) and
-(g\ge1).</p>
-<h2>2. Weighted coprime sums</h2>
-<p>For (k\ge2) put
-[
- A_k(Y):=\sum_{a\le Y}\frac{d_{k-1}(a)}a.
- \tag{2.1}
-]
-Then
-[
- A_k(Y)=\frac{(\log Y)^{k-1}}{(k-1)!}+O_k\bigl((\log Y)^{k-2}\bigr).
- \tag{2.2}
-]
-For squarefree (d) put
-[
- A_{d,k}(Y):=\sum_{\substack{a\le Y\d\mid a}}\frac{d_{k-1}(a)}a,
- \qquad
- c_{d,k}:=\prod_{p\mid d}r_{p,k}.
- \tag{2.3}
-]</p>
-<p><strong>Lemma 2.1.</strong> For each fixed squarefree (d),
-[
- A_{d,k}(Y)=\frac{c_{d,k}}{(k-1)!}(\log Y)^{k-1}
- +O_{d,k}\bigl((\log Y)^{k-2}\bigr).
- \tag{2.4}
-]</p>
-<p><em>Proof.</em> The Dirichlet series
-(\sum_{d\mid n}d_{k-1}(n)n^{-s}) equals
-[
- \zeta(s)^{k-1}\prod_{p\mid d}
- \Bigl(1-(1-p^{-s})^{k-1}\Bigr).
-]
-At (s=1) the product is (c_{d,k}). The standard Selberg–Delange
-theorem for (\zeta(s)^{k-1}) and partial summation give (2.4). (\square)</p>
-<p>For squarefree (d), using
-[
- \frac{d_{k-1}(pm)}{d_{k-1}(m)}
- =\frac{a+k-1}{a+1}\le k-1
- \quad\text{if }p^a\parallel m,
- \tag{2.5}
-]
-we obtain
-[
- A_{d,k}(Y)\le\frac{(k-1)^{\omega(d)}}d\,A_k(Y).
- \tag{2.6}
-]</p>
-<p>Define
-[
- S_{k,\ell}(Y):=
- \sum_{\substack{a,b\le Y\(a,b)=1}}
- \frac{d_{k-1}(a)d_{\ell-1}(b)}{ab}.
- \tag{2.7}
-]
-By Möbius inversion,
-[
- S_{k,\ell}(Y)=\sum_{d\le Y}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y).
- \tag{2.8}
-]</p>
-<p><strong>Lemma 2.2.</strong> Uniformly as (Y\to\infty),
-[
- S_{k,\ell}(Y)=
- C_{k,\ell}\,A_k(Y)A_\ell(Y)(1+o(1)),
- \qquad
- C_{k,\ell}:=\prod_p(1-r_{p,k}r_{p,\ell})&gt;0.
- \tag{2.9}
-]</p>
-<p><em>Proof.</em> Fix (D). By (2.4),
-[
- \sum_{d\le D}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y)
- =
- \Bigl(\sum_{d\le D}\mu(d)c_{d,k}c_{d,\ell}\Bigr)
- A_k(Y)A_\ell(Y)(1+o_D(1)).
-]
-For the tail, (2.6) gives
-[
- \Bigl|\sum_{d&gt;D}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y)\Bigr|
- \le A_k(Y)A_\ell(Y)
- \sum_{d&gt;D}\frac{\mu^2(d)((k-1)(\ell-1))^{\omega(d)}}{d^2}.
-]
-The last series converges, since its full Euler product is
-(\prod_p(1+(k-1)(\ell-1)/p^2)&lt;\infty). Given any (\varepsilon&gt;0),
-first choose (D) so large that this tail and the tail of the
-(c_{d,k}c_{d,\ell})-series are below (\varepsilon), and then let
-(Y\to\infty). Since (\varepsilon&gt;0) is arbitrary, the coefficient tends to
-[
- \sum_{d\ge1}\mu(d)c_{d,k}c_{d,\ell}
- =\prod_p(1-r_{p,k}r_{p,\ell})=C_{k,\ell}.
-]
-Because (r_{p,k}\le(k-1)/p) and (\sum_pp^{-2}&lt;\infty), the product
+convergence of an Euler product. For <span class="math-inline">\(g=1\)</span> the case <span class="math-inline">\(k=\ell=2\)</span>
+recovers the sharp limiting constant of P227; for general <span class="math-inline">\(g\)</span>, P227
+has the extra factor <span class="math-inline">\(\sigma_{-1}(g)\)</span> and is stronger there.
+The cases <span class="math-inline">\(k=3,\ell=2\)</span> and <span class="math-inline">\(k=\ell=3\)</span> improve P229 and P230.
+For shifts restricted to <span class="math-inline">\(1\le g\le X^{\varepsilon\theta}\)</span> with
+<span class="math-inline">\(0&lt;\varepsilon&lt;1/2\)</span>, a gcd decomposition of the CRT main sum restores
+the arithmetic factor <span class="math-inline">\(\sigma_{-1}(g)\)</span> for every fixed <span class="math-inline">\(k,\ell\ge2\)</span>.</p>
+</section><h2 id="1-statement-and-minorants">1. Statement and minorants<a class="heading-anchor" href="#1-statement-and-minorants" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(k\ge2\)</span> and <span class="math-inline">\(Y\ge1\)</span>, define</p>
+<div class="math-display">\[g_{k,Y}(n):=\sum_{\substack{d\mid n\\d\le Y}}d_{k-1}(d). \tag{1.1}\]</div>
+<p>Since <span class="math-inline">\(d_k=1*d_{k-1}\)</span>,</p>
+<div class="math-display">\[0\le g_{k,Y}(n)\le\sum_{d\mid n}d_{k-1}(d)=d_k(n). \tag{1.2}\]</div>
+<p class="theorem"><strong>Theorem 1.1.</strong> Let <span class="math-inline">\(k,\ell\ge2\)</span> be fixed and let
+<span class="math-inline">\(0&lt;\theta&lt;1\)</span>. Then for all sufficiently large <span class="math-inline">\(X\)</span>, all
+<span class="math-inline">\(X^\theta\le H\le X\)</span>, all <span class="math-inline">\(x\in[X,2X]\)</span> and all integers <span class="math-inline">\(g\ge1\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g) \ge c_{k,\ell}\theta^{k+\ell-2} H(\log X)^{k+\ell-2} -o\!\left(H(\log X)^{k+\ell-2}\right), \tag{1.3}\]</div>
+<p>with <span class="math-inline">\(c_{k,\ell}\)</span> as in (0.2).</p>
+<p>In particular (0.1) holds. The result is uniform in <span class="math-inline">\(x,H\)</span> and
+<span class="math-inline">\(g\ge1\)</span>.</p>
+<h2 id="2-weighted-coprime-sums">2. Weighted coprime sums<a class="heading-anchor" href="#2-weighted-coprime-sums" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(k\ge2\)</span> put</p>
+<div class="math-display">\[A_k(Y):=\sum_{a\le Y}\frac{d_{k-1}(a)}a. \tag{2.1}\]</div>
+<p>Then</p>
+<div class="math-display">\[A_k(Y)=\frac{(\log Y)^{k-1}}{(k-1)!}+O_k\bigl((\log Y)^{k-2}\bigr). \tag{2.2}\]</div>
+<p>For squarefree <span class="math-inline">\(d\)</span> put</p>
+<div class="math-display">\[A_{d,k}(Y):=\sum_{\substack{a\le Y\\d\mid a}}\frac{d_{k-1}(a)}a, \qquad c_{d,k}:=\prod_{p\mid d}r_{p,k}. \tag{2.3}\]</div>
+<p class="theorem"><strong>Lemma 2.1.</strong> For each fixed squarefree <span class="math-inline">\(d\)</span>,</p>
+<div class="math-display">\[A_{d,k}(Y)=\frac{c_{d,k}}{(k-1)!}(\log Y)^{k-1} +O_{d,k}\bigl((\log Y)^{k-2}\bigr). \tag{2.4}\]</div>
+<p class="proof"><em>Proof.</em> The Dirichlet series
+<span class="math-inline">\(\sum_{d\mid n}d_{k-1}(n)n^{-s}\)</span> equals</p>
+<div class="math-display">\[\zeta(s)^{k-1}\prod_{p\mid d} \Bigl(1-(1-p^{-s})^{k-1}\Bigr).\]</div>
+<p>At <span class="math-inline">\(s=1\)</span> the product is <span class="math-inline">\(c_{d,k}\)</span>. The standard Selberg–Delange
+theorem for <span class="math-inline">\(\zeta(s)^{k-1}\)</span> and partial summation give (2.4). <span class="math-inline">\(\square\)</span></p>
+<p>For squarefree <span class="math-inline">\(d\)</span>, using</p>
+<div class="math-display">\[\frac{d_{k-1}(pm)}{d_{k-1}(m)} =\frac{a+k-1}{a+1}\le k-1 \quad\text{if }p^a\parallel m, \tag{2.5}\]</div>
+<p>we obtain</p>
+<div class="math-display">\[A_{d,k}(Y)\le\frac{(k-1)^{\omega(d)}}d\,A_k(Y). \tag{2.6}\]</div>
+<p>Define</p>
+<div class="math-display">\[S_{k,\ell}(Y):= \sum_{\substack{a,b\le Y\\(a,b)=1}} \frac{d_{k-1}(a)d_{\ell-1}(b)}{ab}. \tag{2.7}\]</div>
+<p>By Möbius inversion,</p>
+<div class="math-display">\[S_{k,\ell}(Y)=\sum_{d\le Y}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y). \tag{2.8}\]</div>
+<p class="theorem"><strong>Lemma 2.2.</strong> Uniformly as <span class="math-inline">\(Y\to\infty\)</span>,</p>
+<div class="math-display">\[S_{k,\ell}(Y)= C_{k,\ell}\,A_k(Y)A_\ell(Y)(1+o(1)), \qquad C_{k,\ell}:=\prod_p(1-r_{p,k}r_{p,\ell})&gt;0. \tag{2.9}\]</div>
+<p class="proof"><em>Proof.</em> Fix <span class="math-inline">\(D\)</span>. By (2.4),</p>
+<div class="math-display">\[\sum_{d\le D}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y) = \Bigl(\sum_{d\le D}\mu(d)c_{d,k}c_{d,\ell}\Bigr) A_k(Y)A_\ell(Y)(1+o_D(1)).\]</div>
+<p>For the tail, (2.6) gives</p>
+<div class="math-display">\[\Bigl|\sum_{d&gt;D}\mu(d)A_{d,k}(Y)A_{d,\ell}(Y)\Bigr| \le A_k(Y)A_\ell(Y) \sum_{d&gt;D}\frac{\mu^2(d)((k-1)(\ell-1))^{\omega(d)}}{d^2}.\]</div>
+<p>The last series converges, since its full Euler product is
+<span class="math-inline">\(\prod_p(1+(k-1)(\ell-1)/p^2)&lt;\infty\)</span>. Given any <span class="math-inline">\(\varepsilon&gt;0\)</span>,
+first choose <span class="math-inline">\(D\)</span> so large that this tail and the tail of the
+<span class="math-inline">\(c_{d,k}c_{d,\ell}\)</span>-series are below <span class="math-inline">\(\varepsilon\)</span>, and then let
+<span class="math-inline">\(Y\to\infty\)</span>. Since <span class="math-inline">\(\varepsilon&gt;0\)</span> is arbitrary, the coefficient tends to</p>
+<div class="math-display">\[\sum_{d\ge1}\mu(d)c_{d,k}c_{d,\ell} =\prod_p(1-r_{p,k}r_{p,\ell})=C_{k,\ell}.\]</div>
+<p>Because <span class="math-inline">\(r_{p,k}\le(k-1)/p\)</span> and <span class="math-inline">\(\sum_pp^{-2}&lt;\infty\)</span>, the product
 converges absolutely and is strictly positive (each factor is nonzero).
-(\square)</p>
-<h2>3. Proof of Theorem 1.1</h2>
-<p>Let (I=(x,x+H]) and (Y=\sqrt H). By (1.2) and CRT,
-[
- \begin{aligned}
- \sum_{n\in I}d_k(n)d_\ell(n+g)
- &amp;\ge\sum_{n\in I}g_{k,Y}(n)g_{\ell,Y}(n+g)\
- &amp;=H\sum_{\substack{a,b\le Y\(a,b)\mid g}}
- \frac{(a,b)}{ab}d_{k-1}(a)d_{\ell-1}(b)
- +O_{k,\ell}\Bigl(\sum_{a,b\le Y}d_{k-1}(a)d_{\ell-1}(b)\Bigr).
- \end{aligned}
- \tag{3.1}
-]
-The error is
-(O_{k,\ell}(Y^2(\log Y)^{k+\ell-4})=o_{k,\ell}(Y^2(\log Y)^{k+\ell-2})).
-The main sum contains every coprime pair ((a,b)=1), so
-[
- \sum_{n\in I}d_k(n)d_\ell(n+g)
- \ge H S_{k,\ell}(Y)-O_{k,\ell}(Y^2(\log X)^{k+\ell-4}).
- \tag{3.2}
-]
-By Lemma 2.2 and (2.2),
-[
- S_{k,\ell}(Y)=
- \frac{C_{k,\ell}}{(k-1)!(\ell-1)!}(\log Y)^{k+\ell-2}(1+o(1)).
- \tag{3.3}
-]
-Since (Y\ge X^{\theta/2}), we have
-(\log Y\ge\frac\theta2\log X). Inserting (3.3) into (3.2) gives
-(1.3). (\square)</p>
-<h2>4. Corollaries and comparison</h2>
+<span class="math-inline">\(\square\)</span></p>
+<h2 id="3-proof-of-theorem-11">3. Proof of Theorem 1.1<a class="heading-anchor" href="#3-proof-of-theorem-11" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(I=(x,x+H]\)</span> and <span class="math-inline">\(Y=\sqrt H\)</span>. By (1.2) and CRT,</p>
+<div class="math-display">\[\begin{aligned} \sum_{n\in I}d_k(n)d_\ell(n+g) &amp;\ge\sum_{n\in I}g_{k,Y}(n)g_{\ell,Y}(n+g)\\ &amp;=H\sum_{\substack{a,b\le Y\\(a,b)\mid g}} \frac{(a,b)}{ab}d_{k-1}(a)d_{\ell-1}(b) +O_{k,\ell}\Bigl(\sum_{a,b\le Y}d_{k-1}(a)d_{\ell-1}(b)\Bigr). \end{aligned} \tag{3.1}\]</div>
+<p>The error is
+<span class="math-inline">\(O_{k,\ell}(Y^2(\log Y)^{k+\ell-4})=o_{k,\ell}(Y^2(\log Y)^{k+\ell-2})\)</span>.
+The main sum contains every coprime pair <span class="math-inline">\((a,b)=1\)</span>, so</p>
+<div class="math-display">\[\sum_{n\in I}d_k(n)d_\ell(n+g) \ge H S_{k,\ell}(Y)-O_{k,\ell}(Y^2(\log X)^{k+\ell-4}). \tag{3.2}\]</div>
+<p>By Lemma 2.2 and (2.2),</p>
+<div class="math-display">\[S_{k,\ell}(Y)= \frac{C_{k,\ell}}{(k-1)!(\ell-1)!}(\log Y)^{k+\ell-2}(1+o(1)). \tag{3.3}\]</div>
+<p>Since <span class="math-inline">\(Y\ge X^{\theta/2}\)</span>, we have
+<span class="math-inline">\(\log Y\ge\frac\theta2\log X\)</span>. Inserting (3.3) into (3.2) gives
+(1.3). <span class="math-inline">\(\square\)</span></p>
+<h2 id="4-corollaries-and-comparison">4. Corollaries and comparison<a class="heading-anchor" href="#4-corollaries-and-comparison" aria-label="Link to this section">#</a></h2>
 <ol>
-<li>For (k=\ell=2), (r_{p,2}=1/p) and
-   (C_{2,2}=1/\zeta(2)), so
-   (c_{2,2}\theta^2=\theta^2/(4\zeta(2))), matching the limiting
-   constant of P227 at (g=1). For general (g\ge2), P227 has the
-   additional factor (\sigma_{-1}(g)&gt;1); P232 does not claim to
-   dominate it in that case.</li>
-<li>For (k=3,\ell=2), the constant is
-   (c_{3,2}=\frac1{16}C_{3,2}) with
-   (C_{3,2}=\prod_p(1-(2/p-1/p^2)/p)), improving P229's
-   (1/200).</li>
-<li>For (k=\ell=3), (c_{3,3}=C_{3,3}/64), improving P230's
-   (1/640); at (g=1) this equals the exact minorant constant
-   of P231.</li>
-<li>The lower bound (1.3) is one-sided. It gives no upper bound and no
-   asymptotic formula for true (d_kd_\ell)-correlations, and does not
-   imply any twin-prime statement.</li>
-<li>Long-range minorant lower bounds for general (k,\ell) were given by
+<li>
+<p>For <span class="math-inline">\(k=\ell=2\)</span>, <span class="math-inline">\(r_{p,2}=1/p\)</span> and
+   <span class="math-inline">\(C_{2,2}=1/\zeta(2)\)</span>, so
+   <span class="math-inline">\(c_{2,2}\theta^2=\theta^2/(4\zeta(2))\)</span>, matching the limiting
+   constant of P227 at <span class="math-inline">\(g=1\)</span>. For general <span class="math-inline">\(g\ge2\)</span>, P227 has the
+   additional factor <span class="math-inline">\(\sigma_{-1}(g)&gt;1\)</span>; P232 does not claim to
+   dominate it in that case.</p>
+</li>
+<li>
+<p>For <span class="math-inline">\(k=3,\ell=2\)</span>, the constant is
+   <span class="math-inline">\(c_{3,2}=\frac1{16}C_{3,2}\)</span> with
+   <span class="math-inline">\(C_{3,2}=\prod_p(1-(2/p-1/p^2)/p)\)</span>, improving P229's
+   <span class="math-inline">\(1/200\)</span>.</p>
+</li>
+<li>
+<p>For <span class="math-inline">\(k=\ell=3\)</span>, <span class="math-inline">\(c_{3,3}=C_{3,3}/64\)</span>, improving P230's
+   <span class="math-inline">\(1/640\)</span>; at <span class="math-inline">\(g=1\)</span> this equals the exact minorant constant
+   of P231.</p>
+</li>
+<li>
+<p>The lower bound (1.3) is one-sided. It gives no upper bound and no
+   asymptotic formula for true <span class="math-inline">\(d_kd_\ell\)</span>-correlations, and does not
+   imply any twin-prime statement.</p>
+</li>
+<li>
+<p>Long-range minorant lower bounds for general <span class="math-inline">\(k,\ell\)</span> were given by
    Andrade–Smith [AS]; the present statement is the uniform
-   short-interval version for every (g\ge1).</li>
+   short-interval version for every <span class="math-inline">\(g\ge1\)</span>.</p>
+</li>
 </ol>
-<h2>5. General shifts and the singular-series factor</h2>
-<p>For shifts (g) restricted to a smaller power range one can restore the
-arithmetic factor (\sigma_{-1}(g)).</p>
-<p><strong>Theorem 5.1.</strong> Fix (k,\ell\ge2), (0&lt;\theta&lt;1) and
-(0&lt;\varepsilon&lt;1/2), and put (\delta:=\varepsilon\theta). Then for
-all sufficiently large (X), all (X^\theta\le H\le X), all
-(x\in[X,2X]), and all (1\le g\le X^\delta),
-[
- \sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g)
- \ge
- \left(c_{k,\ell}(1-2\varepsilon)^{k+\ell-2}\theta^{k+\ell-2}
- \sigma_{-1}(g)-o(1)\right)
- H(\log X)^{k+\ell-2}.
- \tag{5.1}
-]
-Here (c_{k,\ell}) is the constant of (0.2). In particular, for
-(k=\ell=2) this recovers (up to the harmless loss
-((1-2\varepsilon)^2)) the singular-series factor (\sigma_{-1}(g))
-of P227, uniformly for all (g\le X^{\varepsilon\theta}). This now covers the whole P227 parameter range (\rho=2\varepsilon&lt;1).
-Letting (\varepsilon\to0) recovers the sharp limiting constant and
+<h2 id="5-general-shifts-and-the-singular-series-factor">5. General shifts and the singular-series factor<a class="heading-anchor" href="#5-general-shifts-and-the-singular-series-factor" aria-label="Link to this section">#</a></h2>
+<p>For shifts <span class="math-inline">\(g\)</span> restricted to a smaller power range one can restore the
+arithmetic factor <span class="math-inline">\(\sigma_{-1}(g)\)</span>.</p>
+<p class="theorem"><strong>Theorem 5.1.</strong> Fix <span class="math-inline">\(k,\ell\ge2\)</span>, <span class="math-inline">\(0&lt;\theta&lt;1\)</span> and
+<span class="math-inline">\(0&lt;\varepsilon&lt;1/2\)</span>, and put <span class="math-inline">\(\delta:=\varepsilon\theta\)</span>. Then for
+all sufficiently large <span class="math-inline">\(X\)</span>, all <span class="math-inline">\(X^\theta\le H\le X\)</span>, all
+<span class="math-inline">\(x\in[X,2X]\)</span>, and all <span class="math-inline">\(1\le g\le X^\delta\)</span>,</p>
+<div class="math-display">\[\sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g) \ge \left(c_{k,\ell}(1-2\varepsilon)^{k+\ell-2}\theta^{k+\ell-2} \sigma_{-1}(g)-o(1)\right) H(\log X)^{k+\ell-2}. \tag{5.1}\]</div>
+<p>Here <span class="math-inline">\(c_{k,\ell}\)</span> is the constant of (0.2). In particular, for
+<span class="math-inline">\(k=\ell=2\)</span> this recovers (up to the harmless loss
+<span class="math-inline">\((1-2\varepsilon)^2\)</span>) the singular-series factor <span class="math-inline">\(\sigma_{-1}(g)\)</span>
+of P227, uniformly for all <span class="math-inline">\(g\le X^{\varepsilon\theta}\)</span>. This now covers the whole P227 parameter range <span class="math-inline">\(\rho=2\varepsilon&lt;1\)</span>.
+Letting <span class="math-inline">\(\varepsilon\to0\)</span> recovers the sharp limiting constant and
 arbitrarily small subpower shift ranges.</p>
-<p><em>Proof.</em> Let (I=(x,x+H]), (Y=\sqrt H). In the CRT main sum of (3.1),
-partition pairs (a,b\le Y) with ((a,b)\mid g) according to
-((a,b)=d\mid g). Writing (a=da'), (b=db'), so ((a',b')=1), and
-using monotonicity of the divisor function in a prime exponent,
-[
- d_{k-1}(da')\ge d_{k-1}(a'),\qquad
- d_{\ell-1}(db')\ge d_{\ell-1}(b'),
-]
-the contribution of the pairs with gcd (d) is at least
-[
- \frac1d\, S_{k,\ell}(Y/d).
-]
-Since (d\le g\le X^\delta=Y^{2\varepsilon}) and
-(\varepsilon&lt;1/2), we have (Y/d\ge Y^{1-2\varepsilon}\to\infty).
-For every fixed (\varepsilon&lt;1/2), the asymptotic of Lemma 2.2 is
-uniform for (Y^{1-2\varepsilon}\le Z\le Y), so
-[
- S_{k,\ell}(Y/d)=
- C_{k,\ell}A_k(Y/d)A_\ell(Y/d)(1+o(1)).
-]
-Moreover
-[
- \log(Y/d)\ge(1-2\varepsilon)\log Y
- \ge(1-2\varepsilon)\frac\theta2\log X.
-]
-Hence
-[
- \sum_{d\mid g}\frac1d S_{k,\ell}(Y/d)
- \ge
- c_{k,\ell}(1-2\varepsilon)^{k+\ell-2}\theta^{k+\ell-2}
- \sigma_{-1}(g)(\log X)^{k+\ell-2}H,
-]
-with the logarithmic power in the two (A)-factors included. Inserting
-this into the CRT bound (3.1) and absorbing the two (o)-terms proves
-(5.1). (\square)</p>
-<p>The bound remains one-sided; restoring (\sigma_{-1}(g)) does not
+<p class="proof"><em>Proof.</em> Let <span class="math-inline">\(I=(x,x+H]\)</span>, <span class="math-inline">\(Y=\sqrt H\)</span>. In the CRT main sum of (3.1),
+partition pairs <span class="math-inline">\(a,b\le Y\)</span> with <span class="math-inline">\((a,b)\mid g\)</span> according to
+<span class="math-inline">\((a,b)=d\mid g\)</span>. Writing <span class="math-inline">\(a=da'\)</span>, <span class="math-inline">\(b=db'\)</span>, so <span class="math-inline">\((a',b')=1\)</span>, and
+using monotonicity of the divisor function in a prime exponent,</p>
+<div class="math-display">\[d_{k-1}(da')\ge d_{k-1}(a'),\qquad d_{\ell-1}(db')\ge d_{\ell-1}(b'),\]</div>
+<p>the contribution of the pairs with gcd <span class="math-inline">\(d\)</span> is at least</p>
+<div class="math-display">\[\frac1d\, S_{k,\ell}(Y/d).\]</div>
+<p>Since <span class="math-inline">\(d\le g\le X^\delta=Y^{2\varepsilon}\)</span> and
+<span class="math-inline">\(\varepsilon&lt;1/2\)</span>, we have <span class="math-inline">\(Y/d\ge Y^{1-2\varepsilon}\to\infty\)</span>.
+For every fixed <span class="math-inline">\(\varepsilon&lt;1/2\)</span>, the asymptotic of Lemma 2.2 is
+uniform for <span class="math-inline">\(Y^{1-2\varepsilon}\le Z\le Y\)</span>, so</p>
+<div class="math-display">\[S_{k,\ell}(Y/d)= C_{k,\ell}A_k(Y/d)A_\ell(Y/d)(1+o(1)).\]</div>
+<p>Moreover</p>
+<div class="math-display">\[\log(Y/d)\ge(1-2\varepsilon)\log Y \ge(1-2\varepsilon)\frac\theta2\log X.\]</div>
+<p>Hence</p>
+<div class="math-display">\[\sum_{d\mid g}\frac1d S_{k,\ell}(Y/d) \ge c_{k,\ell}(1-2\varepsilon)^{k+\ell-2}\theta^{k+\ell-2} \sigma_{-1}(g)(\log X)^{k+\ell-2}H,\]</div>
+<p>with the logarithmic power in the two <span class="math-inline">\(A\)</span>-factors included. Inserting
+this into the CRT bound (3.1) and absorbing the two <span class="math-inline">\(o\)</span>-terms proves
+(5.1). <span class="math-inline">\(\square\)</span></p>
+<p>The bound remains one-sided; restoring <span class="math-inline">\(\sigma_{-1}(g)\)</span> does not
 produce a main term for the true correlation.</p>
-<p><strong>Corollary 5.2 (maximal small-shift correlation).</strong> Under the
-hypotheses and notation of Theorem 5.1,
-[
- \max_{1\le g\le X^\delta}
- \sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g)
- \ge
- c_{k,\ell}(1-2\varepsilon)^K\theta^K
- e^\gamma H(\log X)^K\log\log X(1+o(1)).
- \tag{5.2}
-]</p>
-<p><em>Proof.</em> Apply Theorem 5.1 to every (g\le X^\delta), take the maximum,
+<p class="theorem"><strong>Corollary 5.2 (maximal small-shift correlation).</strong> Under the
+hypotheses and notation of Theorem 5.1,</p>
+<div class="math-display">\[\max_{1\le g\le X^\delta} \sum_{x&lt;n\le x+H}d_k(n)d_\ell(n+g) \ge c_{k,\ell}(1-2\varepsilon)^K\theta^K e^\gamma H(\log X)^K\log\log X(1+o(1)). \tag{5.2}\]</div>
+<p class="proof"><em>Proof.</em> Apply Theorem 5.1 to every <span class="math-inline">\(g\le X^\delta\)</span>, take the maximum,
 and use Gronwall's theorem
-(\max_{1\le g\le G}\sigma_{-1}(g)=(e^\gamma+o(1))\log\log G)
-with (G=X^\delta). (\square)</p>
-<h2>6. Identification of the (g=1) constant with the local singular series</h2>
-<p>Let, for (h=1) and (k,\ell\ge2),
-[
- \mathfrak S_{k,\ell}(1):=
- \prod_p(1-p^{-1})^{k+\ell-2}
- \int_{\mathbb Z_p}d_k(p^{v_p(u)})d_\ell(p^{v_p(u+1)})\,du,
- \tag{6.1}
-]
-where (du) is normalized Haar measure. This is the local singular series at
-shift (1) (in the normalisation of Walsh's preprint [W]).</p>
-<p><strong>Proposition 6.1.</strong> For every fixed (k,\ell\ge2),
-[
- \mathfrak S_{k,\ell}(1)
- =\prod_p(1-r_{p,k}r_{p,\ell})=C_{k,\ell}.
- \tag{6.2}
-]</p>
-<p><em>Proof.</em> Fix (p) and write (x=1-1/p). By the ultrametric partition of
-(\mathbb Z_p),
-[
- \begin{aligned}
- I_{p}&amp;:=\int_{\mathbb Z_p}d_k(p^{v_p(u)})d_\ell(p^{v_p(u+1)})\,du\
- &amp;=\sum_{a\ge1}d_k(p^a)p^{-a}x
-   +(1-2/p)
-   +\sum_{b\ge1}d_\ell(p^b)p^{-b}x.
- \end{aligned}
-]
-Here the first sum is (u) divisible by (p), the second is (u) a
-unit with (p\mid u+1), and the middle term is (u\not\equiv0,-1\pmod p).
-Since (d_k(p^a)=\binom{a+k-1}{k-1}) and
-[
- \sum_{a\ge0}\binom{a+k-1}{k-1}p^{-a}=(1-1/p)^{-k},
-]
-the first sum equals (x(x^{-k}-1)=x^{1-k}-x), and the second equals
-(x^{1-\ell}-x). Therefore, using (1-2/p=2x-1),
-[
- I_p=x^{1-k}+x^{1-\ell}-1.
-]
-Multiplication by (x^{k+\ell-2}) gives
-[
- x^{k+\ell-2}I_p=x^{\ell-1}+x^{k-1}-x^{k+\ell-2}
- =1-(1-x^{k-1})(1-x^{\ell-1})
- =1-r_{p,k}r_{p,\ell}.
-]
-Taking the product over (p) gives (6.2). (\square)</p>
-<p>Consequently, at (g=1) the <strong>exact leading constant of the truncated minorant</strong>
-is (\mathfrak S_{k,\ell}(1)/(2^{K}(k-1)!(\ell-1)!)), i.e. a
-(2^{-K})-fraction of the expected singular-series main term. This
-uses only the local (p)-adic integral definition, not any external
+<span class="math-inline">\(\max_{1\le g\le G}\sigma_{-1}(g)=(e^\gamma+o(1))\log\log G\)</span>
+with <span class="math-inline">\(G=X^\delta\)</span>. <span class="math-inline">\(\square\)</span></p>
+<h2 id="6-identification-of-the-g1-constant-with-the-local-singular-series">6. Identification of the <span class="math-inline">\(g=1\)</span> constant with the local singular series<a class="heading-anchor" href="#6-identification-of-the-g1-constant-with-the-local-singular-series" aria-label="Link to this section">#</a></h2>
+<p>Let, for <span class="math-inline">\(h=1\)</span> and <span class="math-inline">\(k,\ell\ge2\)</span>,</p>
+<div class="math-display">\[\mathfrak S_{k,\ell}(1):= \prod_p(1-p^{-1})^{k+\ell-2} \int_{\mathbb Z_p}d_k(p^{v_p(u)})d_\ell(p^{v_p(u+1)})\,du, \tag{6.1}\]</div>
+<p>where <span class="math-inline">\(du\)</span> is normalized Haar measure. This is the local singular series at
+shift <span class="math-inline">\(1\)</span> (in the normalisation of Walsh's preprint [W]).</p>
+<p class="theorem"><strong>Proposition 6.1.</strong> For every fixed <span class="math-inline">\(k,\ell\ge2\)</span>,</p>
+<div class="math-display">\[\mathfrak S_{k,\ell}(1) =\prod_p(1-r_{p,k}r_{p,\ell})=C_{k,\ell}. \tag{6.2}\]</div>
+<p class="proof"><em>Proof.</em> Fix <span class="math-inline">\(p\)</span> and write <span class="math-inline">\(x=1-1/p\)</span>. By the ultrametric partition of
+<span class="math-inline">\(\mathbb Z_p\)</span>,</p>
+<div class="math-display">\[\begin{aligned} I_{p}&amp;:=\int_{\mathbb Z_p}d_k(p^{v_p(u)})d_\ell(p^{v_p(u+1)})\,du\\ &amp;=\sum_{a\ge1}d_k(p^a)p^{-a}x +(1-2/p) +\sum_{b\ge1}d_\ell(p^b)p^{-b}x. \end{aligned}\]</div>
+<p>Here the first sum is <span class="math-inline">\(u\)</span> divisible by <span class="math-inline">\(p\)</span>, the second is <span class="math-inline">\(u\)</span> a
+unit with <span class="math-inline">\(p\mid u+1\)</span>, and the middle term is <span class="math-inline">\(u\not\equiv0,-1\pmod p\)</span>.
+Since <span class="math-inline">\(d_k(p^a)=\binom{a+k-1}{k-1}\)</span> and</p>
+<div class="math-display">\[\sum_{a\ge0}\binom{a+k-1}{k-1}p^{-a}=(1-1/p)^{-k},\]</div>
+<p>the first sum equals <span class="math-inline">\(x(x^{-k}-1)=x^{1-k}-x\)</span>, and the second equals
+<span class="math-inline">\(x^{1-\ell}-x\)</span>. Therefore, using <span class="math-inline">\(1-2/p=2x-1\)</span>,</p>
+<div class="math-display">\[I_p=x^{1-k}+x^{1-\ell}-1.\]</div>
+<p>Multiplication by <span class="math-inline">\(x^{k+\ell-2}\)</span> gives</p>
+<div class="math-display">\[x^{k+\ell-2}I_p=x^{\ell-1}+x^{k-1}-x^{k+\ell-2} =1-(1-x^{k-1})(1-x^{\ell-1}) =1-r_{p,k}r_{p,\ell}.\]</div>
+<p>Taking the product over <span class="math-inline">\(p\)</span> gives (6.2). <span class="math-inline">\(\square\)</span></p>
+<p>Consequently, at <span class="math-inline">\(g=1\)</span> the <strong>exact leading constant of the truncated minorant</strong>
+is <span class="math-inline">\(\mathfrak S_{k,\ell}(1)/(2^{K}(k-1)!(\ell-1)!)\)</span>, i.e. a
+<span class="math-inline">\(2^{-K}\)</span>-fraction of the expected singular-series main term. This
+uses only the local <span class="math-inline">\(p\)</span>-adic integral definition, not any external
 asymptotic theorem.</p>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[AS] J. C. Andrade and K. Smith, <em>The additive divisor problem and minorants of divisor functions</em>, arXiv:1903.01566.</li>
 <li>[P227] Twinsieve project, <code>docs/papers/short-interval-additive-divisor-minorant.md</code>.</li>
 <li>[P229] Twinsieve project, <code>docs/papers/short-interval-higher-divisor-minorant.md</code>.</li>
 <li>[P230/P231] Twinsieve project, <code>docs/papers/short-interval-triple-divisor-lower-bound.md</code>.</li>
 <li>[W] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>, arXiv:2610.40439v2 (preprint, 12 Nov 2026), Theorem 1.1 and local singular series (1.2).</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-all-divisor-correlations.md">docs/papers/short-interval-all-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/short-interval-all-divisor-correlations.md">docs/papers/short-interval-all-divisor-correlations.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

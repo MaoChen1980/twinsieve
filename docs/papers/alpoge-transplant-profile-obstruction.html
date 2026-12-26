@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants — Twinsieve</title>
+  <meta name="description" content="The Alpöge–Claude proof of the Riemann hypothesis compares an upper and a lower bound for the covolume of a lattice of automorphic forms; the lower bound comes from arithmetic integrality and is independent of the quantity being estimated. For a prime-pair problem the analogous scheme would attach to each twin prime…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/alpoge-transplant-profile-obstruction.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,56 +36,153 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-26 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-26</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/alpoge-transplant-profile-obstruction.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Profile constancy and the failure of divisor-moment coordinates in Alpöge-type transplants</h1>
-<p><strong>Twinsieve Working Group</strong></p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-26. This note proves a
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-the-alpöge-type-scheme">1. The Alpöge-type scheme</a></li><li class="level-2"><a href="#2-profile-constancy">2. Profile constancy</a></li><li class="level-2"><a href="#3-what-the-obstruction-excludes-and-what-it-does-not">3. What the obstruction excludes, and what it does not</a></li><li class="level-2"><a href="#4-what-a-successful-transplant-would-require">4. What a successful transplant would require</a></li><li class="level-2"><a href="#5-summary">5. Summary</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p class="source-author">Twinsieve Working Group</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26. This note proves a
 structural obstruction to transplanting the Alpöge lattice/covolume method
 to twin primes using divisor-moment coordinates. It does not prove the
-twin-prime conjecture and gives no new (H_1) bound.</p>
-<h2>Abstract</h2>
+twin-prime conjecture and gives no new <span class="math-inline">\(H_1\)</span> bound.</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>The Alpöge–Claude proof of the Riemann hypothesis compares an upper and a
 lower bound for the covolume of a lattice of automorphic forms; the lower
 bound comes from arithmetic integrality and is independent of the quantity
 being estimated. For a prime-pair problem the analogous scheme would attach
-to each twin prime pair ((p,p+2)) a coordinate vector (v(p)\in\mathbb R^R),
+to each twin prime pair <span class="math-inline">\((p,p+2)\)</span> a coordinate vector <span class="math-inline">\(v(p)\in\mathbb R^R\)</span>,
 form a Gram matrix, and deduce information from its determinant.</p>
 <p>We prove that the entire natural class of coordinates furnished by divisor
-functions fails at the first step. If (\Psi) is any arithmetic function
-which depends only on the prime-factorisation profile (\lambda(n)), then
-(\Psi(p)) takes one and the same value for every prime (p). Consequently
-every coordinate vector built from (\Psi), or from products
-(\Psi(n)\Psi'(n+2)), or from arbitrary polynomial combinations of divisor
+functions fails at the first step. If <span class="math-inline">\(\Psi\)</span> is any arithmetic function
+which depends only on the prime-factorisation profile <span class="math-inline">\(\lambda(n)\)</span>, then
+<span class="math-inline">\(\Psi(p)\)</span> takes one and the same value for every prime <span class="math-inline">\(p\)</span>. Consequently
+every coordinate vector built from <span class="math-inline">\(\Psi\)</span>, or from products
+<span class="math-inline">\(\Psi(n)\Psi'(n+2)\)</span>, or from arbitrary polynomial combinations of divisor
 functions, is <strong>constant</strong> on the set of twin prime pairs; the associated
-Gram matrix has rank at most (1) and vanishing determinant for (R\ge2).
+Gram matrix has rank at most <span class="math-inline">\(1\)</span> and vanishing determinant for <span class="math-inline">\(R\ge2\)</span>.
 In particular no covolume/lattice argument of Alpöge type can be built from
 the divisor-moment detectors of [D26, Q26, U26], nor from the shifted divisor
-correlations (d_{k_1}(n)\cdots d_{k_r}(n+2)) evaluated by Walsh-type
+correlations <span class="math-inline">\(d_{k_1}(n)\cdots d_{k_r}(n+2)\)</span> evaluated by Walsh-type
 theorems. We also isolate, in an exact statement, what a successful
 transplant would require: coordinates which genuinely vary among primes and
 whose Gram matrix admits a lower bound independent of the twin-prime count.</p>
-<h2>1. The Alpöge-type scheme</h2>
+</section><h2 id="1-the-alpöge-type-scheme">1. The Alpöge-type scheme<a class="heading-anchor" href="#1-the-alpöge-type-scheme" aria-label="Link to this section">#</a></h2>
 <p>We abstract the part of the Alpöge argument that a prime-pair transplant
 would have to reproduce. One has a finite collection of objects attached to
 the pairs one wishes to count, a matrix measuring their "size", and two
@@ -97,76 +195,53 @@ inequalities:</p>
 <p>In the Alpöge setting the arithmetic input is the product formula and the
 divisibility of theta-lift entries. In a prime-pair setting the objects would
 be twin prime pairs, and the arithmetic input would have to be something else.</p>
-<p>Concretely, let (\mathcal P_x) be a set of prime pairs and let
-[
- v:\ \mathcal P_x\to\mathbb R^R,\qquad
- G=\sum_{(p,p+2)\in\mathcal P_x}v(p)v(p)^{\mathsf T}.
- \tag{1.1}
-]
-For such a construction to be non-degenerate one needs at least that (v) is
-not constant on (\mathcal P_x); otherwise (G=|\mathcal P_x|\,v_0v_0^{\mathsf T})
-has rank (1) and no determinant information beyond the cardinality.</p>
-<h2>2. Profile constancy</h2>
-<p>For (n\ge2) write (n=\prod_i p_i^{\lambda_i}) and let
-(\lambda(n)=(\lambda_1,\dots,\lambda_\ell)) be the profile of (n) (the
-multiset of exponents). Recall the divisor polynomial
-[
- d_s(n)=\prod_i\binom{s+\lambda_i-1}{\lambda_i},
- \qquad d_k(n)=d_k(n)\ \text{for }k\in\mathbb N.
- \tag{2.1}
-]</p>
-<p><strong>Theorem 2.1 (profile constancy).</strong> Let (\Psi) be an arithmetic function
-such that (\Psi(n)=\psi(\lambda(n))) for some function (\psi) of the
-profile. Then
-[
- \Psi(p)=\psi\bigl((1)\bigr)\qquad\text{for every prime }p.
- \tag{2.2}
-]
-Consequently, for any finite family (\Psi_1,\dots,\Psi_R) of such
-functions the vector ((\Psi_1(p),\dots,\Psi_R(p))) is independent of the
-prime (p).</p>
-<p><em>Proof.</em> A prime (p) has the single prime factor (p^1), hence profile
-(\lambda(p)=(1)). Therefore (\Psi(p)=\psi((1))) for every prime (p).
-(\square)</p>
-<p><strong>Theorem 2.2 (divisor-moment coordinates are constant on twin pairs).</strong>
-Let (F_1,\dots,F_R) be polynomials (in any number of variables) and let
-[
- \Psi_i(n,n+2)=F_i\bigl(d_{k_1}(n),\dots,d_{k_r}(n),\,
-                    d_{l_1}(n+2),\dots,d_{l_s}(n+2)\bigr).
- \tag{2.3}
-]
-Then for every twin prime pair ((p,p+2)) the vector
-((\Psi_1(p,p+2),\dots,\Psi_R(p,p+2))) is one and the same vector. Hence the
-matrix (1.1) formed from these coordinates satisfies
-[
- G=|\mathcal P_x|\,v_0v_0^{\mathsf T},
- \qquad \operatorname{rank}G\le1,
- \qquad \det G=0\ \text{if }R\ge2.
- \tag{2.4}
-]</p>
-<p><em>Proof.</em> If (p) is prime then (d_k(p)=k) for every (k), since
-(d_k(p)=\binom{k+1-1}{1}=k). Similarly (d_l(p+2)=l) when (p+2) is
+<p>Concretely, let <span class="math-inline">\(\mathcal P_x\)</span> be a set of prime pairs and let</p>
+<div class="math-display">\[v:\ \mathcal P_x\to\mathbb R^R,\qquad G=\sum_{(p,p+2)\in\mathcal P_x}v(p)v(p)^{\mathsf T}. \tag{1.1}\]</div>
+<p>For such a construction to be non-degenerate one needs at least that <span class="math-inline">\(v\)</span> is
+not constant on <span class="math-inline">\(\mathcal P_x\)</span>; otherwise <span class="math-inline">\(G=|\mathcal P_x|\,v_0v_0^{\mathsf T}\)</span>
+has rank <span class="math-inline">\(1\)</span> and no determinant information beyond the cardinality.</p>
+<h2 id="2-profile-constancy">2. Profile constancy<a class="heading-anchor" href="#2-profile-constancy" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(n\ge2\)</span> write <span class="math-inline">\(n=\prod_i p_i^{\lambda_i}\)</span> and let
+<span class="math-inline">\(\lambda(n)=(\lambda_1,\dots,\lambda_\ell)\)</span> be the profile of <span class="math-inline">\(n\)</span> (the
+multiset of exponents). Recall the divisor polynomial</p>
+<div class="math-display">\[d_s(n)=\prod_i\binom{s+\lambda_i-1}{\lambda_i}, \qquad d_k(n)=d_k(n)\ \text{for }k\in\mathbb N. \tag{2.1}\]</div>
+<p class="theorem"><strong>Theorem 2.1 (profile constancy).</strong> Let <span class="math-inline">\(\Psi\)</span> be an arithmetic function
+such that <span class="math-inline">\(\Psi(n)=\psi(\lambda(n))\)</span> for some function <span class="math-inline">\(\psi\)</span> of the
+profile. Then</p>
+<div class="math-display">\[\Psi(p)=\psi\bigl((1)\bigr)\qquad\text{for every prime }p. \tag{2.2}\]</div>
+<p>Consequently, for any finite family <span class="math-inline">\(\Psi_1,\dots,\Psi_R\)</span> of such
+functions the vector <span class="math-inline">\((\Psi_1(p),\dots,\Psi_R(p))\)</span> is independent of the
+prime <span class="math-inline">\(p\)</span>.</p>
+<p class="proof"><em>Proof.</em> A prime <span class="math-inline">\(p\)</span> has the single prime factor <span class="math-inline">\(p^1\)</span>, hence profile
+<span class="math-inline">\(\lambda(p)=(1)\)</span>. Therefore <span class="math-inline">\(\Psi(p)=\psi((1))\)</span> for every prime <span class="math-inline">\(p\)</span>.
+<span class="math-inline">\(\square\)</span></p>
+<p class="theorem"><strong>Theorem 2.2 (divisor-moment coordinates are constant on twin pairs).</strong>
+Let <span class="math-inline">\(F_1,\dots,F_R\)</span> be polynomials (in any number of variables) and let</p>
+<div class="math-display">\[\Psi_i(n,n+2)=F_i\bigl(d_{k_1}(n),\dots,d_{k_r}(n),\, d_{l_1}(n+2),\dots,d_{l_s}(n+2)\bigr). \tag{2.3}\]</div>
+<p>Then for every twin prime pair <span class="math-inline">\((p,p+2)\)</span> the vector
+<span class="math-inline">\((\Psi_1(p,p+2),\dots,\Psi_R(p,p+2))\)</span> is one and the same vector. Hence the
+matrix (1.1) formed from these coordinates satisfies</p>
+<div class="math-display">\[G=|\mathcal P_x|\,v_0v_0^{\mathsf T}, \qquad \operatorname{rank}G\le1, \qquad \det G=0\ \text{if }R\ge2. \tag{2.4}\]</div>
+<p class="proof"><em>Proof.</em> If <span class="math-inline">\(p\)</span> is prime then <span class="math-inline">\(d_k(p)=k\)</span> for every <span class="math-inline">\(k\)</span>, since
+<span class="math-inline">\(d_k(p)=\binom{k+1-1}{1}=k\)</span>. Similarly <span class="math-inline">\(d_l(p+2)=l\)</span> when <span class="math-inline">\(p+2\)</span> is
 prime. Thus every divisor function appearing in (2.3) takes a value depending
-only on its index, not on (p), and the same is true for (F_i). Hence the
-coordinate vector is constant on twin pairs, and (2.4) follows. (\square)</p>
+only on its index, not on <span class="math-inline">\(p\)</span>, and the same is true for <span class="math-inline">\(F_i\)</span>. Hence the
+coordinate vector is constant on twin pairs, and (2.4) follows. <span class="math-inline">\(\square\)</span></p>
 <p>Theorem 2.2 applies to any polynomial combination of divisor functions, and
-also to any function of the form (\psi(\lambda(n),\lambda(n+2))): for a
-twin pair both profiles equal ((1)).</p>
-<p><strong>Corollary 2.3.</strong> The detectors constructed in [D26, Q26, U26] cannot be
-used as coordinates in an Alpöge-type transplant. Indeed (Q_C(n)),
-(L_C(n)=\mu(n)), (M_C(n)=[s]d_s(n)) and every polynomial combination of
+also to any function of the form <span class="math-inline">\(\psi(\lambda(n),\lambda(n+2))\)</span>: for a
+twin pair both profiles equal <span class="math-inline">\((1)\)</span>.</p>
+<p class="theorem"><strong>Corollary 2.3.</strong> The detectors constructed in [D26, Q26, U26] cannot be
+used as coordinates in an Alpöge-type transplant. Indeed <span class="math-inline">\(Q_C(n)\)</span>,
+<span class="math-inline">\(L_C(n)=\mu(n)\)</span>, <span class="math-inline">\(M_C(n)=[s]d_s(n)\)</span> and every polynomial combination of
 them depend only on the profile, so by Theorem 2.2 the corresponding
 coordinate vectors are constant on twin prime pairs.</p>
-<h2>3. What the obstruction excludes, and what it does not</h2>
+<h2 id="3-what-the-obstruction-excludes-and-what-it-does-not">3. What the obstruction excludes, and what it does not<a class="heading-anchor" href="#3-what-the-obstruction-excludes-and-what-it-does-not" aria-label="Link to this section">#</a></h2>
 <p>Theorem 2.2 covers in particular the whole class of shifted divisor
-correlations
-[
- d_{k_1}(n)\cdots d_{k_r}(n)\,d_{l_1}(n+2)\cdots d_{l_s}(n+2),
- \tag{3.1}
-]
-which is exactly the class evaluated by Walsh's theorem and its variants.
-Since each factor equals a fixed number (k_i) or (l_j) on a twin pair,
-every such monomial is constant on (\mathcal P_x). Thus the natural
+correlations</p>
+<div class="math-display">\[d_{k_1}(n)\cdots d_{k_r}(n)\,d_{l_1}(n+2)\cdots d_{l_s}(n+2), \tag{3.1}\]</div>
+<p>which is exactly the class evaluated by Walsh's theorem and its variants.
+Since each factor equals a fixed number <span class="math-inline">\(k_i\)</span> or <span class="math-inline">\(l_j\)</span> on a twin pair,
+every such monomial is constant on <span class="math-inline">\(\mathcal P_x\)</span>. Thus the natural
 analytic objects of the divisor-correlation theory are precisely the wrong
 coordinates for a lattice/covolume transplant: they are constant where they
 would need to vary.</p>
@@ -174,33 +249,36 @@ would need to vary.</p>
 It says that no transplant can be built from coordinates determined by the
 prime-factorisation profiles, which includes all divisor-function and
 divisor-moment coordinates. Coordinates which genuinely vary among primes —
-for instance functions of (p) modulo a modulus, Dirichlet characters at
-(p), or other arithmetic data of (p) itself — are not covered.</p>
-<p><strong>Proposition 3.1 (a finite-set version).</strong> Suppose (v(p)) takes values in a
-finite set (S\subset\mathbb R^R) with (|S|=s), on all primes. Put
-(N_t=#{(p,p+2)\in\mathcal P_x:v(p)=t}). Then
-[
- G=\sum_{t\in S}N_t\,tt^{\mathsf T},
- \tag{3.2}
-]
-so (G) is determined by the (s) integers (N_t), and every quantity
-computed from (G) is a function of these counts alone.</p>
-<p><em>Proof.</em> Group the sum (1.1) according to the value of (v(p)). (\square)</p>
-<p>Thus, if (v) takes finitely many values, the Gram matrix carries no
+for instance functions of <span class="math-inline">\(p\)</span> modulo a modulus, Dirichlet characters at
+<span class="math-inline">\(p\)</span>, or other arithmetic data of <span class="math-inline">\(p\)</span> itself — are not covered.</p>
+<p class="theorem"><strong>Proposition 3.1 (a finite-set version).</strong> Suppose <span class="math-inline">\(v(p)\)</span> takes values in a
+finite set <span class="math-inline">\(S\subset\mathbb R^R\)</span> with <span class="math-inline">\(|S|=s\)</span>, on all primes. Put
+<span class="math-inline">\(N_t=\#\{(p,p+2)\in\mathcal P_x:v(p)=t\}\)</span>. Then</p>
+<div class="math-display">\[G=\sum_{t\in S}N_t\,tt^{\mathsf T}, \tag{3.2}\]</div>
+<p>so <span class="math-inline">\(G\)</span> is determined by the <span class="math-inline">\(s\)</span> integers <span class="math-inline">\(N_t\)</span>, and every quantity
+computed from <span class="math-inline">\(G\)</span> is a function of these counts alone.</p>
+<p class="proof"><em>Proof.</em> Group the sum (1.1) according to the value of <span class="math-inline">\(v(p)\)</span>. <span class="math-inline">\(\square\)</span></p>
+<p>Thus, if <span class="math-inline">\(v\)</span> takes finitely many values, the Gram matrix carries no
 information beyond the distribution of the twin pairs among the finitely many
 values. This is the precise sense in which a lower bound "independent of the
-twin-prime count" cannot be extracted from such a (G) alone.</p>
-<h2>4. What a successful transplant would require</h2>
+twin-prime count" cannot be extracted from such a <span class="math-inline">\(G\)</span> alone.</p>
+<h2 id="4-what-a-successful-transplant-would-require">4. What a successful transplant would require<a class="heading-anchor" href="#4-what-a-successful-transplant-would-require" aria-label="Link to this section">#</a></h2>
 <p>Combining the above, an Alpöge-type scheme for twin primes would need a
-coordinate vector (v(p)\in\mathbb R^R), (R\ge2), such that</p>
+coordinate vector <span class="math-inline">\(v(p)\in\mathbb R^R\)</span>, <span class="math-inline">\(R\ge2\)</span>, such that</p>
 <ol>
-<li>(v(p)) is not constant on twin prime pairs, and in fact the values
-   (v(p)) separate a positive proportion of the pairs (otherwise the rank
-   of (G) is smaller than (R));</li>
-<li>there is an arithmetic lower bound on the size or determinant of (G)
+<li>
+<p><span class="math-inline">\(v(p)\)</span> is not constant on twin prime pairs, and in fact the values
+   <span class="math-inline">\(v(p)\)</span> separate a positive proportion of the pairs (otherwise the rank
+   of <span class="math-inline">\(G\)</span> is smaller than <span class="math-inline">\(R\)</span>);</p>
+</li>
+<li>
+<p>there is an arithmetic lower bound on the size or determinant of <span class="math-inline">\(G\)</span>
    which is <strong>independent</strong> of the number of twin pairs and is not reduced to
-   the finitely many counts in (3.2);</li>
-<li>an upper bound is obtained by a "short vectors" or counting argument.</li>
+   the finitely many counts in (3.2);</p>
+</li>
+<li>
+<p>an upper bound is obtained by a "short vectors" or counting argument.</p>
+</li>
 </ol>
 <p>Condition 1 fails maximally for every coordinate system built from divisor
 functions: the vector is literally constant. This identifies, as a concrete
@@ -208,36 +286,36 @@ structural gap, what must be supplied before the Alpöge analogy can be pushed
 further: coordinates depending on arithmetic data of the primes themselves,
 together with a genuinely independent arithmetic lower bound for their Gram
 matrix.</p>
-<h2>5. Summary</h2>
+<h2 id="5-summary">5. Summary<a class="heading-anchor" href="#5-summary" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Any function depending only on the prime-factorisation profile is constant
-  on primes, because every prime has profile ((1)).</li>
+  on primes, because every prime has profile <span class="math-inline">\((1)\)</span>.</li>
 <li>Every polynomial combination of divisor functions
-  (d_k(n),d_l(n+2)) is therefore constant on twin prime pairs; so is every
+  <span class="math-inline">\(d_k(n),d_l(n+2)\)</span> is therefore constant on twin prime pairs; so is every
   shifted divisor correlation evaluated by Walsh-type theorems.</li>
 <li>Consequently the Gram matrix attached to such coordinates has rank at most
-  (1), and no covolume/lattice argument of Alpöge type can be built from
+  <span class="math-inline">\(1\)</span>, and no covolume/lattice argument of Alpöge type can be built from
   them.</li>
 <li>The obstruction is structural and exact, not a matter of insufficient
   analytic estimates. It does not rule out coordinates depending on the
   primes themselves (characters, residue data, or other arithmetic invariants),
   which are precisely what a successful transplant would have to introduce.</li>
 </ul>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[D26] Twinsieve Working Group, <em>Divisor-moment parity detectors: squarefree
   interpolation, prime-power obstruction, and a sieve-constant barrier</em>,
   this repository (2026).</li>
 <li>[Q26] Twinsieve Working Group, <em>A quadratic prime detector in divisor
-  functions on every bounded-(\Omega) layer</em>, this repository (2026).</li>
+  functions on every bounded-<span class="math-inline">\(\Omega\)</span> layer</em>, this repository (2026).</li>
 <li>[U26] Twinsieve Working Group, <em>Uniqueness of the quadratic divisor prime
-  detector on every bounded-(\Omega) layer</em>, this repository (2026).</li>
+  detector on every bounded-<span class="math-inline">\(\Omega\)</span> layer</em>, this repository (2026).</li>
 <li>[W26] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>,
   arXiv:2610.40439v2 (preprint, 2026), Theorem 1.1.</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/alpoge-transplant-profile-obstruction.md">docs/papers/alpoge-transplant-profile-obstruction.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/alpoge-transplant-profile-obstruction.md">docs/papers/alpoge-transplant-profile-obstruction.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

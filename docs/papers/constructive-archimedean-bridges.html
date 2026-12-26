@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Constructive Archimedean bridges: the theta-transmission law, an uncertainty-principle falsification of the width–Sobolev trade, and the short-interval localization barrier — Twinsieve</title>
+  <meta name="description" content="Round #47 switches from defensive auditing to constructive bridge-building: using the structural laws distilled in rounds #45–#46 (the U0′ Archimedean-necessity axiom; the weight-boundary criterion — period/spectral channels transport divisor-type convolution weights, not primitive weights; and the project's M2c…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/constructive-archimedean-bridges.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,36 +36,133 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Constructive Archimedean bridges: the theta-transmission law, an uncertainty-principle falsification of the width–Sobolev trade, and the short-interval localization barrier</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Constructive Archimedean bridges: the theta-transmission law, an uncertainty-principle falsification of the width–Sobolev trade, and the short-interval localization barrier</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-24</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/constructive-archimedean-bridges.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Constructive Archimedean bridges: the theta-transmission law, an uncertainty-principle falsification of the width–Sobolev trade, and the short-interval localization barrier</h1>
-<p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-setup">1. Setup</a></li><li class="level-2"><a href="#2-p194-the-theta-transmission-law">2. P194 — the theta-transmission law</a></li><li class="level-2"><a href="#3-p195-the-widthsobolev-trade">3. P195 — the width–Sobolev trade</a></li><li class="level-2"><a href="#4-p196-the-localization-bridge">4. P196 — the localization bridge</a></li><li class="level-2"><a href="#5-the-updated-gate-and-the-three-new-laws">5. The updated gate and the three new laws</a></li><li class="level-2"><a href="#6-scope-statement">6. Scope statement</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
 <p><em>Unreviewed preprint (round #47 of the twinsieve ledger; companion Chinese round report: docs/ROUND47-constructive-bridges.md). No DOI, no peer review. An independent adversarial referee agent (fresh context) blind-verified all anchors through arXiv/msp.org/Numdam fetches, independently re-derived every scaling argument, and adjudicated all verdicts; its raw opinions are quoted verbatim in the round report.</em></p>
 <blockquote>
 <p><strong>Positioning note (added after author review, 2026-12-24):</strong> This document is a <em>systematization and engineering audit</em> — a faithful organisation of classical analytic number-theoretic principles and of this project's own prior results, with adversarial verification of external anchors. It is intended as an AI-assisted research-workflow and pitfall-avoidance reference; the authors do <strong>not</strong> claim it as original pure-number-theory research. The genuinely new mathematical content of this program is concentrated in the companion paper <em>A perturbation calculus for the singular series of admissible tuples</em> (docs/papers/singular-series-calculus.md), which contains the perturbation ratio formula, the dilation law, and the non-monotonicity theorem for admissible superset extension.</p>
 </blockquote>
 <hr />
-<h2>Abstract</h2>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>Round #47 switches from defensive auditing to <strong>constructive bridge-building</strong>: using the structural laws distilled in rounds #45–#46 (the U0′ Archimedean-necessity axiom; the weight-boundary criterion — period/spectral channels transport divisor-type convolution weights, not primitive weights; and the project's M2c wide-cluster base), three bridges are built and audited. Two positive laws and one open lemma with a precise shape emerge:</p>
 <ol>
 <li>
@@ -80,20 +178,20 @@
 <p>The round adds three structural laws to the project's toolbox — the <strong>theta-transmission law</strong>, the <strong>dual-derivative inverse law</strong> (D^{3/2} in L², D² in sup), and the <strong>weight-boundary criterion</strong> (re-confirmed on all three bridges) — and generates the next batch P197–P199 (awaiting human confirmation).</p>
 <p>Nothing here improves any classical upper-bound constant (Lichtman's 3.29956 is a fetched, pre-existing record, registered as such), performs any numerical computation (the only computation in the paper is a symbolic scaling derivation, independently re-derived by the referee), or constitutes a proof or disproof of the twin prime conjecture.</p>
 <hr />
-<h2>1. Setup</h2>
+</section><h2 id="1-setup">1. Setup<a class="heading-anchor" href="#1-setup" aria-label="Link to this section">#</a></h2>
 <p>Ruler unchanged. Four mandatory steps per proposition; verdicts adjudicated by an independent referee subagent in a fresh context (fetches through arXiv/msp.org; independent re-derivation of all scalings; referee corrections adopted in full). Carried forward: U0′ (P191), the weight-boundary criterion (P192/P193, with published anchors), the M2c base (width gain, tight-prime compression).</p>
-<h2>2. P194 — the theta-transmission law</h2>
+<h2 id="2-p194-the-theta-transmission-law">2. P194 — the theta-transmission law<a class="heading-anchor" href="#2-p194-the-theta-transmission-law" aria-label="Link to this section">#</a></h2>
 <p><strong>Construction.</strong> π₂(x) ≤ Σ Λ♯(n)Λ♯(n+2), where Λ♯ ranges over standard Selberg-type majorants (Λ ≤ Λ♯). Expansion gives x·𝔍(λ) plus off-diagonal divisor-type shifted-convolution error terms, which the Kuznetsov channel evaluates with power saving.</p>
 <p><strong>Law (theta-transmission).</strong> The upper-bound constant depends on exactly two degrees of freedom — the cone shape (β₂(κ)) and the level θ — and the spectral channel's contribution enters <strong>only through θ</strong>. Fetched anchors: Lichtman's Theorem 1.1 (D = x^{10/17−ε}) and Theorem 1.2 (π₂(x) ≲ 3.29956Π(x)) verbatim; ANT 19:1 (2025) publication confirmed via the msp.org record (the arXiv page carries no journal-ref). Referee's historical audit: no counterexample of a spectral input improving the constant without θ.</p>
 <p><strong>Falsification (scoped).</strong> Within standard Selberg-type assemblies, a θ-independent spectral constant-improvement channel does not exist. Scope lock: non-Selberg-type weight systems whose constants depend directly on spectral data are outside the falsification's reach.</p>
-<h2>3. P195 — the width–Sobolev trade</h2>
+<h2 id="3-p195-the-widthsobolev-trade">3. P195 — the width–Sobolev trade<a class="heading-anchor" href="#3-p195-the-widthsobolev-trade" aria-label="Link to this section">#</a></h2>
 <p><strong>Naive sub-proposition (falsified).</strong> w_D(x) = w(x/D) ⟹ Ŵ_D(ξ) = D·Ŵ(Dξ) ⟹ ‖Ŵ_D′‖² = D³‖Ŵ′‖² (L²) and ‖Ŵ_D′‖<em>∞ = D²‖Ŵ′‖</em>∞ (sup): widening raises dual derivative norms in both books. The referee independently re-derived the scaling and added the L¹-normalization robustness check (D^{1/2}; direction unchanged).</p>
 <p><strong>Open lemma L195* (precise shape).</strong> In the Kuznetsov sum, the dual-term count shrinks as the support narrows. The equilibrium — D^{3/2} (L²) / D² (sup) derivative growth × the (explicit-unknown) term-count reduction, Bessel-kernel-specific — has no published answer; independent searches by the referee found none. The delta-method literature optimizes test-function width per application and never states a general scaling theorem of this shape.</p>
-<h2>4. P196 — the localization bridge</h2>
+<h2 id="4-p196-the-localization-bridge">4. P196 — the localization bridge<a class="heading-anchor" href="#4-p196-the-localization-bridge" aria-label="Link to this section">#</a></h2>
 <p><strong>Alignment.</strong> Short intervals [x, x+H] are the Archimedean implementation of additive localization (U0′-aligned); Matomäki–Radziwiłł (Ann. 183 (2016), Theorem 1, arbitrary 2 ≤ h ≤ X) supplies the first-moment approximation.</p>
 <p><strong>Gaps (explicit, per the referee).</strong> (i) Primitive-weight boundary: Λ fails at the P192 boundary. (ii) Second-moment layer: upgrading the first-moment approximation to main-term-level pinning of Σ d(n)d(n+g) over almost-all x requires a variance-layer estimate — no published theorem (three searches; zero hits). <strong>Anti-misuse clause:</strong> MRT (Proc. LMS 118 (2019), 284–350) averages over almost-all <em>shifts</em> — orthogonal; never cite as coverage. Divisor-type version: <strong>open construction candidate</strong>. The ×2×3 affine-rigidity route is not selected (EKL's positive-entropy classification covers diagonal linear actions; no published affine version — ledgered without the word "impossible").</p>
-<h2>5. The updated gate and the three new laws</h2>
-<table>
+<h2 id="5-the-updated-gate-and-the-three-new-laws">5. The updated gate and the three new laws<a class="heading-anchor" href="#5-the-updated-gate-and-the-three-new-laws" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Bridge</th>
@@ -134,26 +232,44 @@
 <td><strong>blocked (Λ) + divisor version open-construction</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>New laws:</strong> (1) the theta-transmission law; (2) the dual-derivative inverse law (D^{3/2} L² / D² sup, normalization-robust); (3) the weight-boundary criterion, re-confirmed on all three bridges.</p>
-<h2>6. Scope statement</h2>
+<h2 id="6-scope-statement">6. Scope statement<a class="heading-anchor" href="#6-scope-statement" aria-label="Link to this section">#</a></h2>
 <p>No new sieve; no classical constant improved; zero numerical computation (the scaling argument is symbolic and was independently re-derived); no claim toward proving or disproving the twin prime conjecture. P194's falsification is scoped to standard Selberg-type assemblies. UNVERIFIED items (Lichtman's well-factorable 66/107 preprint; a specific Radziwiłł–Soundararajan short-interval bound) remain flagged and must not be upgraded before fetching.</p>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <p>(all blind-verified by Referee #2; full fetch table in docs/ROUND47-constructive-bridges.md §5)</p>
 <ol>
-<li>H. Iwaniec, E. Kowalski, <em>Spectral Methods of Automorphic Forms</em>.</li>
-<li>J. D. Lichtman, <em>A modification of the linear sieve, and the count of twin primes</em>, Alg. Number Th. 19:1 (2025), 1–?? (arXiv:2109.02851; journal record via msp.org).</li>
-<li>B. Topacogullari, <em>The shifted convolution of divisor functions</em>, Q. J. Math. 67 (2016), 331–363 (arXiv:1506.02608; exponents 8/9 truncated, ≈7/8 smoothed).</li>
-<li>S. Drappeau, <em>Sums of Kloosterman sums in arithmetic progressions…</em>, Proc. London Math. Soc. 114 (2017), 684–732 (arXiv:1504.05549; Titchmarsh series GRH-conditional).</li>
-<li>O. Bettin, S. Chandee, <em>Trilinear forms with Kloosterman fractions</em>, Adv. Math. 328 (2018), 1234–1262 (arXiv:1502.00769; tool paper).</li>
-<li>K. Matomäki, M. Radziwiłł, <em>Multiplicative functions in short intervals</em>, Ann. of Math. 183 (2016), 1015–1056 (arXiv:1501.04585).</li>
-<li>K. Matomäki, M. Radziwiłł, T. Tao, <em>Correlations of the von Mangoldt and higher divisor functions I</em>, Proc. London Math. Soc. 118 (2019), 284–350 (arXiv:1707.01315; shift-averaged — anti-misuse clause).</li>
-<li>M. Einsiedler, A. Katok, E. Lindenstrauss, <em>Invariant measures and the set of exceptions to Littlewood's conjecture</em>, Ann. of Math. 164 (2006), 513–560 (arXiv:math/0612721).</li>
-<li>T. Tao, log-weighted two-point Chowla, Forum of Math., Pi 4 (2016) e8 (arXiv:1509.05422).</li>
-</ol>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/constructive-archimedean-bridges.md">docs/papers/constructive-archimedean-bridges.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+<li>
+<p>H. Iwaniec, E. Kowalski, <em>Spectral Methods of Automorphic Forms</em>.</p>
+</li>
+<li>
+<p>J. D. Lichtman, <em>A modification of the linear sieve, and the count of twin primes</em>, Alg. Number Th. 19:1 (2025), 1–?? (arXiv:2109.02851; journal record via msp.org).</p>
+</li>
+<li>
+<p>B. Topacogullari, <em>The shifted convolution of divisor functions</em>, Q. J. Math. 67 (2016), 331–363 (arXiv:1506.02608; exponents 8/9 truncated, ≈7/8 smoothed).</p>
+</li>
+<li>
+<p>S. Drappeau, <em>Sums of Kloosterman sums in arithmetic progressions…</em>, Proc. London Math. Soc. 114 (2017), 684–732 (arXiv:1504.05549; Titchmarsh series GRH-conditional).</p>
+</li>
+<li>
+<p>O. Bettin, S. Chandee, <em>Trilinear forms with Kloosterman fractions</em>, Adv. Math. 328 (2018), 1234–1262 (arXiv:1502.00769; tool paper).</p>
+</li>
+<li>
+<p>K. Matomäki, M. Radziwiłł, <em>Multiplicative functions in short intervals</em>, Ann. of Math. 183 (2016), 1015–1056 (arXiv:1501.04585).</p>
+</li>
+<li>
+<p>K. Matomäki, M. Radziwiłł, T. Tao, <em>Correlations of the von Mangoldt and higher divisor functions I</em>, Proc. London Math. Soc. 118 (2019), 284–350 (arXiv:1707.01315; shift-averaged — anti-misuse clause).</p>
+</li>
+<li>
+<p>M. Einsiedler, A. Katok, E. Lindenstrauss, <em>Invariant measures and the set of exceptions to Littlewood's conjecture</em>, Ann. of Math. 164 (2006), 513–560 (arXiv:math/0612721).</p>
+</li>
+<li>
+<p>T. Tao, log-weighted two-point Chowla, Forum of Math., Pi 4 (2016) e8 (arXiv:1509.05422).</p>
+</li>
+</ol></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/constructive-archimedean-bridges.md">docs/papers/constructive-archimedean-bridges.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

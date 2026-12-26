@@ -22,6 +22,7 @@ UTC; an explicit paper publication date remains the human-facing publication dat
 import argparse
 import datetime
 import glob
+import html
 import io
 import json
 import os
@@ -55,6 +56,8 @@ Doc = namedtuple(
 Doc.__new__.__defaults__ = ("", 0, False)
 
 MD_EXTENSIONS = ["tables", "fenced_code", "sane_lists", "md_in_html"]
+
+MATHJAX_URL = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
 
 REPORT_REL = "docs/REPORT.md"
 PAPER_ORDER_REL = "docs/papers/paper-order.json"
@@ -165,6 +168,7 @@ DOC_TEMPLATE = """<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>%(PAGE_TITLE)s</title>
+  <meta name="description" content="%(C_ABSTRACT)s">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="%(SELF_URL)s">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -182,33 +186,131 @@ DOC_TEMPLATE = """<!DOCTYPE html>
   <script type="application/ld+json">
 %(JSONLD)s
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\\\(', '\\\\)'], ['$', '$']],
+        displayMath: [['\\\\[', '\\\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="%(BASE)s">&larr; Twinsieve home</a></p>
-    <h1>%(H_TITLE)s</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> %(DATE)s &bull; <strong>Status:</strong> %(STATUS)s</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="%(BASE)s">Twinsieve</a><span>/</span><a href="%(BASE)s#paper-list">Papers</a>
+      </nav>
+      <h1>%(H_TITLE)s</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> %(DATE)s</span>
+        <span><strong>Status</strong> %(STATUS)s</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="%(SRC_URL)s">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 %(RETRACTION_NOTICE)s
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-%(BODY)s
-  </main>
-  <footer>
-    <p>Source: <a href="%(SRC_URL)s">%(SRC_REL)s</a> (Markdown) &bull; <a href="%(BASE)s">Back to the Twinsieve landing page</a></p>
-  </footer>
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main>%(BODY)s</main>
+    <footer>
+      <p>Source: <a href="%(SRC_URL)s">%(SRC_REL)s</a> (Markdown) &bull; <a href="%(BASE)s">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>
 """
@@ -616,15 +718,199 @@ def _status(rel, retracted=False):
     return "Preprint (unreviewed)"
 
 
+def _protect_math_spans(text, protected):
+    """Replace TeX spans with inert tokens so Markdown cannot corrupt them."""
+
+    def store(match, display):
+        value = match.group(0)
+        if value.startswith("$$"):
+            inner = value[2:-2]
+        elif value.startswith("$"):
+            inner = value[1:-1]
+        elif value.startswith(r"\[") or value.startswith(r"\("):
+            inner = value[2:-2]
+        else:
+            inner = value
+        # TeX treats line breaks as whitespace. Normalising wrapped source lines
+        # also repairs cases such as "\\text{\n prime}" in the original notes.
+        inner = re.sub(r"\s*\n\s*", " ", inner).strip()
+        token = "@@TWINSIEVE_MATH_%d@@" % len(protected)
+        protected[token] = (display, inner)
+        return "\n\n" + token + "\n\n" if display else token
+
+    display_math = re.compile(r"\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$")
+    inline_math = re.compile(r"\\\([\s\S]*?\\\)|(?<!\\)\$(?!\$)(?:\\.|[^$])+\$")
+    text = display_math.sub(lambda match: store(match, True), text)
+    text = inline_math.sub(lambda match: store(match, False), text)
+    return text
+
+
+def _protect_math_outside_code(text):
+    """Protect TeX without changing fenced or inline code."""
+    protected = {}
+    output = []
+    buffer = []
+    lines = text.splitlines(True)
+    fence = None
+
+    def flush_buffer():
+        if not buffer:
+            return
+        chunk = "".join(buffer)
+        parts = re.split(r"(`[^`\n]*`)", chunk)
+        for index, part in enumerate(parts):
+            if index % 2:
+                output.append(part)
+            else:
+                part = re.sub(r"([^\n])\n([ \t]*\d+\.\s+)", r"\1\n\n\2", part)
+                output.append(_protect_math_spans(part, protected))
+        buffer.clear()
+
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        match = re.match(r"^\s{0,3}(`{3,}|~{3,})", line)
+        if match and fence is None:
+            flush_buffer()
+            fence = match.group(1)
+            output.append(line)
+            index += 1
+            continue
+        output.append(line) if fence is not None else buffer.append(line)
+        if fence is not None:
+            closing = r"^\s{0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*$"
+            if re.match(closing, line):
+                fence = None
+        index += 1
+    flush_buffer()
+    return "".join(output), protected
+
+
+def _restore_math(body_html, protected):
+    """Restore protected TeX as escaped, MathJax-ready HTML."""
+    for token, (display, tex) in protected.items():
+        escaped = html.escape(tex, quote=False)
+        if display:
+            replacement = '<div class="math-display">\\[' + escaped + '\\]</div>'
+            body_html = body_html.replace("<p>" + token + "</p>", replacement)
+            body_html = body_html.replace(token, replacement)
+        else:
+            replacement = '<span class="math-inline">\\(' + escaped + '\\)</span>'
+            body_html = body_html.replace(token, replacement)
+    return body_html
+
+
+def _plain_heading_text(content):
+    plain = html.unescape(re.sub(r"<[^>]+>", "", content))
+    plain = re.sub(r"\\\(|\\\)|\\\[|\\\]|\$", "", plain)
+    return re.sub(r"\s+", " ", plain).strip()
+
+
+def _heading_slug(content, seen):
+    plain = _plain_heading_text(content).lower().strip()
+    slug = re.sub(r"[^\w\s-]", "", plain, flags=re.UNICODE)
+    slug = re.sub(r"[\s_]+", "-", slug).strip("-") or "section"
+    count = seen.get(slug, 0)
+    seen[slug] = count + 1
+    return slug if count == 0 else "%s-%d" % (slug, count + 1)
+
+
+def _add_heading_ids_and_toc(body_html):
+    seen = {}
+    headings = []
+
+    def replace_heading(match):
+        level = int(match.group(1))
+        attributes = match.group(2) or ""
+        content = match.group(3)
+        slug = _heading_slug(content, seen)
+        if level in (2, 3):
+            headings.append((level, _plain_heading_text(content), slug))
+        anchor = '<a class="heading-anchor" href="#%s" aria-label="Link to this section">#</a>' % slug
+        return '<h%d%s id="%s">%s%s</h%d>' % (level, attributes, slug, content, anchor, level)
+
+    body_html = re.sub(
+        r"<h([1-6])([^>]*)>(.*?)</h\1>",
+        replace_heading,
+        body_html,
+        flags=re.DOTALL,
+    )
+    if not headings:
+        return body_html, ""
+
+    items = []
+    for level, title, slug in headings:
+        items.append(
+            '<li class="level-%d"><a href="#%s">%s</a></li>'
+            % (level, slug, html.escape(title))
+        )
+    toc = (
+        '<aside class="toc" aria-label="Table of contents">'
+        '<p class="toc-title">On this page</p><ol>'
+        + "".join(items)
+        + "</ol></aside>"
+    )
+    return body_html, toc
+
+
+def _decorate_paper_body(body_html):
+    body_html = re.sub(r"<h1[^>]*>.*?</h1>", "", body_html, count=1, flags=re.DOTALL)
+    body_html = body_html.replace(
+        "<p><strong>Twinsieve Working Group</strong></p>",
+        '<p class="source-author">Twinsieve Working Group</p>',
+    )
+    body_html = body_html.replace(
+        "<p><strong>Status:</strong>",
+        '<p class="source-status"><strong>Status:</strong>',
+    )
+    body_html = re.sub(
+        r"<p><strong>((?:Lemma|Proposition|Theorem|Definition|Corollary|Example|Remark)\b[^<]*)</strong>",
+        r'<p class="theorem"><strong>\1</strong>',
+        body_html,
+    )
+    body_html = body_html.replace("<p><em>Proof.</em>", '<p class="proof"><em>Proof.</em>')
+    body_html = body_html.replace("<table>", '<div class="table-scroll"><table>')
+    body_html = body_html.replace("</table>", "</table></div>")
+    body_html, toc = _add_heading_ids_and_toc(body_html)
+    body_html = re.sub(
+        r'(<h2[^>]*id="abstract"[^>]*>.*?</h2>)(.*?)(?=<h2\b|\Z)',
+        r'<section class="abstract-box">\1\2</section>',
+        body_html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    if toc:
+        return (
+            '<div class="paper-layout">'
+            + toc
+            + '<article class="paper-body">'
+            + body_html
+            + "</article></div>"
+        )
+    return '<article class="paper-body paper-body-wide">' + body_html + "</article>"
+
+
+def _render_paper_markdown(text):
+    text, protected = _protect_math_outside_code(text)
+    body_html = markdown.markdown(text, extensions=MD_EXTENSIONS)
+    body_html = _restore_math(body_html, protected)
+    return _decorate_paper_body(body_html)
+
+
 def build_doc(rel, lang, manifest_order=None):
     """Build the one Doc record that drives every output for this document."""
     manifest_order = manifest_order if manifest_order is not None else _load_paper_order()
     text = _read_text(os.path.join(ROOT, rel.replace("/", os.sep)))
     lines = text.splitlines()
     _, body_start = _front_matter(lines)
-    body_text = "\n".join(lines[body_start:]) + ("\n" if lines[body_start:] else "")
+    body_lines = lines[body_start:]
+    while body_lines and not body_lines[0].strip():
+        body_lines = body_lines[1:]
+    if body_lines and body_lines[0].startswith("# "):
+        body_lines = body_lines[1:]
+    body_text = "\n".join(body_lines) + ("\n" if body_lines else "")
     date, modified, sort_order, title, abstract, retracted = _document_meta(rel, manifest_order)
-    body_html = markdown.markdown(body_text, extensions=MD_EXTENSIONS)
+    body_html = _render_paper_markdown(body_text)
     return Doc(
         rel,
         re.sub(r"\.md$", ".html", rel),

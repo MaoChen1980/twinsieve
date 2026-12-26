@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A quadratic prime detector in divisor functions on every bounded-\(\Omega\) layer — Twinsieve</title>
+  <meta name="description" content="For \(n=\prod_i p_i^{a_i}\) and a complex parameter \(s\), put \[ d_s(n):=\prod_i\binom{s+a_i-1}{a_i}. \] Then \(d_s(n)\) is a polynomial in \(s\) of degree \(\Omega(n)\), and \(d_k(n)\) is the usual \(k\)-fold divisor function for integers \(k\ge1\). We prove the exact identity \[ \mathbf 1_{\{n\text{ prime}\}}…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/quadratic-divisor-prime-detector.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,386 +36,387 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>A quadratic prime detector in divisor functions on every bounded-\(\Omega\) layer</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-26 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>A quadratic prime detector in divisor functions on every bounded-\(\Omega\) layer</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-26</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/quadratic-divisor-prime-detector.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>A quadratic prime detector in divisor functions on every bounded-(\Omega) layer</h1>
-<p><strong>Twinsieve Working Group</strong></p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-26. This note records an exact
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-the-divisor-polynomial-and-its-two-distinguished-functionals">1. The divisor polynomial and its two distinguished functionals</a></li><li class="level-2"><a href="#2-a-quadratic-factorization-on-bounded-omega-layers">2. A quadratic factorization on bounded-\Omega layers</a></li><li class="level-2"><a href="#3-minimal-sos-degree-is-4-for-every-cge2">3. Minimal SOS degree is 4 for every C\ge2</a></li><li class="level-2"><a href="#4-what-this-does-and-does-not-supply-for-twin-primes">4. What this does and does not supply for twin primes</a></li><li class="level-2"><a href="#5-uniqueness-now-proved">5. Uniqueness (now proved)</a></li><li class="level-2"><a href="#6-summary">6. Summary</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p class="source-author">Twinsieve Working Group</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26. This note records an exact
 elementary identity for the prime indicator in terms of the divisor polynomial
-(d_s(n)). It does not prove the twin-prime conjecture, gives no new (H_1)
+<span class="math-inline">\(d_s(n)\)</span>. It does not prove the twin-prime conjecture, gives no new <span class="math-inline">\(H_1\)</span>
 bound, and does not supply an averaged correlation theorem.</p>
 <p><strong>Correction (2026-12-26).</strong> The pointwise identity (0.1) below is classical:
-([s]d_s(n)=\Lambda(n)/\log n), the coefficient of (n^{-s}) in
-(\log\zeta(s)), so (0.1) is the elementary identity
-(\mathbf1_{{n\text{ prime}}}=-\mu(n)\Lambda(n)/\log n). The new content of
+<span class="math-inline">\([s]d_s(n)=\Lambda(n)/\log n\)</span>, the coefficient of <span class="math-inline">\(n^{-s}\)</span> in
+<span class="math-inline">\(\log\zeta(s)\)</span>, so (0.1) is the elementary identity
+<span class="math-inline">\(\mathbf1_{\{n\text{ prime}\}}=-\mu(n)\Lambda(n)/\log n\)</span>. The new content of
 this note is the layer-restricted algebraic packaging — the interpolation to
-(d_1,\dots,d_C), the resulting quadratic factorization, and the SOS degree
+<span class="math-inline">\(d_1,\dots,d_C\)</span>, the resulting quadratic factorization, and the SOS degree
 statement — not the pointwise identity itself. The same remark applies to the
 uniqueness statement proved in [U26].</p>
-<h2>Abstract</h2>
-<p>For (n=\prod_i p_i^{a_i}) and a complex parameter (s), put
-[
- d_s(n):=\prod_i\binom{s+a_i-1}{a_i}.
-]
-Then (d_s(n)) is a polynomial in (s) of degree (\Omega(n)), and
-(d_k(n)) is the usual (k)-fold divisor function for integers (k\ge1).
-We prove the exact identity
-[
- \mathbf 1_{{n\text{ prime}}}
- =-d_{-1}(n)\,[s]\,d_s(n)\qquad(n\ge2),
- \tag{0.1}
-]
-where ([s]) denotes the coefficient of (s) in the polynomial
-(s\mapsto d_s(n)). The two factors have arithmetic meanings:
-(d_{-1}(n)=\mu(n)), while ([s]d_s(n)) is zero if (n) has at least two
-distinct prime divisors, and equals (1/a) for (n=p^a); equivalently
-([s]d_s(n)=\Lambda(n)/\log n) for (n\ge2), the coefficient of (n^{-s})
-in (\log\zeta(s)).</p>
-<p>Consequently, on every layer ({n\ge2:\Omega(n)\le C}), the prime indicator is a
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(n=\prod_i p_i^{a_i}\)</span> and a complex parameter <span class="math-inline">\(s\)</span>, put</p>
+<div class="math-display">\[d_s(n):=\prod_i\binom{s+a_i-1}{a_i}.\]</div>
+<p>Then <span class="math-inline">\(d_s(n)\)</span> is a polynomial in <span class="math-inline">\(s\)</span> of degree <span class="math-inline">\(\Omega(n)\)</span>, and
+<span class="math-inline">\(d_k(n)\)</span> is the usual <span class="math-inline">\(k\)</span>-fold divisor function for integers <span class="math-inline">\(k\ge1\)</span>.
+We prove the exact identity</p>
+<div class="math-display">\[\mathbf 1_{\{n\text{ prime}\}} =-d_{-1}(n)\,[s]\,d_s(n)\qquad(n\ge2), \tag{0.1}\]</div>
+<p>where <span class="math-inline">\([s]\)</span> denotes the coefficient of <span class="math-inline">\(s\)</span> in the polynomial
+<span class="math-inline">\(s\mapsto d_s(n)\)</span>. The two factors have arithmetic meanings:
+<span class="math-inline">\(d_{-1}(n)=\mu(n)\)</span>, while <span class="math-inline">\([s]d_s(n)\)</span> is zero if <span class="math-inline">\(n\)</span> has at least two
+distinct prime divisors, and equals <span class="math-inline">\(1/a\)</span> for <span class="math-inline">\(n=p^a\)</span>; equivalently
+<span class="math-inline">\([s]d_s(n)=\Lambda(n)/\log n\)</span> for <span class="math-inline">\(n\ge2\)</span>, the coefficient of <span class="math-inline">\(n^{-s}\)</span>
+in <span class="math-inline">\(\log\zeta(s)\)</span>.</p>
+<p>Consequently, on every layer <span class="math-inline">\(\{n\ge2:\Omega(n)\le C\}\)</span>, the prime indicator is a
 product of two rational linear combinations of
-(d_1(n),\dots,d_C(n)), hence a quadratic detector that factorizes as a
+<span class="math-inline">\(d_1(n),\dots,d_C(n)\)</span>, hence a quadratic detector that factorizes as a
 product of two affine-linear forms. Its square is a
 quartic sum of squares, so the minimal SOS degree of a prime detector on
-(\Omega\le C) is exactly (4) for every (C\ge2). This is in contrast with
-the minimal degree of a polynomial in the single variable (\tau(n)), which
-grows with (C). For a prime-pair functional, however, the product of the two
-quadratic detectors for its two arguments is a ((2,2))-correlation involving four
+<span class="math-inline">\(\Omega\le C\)</span> is exactly <span class="math-inline">\(4\)</span> for every <span class="math-inline">\(C\ge2\)</span>. This is in contrast with
+the minimal degree of a polynomial in the single variable <span class="math-inline">\(\tau(n)\)</span>, which
+grows with <span class="math-inline">\(C\)</span>. For a prime-pair functional, however, the product of the two
+quadratic detectors for its two arguments is a <span class="math-inline">\((2,2)\)</span>-correlation involving four
 divisor factors as written. On the squarefree layer where the detector is
 valid this collapses to a two-point divisor correlation; see §4, where this
 distinction is explained and the remaining obstructions are stated.</p>
 <p>The detector is also unique: every quadratic polynomial in
-(d_1,\dots,d_C) that vanishes on all composite (n\ge2) with
-(\Omega(n)\le C) is a scalar multiple of (Q_C). This is proved in the
+<span class="math-inline">\(d_1,\dots,d_C\)</span> that vanishes on all composite <span class="math-inline">\(n\ge2\)</span> with
+<span class="math-inline">\(\Omega(n)\le C\)</span> is a scalar multiple of <span class="math-inline">\(Q_C\)</span>. This is proved in the
 companion note [U26].</p>
-<h2>1. The divisor polynomial and its two distinguished functionals</h2>
-<p>For (n=\prod_i p_i^{a_i}) and (s\in\mathbb C), set
-[
- d_s(n):=\prod_i\binom{s+a_i-1}{a_i}
- =\prod_i\frac{s(s+1)\cdots(s+a_i-1)}{a_i!}.
- \tag{1.1}
-]
-For (n\ge2), this is a polynomial in (s) of degree exactly
-(\Omega(n)=\sum_i a_i), with zero constant term; at positive integers
-(s=k) it is the usual (k)-fold divisor function. Write (d_1(n)=1).</p>
+</section><h2 id="1-the-divisor-polynomial-and-its-two-distinguished-functionals">1. The divisor polynomial and its two distinguished functionals<a class="heading-anchor" href="#1-the-divisor-polynomial-and-its-two-distinguished-functionals" aria-label="Link to this section">#</a></h2>
+<p>For <span class="math-inline">\(n=\prod_i p_i^{a_i}\)</span> and <span class="math-inline">\(s\in\mathbb C\)</span>, set</p>
+<div class="math-display">\[d_s(n):=\prod_i\binom{s+a_i-1}{a_i} =\prod_i\frac{s(s+1)\cdots(s+a_i-1)}{a_i!}. \tag{1.1}\]</div>
+<p>For <span class="math-inline">\(n\ge2\)</span>, this is a polynomial in <span class="math-inline">\(s\)</span> of degree exactly
+<span class="math-inline">\(\Omega(n)=\sum_i a_i\)</span>, with zero constant term; at positive integers
+<span class="math-inline">\(s=k\)</span> it is the usual <span class="math-inline">\(k\)</span>-fold divisor function. Write <span class="math-inline">\(d_1(n)=1\)</span>.</p>
 <p>Two values of this polynomial are particularly useful:</p>
-<p><strong>Proposition 1.1.</strong> For every (n\ge1),
-[
- d_{-1}(n)=\mu(n),
- \tag{1.2}
-]
-and
-[
- c_1(n):=[s]\,d_s(n)=
- \begin{cases}
- 1/a,&amp;n=p^a\ \text{is a power of one prime},\
- 0,&amp;n\text{ has at least two distinct prime divisors},\
- 0,&amp;n=1.
- \end{cases}
- \tag{1.3}
-]</p>
-<p><em>Proof.</em> Since
-[
- \binom{-1+a-1}{a}=\binom{a-2}{a}
- =\begin{cases}
- -1,&amp;a=1,\
- 0,&amp;a\ge2,
- \end{cases}
-]
-equation (1.2) is immediate from multiplicativity (it is the familiar identity
-(d_{-1}=\mu), the Dirichlet series (\zeta(s)^{-1})). For (1.3), note that
-[
- \binom{s+a-1}{a}
- =\frac{s}{a}\prod_{j=1}^{a-1}\left(1+\frac{s}{j}\right).
- \tag{1.4}
-]
-If (n=p^a), the coefficient of (s) is (1/a). If (n) has at least two
-distinct prime divisors, (d_s(n)) is divisible by (s^{\omega(n)}) with
-(\omega(n)\ge2), so the coefficient of (s) vanishes. (\square)</p>
-<p>The function (c_1) is classical: it is supported on prime powers with
-(c_1(p^a)=1/a), so its Dirichlet series is
-(\sum_nc_1(n)n^{-s}=\sum_p\sum_a p^{-as}/a=\log\zeta(s)). Hence
-[
- c_1(n)=[s]d_s(n)=\frac{\Lambda(n)}{\log n}\qquad(n\ge2).
- \tag{1.5a}
-]</p>
-<p><strong>Theorem 1.2 (the global identity).</strong> For every integer (n\ge2),
-[
- \boxed{\ \mathbf 1_{{n\text{ is prime}}}
- =-d_{-1}(n)\,[s]\,d_s(n).\ }
- \tag{1.5}
-]
-By (1.5a) and (d_{-1}=\mu), this is the classical identity
-(\mathbf1_{{n\text{ prime}}}=-\mu(n)\Lambda(n)/\log n); the proof below
+<p class="theorem"><strong>Proposition 1.1.</strong> For every <span class="math-inline">\(n\ge1\)</span>,</p>
+<div class="math-display">\[d_{-1}(n)=\mu(n), \tag{1.2}\]</div>
+<p>and</p>
+<div class="math-display">\[c_1(n):=[s]\,d_s(n)= \begin{cases} 1/a,&amp;n=p^a\ \text{is a power of one prime},\\ 0,&amp;n\text{ has at least two distinct prime divisors},\\ 0,&amp;n=1. \end{cases} \tag{1.3}\]</div>
+<p class="proof"><em>Proof.</em> Since</p>
+<div class="math-display">\[\binom{-1+a-1}{a}=\binom{a-2}{a} =\begin{cases} -1,&amp;a=1,\\ 0,&amp;a\ge2, \end{cases}\]</div>
+<p>equation (1.2) is immediate from multiplicativity (it is the familiar identity
+<span class="math-inline">\(d_{-1}=\mu\)</span>, the Dirichlet series <span class="math-inline">\(\zeta(s)^{-1}\)</span>). For (1.3), note that</p>
+<div class="math-display">\[\binom{s+a-1}{a} =\frac{s}{a}\prod_{j=1}^{a-1}\left(1+\frac{s}{j}\right). \tag{1.4}\]</div>
+<p>If <span class="math-inline">\(n=p^a\)</span>, the coefficient of <span class="math-inline">\(s\)</span> is <span class="math-inline">\(1/a\)</span>. If <span class="math-inline">\(n\)</span> has at least two
+distinct prime divisors, <span class="math-inline">\(d_s(n)\)</span> is divisible by <span class="math-inline">\(s^{\omega(n)}\)</span> with
+<span class="math-inline">\(\omega(n)\ge2\)</span>, so the coefficient of <span class="math-inline">\(s\)</span> vanishes. <span class="math-inline">\(\square\)</span></p>
+<p>The function <span class="math-inline">\(c_1\)</span> is classical: it is supported on prime powers with
+<span class="math-inline">\(c_1(p^a)=1/a\)</span>, so its Dirichlet series is
+<span class="math-inline">\(\sum_nc_1(n)n^{-s}=\sum_p\sum_a p^{-as}/a=\log\zeta(s)\)</span>. Hence</p>
+<div class="math-display">\[c_1(n)=[s]d_s(n)=\frac{\Lambda(n)}{\log n}\qquad(n\ge2). \tag{1.5a}\]</div>
+<p class="theorem"><strong>Theorem 1.2 (the global identity).</strong> For every integer <span class="math-inline">\(n\ge2\)</span>,</p>
+<div class="math-display">\[\boxed{\ \mathbf 1_{\{n\text{ is prime}\}} =-d_{-1}(n)\,[s]\,d_s(n).\ } \tag{1.5}\]</div>
+<p>By (1.5a) and <span class="math-inline">\(d_{-1}=\mu\)</span>, this is the classical identity
+<span class="math-inline">\(\mathbf1_{\{n\text{ prime}\}}=-\mu(n)\Lambda(n)/\log n\)</span>; the proof below
 is included for completeness.</p>
-<p><em>Proof.</em> If (n=p) is prime, then (d_{-1}(p)=-1) and
-([s]d_s(p)=1), so the right side is (1). If (n=p^a) with (a\ge2),
-then (d_{-1}(n)=\mu(n)=0). If (n) has at least two distinct prime
-divisors, then ([s]d_s(n)=0) by (1.3). Hence the product is zero for every
-composite (n). (\square)</p>
-<h2>2. A quadratic factorization on bounded-(\Omega) layers</h2>
-<p>Fix (C\ge2). For (n\ge2) with (\Omega(n)\le C), the polynomial
-(s\mapsto d_s(n)) has degree at most (C) and vanishes at (s=0).
-Therefore it is uniquely determined by its values at (s=1,\dots,C), and both
-functionals in (1.5) are linear combinations of (d_1(n),\dots,d_C(n)) with
+<p class="proof"><em>Proof.</em> If <span class="math-inline">\(n=p\)</span> is prime, then <span class="math-inline">\(d_{-1}(p)=-1\)</span> and
+<span class="math-inline">\([s]d_s(p)=1\)</span>, so the right side is <span class="math-inline">\(1\)</span>. If <span class="math-inline">\(n=p^a\)</span> with <span class="math-inline">\(a\ge2\)</span>,
+then <span class="math-inline">\(d_{-1}(n)=\mu(n)=0\)</span>. If <span class="math-inline">\(n\)</span> has at least two distinct prime
+divisors, then <span class="math-inline">\([s]d_s(n)=0\)</span> by (1.3). Hence the product is zero for every
+composite <span class="math-inline">\(n\)</span>. <span class="math-inline">\(\square\)</span></p>
+<h2 id="2-a-quadratic-factorization-on-bounded-omega-layers">2. A quadratic factorization on bounded-<span class="math-inline">\(\Omega\)</span> layers<a class="heading-anchor" href="#2-a-quadratic-factorization-on-bounded-omega-layers" aria-label="Link to this section">#</a></h2>
+<p>Fix <span class="math-inline">\(C\ge2\)</span>. For <span class="math-inline">\(n\ge2\)</span> with <span class="math-inline">\(\Omega(n)\le C\)</span>, the polynomial
+<span class="math-inline">\(s\mapsto d_s(n)\)</span> has degree at most <span class="math-inline">\(C\)</span> and vanishes at <span class="math-inline">\(s=0\)</span>.
+Therefore it is uniquely determined by its values at <span class="math-inline">\(s=1,\dots,C\)</span>, and both
+functionals in (1.5) are linear combinations of <span class="math-inline">\(d_1(n),\dots,d_C(n)\)</span> with
 rational coefficients.</p>
-<p>Let us write these linear forms explicitly. Let (I_C(F)\in\mathbb Q) denote
-the value at (-1) of the unique polynomial of degree (\le C), vanishing at
-(0), that interpolates a function (F) at (1,\dots,C). Then for
-(n\ge2) with (\Omega(n)\le C),
-[
- L_C(n):=I_C(s\mapsto d_s(n))=d_{-1}(n)=\mu(n).
- \tag{2.1}
-]
-Its coefficient form is
-[
- L_C(n)=-\binom{C+1}{2}
- +\sum_{j=2}^{C}(-1)^j\binom{C+1}{C-j}d_j(n)
- \qquad(n\ge2,\ \Omega(n)\le C).
- \tag{2.2}
-]
-This can be checked by substituting the Lagrange interpolation formula at
-(s=-1), or directly by evaluating both sides on the polynomials
-(s,\dots,s^C) and on the actual divisor polynomials.</p>
-<p>Let (\widehat d_s(n)) be the unique polynomial of degree at most (C),
-vanishing at (s=0), with
-(\widehat d_s(n)=d_j(n)) at (s=j), (1\le j\le C). Put
-[
- M_C(n):=[s]\,\widehat d_s(n).
- \tag{2.3}
-]
-Then
-[
- M_C(n)=\sum_{j=1}^{C}(-1)^{j-1}\frac1j\binom Cj d_j(n),
- \tag{2.3a}
-]
-so (M_C) is also a rational linear combination of
-(d_1(n),\dots,d_C(n)), and
-[
- \boxed{\ \mathbf 1_{{n\text{ prime}}}
- =-L_C(n)M_C(n)
- \qquad(1\le\Omega(n)\le C).\ }
- \tag{2.4}
-]
-Thus the prime indicator on (\Omega\le C) is a <strong>product of two
-affine-linear forms</strong> in the (C) divisor values.
-Arithmetically, the hyperplane (L_C(n)=0) contains every non-squarefree
-integer in the layer (because (L_C(n)=\mu(n))), while the hyperplane
-(M_C(n)=0) contains every integer having at least two distinct prime
-divisors (because ([s]d_s(n)=0) there). Their union covers all composite
-integers with (\Omega\le C); a prime lies on neither hyperplane.</p>
-<p>For example, for (C=3) one may take
-[
- L_3(n)=4d_2(n)-d_3(n)-6,\qquad
- M_3(n)=3-\frac32d_2(n)+\frac13d_3(n),
- \tag{2.5}
-]
-so
-[
- \mathbf 1_{{n\text{ prime}}}
- =\frac{(4d_2(n)-d_3(n)-6)(9d_2(n)-2d_3(n)-18)}6
- \qquad(1\le\Omega(n)\le3).
- \tag{2.6}
-]
-At a prime (d_2=2,d_3=3), giving ((-1)(-6)/6=1). For (n=p^2,pq,p^3)
+<p>Let us write these linear forms explicitly. Let <span class="math-inline">\(I_C(F)\in\mathbb Q\)</span> denote
+the value at <span class="math-inline">\(-1\)</span> of the unique polynomial of degree <span class="math-inline">\(\le C\)</span>, vanishing at
+<span class="math-inline">\(0\)</span>, that interpolates a function <span class="math-inline">\(F\)</span> at <span class="math-inline">\(1,\dots,C\)</span>. Then for
+<span class="math-inline">\(n\ge2\)</span> with <span class="math-inline">\(\Omega(n)\le C\)</span>,</p>
+<div class="math-display">\[L_C(n):=I_C(s\mapsto d_s(n))=d_{-1}(n)=\mu(n). \tag{2.1}\]</div>
+<p>Its coefficient form is</p>
+<div class="math-display">\[L_C(n)=-\binom{C+1}{2} +\sum_{j=2}^{C}(-1)^j\binom{C+1}{C-j}d_j(n) \qquad(n\ge2,\ \Omega(n)\le C). \tag{2.2}\]</div>
+<p>This can be checked by substituting the Lagrange interpolation formula at
+<span class="math-inline">\(s=-1\)</span>, or directly by evaluating both sides on the polynomials
+<span class="math-inline">\(s,\dots,s^C\)</span> and on the actual divisor polynomials.</p>
+<p>Let <span class="math-inline">\(\widehat d_s(n)\)</span> be the unique polynomial of degree at most <span class="math-inline">\(C\)</span>,
+vanishing at <span class="math-inline">\(s=0\)</span>, with
+<span class="math-inline">\(\widehat d_s(n)=d_j(n)\)</span> at <span class="math-inline">\(s=j\)</span>, <span class="math-inline">\(1\le j\le C\)</span>. Put</p>
+<div class="math-display">\[M_C(n):=[s]\,\widehat d_s(n). \tag{2.3}\]</div>
+<p>Then</p>
+<div class="math-display">\[M_C(n)=\sum_{j=1}^{C}(-1)^{j-1}\frac1j\binom Cj d_j(n), \tag{2.3a}\]</div>
+<p>so <span class="math-inline">\(M_C\)</span> is also a rational linear combination of
+<span class="math-inline">\(d_1(n),\dots,d_C(n)\)</span>, and</p>
+<div class="math-display">\[\boxed{\ \mathbf 1_{\{n\text{ prime}\}} =-L_C(n)M_C(n) \qquad(1\le\Omega(n)\le C).\ } \tag{2.4}\]</div>
+<p>Thus the prime indicator on <span class="math-inline">\(\Omega\le C\)</span> is a <strong>product of two
+affine-linear forms</strong> in the <span class="math-inline">\(C\)</span> divisor values.
+Arithmetically, the hyperplane <span class="math-inline">\(L_C(n)=0\)</span> contains every non-squarefree
+integer in the layer (because <span class="math-inline">\(L_C(n)=\mu(n)\)</span>), while the hyperplane
+<span class="math-inline">\(M_C(n)=0\)</span> contains every integer having at least two distinct prime
+divisors (because <span class="math-inline">\([s]d_s(n)=0\)</span> there). Their union covers all composite
+integers with <span class="math-inline">\(\Omega\le C\)</span>; a prime lies on neither hyperplane.</p>
+<p>For example, for <span class="math-inline">\(C=3\)</span> one may take</p>
+<div class="math-display">\[L_3(n)=4d_2(n)-d_3(n)-6,\qquad M_3(n)=3-\frac32d_2(n)+\frac13d_3(n), \tag{2.5}\]</div>
+<p>so</p>
+<div class="math-display">\[\mathbf 1_{\{n\text{ prime}\}} =\frac{(4d_2(n)-d_3(n)-6)(9d_2(n)-2d_3(n)-18)}6 \qquad(1\le\Omega(n)\le3). \tag{2.6}\]</div>
+<p>At a prime <span class="math-inline">\(d_2=2,d_3=3\)</span>, giving <span class="math-inline">\((-1)(-6)/6=1\)</span>. For <span class="math-inline">\(n=p^2,pq,p^3\)</span>
 the product has a zero factor, and it similarly vanishes for the two
-profiles with (\Omega=3). For (C=2),
-[
- \mathbf 1_{{n\text{ prime}}}
- =\frac{(d_2(n)-3)(d_2(n)-4)}2
- \qquad(1\le\Omega(n)\le2),
- \tag{2.7}
-]
-which is the familiar quadratic detector in (\tau=d_2).</p>
-<p>The formulas (2.4) are pointwise on (\Omega\le C); they are not a finite
-global combination of (d_k)'s without an (\Omega) restriction. The
+profiles with <span class="math-inline">\(\Omega=3\)</span>. For <span class="math-inline">\(C=2\)</span>,</p>
+<div class="math-display">\[\mathbf 1_{\{n\text{ prime}\}} =\frac{(d_2(n)-3)(d_2(n)-4)}2 \qquad(1\le\Omega(n)\le2), \tag{2.7}\]</div>
+<p>which is the familiar quadratic detector in <span class="math-inline">\(\tau=d_2\)</span>.</p>
+<p>The formulas (2.4) are pointwise on <span class="math-inline">\(\Omega\le C\)</span>; they are not a finite
+global combination of <span class="math-inline">\(d_k\)</span>'s without an <span class="math-inline">\(\Omega\)</span> restriction. The
 restriction is exactly what makes the interpolation polynomial
-(\widehat d_s(n)) agree with (d_s(n)): its degree is at most (C), and it
-vanishes at (0).</p>
-<h2>3. Minimal SOS degree is (4) for every (C\ge2)</h2>
-<p>Put (Q_C(n):=-L_C(n)M_C(n)). By (2.4),
-[
- Q_C(n)\in{0,1},\qquad
- Q_C(n)=1\iff n\text{ is prime},
- \qquad(1\le\Omega(n)\le C).
- \tag{3.1}
-]
-Consequently
-[
- Q_C(n)^2=Q_C(n)\qquad(1\le\Omega(n)\le C),
- \tag{3.2}
-]
-and (Q_C^2) is the square of a quadratic polynomial in
-(d_1,\dots,d_C). It is therefore an SOS detector of total degree (4).</p>
-<p>On (\Omega\le2) no degree-(2) SOS polynomial can work. Write
-(v_C(n)=(d_1(n),\dots,d_C(n))). If a nonnegative quadratic (Q) vanished
-at the vectors (v_C(p^2)) and (v_C(pq)), its
+<span class="math-inline">\(\widehat d_s(n)\)</span> agree with <span class="math-inline">\(d_s(n)\)</span>: its degree is at most <span class="math-inline">\(C\)</span>, and it
+vanishes at <span class="math-inline">\(0\)</span>.</p>
+<h2 id="3-minimal-sos-degree-is-4-for-every-cge2">3. Minimal SOS degree is <span class="math-inline">\(4\)</span> for every <span class="math-inline">\(C\ge2\)</span><a class="heading-anchor" href="#3-minimal-sos-degree-is-4-for-every-cge2" aria-label="Link to this section">#</a></h2>
+<p>Put <span class="math-inline">\(Q_C(n):=-L_C(n)M_C(n)\)</span>. By (2.4),</p>
+<div class="math-display">\[Q_C(n)\in\{0,1\},\qquad Q_C(n)=1\iff n\text{ is prime}, \qquad(1\le\Omega(n)\le C). \tag{3.1}\]</div>
+<p>Consequently</p>
+<div class="math-display">\[Q_C(n)^2=Q_C(n)\qquad(1\le\Omega(n)\le C), \tag{3.2}\]</div>
+<p>and <span class="math-inline">\(Q_C^2\)</span> is the square of a quadratic polynomial in
+<span class="math-inline">\(d_1,\dots,d_C\)</span>. It is therefore an SOS detector of total degree <span class="math-inline">\(4\)</span>.</p>
+<p>On <span class="math-inline">\(\Omega\le2\)</span> no degree-<span class="math-inline">\(2\)</span> SOS polynomial can work. Write
+<span class="math-inline">\(v_C(n)=(d_1(n),\dots,d_C(n))\)</span>. If a nonnegative quadratic <span class="math-inline">\(Q\)</span> vanished
+at the vectors <span class="math-inline">\(v_C(p^2)\)</span> and <span class="math-inline">\(v_C(pq)\)</span>, its
 affine zero set would contain the whole line through them, hence also
-(v_C(p)) (because (v_C(p^2)=\frac12(v_C(p)+v_C(pq)))), contradicting
-(Q(v_C(p))=1). We recorded this argument in [A26, Theorem 5.1]. Therefore:</p>
-<p><strong>Theorem 3.1.</strong> For every (C\ge2), the least total degree of a
-globally nonnegative SOS polynomial (Q\in\mathbb R[d_1,\dots,d_C]) that
-equals (1) at primes and (0) at composites with (\Omega\le C) is
-exactly (4).</p>
-<p>Here "globally nonnegative" means nonnegative on all of (\mathbb R^C), not
-merely on the realized vectors (v_C(n)).</p>
-<p><em>Proof.</em> Existence is (Q_C^2), which is a degree-(4) SOS polynomial by
-(2.4). The lower bound follows by restricting to (\Omega\le2) and applying
-the nonnegative-quadratic zero-set argument. (\square)</p>
-<p>If no nonnegativity is required, (Q_C) itself is a degree-(2) detector;
-degree (1) is impossible by [A26, Corollary 2.2]. Hence (2) is also the
+<span class="math-inline">\(v_C(p)\)</span> (because <span class="math-inline">\(v_C(p^2)=\frac12(v_C(p)+v_C(pq))\)</span>), contradicting
+<span class="math-inline">\(Q(v_C(p))=1\)</span>. We recorded this argument in [A26, Theorem 5.1]. Therefore:</p>
+<p class="theorem"><strong>Theorem 3.1.</strong> For every <span class="math-inline">\(C\ge2\)</span>, the least total degree of a
+globally nonnegative SOS polynomial <span class="math-inline">\(Q\in\mathbb R[d_1,\dots,d_C]\)</span> that
+equals <span class="math-inline">\(1\)</span> at primes and <span class="math-inline">\(0\)</span> at composites with <span class="math-inline">\(\Omega\le C\)</span> is
+exactly <span class="math-inline">\(4\)</span>.</p>
+<p>Here "globally nonnegative" means nonnegative on all of <span class="math-inline">\(\mathbb R^C\)</span>, not
+merely on the realized vectors <span class="math-inline">\(v_C(n)\)</span>.</p>
+<p class="proof"><em>Proof.</em> Existence is <span class="math-inline">\(Q_C^2\)</span>, which is a degree-<span class="math-inline">\(4\)</span> SOS polynomial by
+(2.4). The lower bound follows by restricting to <span class="math-inline">\(\Omega\le2\)</span> and applying
+the nonnegative-quadratic zero-set argument. <span class="math-inline">\(\square\)</span></p>
+<p>If no nonnegativity is required, <span class="math-inline">\(Q_C\)</span> itself is a degree-<span class="math-inline">\(2\)</span> detector;
+degree <span class="math-inline">\(1\)</span> is impossible by [A26, Corollary 2.2]. Hence <span class="math-inline">\(2\)</span> is also the
 least total degree of an arbitrary polynomial detector in
-(d_1,\dots,d_C) on the layer (1\le\Omega\le C).</p>
+<span class="math-inline">\(d_1,\dots,d_C\)</span> on the layer <span class="math-inline">\(1\le\Omega\le C\)</span>.</p>
 <p>This is a substantial sharpening of the earlier univariate result. In the
-single variable (\tau=d_2), the minimal degree is
-(|\mathcal D_C|), which grows with (C). With all (C) functions
-(d_1,\dots,d_C) allowed, a <strong>degree-(4) SOS certificate exists for every
-(C)</strong>, and degree (4) is best possible. The large degree (2^C-2) of
-the nonminimal polynomial (P_C), and the growing minimal degree
-(|\mathcal D_C|) in the single variable (\tau), are artefacts of
+single variable <span class="math-inline">\(\tau=d_2\)</span>, the minimal degree is
+<span class="math-inline">\(|\mathcal D_C|\)</span>, which grows with <span class="math-inline">\(C\)</span>. With all <span class="math-inline">\(C\)</span> functions
+<span class="math-inline">\(d_1,\dots,d_C\)</span> allowed, a <strong>degree-<span class="math-inline">\(4\)</span> SOS certificate exists for every
+<span class="math-inline">\(C\)</span></strong>, and degree <span class="math-inline">\(4\)</span> is best possible. The large degree <span class="math-inline">\(2^C-2\)</span> of
+the nonminimal polynomial <span class="math-inline">\(P_C\)</span>, and the growing minimal degree
+<span class="math-inline">\(|\mathcal D_C|\)</span> in the single variable <span class="math-inline">\(\tau\)</span>, are artefacts of
 restricting to one variable; the full divisor-moment feature space admits a
 fixed-degree quadratic factorization.</p>
-<p>Notice that (Q_C) itself is not globally nonnegative as a polynomial on
-(\mathbb R^C); for example, the (C=3) form (2.5) is a product of two
+<p>Notice that <span class="math-inline">\(Q_C\)</span> itself is not globally nonnegative as a polynomial on
+<span class="math-inline">\(\mathbb R^C\)</span>; for example, the <span class="math-inline">\(C=3\)</span> form (2.5) is a product of two
 nonproportional affine forms, and using the formal variables
-(Q_3(400,1700)=-9646/3&lt;0). This does not contradict [A26, Theorem 5.1],
-because (Q_C) is not an SOS polynomial of degree (2). Its square is SOS.
-The pointwise detector (Q_C) is quadratic, while its globally nonnegative
+<span class="math-inline">\(Q_3(400,1700)=-9646/3&lt;0\)</span>. This does not contradict [A26, Theorem 5.1],
+because <span class="math-inline">\(Q_C\)</span> is not an SOS polynomial of degree <span class="math-inline">\(2\)</span>. Its square is SOS.
+The pointwise detector <span class="math-inline">\(Q_C\)</span> is quadratic, while its globally nonnegative
 certificate is quartic.</p>
-<h2>4. What this does and does not supply for twin primes</h2>
+<h2 id="4-what-this-does-and-does-not-supply-for-twin-primes">4. What this does and does not supply for twin primes<a class="heading-anchor" href="#4-what-this-does-and-does-not-supply-for-twin-primes" aria-label="Link to this section">#</a></h2>
 <p>At first sight (2.4) seems to be a cheap parity-breaking detector. Its
-algebraic form, however, appears to be a four-factor object. If (Q_C(n))
+algebraic form, however, appears to be a four-factor object. If <span class="math-inline">\(Q_C(n)\)</span>
 is the quadratic polynomial of Section 2, the twin-prime indicator for
-(n\ge2) with (\Omega(n),\Omega(n+2)\le C) is
-[
- \mathbf 1_{{n,n+2\text{ prime}}}=Q_C(n)Q_C(n+2).
- \tag{4.1}
-]
-Each factor is quadratic in divisor functions of one argument, so (4.1) is a
-sum of products
-[
- d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+2)d_{l_2}(n+2),
- \qquad k_i,l_j\le C,
- \tag{4.2}
-]
-i.e. apparently a four-factor correlation. <strong>This appearance is misleading
+<span class="math-inline">\(n\ge2\)</span> with <span class="math-inline">\(\Omega(n),\Omega(n+2)\le C\)</span> is</p>
+<div class="math-display">\[\mathbf 1_{\{n,n+2\text{ prime}\}}=Q_C(n)Q_C(n+2). \tag{4.1}\]</div>
+<p>Each factor is quadratic in divisor functions of one argument, so (4.1) is a
+sum of products</p>
+<div class="math-display">\[d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+2)d_{l_2}(n+2), \qquad k_i,l_j\le C, \tag{4.2}\]</div>
+<p>i.e. apparently a four-factor correlation. <strong>This appearance is misleading
 once squarefreeness is used</strong>, and the point is important enough to correct
-here. On squarefree integers (d_k(n)=k^{\Omega(n)}), hence
-[
- d_{k_1}(n)d_{k_2}(n)=(k_1k_2)^{\Omega(n)}=d_{k_1k_2}(n),
- \tag{4.3}
-]
-and every polynomial in (d_1,\dots,d_C) becomes a <em>linear</em> combination of
-single divisor functions (d_\lambda). Therefore, on the squarefree layer
-where (4.1) is valid, (Q_C(n)) is itself a linear combination of
-(d_\lambda)'s and (4.1) is a <strong>two-point (bilinear) divisor correlation</strong>
-[
- Q_C(n)Q_C(n+2)=\sum_{\lambda,\mu}c'<em>\lambda c'</em>\mu\,
- d_\lambda(n)d_\mu(n+2),
- \tag{4.4}
-]
-with finitely many terms (\lambda,\mu\le C^2). For (C=3) the index set
-is ({1,2,3,4,6,9}) and the coefficients are
-(c'_1=18,\ c'_2=-21,\ c'_3=5,\ c'_4=6,\ c'_6=-\tfrac{17}{6},\ c'_9=\tfrac13)
+here. On squarefree integers <span class="math-inline">\(d_k(n)=k^{\Omega(n)}\)</span>, hence</p>
+<div class="math-display">\[d_{k_1}(n)d_{k_2}(n)=(k_1k_2)^{\Omega(n)}=d_{k_1k_2}(n), \tag{4.3}\]</div>
+<p>and every polynomial in <span class="math-inline">\(d_1,\dots,d_C\)</span> becomes a <em>linear</em> combination of
+single divisor functions <span class="math-inline">\(d_\lambda\)</span>. Therefore, on the squarefree layer
+where (4.1) is valid, <span class="math-inline">\(Q_C(n)\)</span> is itself a linear combination of
+<span class="math-inline">\(d_\lambda\)</span>'s and (4.1) is a <strong>two-point (bilinear) divisor correlation</strong></p>
+<div class="math-display">\[Q_C(n)Q_C(n+2)=\sum_{\lambda,\mu}c'_\lambda c'_\mu\, d_\lambda(n)d_\mu(n+2), \tag{4.4}\]</div>
+<p>with finitely many terms <span class="math-inline">\(\lambda,\mu\le C^2\)</span>. For <span class="math-inline">\(C=3\)</span> the index set
+is <span class="math-inline">\(\{1,2,3,4,6,9\}\)</span> and the coefficients are
+<span class="math-inline">\(c'_1=18,\ c'_2=-21,\ c'_3=5,\ c'_4=6,\ c'_6=-\tfrac{17}{6},\ c'_9=\tfrac13\)</span>
 (verified exactly). Thus Walsh's theorem [W26, Theorem 1.1] does concern
 correlations of the right <em>shape</em> once the squarefree reduction is applied;
 the obstructions are elsewhere. They are: (i) the correlation must be
 restricted to a rough/sifted set, which requires arithmetic-progression
 uniformity and introduces a sieve constant that is not the twin-prime
-constant; (ii) the required precision is absolute (o(x/(\log x)^2)), not a
+constant; (ii) the required precision is absolute <span class="math-inline">\(o(x/(\log x)^2)\)</span>, not a
 log-saving relative error; and (iii) the exact cancellation in the moment
 identity is invisible to termwise main-term evaluation. See [D26, §5] and
 the companion note [S26] for a precise reduction and for the resulting
 minimum missing input. The earlier bilinear no-go
 [A26, Theorem 3.1] says that a single fixed bilinear form cannot be the twin
-indicator on all (\Omega\le2) integers; the present quadratic factorization is the natural
+indicator on all <span class="math-inline">\(\Omega\le2\)</span> integers; the present quadratic factorization is the natural
 next algebraic form, but it does not fall under the available bilinear
 machinery.</p>
-<p>On the squarefree subset, (d_k(n)=k^{\Omega(n)}), so (Q_C(n)) depends
-only on (r=\Omega(n)\in{1,\dots,C}). The (C) values (r=1,\dots,C) can
-again be represented by one linear combination (A_C(n)) of
-(d_1(n),\dots,d_C(n)); one may take (A_C=M_C), a squarefree Lagrange
-detector of the same type as, but not identical to, the ((C+1))-node
+<p>On the squarefree subset, <span class="math-inline">\(d_k(n)=k^{\Omega(n)}\)</span>, so <span class="math-inline">\(Q_C(n)\)</span> depends
+only on <span class="math-inline">\(r=\Omega(n)\in\{1,\dots,C\}\)</span>. The <span class="math-inline">\(C\)</span> values <span class="math-inline">\(r=1,\dots,C\)</span> can
+again be represented by one linear combination <span class="math-inline">\(A_C(n)\)</span> of
+<span class="math-inline">\(d_1(n),\dots,d_C(n)\)</span>; one may take <span class="math-inline">\(A_C=M_C\)</span>, a squarefree Lagrange
+detector of the same type as, but not identical to, the <span class="math-inline">\((C+1)\)</span>-node
 detector in [D26, §2.1]. Then the twin indicator is
-(A_C(n)A_C(n+2)), a single bilinear form across the two arguments, with
+<span class="math-inline">\(A_C(n)A_C(n+2)\)</span>, a single bilinear form across the two arguments, with
 the squarefree restriction on both arguments. That is the regime treated
 there. The new point
-here is that on all bounded-(\Omega) integers one can retain a fixed
-degree-(4) SOS certificate, at the price of moving from bilinear to
+here is that on all bounded-<span class="math-inline">\(\Omega\)</span> integers one can retain a fixed
+degree-<span class="math-inline">\(4\)</span> SOS certificate, at the price of moving from bilinear to
 four-factor correlations.</p>
-<h2>5. Uniqueness (now proved)</h2>
+<h2 id="5-uniqueness-now-proved">5. Uniqueness (now proved)<a class="heading-anchor" href="#5-uniqueness-now-proved" aria-label="Link to this section">#</a></h2>
 <p>Let
-(D=\dim{P\in\mathbb R[d_1,\dots,d_C]:\deg P\le2}=C(C+1)/2).
+<span class="math-inline">\(D=\dim\{P\in\mathbb R[d_1,\dots,d_C]:\deg P\le2\}=C(C+1)/2\)</span>.
 Evaluation of a quadratic polynomial on all composite profiles with
-(\Omega\le C) was checked by exact modular linear algebra for
-(C=2,\dots,17): over (\mathbb F_{1000000007}) the evaluation matrix has
-rank (D-1). Since the rank over (\mathbb Q) is at least the rank after
+<span class="math-inline">\(\Omega\le C\)</span> was checked by exact modular linear algebra for
+<span class="math-inline">\(C=2,\dots,17\)</span>: over <span class="math-inline">\(\mathbb F_{1000000007}\)</span> the evaluation matrix has
+rank <span class="math-inline">\(D-1\)</span>. Since the rank over <span class="math-inline">\(\mathbb Q\)</span> is at least the rank after
 reduction, the space of quadratic polynomials vanishing on those composites
-has dimension at most (1); (Q_C) supplies one nonzero element. Hence the
-quadratic detector is unique up to a scalar for (C\le17). The general
-statement — for every (C\ge2), every quadratic prime detector in
-(d_1,\dots,d_C) on the layer (1\le\Omega\le C) is a scalar multiple of
-(Q_C) — is proved in the companion note [U26].</p>
+has dimension at most <span class="math-inline">\(1\)</span>; <span class="math-inline">\(Q_C\)</span> supplies one nonzero element. Hence the
+quadratic detector is unique up to a scalar for <span class="math-inline">\(C\le17\)</span>. The general
+statement — for every <span class="math-inline">\(C\ge2\)</span>, every quadratic prime detector in
+<span class="math-inline">\(d_1,\dots,d_C\)</span> on the layer <span class="math-inline">\(1\le\Omega\le C\)</span> is a scalar multiple of
+<span class="math-inline">\(Q_C\)</span> — is proved in the companion note [U26].</p>
 <p>A naive paired analogue of this uniqueness statement is <strong>false already for
-(C=2)</strong>. Put (X=d_2(n)), (Y=d_2(n+2)), and
-[
- H(X,Y):=(X-2)(X-4)(Y-2)(Y-4).
-]
-For (\Omega(n),\Omega(n+2)\le2), (X,Y\in{2,3,4}), and (H) is
-nonzero only at ((X,Y)=(3,3)). That value would mean (n=p^2) and
-(n+2=q^2), which is impossible since a difference of two positive squares
-is never (2). Thus (H) vanishes on every realized profile pair, and
-(Q_2(X)Q_2(Y)+tH(X,Y)) has the same values for every real (t). The
-paired bidegree-((2,2)) detector is therefore not unique as a polynomial;
+<span class="math-inline">\(C=2\)</span></strong>. Put <span class="math-inline">\(X=d_2(n)\)</span>, <span class="math-inline">\(Y=d_2(n+2)\)</span>, and</p>
+<div class="math-display">\[H(X,Y):=(X-2)(X-4)(Y-2)(Y-4).\]</div>
+<p>For <span class="math-inline">\(\Omega(n),\Omega(n+2)\le2\)</span>, <span class="math-inline">\(X,Y\in\{2,3,4\}\)</span>, and <span class="math-inline">\(H\)</span> is
+nonzero only at <span class="math-inline">\((X,Y)=(3,3)\)</span>. That value would mean <span class="math-inline">\(n=p^2\)</span> and
+<span class="math-inline">\(n+2=q^2\)</span>, which is impossible since a difference of two positive squares
+is never <span class="math-inline">\(2\)</span>. Thus <span class="math-inline">\(H\)</span> vanishes on every realized profile pair, and
+<span class="math-inline">\(Q_2(X)Q_2(Y)+tH(X,Y)\)</span> has the same values for every real <span class="math-inline">\(t\)</span>. The
+paired bidegree-<span class="math-inline">\((2,2)\)</span> detector is therefore not unique as a polynomial;
 uniqueness must be formulated modulo the ideal of polynomials vanishing on
 the realized profile locus. This is not an additional lower-order detector.</p>
-<h2>6. Summary</h2>
+<h2 id="6-summary">6. Summary<a class="heading-anchor" href="#6-summary" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>For every (n\ge2),
-  [
-  \mathbf 1_{{n\text{ prime}}}=-d_{-1}(n)[s]d_s(n),
-  \qquad d_{-1}=\mu.
-  ]</li>
-<li>On every layer ({n\ge2:\Omega(n)\le C}), both factors are rational
-  linear forms in (d_1,\dots,d_C), so the prime indicator is a product of
+<li>For every <span class="math-inline">\(n\ge2\)</span>,</li>
+</ul>
+<div class="math-display">\[\mathbf 1_{\{n\text{ prime}\}}=-d_{-1}(n)[s]d_s(n), \qquad d_{-1}=\mu.\]</div>
+<ul>
+<li>On every layer <span class="math-inline">\(\{n\ge2:\Omega(n)\le C\}\)</span>, both factors are rational
+  linear forms in <span class="math-inline">\(d_1,\dots,d_C\)</span>, so the prime indicator is a product of
   two affine-linear forms.</li>
-<li>Its square is a quartic SOS detector; the minimal SOS degree is (4) for
-  every (C\ge2).</li>
-<li>As written the twin-prime indicator is a ((2,2))-correlation with four
+<li>Its square is a quartic SOS detector; the minimal SOS degree is <span class="math-inline">\(4\)</span> for
+  every <span class="math-inline">\(C\ge2\)</span>.</li>
+<li>As written the twin-prime indicator is a <span class="math-inline">\((2,2)\)</span>-correlation with four
   divisor factors; <strong>on the squarefree layer it collapses to a two-point
   divisor correlation</strong> (4.4), so the obstruction to using Walsh's theorem is
   the sifting restriction and the required absolute precision, not the number
   of factors.</li>
 <li>The quadratic detector is unique up to scale; see [U26].</li>
 <li>The underlying pointwise identity is classical, since
-  ([s]d_s(n)=\Lambda(n)/\log n) and (d_{-1}=\mu); the new content is the
+  <span class="math-inline">\([s]d_s(n)=\Lambda(n)/\log n\)</span> and <span class="math-inline">\(d_{-1}=\mu\)</span>; the new content is the
   layer-restricted algebraic packaging (interpolation, quadratic
   factorization, SOS degree, uniqueness).</li>
-<li>No twin-prime theorem or new (H_1) bound is claimed.</li>
+<li>No twin-prime theorem or new <span class="math-inline">\(H_1\)</span> bound is claimed.</li>
 </ul>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[U26] Twinsieve Working Group, <em>Uniqueness of the quadratic divisor prime
-  detector on every bounded-(\Omega) layer</em>, in this repository (2026).</li>
+  detector on every bounded-<span class="math-inline">\(\Omega\)</span> layer</em>, in this repository (2026).</li>
 <li>[S26] Twinsieve Working Group, <em>Squarefree collapse: the layer reduction of
   the twin-prime count and the minimum missing input</em>, this repository (2026).</li>
 <li>[D26] Twinsieve Working Group, <em>Divisor-moment parity detectors:
@@ -424,10 +426,10 @@ the realized profile locus. This is not an additional lower-order detector.</p>
   degrees for divisor-moment detectors</em>, this repository (2026).</li>
 <li>[W26] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>,
   arXiv:2610.40439v2 (preprint, 2026), Theorem 1.1.</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/quadratic-divisor-prime-detector.md">docs/papers/quadratic-divisor-prime-detector.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/quadratic-divisor-prime-detector.md">docs/papers/quadratic-divisor-prime-detector.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

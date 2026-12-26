@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>No global finite polynomial prime detector — Twinsieve</title>
+  <meta name="description" content="On a bounded-\(\Omega\) layer the prime indicator is given by an explicit quadratic polynomial in \(d_1,\dots,d_C\) [Q26], and that detector is unique [U26]. We show that the boundedness hypothesis is necessary in a strong sense: For every \(m\ge1\) and every polynomial \(P\), there is no \(P\) with…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/no-global-polynomial-prime-detector.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,237 +36,301 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>No global finite polynomial prime detector</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-26 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>No global finite polynomial prime detector</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-26</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/no-global-polynomial-prime-detector.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>No global finite polynomial prime detector</h1>
-<p><strong>Twinsieve Working Group</strong></p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-26. This note proves that no
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-statements">1. Statements</a></li><li class="level-2"><a href="#2-a-lemma-on-exponential-polynomials">2. A lemma on exponential polynomials</a></li><li class="level-2"><a href="#3-proof-of-theorem-11">3. Proof of Theorem 1.1</a></li><li class="level-2"><a href="#4-proof-of-theorem-12">4. Proof of Theorem 1.2</a></li><li class="level-2"><a href="#5-proof-of-theorem-13">5. Proof of Theorem 1.3</a></li><li class="level-2"><a href="#6-consequences-and-scope">6. Consequences and scope</a></li><li class="level-2"><a href="#7-summary">7. Summary</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p class="source-author">Twinsieve Working Group</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26. This note proves that no
 polynomial in finitely many divisor functions can detect primes globally. It
-does not prove the twin-prime conjecture and gives no new (H_1) bound.</p>
-<h2>Abstract</h2>
-<p>On a bounded-(\Omega) layer the prime indicator is given by an explicit
-quadratic polynomial in (d_1,\dots,d_C) [Q26], and that detector is unique
+does not prove the twin-prime conjecture and gives no new <span class="math-inline">\(H_1\)</span> bound.</p>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>On a bounded-<span class="math-inline">\(\Omega\)</span> layer the prime indicator is given by an explicit
+quadratic polynomial in <span class="math-inline">\(d_1,\dots,d_C\)</span> [Q26], and that detector is unique
 [U26]. We show that the boundedness hypothesis is necessary in a strong
 sense:</p>
 <blockquote>
-<p>For every (m\ge1) and every polynomial (P), there is no (P) with
-(P(d_1(n),\dots,d_m(n))=\mathbf1_{{n\text{ prime}}}) for all squarefree
-(n\ge2). The same holds if (\mu(n)) is adjoined as an extra variable,
-and also for polynomials in ((d_2(n),\Lambda(n))).</p>
+<p>For every <span class="math-inline">\(m\ge1\)</span> and every polynomial <span class="math-inline">\(P\)</span>, there is no <span class="math-inline">\(P\)</span> with
+<span class="math-inline">\(P(d_1(n),\dots,d_m(n))=\mathbf1_{\{n\text{ prime}\}}\)</span> for all squarefree
+<span class="math-inline">\(n\ge2\)</span>. The same holds if <span class="math-inline">\(\mu(n)\)</span> is adjoined as an extra variable,
+and also for polynomials in <span class="math-inline">\((d_2(n),\Lambda(n))\)</span>.</p>
 </blockquote>
 <p>The point is that the prime indicator <em>is</em> cut out by level sets, for
-instance (d_2(n)=2) characterises the primes among squarefree integers, but
+instance <span class="math-inline">\(d_2(n)=2\)</span> characterises the primes among squarefree integers, but
 that level set is not the zero set of a polynomial function of
-((d_1,\dots,d_m)) taking the required values on <em>all</em> squarefree integers:
+<span class="math-inline">\((d_1,\dots,d_m)\)</span> taking the required values on <em>all</em> squarefree integers:
 the obstruction is to a single polynomial identity valid for every
-(\Omega(n)=1,2,3,\dots) simultaneously.</p>
+<span class="math-inline">\(\Omega(n)=1,2,3,\dots\)</span> simultaneously.</p>
 <p>The obstruction is elementary and exact. On squarefree integers with
-(\Omega(n)=r) one has (d_k(n)=k^r) for every (k), so such a (P) would
-give an exponential polynomial (\sum_\lambda d_\lambda\lambda^r) equal to
-(\delta_{r,1}) for all (r\ge1); this forces all (d_\lambda=0) by a pole
-argument, contradicting the value (1) at (r=1). Thus no finite algebraic
+<span class="math-inline">\(\Omega(n)=r\)</span> one has <span class="math-inline">\(d_k(n)=k^r\)</span> for every <span class="math-inline">\(k\)</span>, so such a <span class="math-inline">\(P\)</span> would
+give an exponential polynomial <span class="math-inline">\(\sum_\lambda d_\lambda\lambda^r\)</span> equal to
+<span class="math-inline">\(\delta_{r,1}\)</span> for all <span class="math-inline">\(r\ge1\)</span>; this forces all <span class="math-inline">\(d_\lambda=0\)</span> by a pole
+argument, contradicting the value <span class="math-inline">\(1\)</span> at <span class="math-inline">\(r=1\)</span>. Thus no finite algebraic
 expression in divisor functions detects primes without a boundedness
-restriction on (\Omega(n)). This is an algebraic statement, not a
+restriction on <span class="math-inline">\(\Omega(n)\)</span>. This is an algebraic statement, not a
 sieve-theoretic parity theorem.</p>
-<h2>1. Statements</h2>
-<p>Write (d_1(n)=1) and (d_k(n)) for the (k)-fold divisor function,
-(\mu) for the Möbius function and (\Lambda) for the von Mangoldt function.
-All polynomials are real (the same proofs work over (\mathbb C)).</p>
-<p><strong>Theorem 1.1.</strong> Let (m\ge1) and let (P\in\mathbb R[x_1,\dots,x_m]). Then
-there is no polynomial (P) satisfying
-[
- P\bigl(d_1(n),\dots,d_m(n)\bigr)=\mathbf1_{{n\text{ prime}}}
- \quad\text{for every squarefree }n\ge2.
- \tag{1.1}
-]
-Consequently no such (P) works for all (n\ge2) either.</p>
-<p><strong>Theorem 1.2.</strong> Let (m\ge1) and (P\in\mathbb R[x_1,\dots,x_m,y]). Then
-there is no (P) satisfying
-[
- P\bigl(d_1(n),\dots,d_m(n),\mu(n)\bigr)=\mathbf1_{{n\text{ prime}}}
- \quad\text{for every squarefree }n\ge2.
- \tag{1.2}
-]</p>
-<p><strong>Theorem 1.3.</strong> There is no (P\in\mathbb R[x,y]) satisfying
-[
- P\bigl(d_2(n),\Lambda(n)\bigr)=\mathbf1_{{n\text{ prime}}}
- \quad\text{for every squarefree }n\ge2.
- \tag{1.3}
-]
-Here (\Lambda) is the von Mangoldt function; the proof uses
-(\Lambda(n)=0) for squarefree composite (n). The same statement holds
-with (\log n) in place of (\Lambda(n)), with a slightly different proof
+</section><h2 id="1-statements">1. Statements<a class="heading-anchor" href="#1-statements" aria-label="Link to this section">#</a></h2>
+<p>Write <span class="math-inline">\(d_1(n)=1\)</span> and <span class="math-inline">\(d_k(n)\)</span> for the <span class="math-inline">\(k\)</span>-fold divisor function,
+<span class="math-inline">\(\mu\)</span> for the Möbius function and <span class="math-inline">\(\Lambda\)</span> for the von Mangoldt function.
+All polynomials are real (the same proofs work over <span class="math-inline">\(\mathbb C\)</span>).</p>
+<p class="theorem"><strong>Theorem 1.1.</strong> Let <span class="math-inline">\(m\ge1\)</span> and let <span class="math-inline">\(P\in\mathbb R[x_1,\dots,x_m]\)</span>. Then
+there is no polynomial <span class="math-inline">\(P\)</span> satisfying</p>
+<div class="math-display">\[P\bigl(d_1(n),\dots,d_m(n)\bigr)=\mathbf1_{\{n\text{ prime}\}} \quad\text{for every squarefree }n\ge2. \tag{1.1}\]</div>
+<p>Consequently no such <span class="math-inline">\(P\)</span> works for all <span class="math-inline">\(n\ge2\)</span> either.</p>
+<p class="theorem"><strong>Theorem 1.2.</strong> Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(P\in\mathbb R[x_1,\dots,x_m,y]\)</span>. Then
+there is no <span class="math-inline">\(P\)</span> satisfying</p>
+<div class="math-display">\[P\bigl(d_1(n),\dots,d_m(n),\mu(n)\bigr)=\mathbf1_{\{n\text{ prime}\}} \quad\text{for every squarefree }n\ge2. \tag{1.2}\]</div>
+<p class="theorem"><strong>Theorem 1.3.</strong> There is no <span class="math-inline">\(P\in\mathbb R[x,y]\)</span> satisfying</p>
+<div class="math-display">\[P\bigl(d_2(n),\Lambda(n)\bigr)=\mathbf1_{\{n\text{ prime}\}} \quad\text{for every squarefree }n\ge2. \tag{1.3}\]</div>
+<p>Here <span class="math-inline">\(\Lambda\)</span> is the von Mangoldt function; the proof uses
+<span class="math-inline">\(\Lambda(n)=0\)</span> for squarefree composite <span class="math-inline">\(n\)</span>. The same statement holds
+with <span class="math-inline">\(\log n\)</span> in place of <span class="math-inline">\(\Lambda(n)\)</span>, with a slightly different proof
 (see the remark after §5).</p>
 <p>Since primes are squarefree, Theorems 1.1–1.3 each imply the corresponding
-statement with "every (n\ge2)" in place of "every squarefree (n\ge2)".</p>
-<h2>2. A lemma on exponential polynomials</h2>
-<p><strong>Lemma 2.1.</strong> Let (\lambda_1,\dots,\lambda_N) be nonzero real numbers,
-pairwise distinct, and let (d_1,\dots,d_N\in\mathbb R). If
-[
- \sum_{i=1}^{N}d_i\lambda_i^{\,r}=0
- \quad\text{for every integer }r\ge2,
- \tag{2.1}
-]
-then (d_1=\cdots=d_N=0).</p>
-<p><em>Proof.</em> Consider the rational function
-[
- R(z)=\sum_{i=1}^{N}\frac{d_i}{1-\lambda_iz}.
- \tag{2.2}
-]
-Its Taylor expansion at (z=0) is (\sum_{r\ge0}\bigl(\sum_id_i\lambda_i^{\,r}\bigr)z^r).
-By (2.1) all coefficients with (r\ge2) vanish, so (R) is a polynomial of
-degree at most (1) in a neighbourhood of (0), hence everywhere. On the
-other hand, if (d_i\ne0) then (R) has a pole at (z=1/\lambda_i), since
-the (\lambda_i) are nonzero and distinct. As a polynomial has no poles, all
-(d_i=0). (\square)</p>
+statement with "every <span class="math-inline">\(n\ge2\)</span>" in place of "every squarefree <span class="math-inline">\(n\ge2\)</span>".</p>
+<h2 id="2-a-lemma-on-exponential-polynomials">2. A lemma on exponential polynomials<a class="heading-anchor" href="#2-a-lemma-on-exponential-polynomials" aria-label="Link to this section">#</a></h2>
+<p class="theorem"><strong>Lemma 2.1.</strong> Let <span class="math-inline">\(\lambda_1,\dots,\lambda_N\)</span> be nonzero real numbers,
+pairwise distinct, and let <span class="math-inline">\(d_1,\dots,d_N\in\mathbb R\)</span>. If</p>
+<div class="math-display">\[\sum_{i=1}^{N}d_i\lambda_i^{\,r}=0 \quad\text{for every integer }r\ge2, \tag{2.1}\]</div>
+<p>then <span class="math-inline">\(d_1=\cdots=d_N=0\)</span>.</p>
+<p class="proof"><em>Proof.</em> Consider the rational function</p>
+<div class="math-display">\[R(z)=\sum_{i=1}^{N}\frac{d_i}{1-\lambda_iz}. \tag{2.2}\]</div>
+<p>Its Taylor expansion at <span class="math-inline">\(z=0\)</span> is <span class="math-inline">\(\sum_{r\ge0}\bigl(\sum_id_i\lambda_i^{\,r}\bigr)z^r\)</span>.
+By (2.1) all coefficients with <span class="math-inline">\(r\ge2\)</span> vanish, so <span class="math-inline">\(R\)</span> is a polynomial of
+degree at most <span class="math-inline">\(1\)</span> in a neighbourhood of <span class="math-inline">\(0\)</span>, hence everywhere. On the
+other hand, if <span class="math-inline">\(d_i\ne0\)</span> then <span class="math-inline">\(R\)</span> has a pole at <span class="math-inline">\(z=1/\lambda_i\)</span>, since
+the <span class="math-inline">\(\lambda_i\)</span> are nonzero and distinct. As a polynomial has no poles, all
+<span class="math-inline">\(d_i=0\)</span>. <span class="math-inline">\(\square\)</span></p>
 <p>Here we used the identity principle for rational functions: two rational
 functions agreeing on a nonempty open set agree everywhere. The same proof
 shows more, namely that no nontrivial exponential polynomial
-(\sum_id_i\lambda_i^{\,r}) with distinct nonzero (\lambda_i) can vanish at
-all integers (r\ge2); it can of course vanish at finitely many values.</p>
-<h2>3. Proof of Theorem 1.1</h2>
-<p>For squarefree (n=\prod_{j=1}^{r}p_j) with (r=\Omega(n)) distinct prime
-factors one has (d_k(n)=k^r) for every (k\ge1); indeed
-(d_k(p_j)=k) and (d_k) is multiplicative.</p>
-<p>Suppose (1.1) holds. Writing (P=\sum_\alpha c_\alpha x^\alpha) over the
-finitely many multi-indices (\alpha) in its support, we obtain for every
-(r\ge1)
-[
- P(1,2^r,3^r,\dots,m^r)
- =\sum_\alpha c_\alpha\prod_{k=1}^{m}\bigl(k^{\alpha_k}\bigr)^{r}
- =\sum_{\lambda\in\Lambda}d_\lambda\lambda^{\,r},
- \tag{3.1}
-]
-where (\Lambda) is the finite set of distinct positive reals
-(\lambda=\prod_{k=1}^mk^{\alpha_k}) arising, and
-(d_\lambda=\sum_{\alpha:\,\prod_k k^{\alpha_k}=\lambda}c_\alpha) is the
-corresponding sum of coefficients. Note (d_1(n)=1=1^r) is accounted for
-by (k=1). Every integer (r\ge1) is realized by a squarefree integer,
-for instance (n=2\cdot3\cdots p_r) (the product of the first (r) primes),
-and on squarefree integers (d_k(n)) depends only on (r=\Omega(n)); so
-(1.1) really does constrain the values of (P) at all points
-((1,2^r,\dots,m^r)).</p>
-<p>Condition (1.1) gives (\sum_\lambda d_\lambda\lambda^r=\delta_{r,1}) for
-every integer (r\ge1), in particular
-(\sum_\lambda d_\lambda\lambda^r=0) for all (r\ge2). The elements of
-(\Lambda) are nonzero and distinct, so Lemma 2.1 yields (d_\lambda=0) for
-all (\lambda). Hence (P(1,2^r,\dots,m^r)=0) for all (r), contradicting
-the value (1) required at (r=1) (take (n=2)). (\square)</p>
-<h2>4. Proof of Theorem 1.2</h2>
-<p>If (n) is squarefree with (\Omega(n)=r) then (\mu(n)=(-1)^r). Writing
-(P=\sum_{\alpha,\beta}c_{\alpha,\beta}x^\alpha y^\beta), we get for every
-(r\ge1)
-[
- P(1,2^r,\dots,m^r,(-1)^r)
- =\sum_{\alpha,\beta}c_{\alpha,\beta}
-   \Bigl((-1)^\beta\prod_k k^{\alpha_k}\Bigr)^{!r}
- =\sum_{\gamma\in\Gamma}e_\gamma\gamma^{\,r},
- \tag{4.1}
-]
-where (\Gamma) is the finite set of distinct nonzero reals
-(\gamma=(-1)^\beta\prod_k k^{\alpha_k}) and (e_\gamma) the corresponding
+<span class="math-inline">\(\sum_id_i\lambda_i^{\,r}\)</span> with distinct nonzero <span class="math-inline">\(\lambda_i\)</span> can vanish at
+all integers <span class="math-inline">\(r\ge2\)</span>; it can of course vanish at finitely many values.</p>
+<h2 id="3-proof-of-theorem-11">3. Proof of Theorem 1.1<a class="heading-anchor" href="#3-proof-of-theorem-11" aria-label="Link to this section">#</a></h2>
+<p>For squarefree <span class="math-inline">\(n=\prod_{j=1}^{r}p_j\)</span> with <span class="math-inline">\(r=\Omega(n)\)</span> distinct prime
+factors one has <span class="math-inline">\(d_k(n)=k^r\)</span> for every <span class="math-inline">\(k\ge1\)</span>; indeed
+<span class="math-inline">\(d_k(p_j)=k\)</span> and <span class="math-inline">\(d_k\)</span> is multiplicative.</p>
+<p>Suppose (1.1) holds. Writing <span class="math-inline">\(P=\sum_\alpha c_\alpha x^\alpha\)</span> over the
+finitely many multi-indices <span class="math-inline">\(\alpha\)</span> in its support, we obtain for every
+<span class="math-inline">\(r\ge1\)</span></p>
+<div class="math-display">\[P(1,2^r,3^r,\dots,m^r) =\sum_\alpha c_\alpha\prod_{k=1}^{m}\bigl(k^{\alpha_k}\bigr)^{r} =\sum_{\lambda\in\Lambda}d_\lambda\lambda^{\,r}, \tag{3.1}\]</div>
+<p>where <span class="math-inline">\(\Lambda\)</span> is the finite set of distinct positive reals
+<span class="math-inline">\(\lambda=\prod_{k=1}^mk^{\alpha_k}\)</span> arising, and
+<span class="math-inline">\(d_\lambda=\sum_{\alpha:\,\prod_k k^{\alpha_k}=\lambda}c_\alpha\)</span> is the
+corresponding sum of coefficients. Note <span class="math-inline">\(d_1(n)=1=1^r\)</span> is accounted for
+by <span class="math-inline">\(k=1\)</span>. Every integer <span class="math-inline">\(r\ge1\)</span> is realized by a squarefree integer,
+for instance <span class="math-inline">\(n=2\cdot3\cdots p_r\)</span> (the product of the first <span class="math-inline">\(r\)</span> primes),
+and on squarefree integers <span class="math-inline">\(d_k(n)\)</span> depends only on <span class="math-inline">\(r=\Omega(n)\)</span>; so
+(1.1) really does constrain the values of <span class="math-inline">\(P\)</span> at all points
+<span class="math-inline">\((1,2^r,\dots,m^r)\)</span>.</p>
+<p>Condition (1.1) gives <span class="math-inline">\(\sum_\lambda d_\lambda\lambda^r=\delta_{r,1}\)</span> for
+every integer <span class="math-inline">\(r\ge1\)</span>, in particular
+<span class="math-inline">\(\sum_\lambda d_\lambda\lambda^r=0\)</span> for all <span class="math-inline">\(r\ge2\)</span>. The elements of
+<span class="math-inline">\(\Lambda\)</span> are nonzero and distinct, so Lemma 2.1 yields <span class="math-inline">\(d_\lambda=0\)</span> for
+all <span class="math-inline">\(\lambda\)</span>. Hence <span class="math-inline">\(P(1,2^r,\dots,m^r)=0\)</span> for all <span class="math-inline">\(r\)</span>, contradicting
+the value <span class="math-inline">\(1\)</span> required at <span class="math-inline">\(r=1\)</span> (take <span class="math-inline">\(n=2\)</span>). <span class="math-inline">\(\square\)</span></p>
+<h2 id="4-proof-of-theorem-12">4. Proof of Theorem 1.2<a class="heading-anchor" href="#4-proof-of-theorem-12" aria-label="Link to this section">#</a></h2>
+<p>If <span class="math-inline">\(n\)</span> is squarefree with <span class="math-inline">\(\Omega(n)=r\)</span> then <span class="math-inline">\(\mu(n)=(-1)^r\)</span>. Writing
+<span class="math-inline">\(P=\sum_{\alpha,\beta}c_{\alpha,\beta}x^\alpha y^\beta\)</span>, we get for every
+<span class="math-inline">\(r\ge1\)</span></p>
+<div class="math-display">\[P(1,2^r,\dots,m^r,(-1)^r) =\sum_{\alpha,\beta}c_{\alpha,\beta} \Bigl((-1)^\beta\prod_k k^{\alpha_k}\Bigr)^{\!r} =\sum_{\gamma\in\Gamma}e_\gamma\gamma^{\,r}, \tag{4.1}\]</div>
+<p>where <span class="math-inline">\(\Gamma\)</span> is the finite set of distinct nonzero reals
+<span class="math-inline">\(\gamma=(-1)^\beta\prod_k k^{\alpha_k}\)</span> and <span class="math-inline">\(e_\gamma\)</span> the corresponding
 coefficient sums. The same two applications as in §3, with Lemma 2.1 in the
-form allowing negative (\gamma)'s, force all (e_\gamma=0) and contradict
-the value (1) at (r=1). (\square)</p>
-<h2>5. Proof of Theorem 1.3</h2>
-<p>Suppose (1.3) holds. For a prime (p) we have (d_2(p)=2) and
-(\Lambda(p)=\log p), so
-[
- P(2,\log p)=1\qquad\text{for every prime }p.
- \tag{5.1}
-]
-The set ({\log p:p\text{ prime}}) is infinite and unbounded, so the
-univariate polynomial (y\mapsto P(2,y)) takes the value (1) infinitely
-often and is therefore identically (1):
-[
- P(2,y)=1\qquad\text{for all }y.
- \tag{5.2}
-]
-On the other hand, if (n) is squarefree and composite with
-(\Omega(n)=r\ge2), then (d_2(n)=2^r) and (\Lambda(n)=0), so
-[
- P(2^r,0)=0\qquad\text{for every integer }r\ge2.
- \tag{5.3}
-]
-The set ({2^r:r\ge2}) is infinite, so the polynomial (x\mapsto P(x,0))
-vanishes infinitely often and is identically (0). Hence (y) divides
-(P(x,y)) in (\mathbb R[x,y]), say (P=yQ), and then
-(P(2,y)=yQ(2,y)) is divisible by (y). By (5.2) it equals (1), which is
-not divisible by (y) — a contradiction. (\square)</p>
-<p><em>Remark.</em> The same conclusion holds with (\log n) in place of (\Lambda(n)):
-for each (r\ge2) there are infinitely many squarefree composite (n) with
-(\Omega(n)=r), and (\log n) takes infinitely many distinct values on
-them, so (P(2^r,\cdot)) would vanish at infinitely many points and hence
-be identically zero; then (P(x,0)\equiv0) as before, while (5.2) gives the
+form allowing negative <span class="math-inline">\(\gamma\)</span>'s, force all <span class="math-inline">\(e_\gamma=0\)</span> and contradict
+the value <span class="math-inline">\(1\)</span> at <span class="math-inline">\(r=1\)</span>. <span class="math-inline">\(\square\)</span></p>
+<h2 id="5-proof-of-theorem-13">5. Proof of Theorem 1.3<a class="heading-anchor" href="#5-proof-of-theorem-13" aria-label="Link to this section">#</a></h2>
+<p>Suppose (1.3) holds. For a prime <span class="math-inline">\(p\)</span> we have <span class="math-inline">\(d_2(p)=2\)</span> and
+<span class="math-inline">\(\Lambda(p)=\log p\)</span>, so</p>
+<div class="math-display">\[P(2,\log p)=1\qquad\text{for every prime }p. \tag{5.1}\]</div>
+<p>The set <span class="math-inline">\(\{\log p:p\text{ prime}\}\)</span> is infinite and unbounded, so the
+univariate polynomial <span class="math-inline">\(y\mapsto P(2,y)\)</span> takes the value <span class="math-inline">\(1\)</span> infinitely
+often and is therefore identically <span class="math-inline">\(1\)</span>:</p>
+<div class="math-display">\[P(2,y)=1\qquad\text{for all }y. \tag{5.2}\]</div>
+<p>On the other hand, if <span class="math-inline">\(n\)</span> is squarefree and composite with
+<span class="math-inline">\(\Omega(n)=r\ge2\)</span>, then <span class="math-inline">\(d_2(n)=2^r\)</span> and <span class="math-inline">\(\Lambda(n)=0\)</span>, so</p>
+<div class="math-display">\[P(2^r,0)=0\qquad\text{for every integer }r\ge2. \tag{5.3}\]</div>
+<p>The set <span class="math-inline">\(\{2^r:r\ge2\}\)</span> is infinite, so the polynomial <span class="math-inline">\(x\mapsto P(x,0)\)</span>
+vanishes infinitely often and is identically <span class="math-inline">\(0\)</span>. Hence <span class="math-inline">\(y\)</span> divides
+<span class="math-inline">\(P(x,y)\)</span> in <span class="math-inline">\(\mathbb R[x,y]\)</span>, say <span class="math-inline">\(P=yQ\)</span>, and then
+<span class="math-inline">\(P(2,y)=yQ(2,y)\)</span> is divisible by <span class="math-inline">\(y\)</span>. By (5.2) it equals <span class="math-inline">\(1\)</span>, which is
+not divisible by <span class="math-inline">\(y\)</span> — a contradiction. <span class="math-inline">\(\square\)</span></p>
+<p><em>Remark.</em> The same conclusion holds with <span class="math-inline">\(\log n\)</span> in place of <span class="math-inline">\(\Lambda(n)\)</span>:
+for each <span class="math-inline">\(r\ge2\)</span> there are infinitely many squarefree composite <span class="math-inline">\(n\)</span> with
+<span class="math-inline">\(\Omega(n)=r\)</span>, and <span class="math-inline">\(\log n\)</span> takes infinitely many distinct values on
+them, so <span class="math-inline">\(P(2^r,\cdot)\)</span> would vanish at infinitely many points and hence
+be identically zero; then <span class="math-inline">\(P(x,0)\equiv0\)</span> as before, while (5.2) gives the
 same contradiction.</p>
-<h2>6. Consequences and scope</h2>
+<h2 id="6-consequences-and-scope">6. Consequences and scope<a class="heading-anchor" href="#6-consequences-and-scope" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>Boundedness is necessary.</strong> The quadratic detector (Q_C) of [Q26] is
-   valid on ({n\ge2:\Omega(n)\le C}), and Theorem 1.1 shows that no
+<li>
+<p><strong>Boundedness is necessary.</strong> The quadratic detector <span class="math-inline">\(Q_C\)</span> of [Q26] is
+   valid on <span class="math-inline">\(\{n\ge2:\Omega(n)\le C\}\)</span>, and Theorem 1.1 shows that no
    finite polynomial in divisor functions can be valid on all squarefree
    integers, let alone all integers. Thus some restriction such as
-   (\Omega(n)\le C) (or a level-(C) sieve) is not an artefact of the
+   <span class="math-inline">\(\Omega(n)\le C\)</span> (or a level-<span class="math-inline">\(C\)</span> sieve) is not an artefact of the
    construction but is required for <strong>polynomial</strong> detectors of this type.
    This restriction of scope is necessary: there <em>are</em> exact global
    non-polynomial identities for the prime indicator, for instance
-   (\mathbf1_{{n\text{ prime}}}=-\mu(n)\Lambda(n)/\log n) (see [Q26]),
-   which is why the theorem is stated for polynomials only.</li>
-<li><strong>The obstruction is not the parity barrier.</strong> Theorems 1.1–1.3 are
+   <span class="math-inline">\(\mathbf1_{\{n\text{ prime}\}}=-\mu(n)\Lambda(n)/\log n\)</span> (see [Q26]),
+   which is why the theorem is stated for polynomials only.</p>
+</li>
+<li>
+<p><strong>The obstruction is not the parity barrier.</strong> Theorems 1.1–1.3 are
    elementary statements about polynomial identities; they use no sieve, no
    analytic input, and no hypothesis on primes. They should not be read as a
    proof of the sieve parity obstruction. What they do show is that the
    algebraic detector route cannot be upgraded to a global statement by
-   enlarging the list of divisor functions used.</li>
-<li><strong>What remains open here.</strong> The statements above concern polynomial
+   enlarging the list of divisor functions used.</p>
+</li>
+<li>
+<p><strong>What remains open here.</strong> The statements above concern polynomial
    (equivalently, finite algebraic) expressions in finitely many divisor
    functions. They say nothing about transcendental expressions, about
    infinitely many divisor functions, or about non-algebraic detection.
    Two natural strengthenings follow from the same proofs: rational functions
-   of (d_1,\dots,d_m) are excluded as well (multiply through by a
+   of <span class="math-inline">\(d_1,\dots,d_m\)</span> are excluded as well (multiply through by a
    denominator and apply the same pole argument), and adjoining
-   (\Omega(n)) itself as an extra variable does not help (on squarefree
-   integers (\Omega(n)=r) is already accounted for by the exponent of
-   (\lambda), and the exponential-polynomial argument is unchanged).</li>
+   <span class="math-inline">\(\Omega(n)\)</span> itself as an extra variable does not help (on squarefree
+   integers <span class="math-inline">\(\Omega(n)=r\)</span> is already accounted for by the exponent of
+   <span class="math-inline">\(\lambda\)</span>, and the exponential-polynomial argument is unchanged).</p>
+</li>
 </ol>
-<h2>7. Summary</h2>
-<p>No polynomial in finitely many of (d_1,\dots,d_m) detects the primes on
-the squarefree integers; neither does one using (\mu(n)) in addition, nor
-one in ((d_2(n),\Lambda(n))). The proof reduces the claim on squarefree
+<h2 id="7-summary">7. Summary<a class="heading-anchor" href="#7-summary" aria-label="Link to this section">#</a></h2>
+<p>No polynomial in finitely many of <span class="math-inline">\(d_1,\dots,d_m\)</span> detects the primes on
+the squarefree integers; neither does one using <span class="math-inline">\(\mu(n)\)</span> in addition, nor
+one in <span class="math-inline">\((d_2(n),\Lambda(n))\)</span>. The proof reduces the claim on squarefree
 integers to the exponential-polynomial identity
-(\sum_\lambda d_\lambda\lambda^r=\delta_{r,1}) and rules it out by a pole
-argument. Combined with [Q26] and [U26], this shows that the bounded-(\Omega)
+<span class="math-inline">\(\sum_\lambda d_\lambda\lambda^r=\delta_{r,1}\)</span> and rules it out by a pole
+argument. Combined with [Q26] and [U26], this shows that the bounded-<span class="math-inline">\(\Omega\)</span>
 restriction in the quadratic detector is necessary: global algebraic prime
 detection of this finite polynomial kind is impossible.</p>
-<h2>References</h2>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[Q26] Twinsieve Working Group, <em>A quadratic prime detector in divisor
-  functions on every bounded-(\Omega) layer</em>, this repository (2026).</li>
+  functions on every bounded-<span class="math-inline">\(\Omega\)</span> layer</em>, this repository (2026).</li>
 <li>[U26] Twinsieve Working Group, <em>Uniqueness of the quadratic divisor prime
-  detector on every bounded-(\Omega) layer</em>, this repository (2026).</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/no-global-polynomial-prime-detector.md">docs/papers/no-global-polynomial-prime-detector.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+  detector on every bounded-<span class="math-inline">\(\Omega\)</span> layer</em>, this repository (2026).</li>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/no-global-polynomial-prime-detector.md">docs/papers/no-global-polynomial-prime-detector.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

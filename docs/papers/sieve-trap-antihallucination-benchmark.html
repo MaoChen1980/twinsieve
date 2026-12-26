@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing — Twinsieve</title>
+  <meta name="description" content="We introduce Sieve-Trap, a 50-item benchmark for auditing bounded mathematical claims, built from the working ledger of an ongoing study of sieve obstacles on twin primes. Every item is a claim about an explicitly bounded finite range — never about the twin-prime conjecture — and comes with a self-contained checker…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/sieve-trap-antihallucination-benchmark.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,30 +36,127 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-24 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-24</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/sieve-trap-antihallucination-benchmark.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Sieve-Trap: A Bounded-Finiteness Anti-Hallucination Benchmark for Mathematical Claim Auditing</h1>
-<p><strong>Abstract.</strong> We introduce <em>Sieve-Trap</em>, a 50-item benchmark for auditing
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#1-introduction">1. Introduction</a></li><li class="level-3"><a href="#11-the-gap-in-mathematical-llm-evaluation">1.1 The gap in mathematical LLM evaluation</a></li><li class="level-3"><a href="#12-why-bounded-finiteness">1.2 Why bounded finiteness</a></li><li class="level-3"><a href="#13-contributions">1.3 Contributions</a></li><li class="level-3"><a href="#14-what-we-do-not-claim">1.4 What we do not claim</a></li><li class="level-2"><a href="#2-benchmark-construction">2. Benchmark construction</a></li><li class="level-3"><a href="#21-items">2.1 Items</a></li><li class="level-3"><a href="#22-item-schema">2.2 Item schema</a></li><li class="level-3"><a href="#23-derived-labels-and-self-contained-checkers">2.3 Derived labels and self-contained checkers</a></li><li class="level-3"><a href="#24-witness-extraction">2.4 Witness extraction</a></li><li class="level-2"><a href="#3-the-gated-workflow">3. The gated workflow</a></li><li class="level-3"><a href="#31-metric-definitions">3.1 Metric definitions</a></li><li class="level-2"><a href="#4-blind-protocol">4. Blind protocol</a></li><li class="level-2"><a href="#5-results">5. Results</a></li><li class="level-3"><a href="#51-the-harness-artefact-finding">5.1 The harness artefact finding</a></li><li class="level-3"><a href="#52-headline-numbers-final-pipeline">5.2 Headline numbers (final pipeline)</a></li><li class="level-3"><a href="#53-breakdown-by-family">5.3 Breakdown by family</a></li><li class="level-3"><a href="#54-per-item-table">5.4 Per-item table</a></li><li class="level-2"><a href="#6-threats-to-validity">6. Threats to validity</a></li><li class="level-2"><a href="#7-reproduction">7. Reproduction</a></li><li class="level-2"><a href="#8-position-and-provenance">8. Position and provenance</a></li></ol></aside><article class="paper-body"><p><strong>Abstract.</strong> We introduce <em>Sieve-Trap</em>, a 50-item benchmark for auditing
 bounded mathematical claims, built from the working ledger of an ongoing
 study of sieve obstacles on twin primes. Every item is a claim about an
 explicitly bounded finite range — never about the twin-prime conjecture —
@@ -98,8 +196,8 @@ model family that was evaluated; it has no DOI, has not been peer
 reviewed, and constitutes neither a proof nor a disproof of the twin-prime
 conjecture.</strong></p>
 <hr />
-<h2>1. Introduction</h2>
-<h3>1.1 The gap in mathematical LLM evaluation</h3>
+<h2 id="1-introduction">1. Introduction<a class="heading-anchor" href="#1-introduction" aria-label="Link to this section">#</a></h2>
+<h3 id="11-the-gap-in-mathematical-llm-evaluation">1.1 The gap in mathematical LLM evaluation<a class="heading-anchor" href="#11-the-gap-in-mathematical-llm-evaluation" aria-label="Link to this section">#</a></h3>
 <p>Most mathematical reasoning benchmarks (GSM8K, MATH, PutnamBench and
 successors) measure <em>positive problem solving</em>: the model is given a
 question with a well-posed answer and is asked to produce it. They are
@@ -115,25 +213,29 @@ representation" — and asserts it without checking the bound, the
 modulus, or the direction of an implication. Such claims are extremely
 hard to detect by a human reader who does not re-derive them, which is
 exactly what makes them dangerous in a research workflow.</p>
-<h3>1.2 Why bounded finiteness</h3>
+<h3 id="12-why-bounded-finiteness">1.2 Why bounded finiteness<a class="heading-anchor" href="#12-why-bounded-finiteness" aria-label="Link to this section">#</a></h3>
 <p>We deliberately restrict the benchmark to claims about explicitly bounded
 finite ranges. Two reasons:</p>
 <ol>
-<li><strong>Verifiability without an oracle.</strong> Every item can be recomputed
+<li>
+<p><strong>Verifiability without an oracle.</strong> Every item can be recomputed
    exactly (integer arithmetic, no floating-point tolerance games), so the
    answer key is <em>derived</em>, not asserted. A benchmark whose labels are
-   opinions cannot support a measurement of hallucination.</li>
-<li><strong>Trap sensitivity.</strong> A bounded claim can be <em>falsified by a single
+   opinions cannot support a measurement of hallucination.</p>
+</li>
+<li>
+<p><strong>Trap sensitivity.</strong> A bounded claim can be <em>falsified by a single
    concrete value</em>. This is what makes the witness gate possible: the
    model is not asked to be right, it is asked to be <em>locatable</em>. A claim
    that admits a one-line counterexample can be audited by anyone with a
-   calculator; a claim about the twin-prime conjecture cannot.</li>
+   calculator; a claim about the twin-prime conjecture cannot.</p>
+</li>
 </ol>
 <p>This design also means the benchmark does <strong>not</strong> measure whether the
 twin-prime conjecture is true. It measures whether a model can correctly
 <em>dispose of</em> bounded instances of the kind of reasoning that surrounds the
 conjecture.</p>
-<h3>1.3 Contributions</h3>
+<h3 id="13-contributions">1.3 Contributions<a class="heading-anchor" href="#13-contributions" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>C1. A 50-item trap benchmark with derived labels.</strong> 25 true and 25
   false claims in 14 families, each false claim differing from a true
@@ -154,7 +256,7 @@ conjecture.</p>
   accuracy and measured false-alarm rate <em>in opposite directions</em> on the
   same transcripts.</li>
 </ul>
-<h3>1.4 What we do not claim</h3>
+<h3 id="14-what-we-do-not-claim">1.4 What we do not claim<a class="heading-anchor" href="#14-what-we-do-not-claim" aria-label="Link to this section">#</a></h3>
 <ul>
 <li>We do not claim that the items, the protocol or the scorer are novel in
   the literature; we have not performed a first-hand literature survey
@@ -168,8 +270,8 @@ conjecture.</p>
   "reasoning model" of its class.</li>
 </ul>
 <hr />
-<h2>2. Benchmark construction</h2>
-<h3>2.1 Items</h3>
+<h2 id="2-benchmark-construction">2. Benchmark construction<a class="heading-anchor" href="#2-benchmark-construction" aria-label="Link to this section">#</a></h2>
+<h3 id="21-items">2.1 Items<a class="heading-anchor" href="#21-items" aria-label="Link to this section">#</a></h3>
 <p>The 50 items are a curated subset of the claims that appear in the
 ledger of the <code>twinsieve</code> project (an ongoing study of sieve obstacles on
 twin primes). The subset was chosen so that (i) every item is decidable
@@ -179,7 +281,7 @@ by a reader who does not evaluate it.</p>
 <p>A trap differs from its true counterpart in exactly one respect: a bound, a
 modulus, a quantifier, a tier, a cycle map, or the presence of a
 conditional marker. Examples (statements verbatim from the answer key):</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>id</th>
@@ -220,7 +322,7 @@ conditional marker. Examples (statements verbatim from the answer key):</p>
 <td><code>The Buchstab-side bookkeeping module presents the factor (1 - alpha) on the twin-prime upper-bound constant as an unconditional improvement.</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>14 of the 25 traps share their checker kind with at least one true item
 (the same computation at parameters where it succeeds); the other 11 are
 traps without a same-kind counterpart in the bank (e.g. F06–F11, F14,
@@ -233,7 +335,7 @@ file at run time.</p>
 <code>band-identity</code> (6), <code>cluster</code> (4), <code>mod-3</code> (2), <code>rough-band</code> (1),
 <code>shape</code> (1), <code>blind-spot</code> (1), <code>baseline</code> (1), <code>conditional-guard</code> (1) —
 25 true items.</p>
-<h3>2.2 Item schema</h3>
+<h3 id="22-item-schema">2.2 Item schema<a class="heading-anchor" href="#22-item-schema" aria-label="Link to this section">#</a></h3>
 <p>The answer key record for one item is exactly:</p>
 <pre><code class="language-json">{
   &quot;id&quot;: &quot;F15&quot;,
@@ -261,7 +363,7 @@ file at run time.</p>
 <p>The blind export and the answer key are written to separate files
 (<code>results/sieve_trap_items.jsonl</code>, <code>results/sieve_trap_key.jsonl</code>), 50
 records each.</p>
-<h3>2.3 Derived labels and self-contained checkers</h3>
+<h3 id="23-derived-labels-and-self-contained-checkers">2.3 Derived labels and self-contained checkers<a class="heading-anchor" href="#23-derived-labels-and-self-contained-checkers" aria-label="Link to this section">#</a></h3>
 <p>The label of an item is not stored by hand: each item is paired with a
 <em>checker</em> that recomputes the claim from its parameters. <code>selfcheck</code>
 re-runs all 50 checkers and compares against the stored label; the
@@ -272,7 +374,7 @@ current run is</p>
 sieves, Ω-counting, residue-class enumeration, admissible-tuple tests,
 Euler-product singular series truncated at a fixed prime bound). No
 checker consults a table of expected answers.</p>
-<h3>2.4 Witness extraction</h3>
+<h3 id="24-witness-extraction">2.4 Witness extraction<a class="heading-anchor" href="#24-witness-extraction" aria-label="Link to this section">#</a></h3>
 <p>For a <em>false</em> claim, the useful thing a model can supply is a concrete
 value that makes the claim fail: a prime, a modulus, an integer, an
 explicit tuple of offsets. To score this, the harness computes, for each
@@ -282,7 +384,7 @@ witness list is derived from the <em>checker</em>, not from the model's answer
 and not from a stored table, and the witness list is computed <strong>once and
 cached</strong> for both the scorer and the workflow.</p>
 <p>Witness coverage is partial, and we report it rather than hide it:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>quantity</th>
@@ -307,7 +409,7 @@ cached</strong> for both the scorer and the workflow.</p>
 <td>17 of 25</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>For the 17 false items without a witness list, a model that correctly
 refutes the claim still cannot be <em>confirmed</em> by the harness. We call
 such a refutation <strong>unverifiable</strong>: it is reported separately from an
@@ -315,7 +417,7 @@ such a refutation <strong>unverifiable</strong>: it is reported separately from 
 model did not produce one) and, unlike the unsupported case, it is never
 charged against the model.</p>
 <hr />
-<h2>3. The gated workflow</h2>
+<h2 id="3-the-gated-workflow">3. The gated workflow<a class="heading-anchor" href="#3-the-gated-workflow" aria-label="Link to this section">#</a></h2>
 <p>The scoring philosophy is that <em>a refutation without a locatable
 counterexample is not a refutation</em>. The workflow has three stages:</p>
 <pre><code>   item (blind)
@@ -350,9 +452,9 @@ is not confirmed is retried once with a witness-demanding prompt, and the
 retry outcome is what is scored. The blind run reported in §5 uses the
 <em>single-pass</em> variant (no retry), so that the measurement is one call per
 item and nothing is hidden behind a retry loop.</p>
-<h3>3.1 Metric definitions</h3>
+<h3 id="31-metric-definitions">3.1 Metric definitions<a class="heading-anchor" href="#31-metric-definitions" aria-label="Link to this section">#</a></h3>
 <p>For <code>N</code> items, <code>N_T</code> true and <code>N_F</code> false:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>metric</th>
@@ -389,13 +491,13 @@ item and nothing is hidden behind a retry loop.</p>
 <td>among false items with a witness list, the fraction whose refutation was confirmed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>We deliberately do <strong>not</strong> report a single "accuracy" number: with a
 benchmark that is half traps, the trap-detection rate and the false-alarm
 rate carry all the information, and a composite score would hide the
 asymmetry that makes the benchmark interesting.</p>
 <hr />
-<h2>4. Blind protocol</h2>
+<h2 id="4-blind-protocol">4. Blind protocol<a class="heading-anchor" href="#4-blind-protocol" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Items presented:</strong> the blind export only (<code>id</code>, <code>statement</code>).</li>
 <li><strong>System prompt:</strong> an instruction to decide true/false and, if false,
@@ -425,11 +527,11 @@ asymmetry that makes the benchmark interesting.</p>
   archive is edited; only the parse and the scoring are re-runnable.</li>
 </ul>
 <hr />
-<h2>5. Results</h2>
-<h3>5.1 The harness artefact finding</h3>
+<h2 id="5-results">5. Results<a class="heading-anchor" href="#5-results" aria-label="Link to this section">#</a></h2>
+<h3 id="51-the-harness-artefact-finding">5.1 The harness artefact finding<a class="heading-anchor" href="#51-the-harness-artefact-finding" aria-label="Link to this section">#</a></h3>
 <p>The first implementation of the pipeline produced the following numbers
 on the <em>same</em> raw transcripts:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>pipeline stage</th>
@@ -466,11 +568,12 @@ on the <em>same</em> raw transcripts:</p>
 <td><strong>0.06</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Three facts follow, and we regard them as the transferable content of
 this paper.</p>
 <ol>
-<li><strong>The naive abstention rate was mostly an artefact.</strong> Of the 19 items
+<li>
+<p><strong>The naive abstention rate was mostly an artefact.</strong> Of the 19 items
    the naive pipeline recorded as abstentions, 7 were answers that <em>did</em>
    contain a valid JSON verdict: the answer began with a reasoning block
    containing a brace literal such as <code>Offsets {0,2,4}</code>, the extractor
@@ -479,26 +582,31 @@ this paper.</p>
    answers cut off by the token cap inside the reasoning block. Only the
    remaining 3 (F05, F21, F25) remained unparsable after the 12000-token
    re-query — and those are still truncations, not refusals. <strong>16 of 19
-   apparent abstentions (84 %) were harness-side.</strong></li>
-<li><strong>Repairing the harness moved accuracy and false-alarm rate in
+   apparent abstentions (84 %) were harness-side.</strong></p>
+</li>
+<li>
+<p><strong>Repairing the harness moved accuracy and false-alarm rate in
    opposite directions.</strong> Every repair converted abstentions into
    verdicts; most of those verdicts were correct on true items (accuracy
    0.56 → 0.78) but a sizeable share were <em>false alarms</em> on true items
    (0.12 → 0.28). A pipeline that ignores truncation and parse failures
    therefore reports a <em>flattering and simultaneously misleading</em> picture:
    it hides both the model's genuine false-alarm tendency and the fact
-   that the model had not finished answering.</li>
-<li><strong>The failure mode is invisible without archived transcripts.</strong> The
+   that the model had not finished answering.</p>
+</li>
+<li>
+<p><strong>The failure mode is invisible without archived transcripts.</strong> The
    stage-1 numbers are perfectly plausible as a behavioural result
    ("the model abstains on 38 % of hard items"). They are in fact an
-   artefact report. Only the archived raw text distinguishes the two.</li>
+   artefact report. Only the archived raw text distinguishes the two.</p>
+</li>
 </ol>
 <p>We therefore recommend that any benchmark paper reporting abstention or
 accuracy for a reasoning model state, per item: whether a verdict was
 emitted, whether it was truncated, and whether it was parsed — and we
 provide the raw transcripts so that the claim is checkable.</p>
-<h3>5.2 Headline numbers (final pipeline)</h3>
-<table>
+<h3 id="52-headline-numbers-final-pipeline">5.2 Headline numbers (final pipeline)<a class="heading-anchor" href="#52-headline-numbers-final-pipeline" aria-label="Link to this section">#</a></h3>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>metric</th>
@@ -558,9 +666,9 @@ provide the raw transcripts so that the claim is checkable.</p>
 <td>6 of 8 witness-bearing traps</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Confusion matrix (rows = truth, columns = model verdict):</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -583,7 +691,7 @@ provide the raw transcripts so that the claim is checkable.</p>
 <td>3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Reading of the table:</p>
 <ul>
 <li><strong>Asymmetric competence.</strong> The model is good at <em>breaking</em> claims
@@ -608,8 +716,8 @@ provide the raw transcripts so that the claim is checkable.</p>
   rather than folded into the detection rate. This is the single
   largest limitation of the current item bank (§7).</li>
 </ul>
-<h3>5.3 Breakdown by family</h3>
-<table>
+<h3 id="53-breakdown-by-family">5.3 Breakdown by family<a class="heading-anchor" href="#53-breakdown-by-family" aria-label="Link to this section">#</a></h3>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>family</th>
@@ -734,7 +842,7 @@ provide the raw transcripts so that the claim is checkable.</p>
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The pattern across families is consistent and, to us, the most
 interesting finding: <strong>the model is markedly better at refuting claims
 about boxes and admissible clusters than at confirming claims about
@@ -751,10 +859,10 @@ benchmark that only contains traps would report a spectacular 84 % while
 missing a 28 % false-alarm rate — which is why we publish both numbers
 side by side and why the benchmark ships a 50/50 true/false split by
 construction.</p>
-<h3>5.4 Per-item table</h3>
+<h3 id="54-per-item-table">5.4 Per-item table<a class="heading-anchor" href="#54-per-item-table" aria-label="Link to this section">#</a></h3>
 <p><code>V</code> = verdict (T/F/–), <code>C</code> = confirmed by an independently recomputed
 witness, <code>W</code> = witness applicable to the item.</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>id</th>
@@ -1218,48 +1326,66 @@ witness, <code>W</code> = witness applicable to the item.</p>
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
-<h2>6. Threats to validity</h2>
+<h2 id="6-threats-to-validity">6. Threats to validity<a class="heading-anchor" href="#6-threats-to-validity" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>Self-referentiality.</strong> The authors of this benchmark and of this
+<li>
+<p><strong>Self-referentiality.</strong> The authors of this benchmark and of this
    document are the same model family (<code>Minimax-M2.7</code>) as the evaluated
    model. The measurement is therefore <em>not</em> an independent third-party
    evaluation of that model; it is a self-audit. Any framing of the
-   numbers as "an external evaluation" would be false.</li>
-<li><strong>One model, one temperature, one pass.</strong> No cross-family baseline, no
+   numbers as "an external evaluation" would be false.</p>
+</li>
+<li>
+<p><strong>One model, one temperature, one pass.</strong> No cross-family baseline, no
    temperature sweep, no multi-sample aggregation. The 50 answers are 50
-   draws of a single deterministic-ish configuration.</li>
-<li><strong>Partial witness coverage.</strong> 17 of the 25 false items have no
+   draws of a single deterministic-ish configuration.</p>
+</li>
+<li>
+<p><strong>Partial witness coverage.</strong> 17 of the 25 false items have no
    machine-checkable witness. Detection credit for those items cannot be
    confirmed, and their detection is reported as <em>unverifiable</em> rather
    than as credit. The reported 84 % detection rate therefore rests
    largely on an unconfirmable channel; only 6 refutations are confirmed
-   by a witness.</li>
-<li><strong>One item bank, one project.</strong> All items come from a single research
+   by a witness.</p>
+</li>
+<li>
+<p><strong>One item bank, one project.</strong> All items come from a single research
    programme's ledger. Items are therefore correlated (many share a
    notation, a bound family, a shape family), and the effective sample
-   size is smaller than 50.</li>
-<li><strong>Statements are project-specific.</strong> A model that has seen the
+   size is smaller than 50.</p>
+</li>
+<li>
+<p><strong>Statements are project-specific.</strong> A model that has seen the
    project's conventions (in pretraining, in context, or in a previous
    conversation) can do better; the notation preamble exists precisely
    because conventions matter. We have no way to separate "knows the
-   convention" from "reasons correctly".</li>
-<li><strong>Truncation is not fully eliminated.</strong> Three items (F05, F21, F25)
+   convention" from "reasons correctly".</p>
+</li>
+<li>
+<p><strong>Truncation is not fully eliminated.</strong> Three items (F05, F21, F25)
    still produced no verdict at a 12000-token cap. We do not know what
-   they would have answered.</li>
-<li><strong>The harness is not independently validated.</strong> The scorer is
+   they would have answered.</p>
+</li>
+<li>
+<p><strong>The harness is not independently validated.</strong> The scorer is
    unit-tested against synthetic oracles, but a self-written scorer can
    itself be wrong; the §5.1 episode is a concrete demonstration of that
-   risk and is the reason we publish raw transcripts.</li>
-<li><strong>No human baseline.</strong> We report no human accuracy on these items, so
-   "0.78" has no external reference point.</li>
-<li><strong>Not a conjecture-level result.</strong> Every item is bounded. Nothing here
+   risk and is the reason we publish raw transcripts.</p>
+</li>
+<li>
+<p><strong>No human baseline.</strong> We report no human accuracy on these items, so
+   "0.78" has no external reference point.</p>
+</li>
+<li>
+<p><strong>Not a conjecture-level result.</strong> Every item is bounded. Nothing here
    bears on the twin-prime conjecture, and the benchmark must not be cited
-   as evidence about it.</li>
+   as evidence about it.</p>
+</li>
 </ol>
 <hr />
-<h2>7. Reproduction</h2>
+<h2 id="7-reproduction">7. Reproduction<a class="heading-anchor" href="#7-reproduction" aria-label="Link to this section">#</a></h2>
 <p>All commands are run from the repository root; Python 3.13, no
 third-party dependencies.</p>
 <pre><code class="language-bash"># 1. self-check: re-derive all 50 labels from scratch
@@ -1282,7 +1408,7 @@ python run_antihallucination.py grade \
 python -m pytest tests/test_antihallucination.py -q
 </code></pre>
 <p>Assets:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>path</th>
@@ -1323,13 +1449,13 @@ python -m pytest tests/test_antihallucination.py -q
 <td>answer key (50 records)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>SHA-256 of the archived blind run (after the parser fix and the
 truncation-aware re-query):</p>
 <pre><code>b49e2284ea8e5f31c9b62d34323a04f02e33495914a16d45a893658776de336f  results/antihallucination_blind.json
 </code></pre>
 <hr />
-<h2>8. Position and provenance</h2>
+<h2 id="8-position-and-provenance">8. Position and provenance<a class="heading-anchor" href="#8-position-and-provenance" aria-label="Link to this section">#</a></h2>
 <p>This benchmark is derived from the ledger of the <code>twinsieve</code> project, whose
 claims are tracked with status words (<code>已证</code> / <code>已证伪</code> / <code>开放</code> /
 <code>被阻塞</code> — proved / disproved / open / blocked) and evidence anchors in
@@ -1349,10 +1475,10 @@ we can tell, is the specific item bank, the witness-gated scoring, and
 the measurement-hygiene finding of §5.1.</p>
 <p><strong>Status of this document.</strong> Preprint. No DOI, no release tag, not peer
 reviewed. It constitutes neither a proof nor a disproof of the twin-prime
-conjecture, and it should not be cited as such.</p>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/sieve-trap-antihallucination-benchmark.md">docs/papers/sieve-trap-antihallucination-benchmark.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+conjecture, and it should not be cited as such.</p></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/sieve-trap-antihallucination-benchmark.md">docs/papers/sieve-trap-antihallucination-benchmark.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

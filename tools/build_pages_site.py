@@ -76,6 +76,11 @@ def build_site(root, output):
         if not os.path.isfile(page_path) or not os.path.isfile(source_path):
             missing.append(rel)
             continue
+        with open(page_path, encoding="utf-8") as handle:
+            page = handle.read()
+        if 'class="paper-layout"' not in page or "tex-chtml.js" not in page:
+            missing.append(rel + " (readability layout/MathJax missing)")
+            continue
         url = "https://maochen1980.github.io/twinsieve/" + quote(
             page_rel, safe="/:@-._~"
         )

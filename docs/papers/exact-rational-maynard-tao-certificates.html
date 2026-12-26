@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exact rational certificates for finite-dimensional Maynard–Tao variational bounds — Twinsieve</title>
+  <meta name="description" content="For the Maynard–Tao sieve weight \[ I_k(F)=\int_{\Delta_k}F(t)^2\,dt,\qquad J_k(F)=\int_{\Delta_{k-1}} \Bigl(\int_0^{1-\sum_{j&lt;k}t_j}F(t_1,\ldots,t_{k-1},u)\,du\Bigr)^2 dt_1\cdots dt_{k-1}, \] and \(M_k(F)=k J_k(F)/I_k(F)\) for symmetric \(F\), we record exact rational Gram matrices on the symmetric-monomial space…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/exact-rational-maynard-tao-certificates.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,141 +36,204 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Exact rational certificates for finite-dimensional Maynard–Tao variational bounds</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-26 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Exact rational certificates for finite-dimensional Maynard–Tao variational bounds</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-26</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/exact-rational-maynard-tao-certificates.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Exact rational certificates for finite-dimensional Maynard–Tao variational bounds</h1>
-<p><strong>Twinsieve Working Group</strong></p>
-<p><strong>Status:</strong> unreviewed research note, 2026-12-26. This note gives a reproducible
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-variational-quantities">1. Variational quantities</a></li><li class="level-2"><a href="#2-exact-symmetric-monomial-gram-matrices">2. Exact symmetric-monomial Gram matrices</a></li><li class="level-2"><a href="#3-rational-rayleigh-certificates">3. Rational Rayleigh certificates</a></li><li class="level-2"><a href="#4-explicit-certificates">4. Explicit certificates</a></li><li class="level-2"><a href="#5-relation-to-printed-values">5. Relation to printed values</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p class="source-author">Twinsieve Working Group</p>
+<p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26. This note gives a reproducible
 certificate method and explicit finite-dimensional lower bounds. It does not
 prove the twin-prime conjecture, does not improve any published record on
 bounded prime gaps, and does not claim priority over high-precision internal
 computations.</p>
-<h2>Abstract</h2>
-<p>For the Maynard–Tao sieve weight
-[
- I_k(F)=\int_{\Delta_k}F(t)^2\,dt,\qquad
- J_k(F)=\int_{\Delta_{k-1}}
- \Bigl(\int_0^{1-\sum_{j<k}t_j}F(t_1,\ldots,t_{k-1},u)\,du\Bigr)^2
- dt_1\cdots dt_{k-1},
-\]
-and \(M_k(F)=k J_k(F)/I_k(F)\) for symmetric \(F\), we record exact rational
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>For the Maynard–Tao sieve weight</p>
+<div class="math-display">\[I_k(F)=\int_{\Delta_k}F(t)^2\,dt,\qquad J_k(F)=\int_{\Delta_{k-1}} \Bigl(\int_0^{1-\sum_{j&lt;k}t_j}F(t_1,\ldots,t_{k-1},u)\,du\Bigr)^2 dt_1\cdots dt_{k-1},\]</div>
+<p>and <span class="math-inline">\(M_k(F)=k J_k(F)/I_k(F)\)</span> for symmetric <span class="math-inline">\(F\)</span>, we record exact rational
 Gram matrices on the symmetric-monomial space
-\(m_\lambda\), \(|\lambda|\le d\).  If \(c\in\mathbb Q^n\) and
-\(I_k(F)=c^TAc\), \(J_k(F)=c^TBc\), then the integer inequalities
-\[
- c^TAc>0,\qquad k\,c^TBc-T\,c^TAc&gt;0
-]
-prove (M_k(F)&gt;T) with no floating-point input.  We give explicit certificates
-at ((k,d)=(4,8),(4,9),(4,10),(5,10),(5,11),(6,9),(6,10)), and a
-(k=105) Krylov-subspace certificate.  The (k=4,5) values exceed the
+<span class="math-inline">\(m_\lambda\)</span>, <span class="math-inline">\(|\lambda|\le d\)</span>.  If <span class="math-inline">\(c\in\mathbb Q^n\)</span> and
+<span class="math-inline">\(I_k(F)=c^TAc\)</span>, <span class="math-inline">\(J_k(F)=c^TBc\)</span>, then the integer inequalities</p>
+<div class="math-display">\[c^TAc&gt;0,\qquad k\,c^TBc-T\,c^TAc&gt;0\]</div>
+<p>prove <span class="math-inline">\(M_k(F)&gt;T\)</span> with no floating-point input.  We give explicit certificates
+at <span class="math-inline">\((k,d)=(4,8),(4,9),(4,10),(5,10),(5,11),(6,9),(6,10)\)</span>, and a
+<span class="math-inline">\(k=105\)</span> Krylov-subspace certificate.  The <span class="math-inline">\(k=4,5\)</span> values exceed the
 five-decimal lower bounds printed in Polymath8b Table 3; this is a statement
 about the printed decimals, not a claim against unprinted high-precision
-computations.  All values remain far below the threshold (M_k&gt;4) relevant to
+computations.  All values remain far below the threshold <span class="math-inline">\(M_k&gt;4\)</span> relevant to
 the Bombieri–Vinogradov level, and no prime-gap consequence is asserted.</p>
-<h2>1. Variational quantities</h2>
-<p>Put
-[
- \Delta_k={t\in\mathbb R_{\ge0}^k:\ |t|:=\sum_{i=1}^k t_i\le1}.
-]
-For a symmetric polynomial (F) on (\Delta_k) define (I_k(F)) and (J_k(F))
-as in the abstract.  We write
-[
- M_k(F)=\frac{kJ_k(F)}{I_k(F)}.
-]
-For non-symmetric (F) one puts (J_k^{(i)}(F)) for the integral of the
-(i)-th marginal and (\mathcal M_k=\sup_F\sum_{i=1}^kJ_k^{(i)}(F)/I_k(F));
-the present symmetric (F) gives the same quotient.  For the Probabilistic
-Method context and the threshold (M_k&gt;4), see Maynard [M13], Propositions
+</section><h2 id="1-variational-quantities">1. Variational quantities<a class="heading-anchor" href="#1-variational-quantities" aria-label="Link to this section">#</a></h2>
+<p>Put</p>
+<div class="math-display">\[\Delta_k=\{t\in\mathbb R_{\ge0}^k:\ |t|:=\sum_{i=1}^k t_i\le1\}.\]</div>
+<p>For a symmetric polynomial <span class="math-inline">\(F\)</span> on <span class="math-inline">\(\Delta_k\)</span> define <span class="math-inline">\(I_k(F)\)</span> and <span class="math-inline">\(J_k(F)\)</span>
+as in the abstract.  We write</p>
+<div class="math-display">\[M_k(F)=\frac{kJ_k(F)}{I_k(F)}.\]</div>
+<p>For non-symmetric <span class="math-inline">\(F\)</span> one puts <span class="math-inline">\(J_k^{(i)}(F)\)</span> for the integral of the
+<span class="math-inline">\(i\)</span>-th marginal and <span class="math-inline">\(\mathcal M_k=\sup_F\sum_{i=1}^kJ_k^{(i)}(F)/I_k(F)\)</span>;
+the present symmetric <span class="math-inline">\(F\)</span> gives the same quotient.  For the Probabilistic
+Method context and the threshold <span class="math-inline">\(M_k&gt;4\)</span>, see Maynard [M13], Propositions
 4.1–4.3, and Polymath8b [P14b], Theorem 3.8 and Table 3.  We use the
-normalization of Maynard: (M_k&gt;4) at level (1/2) is sufficient for at
-least two primes, while (M_k=4) is not.</p>
-<h2>2. Exact symmetric-monomial Gram matrices</h2>
-<p>Let (\lambda) be a partition; after padding it by zeros to length (k), let
-(\operatorname{Orb}(\lambda)) be the set of distinct permutations of the
-padded vector.  The symmetric monomial is
-[
- m_\lambda(t)=\sum_{\alpha\in\operatorname{Orb}(\lambda)}t^\alpha,
- \qquad t^\alpha=\prod_{i=1}^k t_i^{\alpha_i}.
-]
-The Dirichlet integral on the simplex is
-[
- \int_{\Delta_k}t^\alpha\,dt=\frac{\prod_i\alpha_i!}{(k+|\alpha|)!}.
- \tag{2.1}
-]
-Consequently, with
-(A_{\lambda\mu}=\int_{\Delta_k}m_\lambda m_\mu) and
-(B_{\lambda\mu}=J_k(m_\lambda,m_\mu)) (the second argument is polarized),
-[
- A_{\lambda\mu}
- =\frac{1}{(k+|\lambda|+|\mu|)!}
-   \sum_{\alpha\in\operatorname{Orb}(\lambda)}
-        \sum_{\beta\in\operatorname{Orb}(\mu)}
-        \prod_{i=1}^k(\alpha_i+\beta_i)!,
- \tag{2.2}
-]
-[
- B_{\lambda\mu}
- =\frac{1}{(k+|\lambda|+|\mu|+1)!}
-   \sum_{\alpha,\beta}
-   \frac{(\alpha_k+\beta_k+2)!}{(\alpha_k+1)(\beta_k+1)}
-   \prod_{i=1}^{k-1}(\alpha_i+\beta_i)!.
- \tag{2.3}
-]
-Both matrices are rational and can be built with exact integer arithmetic.
-For example (I_k(1)=1/k!), (J_k(1)=2/(k+1)!), hence
-(M_k(1)=2k/(k+1)).  At (k=2) this gives (4/3), the constant-function
-Rayleigh quotient, not the optimal (M_2).</p>
-<h2>3. Rational Rayleigh certificates</h2>
-<p>Put (F=\sum_i c_i m_{\lambda_i}), (c=(c_i)\in\mathbb Q^n), and write
-(I_k(F)=c^TAc), (J_k(F)=c^TBc).</p>
-<p><strong>Lemma 3.1.</strong> If (c^TAc&gt;0) and, for a rational (T),
-[
- k\,c^TBc-T\,c^TAc&gt;0,
- \tag{3.1}
-]
-then (M_k(F)&gt;T).</p>
+normalization of Maynard: <span class="math-inline">\(M_k&gt;4\)</span> at level <span class="math-inline">\(1/2\)</span> is sufficient for at
+least two primes, while <span class="math-inline">\(M_k=4\)</span> is not.</p>
+<h2 id="2-exact-symmetric-monomial-gram-matrices">2. Exact symmetric-monomial Gram matrices<a class="heading-anchor" href="#2-exact-symmetric-monomial-gram-matrices" aria-label="Link to this section">#</a></h2>
+<p>Let <span class="math-inline">\(\lambda\)</span> be a partition; after padding it by zeros to length <span class="math-inline">\(k\)</span>, let
+<span class="math-inline">\(\operatorname{Orb}(\lambda)\)</span> be the set of distinct permutations of the
+padded vector.  The symmetric monomial is</p>
+<div class="math-display">\[m_\lambda(t)=\sum_{\alpha\in\operatorname{Orb}(\lambda)}t^\alpha, \qquad t^\alpha=\prod_{i=1}^k t_i^{\alpha_i}.\]</div>
+<p>The Dirichlet integral on the simplex is</p>
+<div class="math-display">\[\int_{\Delta_k}t^\alpha\,dt=\frac{\prod_i\alpha_i!}{(k+|\alpha|)!}. \tag{2.1}\]</div>
+<p>Consequently, with
+<span class="math-inline">\(A_{\lambda\mu}=\int_{\Delta_k}m_\lambda m_\mu\)</span> and
+<span class="math-inline">\(B_{\lambda\mu}=J_k(m_\lambda,m_\mu)\)</span> (the second argument is polarized),</p>
+<div class="math-display">\[A_{\lambda\mu} =\frac{1}{(k+|\lambda|+|\mu|)!} \sum_{\alpha\in\operatorname{Orb}(\lambda)} \sum_{\beta\in\operatorname{Orb}(\mu)} \prod_{i=1}^k(\alpha_i+\beta_i)!, \tag{2.2}\]</div>
+<div class="math-display">\[B_{\lambda\mu} =\frac{1}{(k+|\lambda|+|\mu|+1)!} \sum_{\alpha,\beta} \frac{(\alpha_k+\beta_k+2)!}{(\alpha_k+1)(\beta_k+1)} \prod_{i=1}^{k-1}(\alpha_i+\beta_i)!. \tag{2.3}\]</div>
+<p>Both matrices are rational and can be built with exact integer arithmetic.
+For example <span class="math-inline">\(I_k(1)=1/k!\)</span>, <span class="math-inline">\(J_k(1)=2/(k+1)!\)</span>, hence
+<span class="math-inline">\(M_k(1)=2k/(k+1)\)</span>.  At <span class="math-inline">\(k=2\)</span> this gives <span class="math-inline">\(4/3\)</span>, the constant-function
+Rayleigh quotient, not the optimal <span class="math-inline">\(M_2\)</span>.</p>
+<h2 id="3-rational-rayleigh-certificates">3. Rational Rayleigh certificates<a class="heading-anchor" href="#3-rational-rayleigh-certificates" aria-label="Link to this section">#</a></h2>
+<p>Put <span class="math-inline">\(F=\sum_i c_i m_{\lambda_i}\)</span>, <span class="math-inline">\(c=(c_i)\in\mathbb Q^n\)</span>, and write
+<span class="math-inline">\(I_k(F)=c^TAc\)</span>, <span class="math-inline">\(J_k(F)=c^TBc\)</span>.</p>
+<p class="theorem"><strong>Lemma 3.1.</strong> If <span class="math-inline">\(c^TAc&gt;0\)</span> and, for a rational <span class="math-inline">\(T\)</span>,</p>
+<div class="math-display">\[k\,c^TBc-T\,c^TAc&gt;0, \tag{3.1}\]</div>
+<p>then <span class="math-inline">\(M_k(F)&gt;T\)</span>.</p>
 <p>The proof is immediate from
-(M_k(F)=k(c^TBc)/(c^TAc)) and the positivity of (c^TAc).  In machine
-verification, (A) can be certified positive definite by an exact
-(LDL^\top) decomposition (all pivots positive), and (3.1) is an inequality
+<span class="math-inline">\(M_k(F)=k(c^TBc)/(c^TAc)\)</span> and the positivity of <span class="math-inline">\(c^TAc\)</span>.  In machine
+verification, <span class="math-inline">\(A\)</span> can be certified positive definite by an exact
+<span class="math-inline">\(LDL^\top\)</span> decomposition (all pivots positive), and (3.1) is an inequality
 between integers after clearing denominators.  No eigenvalue routine is
 used in the verification step; a floating-point eigensolver may only be used
-to propose the rational vector (c).</p>
-<p>Because (A) is the Gram matrix of linearly independent polynomials,
-(c^TAc&gt;0) is automatic for (c\ne0).  Clear denominators by writing
-(c=n/Q); the sign of (c^TAc) and of (3.1) is the sign of the corresponding
+to propose the rational vector <span class="math-inline">\(c\)</span>.</p>
+<p>Because <span class="math-inline">\(A\)</span> is the Gram matrix of linearly independent polynomials,
+<span class="math-inline">\(c^TAc&gt;0\)</span> is automatic for <span class="math-inline">\(c\ne0\)</span>.  Clear denominators by writing
+<span class="math-inline">\(c=n/Q\)</span>; the sign of <span class="math-inline">\(c^TAc\)</span> and of (3.1) is the sign of the corresponding
 integer quadratic forms.</p>
-<h2>4. Explicit certificates</h2>
+<h2 id="4-explicit-certificates">4. Explicit certificates<a class="heading-anchor" href="#4-explicit-certificates" aria-label="Link to this section">#</a></h2>
 <p>The following rational lower bounds are produced by the preceding elementary
-lemma.  Here (N) is the number of partitions of integers at most (d)
-having at most (k) parts (the dimension of the symmetric-monomial space),
-and the displayed rational number is (k\,c^TBc/(c^TAc)).</p>
-<table>
+lemma.  Here <span class="math-inline">\(N\)</span> is the number of partitions of integers at most <span class="math-inline">\(d\)</span>
+having at most <span class="math-inline">\(k\)</span> parts (the dimension of the symmetric-monomial space),
+and the displayed rational number is <span class="math-inline">\(k\,c^TBc/(c^TAc)\)</span>.</p>
+<div class="table-scroll"><table>
 <thead>
 <tr>
-<th style="text-align: right;">(k)</th>
-<th style="text-align: right;">(d)</th>
-<th style="text-align: right;">(N)</th>
+<th style="text-align: right;"><span class="math-inline">\(k\)</span></th>
+<th style="text-align: right;"><span class="math-inline">\(d\)</span></th>
+<th style="text-align: right;"><span class="math-inline">\(N\)</span></th>
 <th style="text-align: right;">certified strict lower bound</th>
 <th style="text-align: right;">decimal</th>
 </tr>
@@ -179,104 +243,86 @@ and the displayed rational number is (k\,c^TBc/(c^TAc)).</p>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">53</td>
-<td style="text-align: right;">(&gt;9227/5000=1.84540)</td>
-<td style="text-align: right;">(1.845406427010282\ldots)</td>
+<td style="text-align: right;"><span class="math-inline">\(&gt;9227/5000=1.84540\)</span></td>
+<td style="text-align: right;"><span class="math-inline">\(1.845406427010282\ldots\)</span></td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">71</td>
-<td style="text-align: right;">(&gt;9227/5000=1.84540)</td>
-<td style="text-align: right;">(1.845407546931628\ldots)</td>
+<td style="text-align: right;"><span class="math-inline">\(&gt;9227/5000=1.84540\)</span></td>
+<td style="text-align: right;"><span class="math-inline">\(1.845407546931628\ldots\)</span></td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">94</td>
-<td style="text-align: right;">(&gt;9227/5000=1.84540)</td>
-<td style="text-align: right;">(1.845407824184112\ldots)</td>
+<td style="text-align: right;"><span class="math-inline">\(&gt;9227/5000=1.84540\)</span></td>
+<td style="text-align: right;"><span class="math-inline">\(1.845407824184112\ldots\)</span></td>
 </tr>
 <tr>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">113</td>
-<td style="text-align: right;">(&gt;100357/50000=2.00714)</td>
-<td style="text-align: right;">(2.007144329761218\ldots)</td>
+<td style="text-align: right;"><span class="math-inline">\(&gt;100357/50000=2.00714\)</span></td>
+<td style="text-align: right;"><span class="math-inline">\(2.007144329761218\ldots\)</span></td>
 </tr>
 <tr>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">11</td>
 <td style="text-align: right;">150</td>
-<td style="text-align: right;">(&gt;100357/50000=2.00714)</td>
-<td style="text-align: right;">(2.007144898217582\ldots)</td>
+<td style="text-align: right;"><span class="math-inline">\(&gt;100357/50000=2.00714\)</span></td>
+<td style="text-align: right;"><span class="math-inline">\(2.007144898217582\ldots\)</span></td>
 </tr>
 <tr>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">90</td>
-<td style="text-align: right;">(&gt;21437/10000=2.1437)</td>
-<td style="text-align: right;">(2.143731718828864\ldots)</td>
+<td style="text-align: right;"><span class="math-inline">\(&gt;21437/10000=2.1437\)</span></td>
+<td style="text-align: right;"><span class="math-inline">\(2.143731718828864\ldots\)</span></td>
 </tr>
 <tr>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">125</td>
-<td style="text-align: right;">(&gt;21437/10000=2.1437)</td>
-<td style="text-align: right;">(2.143738886874999\ldots)</td>
+<td style="text-align: right;"><span class="math-inline">\(&gt;21437/10000=2.1437\)</span></td>
+<td style="text-align: right;"><span class="math-inline">\(2.143738886874999\ldots\)</span></td>
 </tr>
 </tbody>
-</table>
-<p>For illustration, the rational certificates at ((4,10)), ((5,11)) and
-((6,10)) are respectively
-[
- \begin{aligned}
- M_4&amp;=\frac{86276609448927106703000499760344535867991073}
-             {46752055734385723995428703771959271150538900},\
- M_5&amp;=\frac{316197030740231170286128801745661339245298944371}
-             {157535727002582437332026259749191060716749117604},\
- M_6&amp;=\frac{844288660118869251598500249549488074050535263541}
-             {393839317506441930025901653244717916141524250411}.
- \end{aligned}
-]
-All three fractions are exact values of the corresponding rational Rayleigh
-quotients.  The law of the table is not monotone in (d) for fixed (k) as a
+</table></div>
+<p>For illustration, the rational certificates at <span class="math-inline">\((4,10)\)</span>, <span class="math-inline">\((5,11)\)</span> and
+<span class="math-inline">\((6,10)\)</span> are respectively</p>
+<div class="math-display">\[\begin{aligned} M_4&amp;=\frac{86276609448927106703000499760344535867991073} {46752055734385723995428703771959271150538900},\\ M_5&amp;=\frac{316197030740231170286128801745661339245298944371} {157535727002582437332026259749191060716749117604},\\ M_6&amp;=\frac{844288660118869251598500249549488074050535263541} {393839317506441930025901653244717916141524250411}. \end{aligned}\]</div>
+<p>All three fractions are exact values of the corresponding rational Rayleigh
+quotients.  The law of the table is not monotone in <span class="math-inline">\(d\)</span> for fixed <span class="math-inline">\(k\)</span> as a
 statement about the supremum; only the strict lower bounds are asserted.</p>
-<p>At (k=105), a Krylov-space calculation in the 11-dimensional space
-(\operatorname{span}{\mathbf1,L\mathbf1,\ldots,L^{10}\mathbf1})
-((L) the symmetric Markoff operator) gives the exact rational value
-[
- M_{105}(F)
- =\frac{25493690069863529897522980041497516724184702428418794190263220602512104022669229932676983}
-        {6226501114223019171761460048393917580300252613562132573954756556022856894669639978286050}</p>
-<blockquote>
-<p>\frac{409}{100}.
-]
-The denominator was cleared and checked as an integer identity.  This is not
-a new (M_{105}&gt;4); that inequality was already proved by Maynard [M13],
+<p>At <span class="math-inline">\(k=105\)</span>, a Krylov-space calculation in the 11-dimensional space
+<span class="math-inline">\(\operatorname{span}\{\mathbf1,L\mathbf1,\ldots,L^{10}\mathbf1\}\)</span>
+(<span class="math-inline">\(L\)</span> the symmetric Markoff operator) gives the exact rational value</p>
+<div class="math-display">\[M_{105}(F) =\frac{25493690069863529897522980041497516724184702428418794190263220602512104022669229932676983} {6226501114223019171761460048393917580300252613562132573954756556022856894669639978286050} &gt;\frac{409}{100}.\]</div>
+<p>The denominator was cleared and checked as an integer identity.  This is not
+a new <span class="math-inline">\(M_{105}&gt;4\)</span>; that inequality was already proved by Maynard [M13],
 Proposition 4.3(2).  Nor is it a world record: Polymath8b [P14b] records, for
-example, (M_{100}\ge4.46424) and (M_{60}\ge4.09101).  The current
-certificate is stronger than the printed value (4.0020697\ldots) of the
-original 42-dimensional (P_1,P_2) family, but it is still only a
+example, <span class="math-inline">\(M_{100}\ge4.46424\)</span> and <span class="math-inline">\(M_{60}\ge4.09101\)</span>.  The current
+certificate is stronger than the printed value <span class="math-inline">\(4.0020697\ldots\)</span> of the
+original 42-dimensional <span class="math-inline">\(P_1,P_2\)</span> family, but it is still only a
 finite-dimensional lower bound.</p>
-</blockquote>
-<h2>5. Relation to printed values</h2>
-<p>Polymath8b [P14b], Table 3, lists the five-decimal values
-[
- M_4\ge1.84540,\qquad M_5\ge2.00714.
-]
-The (k=4) and (k=5) certificates above are strictly larger than these
+<h2 id="5-relation-to-printed-values">5. Relation to printed values<a class="heading-anchor" href="#5-relation-to-printed-values" aria-label="Link to this section">#</a></h2>
+<p>Polymath8b [P14b], Table 3, lists the five-decimal values</p>
+<div class="math-display">\[M_4\ge1.84540,\qquad M_5\ge2.00714.\]</div>
+<p>The <span class="math-inline">\(k=4\)</span> and <span class="math-inline">\(k=5\)</span> certificates above are strictly larger than these
 printed decimal values.  Table 3 is printed to five decimals and gives no
 error information about the authors' underlying high-precision
 calculations.  Hence we make no claim of a new record or of priority over
 those calculations.  Likewise, no claim of a new record is made for
-(k=6) or (k=105).</p>
+<span class="math-inline">\(k=6\)</span> or <span class="math-inline">\(k=105\)</span>.</p>
 <p>The certificates of this note are mathematically elementary: the only
 ingredients are the Dirichlet integral (2.1), positive-definite Gram
 matrices, and Lemma 3.1.  Their value is reproducibility and independence
-from floating-point decisions.  They give no new bound on (H_1): in
-particular (M_k\le k\log k/(k-1)) remains far below (4) for (k=4,5,6),
-and the known (k=105) admissible tuple has diameter (600).</p>
-<h2>References</h2>
+from floating-point decisions.  They give no new bound on <span class="math-inline">\(H_1\)</span>: in
+particular <span class="math-inline">\(M_k\le k\log k/(k-1)\)</span> remains far below <span class="math-inline">\(4\)</span> for <span class="math-inline">\(k=4,5,6\)</span>,
+and the known <span class="math-inline">\(k=105\)</span> admissible tuple has diameter <span class="math-inline">\(600\)</span>.</p>
+<h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>[M13] J. Maynard, <em>Small gaps between primes</em>, Ann. of Math. (2) <strong>181</strong>
   (2015), 383–413; arXiv:1311.4600v3, Propositions 4.1–4.3.</li>
@@ -286,10 +332,10 @@ and the known (k=105) admissible tuple has diameter (600).</p>
 <li>[W26] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>,
   arXiv:2610.40439v2 (preprint, 2026).  This is not used in the certificates;
   it is background for the broader shifted-correlation problem.</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/exact-rational-maynard-tao-certificates.md">docs/papers/exact-rational-maynard-tao-certificates.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/exact-rational-maynard-tao-certificates.md">docs/papers/exact-rational-maynard-tao-certificates.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>

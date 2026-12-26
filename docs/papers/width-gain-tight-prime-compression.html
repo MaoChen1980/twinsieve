@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Width, tight primes and the arithmetic budget of admissible k-tuples — Twinsieve</title>
+  <meta name="description" content="Classical practice in sieve-theoretic shape selection asks for the smallest diameter that carries an admissible k-tuple, and treats the diameter as a cost. This paper studies the opposite question: what is bought by paying diameter? Fix an admissible k-tuple H (a set of k even offsets) and let rho_q(H) = 1 -…">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://maochen1980.github.io/twinsieve/docs/papers/width-gain-tight-prime-compression.html">
   <!-- GENERATED FILE: regenerate with `python tools/update_site.py`
@@ -35,33 +36,130 @@
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
   </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams'
+      },
+      chtml: { scale: 1 },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 2rem auto; padding: 0 1.2rem; color: #222; }
-    header { border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    .warn { background: #fff8e6; border-left: 4px solid #d4a72c; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
-    pre { background: #f6f8fa; padding: 0.9rem; border-radius: 5px; overflow-x: auto; }
-    table { border-collapse: collapse; font-size: 0.95rem; }
-    td, th { border: 1px solid #e1e4e8; padding: 0.35rem 0.7rem; text-align: left; }
-    footer { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 2rem; font-size: 0.9rem; color: #57606a; }
-    a { color: #0969da; }
+    :root { color-scheme: light; --ink: #20252b; --muted: #5d6875; --line: #d9dee5; --accent: #175cd3; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f1f4f7; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.72; }
+    .site-shell { max-width: 1240px; margin: 0 auto; padding: 28px 28px 56px; }
+    .paper-header { margin-bottom: 28px; }
+    .breadcrumbs { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .breadcrumbs a { color: var(--accent); text-decoration: none; }
+    .breadcrumbs span { padding: 0 0.45rem; color: #9aa4b2; }
+    h1 { font-family: system-ui, sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.65rem); line-height: 1.23; letter-spacing: -0.025em; max-width: 1050px; margin: 0 0 18px; }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .paper-meta strong { color: var(--ink); font-weight: 650; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; font-family: system-ui, sans-serif; }
+    .button { appearance: none; border: 1px solid #c8d0da; background: #fff; color: #263342; border-radius: 7px; padding: 8px 13px; font: 600 0.86rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .scope-note { max-width: 1050px; background: #fff8e6; border: 1px solid #ecd9a3; border-left: 4px solid #d4a72c; padding: 12px 16px; margin-top: 18px; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 0.86rem; line-height: 1.55; }
+    .paper-layout { display: grid; grid-template-columns: 220px minmax(0, 820px); gap: 32px; align-items: start; justify-content: center; }
+    .toc { position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; font-family: system-ui, sans-serif; }
+    .toc-title { margin: 0 0 12px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0.52rem 0; line-height: 1.4; }
+    .toc li.level-3 { padding-left: 0.9rem; font-size: 0.9em; }
+    .toc a { color: #354455; text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+    .paper-body { min-width: 0; background: #fff; border: 1px solid #e0e5eb; border-radius: 12px; box-shadow: 0 4px 18px rgba(25, 38, 53, 0.05); padding: clamp(24px, 4vw, 54px); overflow-wrap: anywhere; }
+    .paper-body h2, .paper-body h3, .paper-body h4 { font-family: system-ui, sans-serif; line-height: 1.3; letter-spacing: -0.015em; scroll-margin-top: 24px; }
+    .paper-body h2 { font-size: 1.58rem; margin: 2.35em 0 0.8em; padding-bottom: 0.38em; border-bottom: 1px solid #e6eaf0; }
+    .paper-body h3 { font-size: 1.23rem; margin: 1.9em 0 0.65em; }
+    .paper-body h4 { font-size: 1.06rem; margin: 1.5em 0 0.55em; }
+    .heading-anchor { margin-left: 0.45rem; color: #9aa4b2; text-decoration: none; font-weight: 400; opacity: 0; }
+    h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
+    .paper-body p { margin: 1.05em 0; }
+    .paper-body ul, .paper-body ol { padding-left: 1.5em; }
+    .paper-body li { margin: 0.45em 0; }
+    .paper-body a { color: var(--accent); text-underline-offset: 0.15em; }
+    .source-author { color: #465465; font-family: system-ui, sans-serif; font-size: 0.94rem; margin-bottom: 0.35em !important; }
+    .source-status { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .abstract-box { background: #f7f9fc; border: 1px solid #dfe6ef; border-radius: 9px; padding: 20px 24px; margin: 22px 0 30px; }
+    .abstract-box h2 { border: 0; padding: 0; margin: 0 0 0.7em; font-size: 1.18rem; }
+    .abstract-box p:first-of-type { margin-top: 0; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .theorem { background: #f8fafc; border-left: 4px solid #91a7d0; padding: 13px 17px; margin: 1.35em 0 !important; border-radius: 0 6px 6px 0; }
+    .proof { color: #35414e; font-size: 0.97em; }
+    .math-display { margin: 1.45rem 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-y: hidden; background: #f7f9fc; border: 1px solid #e5eaf1; border-radius: 7px; text-align: center; font-size: 1.04em; }
+    .math-inline { white-space: normal; }
+    mjx-container { max-width: 100%; }
+    mjx-container[display="true"] { margin: 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 1.4em 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.5; }
+    td, th { border: 1px solid #dce2e9; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f4f6f9; }
+    blockquote { margin: 1.3em 0; padding: 0.2em 1.2em; border-left: 4px solid #c8d3df; color: #4b5968; background: #f8fafb; }
+    pre { background: #f4f6f9; border: 1px solid #e1e6ed; padding: 1rem; border-radius: 7px; overflow-x: auto; line-height: 1.55; font-size: 0.88rem; }
+    code { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; background: #f1f3f6; border-radius: 4px; padding: 0.12em 0.3em; }
+    pre code { background: transparent; padding: 0; }
+    footer { max-width: 1050px; margin: 32px auto 0; padding-top: 18px; border-top: 1px solid var(--line); font-family: system-ui, sans-serif; font-size: 0.86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 1000px) {
+      .paper-layout { grid-template-columns: minmax(0, 820px); }
+      .toc { position: static; max-height: none; margin-bottom: 20px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .site-shell { padding: 18px 12px 36px; }
+      .paper-body { padding: 22px 18px; border-radius: 8px; }
+      .paper-meta { display: block; }
+      .paper-meta span { display: block; margin: 4px 0; }
+      .abstract-box { padding: 17px 18px; }
+      .math-display { padding: 0.75rem 0.25rem; font-size: 1em; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .site-shell { max-width: none; padding: 0; }
+      .paper-actions, .toc, .breadcrumbs { display: none; }
+      .paper-layout { display: block; }
+      .paper-body { border: 0; box-shadow: none; padding: 0; }
+      .math-display { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .theorem, .abstract-box { break-inside: avoid; }
+      .heading-anchor { display: none; }
+      a { color: #000; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p><a href="https://maochen1980.github.io/twinsieve/">&larr; Twinsieve home</a></p>
-    <h1>Width, tight primes and the arithmetic budget of admissible k-tuples</h1>
-    <p><strong>Author:</strong> Mao Chen &bull; <strong>Date:</strong> 2026-12-23 &bull; <strong>Status:</strong> Preprint (unreviewed)</p>
-    <div class="warn">
+  <div class="site-shell">
+    <header class="paper-header">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://maochen1980.github.io/twinsieve/">Twinsieve</a><span>/</span><a href="https://maochen1980.github.io/twinsieve/#paper-list">Papers</a>
+      </nav>
+      <h1>Width, tight primes and the arithmetic budget of admissible k-tuples</h1>
+      <div class="paper-meta">
+        <span><strong>Author</strong> Mao Chen</span>
+        <span><strong>Date</strong> 2026-12-23</span>
+        <span><strong>Status</strong> Preprint (unreviewed)</span>
+      </div>
+      <div class="paper-actions">
+        <a class="button" href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/width-gain-tight-prime-compression.md">View Markdown source</a>
+        <button class="button" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div class="scope-note">
 
-      <strong>Scope Notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
-    </div>
-  </header>
-  <main>
-<h1>Width, tight primes and the arithmetic budget of admissible k-tuples</h1>
-<p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
+        <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
+      </div>
+    </header>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-introduction">1. Introduction</a></li><li class="level-3"><a href="#11-the-setting">1.1 The setting</a></li><li class="level-3"><a href="#12-what-the-literature-style-practice-optimises-and-what-it-ignores">1.2 What the literature-style practice optimises, and what it ignores</a></li><li class="level-3"><a href="#13-the-three-questions-and-how-they-map-to-the-propositions">1.3 The three questions, and how they map to the propositions</a></li><li class="level-3"><a href="#14-relation-to-our-earlier-work">1.4 Relation to our earlier work</a></li><li class="level-2"><a href="#2-notation-and-conventions">2. Notation and conventions</a></li><li class="level-2"><a href="#3-the-propositions">3. The propositions</a></li><li class="level-3"><a href="#31-m2c1-exact-gain-decomposition-the-tail-never-costs">3.1 (M2c.1) Exact gain decomposition; the tail never costs</a></li><li class="level-3"><a href="#32-m2c2-one-class-residues">3.2 (M2c.2) One-class residues</a></li><li class="level-3"><a href="#33-m2c3-the-collision-budget">3.3 (M2c.3) The collision budget</a></li><li class="level-3"><a href="#34-m2c4-tight-prime-compression">3.4 (M2c.4) Tight-prime compression</a></li><li class="level-3"><a href="#35-m2c5-the-gain-is-a-width-effect-with-a-small-k-caveat">3.5 (M2c.5) The gain is a width effect (with a small-k caveat)</a></li><li class="level-3"><a href="#36-m2c6-extension-density-theorem">3.6 (M2c.6) Extension-density theorem</a></li><li class="level-3"><a href="#37-m2c7-where-the-gain-sits-near-obstruction-pinning">3.7 (M2c.7) Where the gain sits: near-obstruction pinning</a></li><li class="level-2"><a href="#4-machine-verification">4. Machine verification</a></li><li class="level-3"><a href="#41-the-width-scan">4.1 The width scan</a></li><li class="level-3"><a href="#42-exact-enumeration-at-small-diameter">4.2 Exact enumeration at small diameter</a></li><li class="level-3"><a href="#43-the-extension-density-theorem-against-brute-force">4.3 The extension-density theorem against brute force</a></li><li class="level-3"><a href="#44-one-class-check-m2c2">4.4 One-class check (M2c.2)</a></li><li class="level-2"><a href="#5-what-this-paper-does-not-do">5. What this paper does not do</a></li><li class="level-2"><a href="#6-a-correction-to-an-earlier-hypothesis-of-ours">6. A correction to an earlier hypothesis of ours</a></li><li class="level-2"><a href="#7-implementation-and-reproduction">7. Implementation and reproduction</a></li><li class="level-2"><a href="#8-references-to-our-own-artefacts">8. References to our own artefacts</a></li></ol></aside><article class="paper-body"><p><strong>Twinsieve Working Group</strong> (software project: <a href="https://github.com/MaoChen1980/twinsieve">https://github.com/MaoChen1980/twinsieve</a>)</p>
 <p><em>Unreviewed preprint, submitted to a computational-number-theory / experimental-mathematics venue. No DOI, no peer review, no release tag. The software archive referenced here is a Git repository; GitHub does not mint DOIs, and none is claimed.</em></p>
 <hr />
-<h2>Abstract</h2>
+<section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>Classical practice in sieve-theoretic shape selection asks for the <strong>smallest diameter</strong> that carries an admissible <code>k</code>-tuple, and treats the diameter as a cost. This paper studies the opposite question: what is <em>bought</em> by paying diameter?</p>
 <p>Fix an admissible <code>k</code>-tuple <code>H</code> (a set of <code>k</code> even offsets) and let</p>
 <pre><code>rho_q(H) = 1 - nu_q(H)/q,      nu_q(H) = #{ H mod q },
@@ -80,8 +178,8 @@ rho_min(H) = min_q rho_q(H),
 </ul>
 <p>The paper is explicit about what it does <strong>not</strong> show: local search returns lower bounds, the budget bound is not claimed to be sharp, no asymptotic statement is made, no classical sieve constant is improved, and nothing here bears on the twin prime conjecture.</p>
 <hr />
-<h2>1. Introduction</h2>
-<h3>1.1 The setting</h3>
+</section><h2 id="1-introduction">1. Introduction<a class="heading-anchor" href="#1-introduction" aria-label="Link to this section">#</a></h2>
+<h3 id="11-the-setting">1.1 The setting<a class="heading-anchor" href="#11-the-setting" aria-label="Link to this section">#</a></h3>
 <p>Let <code>H</code> be a <em>shape</em>: a finite set of <code>k</code> distinct integer offsets, all even, with <code>0 in H</code>. Write</p>
 <ul>
 <li><code>nu_q(H)</code> — the number of residue classes occupied by <code>H</code> modulo the prime <code>q</code>;</li>
@@ -98,7 +196,7 @@ rho_min(H) = min_q rho_q(H),
 <pre><code>S(H) / S(H0) = prod_{q &lt;= Q} (1 - nu_q(H)/q) / (1 - nu_q(H0)/q).      (*)
 </code></pre>
 <p>This is the whole reason a shape can be "better" than another: not through the prime distribution but through the <em>occupancy pattern</em> of the offsets modulo small primes.</p>
-<h3>1.2 What the literature-style practice optimises, and what it ignores</h3>
+<h3 id="12-what-the-literature-style-practice-optimises-and-what-it-ignores">1.2 What the literature-style practice optimises, and what it ignores<a class="heading-anchor" href="#12-what-the-literature-style-practice-optimises-and-what-it-ignores" aria-label="Link to this section">#</a></h3>
 <p>The classical recipe (greedy, or the "minimum diameter" heuristics) asks for the smallest <code>D</code> that supports <code>k</code> admissible offsets. The diameter is treated as a cost: smaller is better, because the shape must be realised inside an interval.</p>
 <p>This paper treats the diameter as a <strong>purchase</strong>. Concretely:</p>
 <ul>
@@ -106,16 +204,22 @@ rho_min(H) = min_q rho_q(H),
 <li>A <strong>wide</strong> shape, obtained by relaxing the diameter, is <em>not</em> pinned at those primes. Its tight prime is pushed down to a smaller prime, its margin widens, and its singular series jumps by five to eight orders of magnitude.</li>
 </ul>
 <p>The question this paper answers is: <strong>what exactly is the arithmetic content of that purchase, and what does it cost?</strong></p>
-<h3>1.3 The three questions, and how they map to the propositions</h3>
+<h3 id="13-the-three-questions-and-how-they-map-to-the-propositions">1.3 The three questions, and how they map to the propositions<a class="heading-anchor" href="#13-the-three-questions-and-how-they-map-to-the-propositions" aria-label="Link to this section">#</a></h3>
 <ol>
-<li><em>Where does the gain come from?</em> -&gt; <strong>M2c.1</strong>, <strong>M2c.7</strong>. The gain is an exact rational identity; the measurement localises it in the <strong>core</strong> region.</li>
-<li><em>What bounds the gain, and can the bound be computed?</em> -&gt; <strong>M2c.2</strong>, <strong>M2c.3</strong>. A collision budget plus an exact core.</li>
-<li><em>Is the mechanism really the width, and what does the wider shape buy in terms of extendability?</em> -&gt; <strong>M2c.4</strong>, <strong>M2c.5</strong>, <strong>M2c.6</strong>. A control experiment rules out the search artefact; the CRT theorem gives the price of the wide shape in terms of admissible extensions.</li>
+<li>
+<p><em>Where does the gain come from?</em> -&gt; <strong>M2c.1</strong>, <strong>M2c.7</strong>. The gain is an exact rational identity; the measurement localises it in the <strong>core</strong> region.</p>
+</li>
+<li>
+<p><em>What bounds the gain, and can the bound be computed?</em> -&gt; <strong>M2c.2</strong>, <strong>M2c.3</strong>. A collision budget plus an exact core.</p>
+</li>
+<li>
+<p><em>Is the mechanism really the width, and what does the wider shape buy in terms of extendability?</em> -&gt; <strong>M2c.4</strong>, <strong>M2c.5</strong>, <strong>M2c.6</strong>. A control experiment rules out the search artefact; the CRT theorem gives the price of the wide shape in terms of admissible extensions.</p>
+</li>
 </ol>
-<h3>1.4 Relation to our earlier work</h3>
+<h3 id="14-relation-to-our-earlier-work">1.4 Relation to our earlier work<a class="heading-anchor" href="#14-relation-to-our-earlier-work" aria-label="Link to this section">#</a></h3>
 <p>The M2b line (<code>twinsieve/floorattain.py</code>) gives the floor-attainment condition and the density optimum at a given diameter; the M2/Y2 line (<code>twinsieve/tuplegen.py</code>) compares narrow and wide shapes empirically. This paper adds the <em>arithmetic</em> layer: an exact decomposition of the gain, a computable bound, an extension theorem, and the control experiment that separates "width" from "search".</p>
 <hr />
-<h2>2. Notation and conventions</h2>
+<h2 id="2-notation-and-conventions">2. Notation and conventions<a class="heading-anchor" href="#2-notation-and-conventions" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>P(k)</code> — the largest prime <code>&lt;= k</code>.</li>
 <li><code>omega_odd(n)</code> — the number of <strong>distinct odd</strong> prime divisors of <code>n</code>.</li>
@@ -125,9 +229,9 @@ rho_min(H) = min_q rho_q(H),
 <li>A prime <code>p</code> is the <strong>tight prime of the margin</strong> when <code>rho_min(H) = 1/p</code>. (Distinct from <code>T(H)</code>: the margin is decided by the <em>largest</em> tight prime, since <code>1/q</code> decreases with <code>q</code>.)</li>
 </ul>
 <hr />
-<h2>3. The propositions</h2>
-<h3>3.1 (M2c.1) Exact gain decomposition; the tail never costs</h3>
-<p><strong>Proposition M2c.1.</strong> Let <code>H0</code> be a shape of size <code>k</code> with diameter <code>s0</code>, let <code>H</code> be a shape of the same size, and let <code>Q &gt;= D(H0)</code>. Then</p>
+<h2 id="3-the-propositions">3. The propositions<a class="heading-anchor" href="#3-the-propositions" aria-label="Link to this section">#</a></h2>
+<h3 id="31-m2c1-exact-gain-decomposition-the-tail-never-costs">3.1 (M2c.1) Exact gain decomposition; the tail never costs<a class="heading-anchor" href="#31-m2c1-exact-gain-decomposition-the-tail-never-costs" aria-label="Link to this section">#</a></h3>
+<p class="theorem"><strong>Proposition M2c.1.</strong> Let <code>H0</code> be a shape of size <code>k</code> with diameter <code>s0</code>, let <code>H</code> be a shape of the same size, and let <code>Q &gt;= D(H0)</code>. Then</p>
 <pre><code>S(H)/S(H0) = C * T,
 C = prod_{q &lt;= s0} (q - nu_q(H)) / (q - nu_q(H0)),
 T = prod_{s0 &lt; q &lt;= Q} (q - nu_q(H)) / (q - k),
@@ -140,12 +244,12 @@ T = prod_{s0 &lt; q &lt;= Q} (q - nu_q(H)) / (q - k),
 <p><strong>Proof.</strong> For <code>q &gt; s0 = D(H0)</code>, two offsets of <code>H0</code> differ by at most <code>s0 &lt; q</code>, so they are distinct modulo <code>q</code> and <code>nu_q(H0) = k</code>; substituting <code>nu_q(H0) = k</code> in (*) gives the displayed split. Since <code>nu_q(H) &lt;= k</code>, each factor of <code>T</code> is <code>(q - nu_q(H))/(q - k) &gt;= 1</code>.</p>
 <p>A factor differs from <code>1</code> exactly when <code>delta_q(H) &gt;= 1</code>, i.e. when <code>nu_q(H) &lt;= k - 1</code>. By the pigeonhole principle <code>nu_q(H) &lt;= k - 1</code> holds exactly when two offsets of <code>H</code> are congruent modulo <code>q</code>; that congruence says <code>q</code> divides <code>o_i - o_j</code> for some pair, and <code>|o_i - o_j| &lt;= D(H)</code>. Conversely, if <code>q</code> divides such a difference then <code>nu_q(H) &lt;= k - 1</code>. ∎</p>
 <p><strong>Consequence.</strong> The tail is a <em>product of gains</em>, never a penalty: a wide shape can only lose in the <strong>core</strong> (<code>q &lt;= s0</code>), where the narrow shape is pinned.</p>
-<h3>3.2 (M2c.2) One-class residues</h3>
-<p><strong>Proposition M2c.2.</strong> For a prime <code>q</code>, <code>nu_q(H) = 1</code> if and only if <code>q</code> divides <code>g(H)</code>.</p>
+<h3 id="32-m2c2-one-class-residues">3.2 (M2c.2) One-class residues<a class="heading-anchor" href="#32-m2c2-one-class-residues" aria-label="Link to this section">#</a></h3>
+<p class="theorem"><strong>Proposition M2c.2.</strong> For a prime <code>q</code>, <code>nu_q(H) = 1</code> if and only if <code>q</code> divides <code>g(H)</code>.</p>
 <p><strong>Proof.</strong> <code>nu_q(H) = 1</code> means all offsets lie in one residue class modulo <code>q</code>, i.e. <code>q</code> divides every difference <code>o - o_0</code>, i.e. <code>q | g(H)</code>. The converse is immediate. ∎</p>
 <p><strong>Consequence.</strong> The maximal possible tail factor <code>(q - 1)/(q - k)</code> is attained only at a prime divisor of <code>g(H)</code>. Since all our offsets are even, <code>g(H) &gt;= 2</code>; for <code>g(H) = 2</code> no odd prime divides <code>g(H)</code>, so the one-class phenomenon never occurs and the maximal tail factor is never reached. Measured on the four greedy shapes (<code>k = 20, 50, 100, 200</code>): <code>offset_gcd = 2</code>, and the set of primes <code>q &lt;= Q</code> with <code>nu_q(H) = 1</code> is <strong>empty</strong> in all four cases (verified independently and by the module, §4.3).</p>
-<h3>3.3 (M2c.3) The collision budget</h3>
-<p><strong>Proposition M2c.3.</strong> Let <code>D = D(H)</code> and <code>g = g(H)</code>.</p>
+<h3 id="33-m2c3-the-collision-budget">3.3 (M2c.3) The collision budget<a class="heading-anchor" href="#33-m2c3-the-collision-budget" aria-label="Link to this section">#</a></h3>
+<p class="theorem"><strong>Proposition M2c.3.</strong> Let <code>D = D(H)</code> and <code>g = g(H)</code>.</p>
 <p><em>(a) Counting.</em> <code>|mathcal{Q}(H)| &lt;= sum_{i&lt;j} omega_odd(|o_i - o_j|) &lt;= C(k,2) ceil(log_3(D/2))</code>.</p>
 <p><em>(b) Localisation of the one-class part.</em> If an odd prime <code>q</code> divides <code>g(H)</code>, then <code>q &lt;= D / (2(k - 1))</code>.</p>
 <p><em>(c) Diameter-pigeonhole lemma.</em> <code>nu_q(H) &gt;= k q / (D + q)</code> for every prime <code>q</code>.</p>
@@ -161,12 +265,12 @@ T = prod_{s0 &lt; q &lt;= Q} (q - nu_q(H)) / (q - k),
 <pre><code>total_bound = (exact core ratio) * (tail bound),      slack = total_bound / total_ratio.
 </code></pre>
 <p>The tail bound is <strong>valid</strong>; it is <strong>not claimed to be sharp</strong> (measured slacks range from <code>1</code> to <code>1.8e3</code>, §4.2).</p>
-<h3>3.4 (M2c.4) Tight-prime compression</h3>
-<p><strong>Proposition M2c.4.</strong> Suppose <code>rho_min(H) = 1/p</code> for a prime <code>p &lt;= k</code>. Then <code>nu_p = p - 1</code> and <code>D(H) &gt;= p</code>.</p>
+<h3 id="34-m2c4-tight-prime-compression">3.4 (M2c.4) Tight-prime compression<a class="heading-anchor" href="#34-m2c4-tight-prime-compression" aria-label="Link to this section">#</a></h3>
+<p class="theorem"><strong>Proposition M2c.4.</strong> Suppose <code>rho_min(H) = 1/p</code> for a prime <code>p &lt;= k</code>. Then <code>nu_p = p - 1</code> and <code>D(H) &gt;= p</code>.</p>
 <p><strong>Proof.</strong> <code>rho_min(H) = 1/p</code> means <code>rho_p = 1/p</code> for some prime <code>p</code>, i.e. <code>1 - nu_p/p = 1/p</code>, i.e. <code>nu_p = p - 1</code>. (The identity <code>rho_q = 1/p</code> for a prime <code>q != p</code> would force <code>p | q</code>, hence <code>q = p</code>.) Since <code>p &lt;= k</code> we have <code>p - 1 &lt;= k - 1 &lt; k</code>, so two of the <code>k</code> offsets are congruent modulo <code>p</code>; that congruence gives <code>p | o_i - o_j</code> with <code>o_i != o_j</code>, hence <code>D(H) &gt;= |o_i - o_j| &gt;= p</code>. ∎</p>
 <p><strong>Reading.</strong> Admissibility alone gives <code>rho_q &gt;= 1/q &gt;= 1/P(k)</code> for <code>q &lt;= k</code>, so <code>rho_min &gt;= 1/P(k)</code> for every admissible shape — the <strong>floor margin</strong>. A shape whose tight prime is <code>p &lt; P(k)</code> has <code>rho_min = 1/p &gt; 1/P(k)</code>: its margin is <em>strictly wider</em> than the floor, and Proposition M2c.4 says the price is span: <code>D &gt;= p</code>.</p>
 <p><strong>Measurement (finite range, not a theorem).</strong> At the four scanned sizes the widest shape compresses the tight prime of the margin strictly below <code>P(k)</code>:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th><code>k</code></th>
@@ -201,16 +305,16 @@ T = prod_{s0 &lt; q &lt;= Q} (q - nu_q(H)) / (q - k),
 <td><code>1/61</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Whether such compression <em>always</em> exists at every <code>k</code>, and with what span, is <strong>not</strong> proved here; this is a measurement on four sizes and is registered as such.</p>
-<h3>3.5 (M2c.5) The gain is a width effect (with a small-<code>k</code> caveat)</h3>
+<h3 id="35-m2c5-the-gain-is-a-width-effect-with-a-small-k-caveat">3.5 (M2c.5) The gain is a width effect (with a small-<code>k</code> caveat)<a class="heading-anchor" href="#35-m2c5-the-gain-is-a-width-effect-with-a-small-k-caveat" aria-label="Link to this section">#</a></h3>
 <p><strong>Measurement.</strong> Three shapes of the same size are compared:</p>
 <ul>
 <li>the <strong>greedy</strong> narrow shape (the reference);</li>
 <li>the local search <strong>restricted to the greedy diameter</strong> (span-matched);</li>
 <li>randomised narrow shapes at the same diameter budget.</li>
 </ul>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th><code>k</code></th>
@@ -245,18 +349,18 @@ T = prod_{s0 &lt; q &lt;= Q} (q - nu_q(H)) / (q - k),
 <td><code>0 / 60</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>(The randomised ratio is <em>undefined</em>, not zero: the randomised search never produced an admissible candidate, so there is no ratio to form.)</p>
 <p><strong>Reading.</strong> At <code>k &gt;= 50</code> the span-matched search gains <strong>nothing</strong> (ratio exactly <code>1.0</code>) while the unrestricted search gains five to eight orders of magnitude; the width effect therefore cannot be a search artefact. At <code>k = 20</code> the span-matched search gains <code>1.1x</code> — a <strong>real</strong> small-<code>k</code> search effect, i.e. the greedy construction is not optimal even at its own diameter. We report this rather than smoothing it away: the width effect at <code>k = 20</code> is <code>1.3e3</code>, three orders of magnitude larger than the <code>1.1x</code> search effect, but the two are not the same phenomenon and the <code>k = 20</code> case should not be quoted as "pure width".</p>
-<h3>3.6 (M2c.6) Extension-density theorem</h3>
-<p><strong>Proposition M2c.6.</strong> Let <code>H</code> be an <strong>admissible</strong> shape of size <code>k</code>, and let <code>T(H) = { q prime : nu_q(H) = q - 1 }</code> be its tight primes, with free class <code>c_q</code> for <code>q in T(H)</code> (for <code>q = 2</code> this is the odd class, since all offsets are even). An even integer <code>t</code> with <code>t not in H</code> extends <code>H</code> to an admissible shape <code>H ∪ {t}</code> <strong>if and only if</strong></p>
+<h3 id="36-m2c6-extension-density-theorem">3.6 (M2c.6) Extension-density theorem<a class="heading-anchor" href="#36-m2c6-extension-density-theorem" aria-label="Link to this section">#</a></h3>
+<p class="theorem"><strong>Proposition M2c.6.</strong> Let <code>H</code> be an <strong>admissible</strong> shape of size <code>k</code>, and let <code>T(H) = { q prime : nu_q(H) = q - 1 }</code> be its tight primes, with free class <code>c_q</code> for <code>q in T(H)</code> (for <code>q = 2</code> this is the odd class, since all offsets are even). An even integer <code>t</code> with <code>t not in H</code> extends <code>H</code> to an admissible shape <code>H ∪ {t}</code> <strong>if and only if</strong></p>
 <pre><code>t mod q != c_q        for every q in T(H).
 </code></pre>
 <p>Consequently the admissible even extensions of <code>H</code> have density <code>prod_{q in T(H)} (1 - 1/q)</code>, with counting error <code>O(prod_{q in T(H)} q)</code>; more precisely, in any interval of length <code>L</code> the number of admissible even extensions is <code>L * prod_{q in T(H)} (1 - 1/q) + O(prod_{q in T(H)} q)</code>.</p>
 <p><strong>Proof.</strong> <code>H ∪ {t}</code> is admissible iff <code>nu_q(H ∪ {t}) &lt;= q - 1</code> for every prime <code>q</code>. Adding one offset increases <code>nu_q</code> by at most <code>1</code>. If <code>nu_q(H) &lt;= q - 2</code>, the constraint remains satisfied whatever <code>t</code> is. If <code>nu_q(H) = q - 1</code> (tight), the constraint is violated exactly when <code>t</code> falls into the single free class <code>c_q</code>. Hence admissibility of the extension is equivalent to the displayed conditions, and the tight primes are the only constraints. The admissible residue classes modulo <code>M = prod_{q in T(H)} q</code> are, by the Chinese remainder theorem, exactly the <code>prod_{q in T(H)} (q - 1)</code> classes with <code>t mod q != c_q</code> for all <code>q</code>; their density is <code>prod (q-1)/q</code>. Counting residues in an interval of length <code>L</code> differs from <code>L * density</code> by at most one period, i.e. <code>O(M)</code>. ∎</p>
 <p><strong>Scope.</strong> The hypothesis "<code>H</code> admissible" is essential: it is what guarantees <code>nu_q &lt;= q - 1</code> and hence the dichotomy above. The implementation therefore <strong>refuses</strong> obstructed shapes with a <code>ValueError</code> instead of returning a density that would be meaningless. Measured counter-example: the shape <code>(0, 2, 4, 6)</code> has <code>nu_3 = 3</code> (fully obstructed at <code>q = 3</code>) and <code>nu_5 = 4</code>; applying the formula to the tight primes <code>{5}</code> alone predicts density <code>1 - 1/5 = 4/5</code>, whereas the true number of admissible extensions is <code>0</code> — an extension of an obstructed shape stays obstructed.</p>
 <p><strong>Scan completeness.</strong> To enumerate the tight primes of an extended shape one only needs primes <code>q &lt;= max(D, k+1)</code>: an extended shape of diameter <code>D' &gt;= D</code> and size <code>k+1</code> occupies at most <code>k+1</code> classes, so for <code>q &gt; k+1</code> it occupies at most <code>k+1 &lt; q</code> classes and cannot be tight.</p>
-<h3>3.7 (M2c.7) Where the gain sits: near-obstruction pinning</h3>
+<h3 id="37-m2c7-where-the-gain-sits-near-obstruction-pinning">3.7 (M2c.7) Where the gain sits: near-obstruction pinning<a class="heading-anchor" href="#37-m2c7-where-the-gain-sits-near-obstruction-pinning" aria-label="Link to this section">#</a></h3>
 <p><strong>Measurement (occupancy profile).</strong> For each pair (narrow <code>H0</code>, wide <code>H</code>) the module reports the <strong>core share</strong> <code>C / (C*T)</code> of the gain and the per-prime occupancy comparison. Over all scanned pairs with a gain:</p>
 <pre><code>min core share  = 0.9503621786689935
 max core share  = 1.000000
@@ -264,7 +368,7 @@ max core share  = 1.000000
 <p>The tail ratio stays at <code>1</code> or close to it. The mechanism is visible in the occupancy comparison: the <strong>narrow</strong> shape is pinned at <code>nu_q = q - 1</code> (tight) at several small primes and at <code>nu_q = q - 2, q - 3</code> (near obstruction) at others, while the wide shape has strictly smaller <code>nu_q</code> at the same primes. For instance at <code>k = 20</code> the narrow shape has <code>6</code> tight primes and <code>6</code> near-obstruction primes, the wide shape has <code>3</code>; at <code>k = 200</code> the narrow has <code>19</code> tight primes and the wide has <code>15</code>, and the wide shape's bottleneck prime is <code>61</code> against the narrow shape's <code>83</code>.</p>
 <p><strong>Reading.</strong> The width gain is produced by <em>near-obstruction pinning of the narrow shape in the core region</em>, i.e. by the small primes, not by the tail. This <strong>corrects</strong> an earlier hypothesis of ours, which located the width effect in the tail; the correction is stated explicitly in §6.</p>
 <hr />
-<h2>4. Machine verification</h2>
+<h2 id="4-machine-verification">4. Machine verification<a class="heading-anchor" href="#4-machine-verification" aria-label="Link to this section">#</a></h2>
 <p>Everything below is reproduced by</p>
 <pre><code>python run_widthgain.py --out results/widthgain.json
 </code></pre>
@@ -273,7 +377,7 @@ max core share  = 1.000000
 <pre><code>eadd6d3bf361298a4b175bf2c645ba1fabd99a163637fe42df505e993b5ac315
 </code></pre>
 <p>and carries seven claim flags, all <code>true</code> on the run above:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>claim</th>
@@ -310,10 +414,10 @@ max core share  = 1.000000
 <td>true</td>
 </tr>
 </tbody>
-</table>
-<h3>4.1 The width scan</h3>
+</table></div>
+<h3 id="41-the-width-scan">4.1 The width scan<a class="heading-anchor" href="#41-the-width-scan" aria-label="Link to this section">#</a></h3>
 <p><code>ratio</code> is <code>S(wide) / S(greedy)</code>; <code>core share</code> is the fraction of that ratio carried by <code>q &lt;= D(greedy)</code>; <code>tight</code> is the margin-tightening prime of the wide shape; <code>slack</code> is <code>total_bound / total_ratio</code>.</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th><code>k</code></th>
@@ -568,7 +672,7 @@ max core share  = 1.000000
 <td>1254.08</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The maxima are</p>
 <pre><code>max ratio vs greedy            = 87646596.69571254   at (k = 200, width cap = 2616)
 min core share over gaining rows = 0.9503621786689935
@@ -577,9 +681,9 @@ max span-matched ratio         = 1.1000000000000012   (k = 20 only; 1.0 elsewher
 max randomised successes        = 0
 </code></pre>
 <p>Note that the ratio saturates at <code>k = 200</code>: a larger width cap (<code>3924</code>) yields the same span (<code>2450</code>) and the same ratio, because the search stops at the span it can realise.</p>
-<h3>4.2 Exact enumeration at small diameter</h3>
+<h3 id="42-exact-enumeration-at-small-diameter">4.2 Exact enumeration at small diameter<a class="heading-anchor" href="#42-exact-enumeration-at-small-diameter" aria-label="Link to this section">#</a></h3>
 <p>For small <code>k</code> the optimum at a fixed diameter can be enumerated exhaustively; the module's independent enumerator is compared against the independent M2b enumerator (<code>floorattain.density_optimum_at_diameter</code>) and they agree in all five cases:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th><code>k</code></th>
@@ -638,11 +742,11 @@ max randomised successes        = 0
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>(The exact numerators are identical to the M2b values, including the optimising offset sets, e.g. <code>k = 8</code>: <code>[0, 2, 6, 12, 14, 20, 24, 26]</code>.)</p>
-<h3>4.3 The extension-density theorem against brute force</h3>
+<h3 id="43-the-extension-density-theorem-against-brute-force">4.3 The extension-density theorem against brute force<a class="heading-anchor" href="#43-the-extension-density-theorem-against-brute-force" aria-label="Link to this section">#</a></h3>
 <p>For each shape we enumerate the even candidates in a window and compare the count of admissible extensions with the CRT prediction of M2c.6:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th><code>k</code></th>
@@ -746,10 +850,10 @@ max randomised successes        = 0
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Honesty note.</strong> The <code>O(prod q)</code> error bound is <em>effective</em> only in the small cases: at <code>k = 200</code> the modulus is <code>3.9e23</code> while the deviation is <code>3.4</code>, so the bound carries no information there. The meaningful confirmation of M2c.6 is the <code>k = 20</code> rows (bounds <code>105</code> and <code>255255</code> against deviations below <code>1</code>), plus the exact brute-force agreement of the <em>predicate</em> (not the density) at every size, checked separately in the test suite.</p>
-<h3>4.4 One-class check (M2c.2)</h3>
-<table>
+<h3 id="44-one-class-check-m2c2">4.4 One-class check (M2c.2)<a class="heading-anchor" href="#44-one-class-check-m2c2" aria-label="Link to this section">#</a></h3>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th><code>k</code></th>
@@ -789,9 +893,9 @@ max randomised successes        = 0
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <hr />
-<h2>5. What this paper does not do</h2>
+<h2 id="5-what-this-paper-does-not-do">5. What this paper does not do<a class="heading-anchor" href="#5-what-this-paper-does-not-do" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>No asymptotic claim.</strong> All numbers are finite-range measurements at <code>k = 20, 50, 100, 200</code> and diameters <code>&lt;= 3924</code>. The existence of tight-prime compression at <em>every</em> <code>k</code>, and the growth of the ratio with <code>k</code>, are open.</li>
 <li><strong>No optimality claim.</strong> The wide shapes are produced by a local search; they are <strong>lower bounds</strong> for the optimum at each width, never optima.</li>
@@ -802,7 +906,7 @@ max randomised successes        = 0
 <li><strong>The <code>k = 20</code> caveat stands.</strong> The <code>1.1x</code> span-matched gain at <code>k = 20</code> is a genuine search effect and is not a width effect; any reader quoting "the gain is always width" must carry the caveat.</li>
 </ul>
 <hr />
-<h2>6. A correction to an earlier hypothesis of ours</h2>
+<h2 id="6-a-correction-to-an-earlier-hypothesis-of-ours">6. A correction to an earlier hypothesis of ours<a class="heading-anchor" href="#6-a-correction-to-an-earlier-hypothesis-of-ours" aria-label="Link to this section">#</a></h2>
 <p>An earlier version of our own code and notes asserted that the width effect "lives in the tail", the tail being what the budget bound controls, and quoted a slack of <code>~1e22</code> for the core. Measurement refuted this:</p>
 <ul>
 <li>the core ratio of a <em>pair</em> of known shapes is an <strong>exact rational number</strong>, so it never needed a bound;</li>
@@ -810,8 +914,8 @@ max randomised successes        = 0
 </ul>
 <p>The <code>~1e22</code> figure is still meaningful, but for a different statement: it is the slack of any <strong>uniform</strong> bound on the core (a bound that must work for all shape pairs, not for the given pair). The uniform bound is vacuous; the per-pair core is exact. The old sentence has been removed from the module documentation and the ledger entry updated.</p>
 <hr />
-<h2>7. Implementation and reproduction</h2>
-<table>
+<h2 id="7-implementation-and-reproduction">7. Implementation and reproduction<a class="heading-anchor" href="#7-implementation-and-reproduction" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>artefact</th>
@@ -836,10 +940,10 @@ max randomised successes        = 0
 <td>the machine-verified output quoted in §4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Environment of the quoted run: Windows 10 (build 26300), Python 3.13.13, 8 logical cores, single process, foreground.</p>
 <hr />
-<h2>8. References to our own artefacts</h2>
+<h2 id="8-references-to-our-own-artefacts">8. References to our own artefacts<a class="heading-anchor" href="#8-references-to-our-own-artefacts" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>twinsieve/widthgain.py</code> — module implementing M2c.1 - M2c.7.</li>
 <li><code>run_widthgain.py</code> — CLI producing <code>results/widthgain.json</code>.</li>
@@ -850,10 +954,10 @@ max randomised successes        = 0
 <li><code>twinsieve/bottleneck.py</code> — the floor bound <code>B(k)</code> used for the "floor margin" of §3.4.</li>
 <li><code>twinsieve/margin.py</code>, <code>twinsieve/clusters.py</code> — margin enumeration and occupancy helpers.</li>
 <li>Project report and ledger: <code>docs/REPORT.md</code> (§2.24, ledger group M2c).</li>
-</ul>
-  </main>
-  <footer>
-    <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/width-gain-tight-prime-compression.md">docs/papers/width-gain-tight-prime-compression.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
-  </footer>
+</ul></article></div></main>
+    <footer>
+      <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/width-gain-tight-prime-compression.md">docs/papers/width-gain-tight-prime-compression.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>
+    </footer>
+  </div>
 </body>
 </html>
