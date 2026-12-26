@@ -162,7 +162,10 @@ of the round-42 programme beyond the global impossibility theorem already
 published as [N26]. It does not prove the twin-prime conjecture and gives no
 new <span class="math-inline">\(H_1\)</span> bound. The mathematical content was audited by an independent
 referee (verdict: accept with corrections; all mandated corrections are
-incorporated here and in the source note).</p>
+incorporated here and in the source note). <em>Date-note (2026-12-26, later the
+same day): a dated postscript to §2 records the round-96 closure attempt
+(rejected) and two new proved results; the problem statement of §2.5 itself
+is unchanged and Problem 2.5 remains open.</em></p>
 <section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p><strong>Algebraic structure.</strong> On squarefree integers with <span class="math-inline">\(\Omega(n)=r\)</span> the
 divisor-moment vector is <span class="math-inline">\((d_1,\dots,d_m)(n)=(1,2^r,\dots,m^r)\)</span>. The
@@ -373,6 +376,42 @@ a superpolynomially decaying solution. We record that the problem is open;
 exponential decay is ruled out by Proposition 2.4, and known dense-subspace
 results (of Müntz–Szász type) give approximation, not exact infinite
 solutions, and are not claimed either way.</p>
+<blockquote>
+<p><strong>Postscript to §2 (2026-12-26, round 96).</strong> Round 96 attempted to close
+Problem 2.5 with answer NO via a left-half-plane Blaschke–Jensen uniqueness
+argument; the independent referee rejected the claim — the proof conflated
+two sign conventions (the <span class="math-inline">\(\ell^1\)</span> bound controls <span class="math-inline">\(F(z)=\sum a_kk^z\)</span> on
+<span class="math-inline">\(\{\operatorname{Re}z&lt;0\}\)</span>, while the constraints <span class="math-inline">\(g(n)=\delta_{n,1}\)</span> pin
+that function at the positive integers; under the opposite convention
+<span class="math-inline">\(D(s)=\sum a_kk^{-s}\)</span> the zeros <span class="math-inline">\(s=-2,-3,\dots\)</span> exist but the <span class="math-inline">\(\ell^1\)</span>
+bound holds only on <span class="math-inline">\(\{\operatorname{Re}s\ge0\}\)</span>), and <span class="math-inline">\(1/\Gamma(s+2)\)</span>
+shows the required zero pattern is realizable by an entire function bounded
+on every vertical strip, so no half-plane/strip boundedness uniqueness can
+close the problem. The referee also proved a genuinely new negative result
+(ledger P244): the moment map <span class="math-inline">\(T:(a_k)\mapsto(\sum_ka_kk^n)_{n\ge1}\)</span> is
+<strong>not injective</strong> on <span class="math-inline">\(\ell^1\)</span> — indeed on the rapidly-decaying class — the
+Taylor coefficients <span class="math-inline">\(q_k\)</span> of <span class="math-inline">\(Q(w)=\exp(-(1-w)^{-1/2})\)</span> (with
+<span class="math-inline">\(q_1=-e^{-1}/2\neq0\)</span>) form a nonzero rapidly-decaying sequence with
+<span class="math-inline">\(\sum_kq_kk^n=0\)</span> for every <span class="math-inline">\(n\ge1\)</span>, each series absolutely convergent
+(flatness of <span class="math-inline">\(Q\)</span> at <span class="math-inline">\(w=1\)</span>); the homogeneous moment system thus has a
+nontrivial rapidly-decaying kernel. The surviving round-96 material was
+ledgered as P245: the regularization escape laws for the truncations
+<span class="math-inline">\(a_k^{(N)}=(-1)^{k+1}\binom Nk/k\)</span> (exact <span class="math-inline">\(V_1^{(N)}=2^N-1\)</span>,
+<span class="math-inline">\(V_2^{(N)}=N\cdot2^{N-1}\)</span>; exponential weights <span class="math-inline">\(e^{-ck}\)</span> escape at rate
+<span class="math-inline">\(\ln(1+e^{-c})&gt;0\)</span>, <span class="math-inline">\(e^{-c\sqrt k}\)</span> at rate <span class="math-inline">\(\ln2\)</span>; no nonzero
+nonnegative weight works; <span class="math-inline">\(\Gamma\)</span>-normalized smoothing limits to the
+<span class="math-inline">\(\delta_{k,1}\)</span> Dirichlet series, which violates the required zeros),
+together with the Step-1 reduction (convergence of <span class="math-inline">\(\sum a_kk^2\)</span> alone
+forces <span class="math-inline">\((a_k)\in\ell^1\)</span>) and repaired self-contained proofs of Jensen's
+formula and the half-plane Blaschke uniqueness lemma (the latter true but
+inapplicable here — no function attached to this problem satisfies its
+hypothesis). <strong>Problem 2.5 remains open</strong>, with a sharpened landscape: any
+formal particular solution, in whatever class one exists, can now be
+shifted by kernel elements of <span class="math-inline">\(T\)</span>, and whether the kernel can be used to
+build a genuine solution is itself open (Abel-summability variant
+unchanged). See <code>docs/ROUND96-moment-kernel-counterexample.md</code> and
+<code>tmp/round96/audit.md</code>.</p>
+</blockquote>
 <h2 id="3-the-critical-dichotomy-and-critical-counting">3. The critical dichotomy and critical counting<a class="heading-anchor" href="#3-the-critical-dichotomy-and-critical-counting" aria-label="Link to this section">#</a></h2>
 <h3 id="31-exact-criterion-for-a-squarefree-test-set">3.1 Exact criterion for a squarefree test set<a class="heading-anchor" href="#31-exact-criterion-for-a-squarefree-test-set" aria-label="Link to this section">#</a></h3>
 <p class="theorem"><strong>Theorem 3.1 (critical dichotomy).</strong> Let

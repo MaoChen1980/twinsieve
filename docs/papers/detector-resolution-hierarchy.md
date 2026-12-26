@@ -7,7 +7,10 @@ of the round-42 programme beyond the global impossibility theorem already
 published as [N26]. It does not prove the twin-prime conjecture and gives no
 new \(H_1\) bound. The mathematical content was audited by an independent
 referee (verdict: accept with corrections; all mandated corrections are
-incorporated here and in the source note).
+incorporated here and in the source note). *Date-note (2026-12-26, later the
+same day): a dated postscript to §2 records the round-96 closure attempt
+(rejected) and two new proved results; the problem statement of §2.5 itself
+is unchanged and Problem 2.5 remains open.*
 
 ## Abstract
 
@@ -300,6 +303,41 @@ a superpolynomially decaying solution. We record that the problem is open;
 exponential decay is ruled out by Proposition 2.4, and known dense-subspace
 results (of Müntz–Szász type) give approximation, not exact infinite
 solutions, and are not claimed either way.
+
+> **Postscript to §2 (2026-12-26, round 96).** Round 96 attempted to close
+> Problem 2.5 with answer NO via a left-half-plane Blaschke–Jensen uniqueness
+> argument; the independent referee rejected the claim — the proof conflated
+> two sign conventions (the \(\ell^1\) bound controls \(F(z)=\sum a_kk^z\) on
+> \(\{\operatorname{Re}z<0\}\), while the constraints \(g(n)=\delta_{n,1}\) pin
+> that function at the positive integers; under the opposite convention
+> \(D(s)=\sum a_kk^{-s}\) the zeros \(s=-2,-3,\dots\) exist but the \(\ell^1\)
+> bound holds only on \(\{\operatorname{Re}s\ge0\}\)), and \(1/\Gamma(s+2)\)
+> shows the required zero pattern is realizable by an entire function bounded
+> on every vertical strip, so no half-plane/strip boundedness uniqueness can
+> close the problem. The referee also proved a genuinely new negative result
+> (ledger P244): the moment map \(T:(a_k)\mapsto(\sum_ka_kk^n)_{n\ge1}\) is
+> **not injective** on \(\ell^1\) — indeed on the rapidly-decaying class — the
+> Taylor coefficients \(q_k\) of \(Q(w)=\exp(-(1-w)^{-1/2})\) (with
+> \(q_1=-e^{-1}/2\neq0\)) form a nonzero rapidly-decaying sequence with
+> \(\sum_kq_kk^n=0\) for every \(n\ge1\), each series absolutely convergent
+> (flatness of \(Q\) at \(w=1\)); the homogeneous moment system thus has a
+> nontrivial rapidly-decaying kernel. The surviving round-96 material was
+> ledgered as P245: the regularization escape laws for the truncations
+> \(a_k^{(N)}=(-1)^{k+1}\binom Nk/k\) (exact \(V_1^{(N)}=2^N-1\),
+> \(V_2^{(N)}=N\cdot2^{N-1}\); exponential weights \(e^{-ck}\) escape at rate
+> \(\ln(1+e^{-c})>0\), \(e^{-c\sqrt k}\) at rate \(\ln2\); no nonzero
+> nonnegative weight works; \(\Gamma\)-normalized smoothing limits to the
+> \(\delta_{k,1}\) Dirichlet series, which violates the required zeros),
+> together with the Step-1 reduction (convergence of \(\sum a_kk^2\) alone
+> forces \((a_k)\in\ell^1\)) and repaired self-contained proofs of Jensen's
+> formula and the half-plane Blaschke uniqueness lemma (the latter true but
+> inapplicable here — no function attached to this problem satisfies its
+> hypothesis). **Problem 2.5 remains open**, with a sharpened landscape: any
+> formal particular solution, in whatever class one exists, can now be
+> shifted by kernel elements of \(T\), and whether the kernel can be used to
+> build a genuine solution is itself open (Abel-summability variant
+> unchanged). See `docs/ROUND96-moment-kernel-counterexample.md` and
+> `tmp/round96/audit.md`.
 
 ## 3. The critical dichotomy and critical counting
 
