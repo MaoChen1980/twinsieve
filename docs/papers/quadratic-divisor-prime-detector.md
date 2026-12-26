@@ -393,6 +393,8 @@ the realized profile locus. This is not an additional lower-order detector.
 
 - [U26] Twinsieve Working Group, *Uniqueness of the quadratic divisor prime
   detector on every bounded-\(\Omega\) layer*, in this repository (2026).
+- [S26] Twinsieve Working Group, *Squarefree collapse: the layer reduction of
+  the twin-prime count and the minimum missing input*, this repository (2026).
 - [D26] Twinsieve Working Group, *Divisor-moment parity detectors:
   squarefree interpolation, prime-power obstruction, and a sieve-constant
   barrier*, this repository (2026).

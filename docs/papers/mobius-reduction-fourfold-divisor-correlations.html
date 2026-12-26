@@ -14,7 +14,7 @@
   <meta name="citation_title" content="A Möbius reduction of fourfold divisor correlations to bilinear correlations in arithmetic progressions">
   <meta name="citation_author" content="Chen, Mao">
   <meta name="citation_publication_date" content="2026-12-26">
-  <meta name="citation_abstract" content="A natural analytic object produced by the quadratic prime detector of [Q26] is the fourfold divisor correlation \[ S(x)=\sum_n\Phi(n/x)\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h), \qquad h\ne0, \] which is outside the scope of Walsh's theorem [W26] for shifted convolutions of two divisor functions. We prove an…">
+  <meta name="citation_abstract" content="An analytic object arising from the quadratic prime detector of [Q26] is the fourfold divisor correlation \[ S(x)=\sum_n\Phi(n/x)\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h), \qquad h\ne0, \] which is outside the scope of Walsh's theorem [W26] for shifted convolutions of two divisor functions. We prove an exact…">
   <meta name="citation_fulltext_html_url" content="https://maochen1980.github.io/twinsieve/docs/papers/mobius-reduction-fourfold-divisor-correlations.html">
   <meta name="citation_language" content="en">
 
@@ -30,7 +30,7 @@
   "datePublished": "2026-12-26",
   "dateModified": "2026-12-26",
   "url": "https://maochen1980.github.io/twinsieve/docs/papers/mobius-reduction-fourfold-divisor-correlations.html",
-  "description": "A natural analytic object produced by the quadratic prime detector of [Q26] is the fourfold divisor correlation \\[ S(x)=\\sum_n\\Phi(n/x)\\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h), \\qquad h\\ne0, \\] which is outside the scope of Walsh's theorem [W26] for shifted convolutions of two divisor functions. We prove an…",
+  "description": "An analytic object arising from the quadratic prime detector of [Q26] is the fourfold divisor correlation \\[ S(x)=\\sum_n\\Phi(n/x)\\, d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h), \\qquad h\\ne0, \\] which is outside the scope of Walsh's theorem [W26] for shifted convolutions of two divisor functions. We prove an exact…",
   "language": "en",
   "creativeWorkStatus": "Preprint (unreviewed)"
 }
@@ -63,8 +63,8 @@
 structural reduction for fourfold divisor correlations. It does not prove the
 twin-prime conjecture and gives no new (H_1) bound.</p>
 <h2>Abstract</h2>
-<p>A natural analytic object produced by the quadratic prime detector of [Q26]
-is the fourfold divisor correlation
+<p>An analytic object arising from the quadratic prime detector of [Q26] is the
+fourfold divisor correlation
 [
  S(x)=\sum_n\Phi(n/x)\,
  d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h),
@@ -83,7 +83,9 @@ where (h_{k_1,k_2}) is multiplicative with Dirichlet series
 (\sigma&gt;1) and nonzero for (\sigma&gt;0). Consequently an arithmetic-progression
 uniform Walsh-type theorem for bilinear correlations of this family would
 yield the fourfold asymptotic. We also record the precise form of the
-remaining gap and verify all identities by exact computation.</p>
+remaining gap and verify all identities by exact computation. (The
+unrestricted fourfold correlation is one route through the detector; the
+squarefree-layer route uses only two-point correlations, see [S26].)</p>
 <h2>1. The object and its role</h2>
 <p>Fix integers (k_1,k_2,l_1,l_2\ge1), a nonzero integer (h), and
 (\Phi\in C_c^\infty((0,\infty))). Put
@@ -93,12 +95,22 @@ remaining gap and verify all identities by exact computation.</p>
  \tag{1.1}
 ]
 Since (d_k\ge1) and (\Phi) has compact support, (S(x)) is a finite sum.
-The interest of (1.1) for the twin-prime problem is that the layer-restricted
-quadratic detector of [Q26] expands into a linear combination of such
-correlations, one for each quadruple ((k_1,k_2,l_1,l_2)\le C). Evaluating
-(1.1) is therefore the analytic step that the detector framework requires;
 Walsh's theorem [W26, Theorem 1.1] covers only the two-factor case
-(d_k(n)d_l(n+h)).</p>
+(d_k(n)d_l(n+h)), so (1.1) is not directly accessible from it.</p>
+<p>Two remarks on the role of (1.1) in the twin-prime problem, one of which
+corrects an earlier formulation. First, if one uses the detector
+(Q_C) of [Q26] <em>without</em> imposing squarefreeness, then
+(Q_C(n)Q_C(n+2)) does expand into a linear combination of the fourfold
+correlations (1.1), one for each quadruple ((k_1,k_2,l_1,l_2)\le C).
+Second — and this is the correction — that unrestricted route is <strong>not</strong>
+what the detector framework requires. On the squarefree layer, where
+(Q_C=\mathbf1_{\rm prime}) holds, products of divisor functions collapse
+((d_k(n)=k^{\Omega(n)}) gives (d_{k_1}d_{k_2}=d_{k_1k_2})), and the
+twin-prime count reduces to a finite combination of <em>two-point</em> correlations
+on a rough squarefree layer; see [S26, Theorem 3.1]. Evaluating (1.1) is
+therefore one available route, not a necessary step. The present note proves
+the exact reduction (4.1) for the unrestricted fourfold correlation, which
+remains true in its own right.</p>
 <p>Throughout, (\mu) is the Möbius function and all sums over (m,m') range
 over positive integers.</p>
 <h2>2. The Euler factor of a product of two divisor functions</h2>
@@ -285,6 +297,8 @@ is claimed.</p>
 <li>[D26] Twinsieve Working Group, <em>Divisor-moment parity detectors: squarefree
   interpolation, prime-power obstruction, and a sieve-constant barrier</em>,
   this repository (2026).</li>
+<li>[S26] Twinsieve Working Group, <em>Squarefree collapse: the layer reduction of
+  the twin-prime count and the minimum missing input</em>, this repository (2026).</li>
 <li>[W26] M. N. Walsh, <em>Shifted convolutions of divisor functions</em>,
   arXiv:2610.40439v2 (preprint, 2026), Theorem 1.1.</li>
 <li>[S59] A. Selberg, <em>Note on a paper by L. G. Sathe</em>, J. Indian Math. Soc.

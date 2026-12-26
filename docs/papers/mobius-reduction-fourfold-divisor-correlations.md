@@ -8,8 +8,8 @@ twin-prime conjecture and gives no new \(H_1\) bound.
 
 ## Abstract
 
-A natural analytic object produced by the quadratic prime detector of [Q26]
-is the fourfold divisor correlation
+An analytic object arising from the quadratic prime detector of [Q26] is the
+fourfold divisor correlation
 \[
  S(x)=\sum_n\Phi(n/x)\,
  d_{k_1}(n)d_{k_2}(n)d_{l_1}(n+h)d_{l_2}(n+h),
@@ -28,7 +28,9 @@ where \(h_{k_1,k_2}\) is multiplicative with Dirichlet series
 \(\sigma>1\) and nonzero for \(\sigma>0\). Consequently an arithmetic-progression
 uniform Walsh-type theorem for bilinear correlations of this family would
 yield the fourfold asymptotic. We also record the precise form of the
-remaining gap and verify all identities by exact computation.
+remaining gap and verify all identities by exact computation. (The
+unrestricted fourfold correlation is one route through the detector; the
+squarefree-layer route uses only two-point correlations, see [S26].)
 
 ## 1. The object and its role
 
@@ -40,12 +42,23 @@ Fix integers \(k_1,k_2,l_1,l_2\ge1\), a nonzero integer \(h\), and
  \tag{1.1}
 \]
 Since \(d_k\ge1\) and \(\Phi\) has compact support, \(S(x)\) is a finite sum.
-The interest of (1.1) for the twin-prime problem is that the layer-restricted
-quadratic detector of [Q26] expands into a linear combination of such
-correlations, one for each quadruple \((k_1,k_2,l_1,l_2)\le C\). Evaluating
-(1.1) is therefore the analytic step that the detector framework requires;
 Walsh's theorem [W26, Theorem 1.1] covers only the two-factor case
-\(d_k(n)d_l(n+h)\).
+\(d_k(n)d_l(n+h)\), so (1.1) is not directly accessible from it.
+
+Two remarks on the role of (1.1) in the twin-prime problem, one of which
+corrects an earlier formulation. First, if one uses the detector
+\(Q_C\) of [Q26] *without* imposing squarefreeness, then
+\(Q_C(n)Q_C(n+2)\) does expand into a linear combination of the fourfold
+correlations (1.1), one for each quadruple \((k_1,k_2,l_1,l_2)\le C\).
+Second — and this is the correction — that unrestricted route is **not**
+what the detector framework requires. On the squarefree layer, where
+\(Q_C=\mathbf1_{\rm prime}\) holds, products of divisor functions collapse
+(\(d_k(n)=k^{\Omega(n)}\) gives \(d_{k_1}d_{k_2}=d_{k_1k_2}\)), and the
+twin-prime count reduces to a finite combination of *two-point* correlations
+on a rough squarefree layer; see [S26, Theorem 3.1]. Evaluating (1.1) is
+therefore one available route, not a necessary step. The present note proves
+the exact reduction (4.1) for the unrestricted fourfold correlation, which
+remains true in its own right.
 
 Throughout, \(\mu\) is the Möbius function and all sums over \(m,m'\) range
 over positive integers.
@@ -257,6 +270,8 @@ is claimed.
 - [D26] Twinsieve Working Group, *Divisor-moment parity detectors: squarefree
   interpolation, prime-power obstruction, and a sieve-constant barrier*,
   this repository (2026).
+- [S26] Twinsieve Working Group, *Squarefree collapse: the layer reduction of
+  the twin-prime count and the minimum missing input*, this repository (2026).
 - [W26] M. N. Walsh, *Shifted convolutions of divisor functions*,
   arXiv:2610.40439v2 (preprint, 2026), Theorem 1.1.
 - [S59] A. Selberg, *Note on a paper by L. G. Sathe*, J. Indian Math. Soc.

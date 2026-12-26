@@ -1,5 +1,19 @@
 # Round 42: three strict tools for the detector/sieve interface
 
+> **2026-12-26 audit corrections (verifier3, `tmp/round42/verifier2/theorem-abc-audit.md`).**
+> Three statements below are wrong as written and must not be cited in this form:
+> (A.3) the inequality `Σ_{n≤x}w(n) ≥ #{R-rough n}` requires the hypothesis that `w`
+> detects the primes on `[1,x]` (or at least `λ_1=1`); with `λ_d≡0` it is false.
+> (A.4 / §1.3) the theorem covers `R ≤ √x/2`, not "below level √x"; counterexample
+> `x=100, R=9.5`.
+> (Remark A0) the displayed formula is wrong (`d_0≡1` makes `d_1=τ≠1`); the correct
+> form is `λ(d)=a_0·1_{d=1}+Σ_k a_k d_{k−1}(d)`.
+> (B.4 / Lemma B2) the statement needs **both** `n` and `n+2` to be `z`-rough;
+> with only `n` rough it is false (counterexample: primes `n≤x`, `n>z`, `9∣n+2`,
+> contributing `≫x/log x`). The corrected, published versions of these results are in
+> `docs/papers/squarefree-collapse-layer-reduction.md`, where Lemma 2.1 and Theorem 4.1
+> carry the correct hypotheses. The constants in (A.3) were independently confirmed.
+
 **Scope.** Only `tmp/round42/sieve/` is written by this task; no `docs/`
 file was touched.
 No twin-prime or \(H_1\) claim is made. All statements below are proved or

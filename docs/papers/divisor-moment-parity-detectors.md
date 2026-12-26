@@ -289,14 +289,18 @@ sieve-accuracy requirement.
 
 **A small elementary reduction.** The condition that \(n\) and \(n+2\) be
 squarefree in (4.2) is not the main obstruction. In fact, for fixed \(k,l\)
-and \(z=x^\alpha\),
+and \(z=x^\alpha\), and summing over \(n\le x\) such that **both \(n\) and
+\(n+2\) are \(z\)-rough** but \(n\) or \(n+2\) is not squarefree,
 \[
- \sum_{\substack{n\le x\ z\text{-rough}\\ n\text{ or }n+2\text{ not squarefree}}}
- d_k(n)d_l(n+2)=o\!\left(\frac{x}{(\log x)^2}\right).
+ \sum_{\substack{n\le x;\ n,n+2\ z\text{-rough}\\ n\text{ or }n+2\text{ not squarefree}}}
+  d_k(n)d_l(n+2)=o\!\left(\frac{x}{(\log x)^2}\right).
  \tag{4.10}
 \]
-To see this, consider first the contribution of those \(n\) with
-\(p^2\mid n\) for some \(p>z\). Writing \(n=p^2m\), using
+The hypothesis that *both* \(n\) and \(n+2\) are \(z\)-rough is essential:
+if only \(n\) is required to be \(z\)-rough the statement is false, as the
+contribution of primes \(n\le x\), \(n>z\), \(9\mid n+2\) alone is
+\(\gg x/\log x\) (Dirichlet). To see (4.10), consider first the contribution
+of those \(n\) with \(p^2\mid n\) for some \(p>z\). Writing \(n=p^2m\), using
 \(d_k(p^2m)\le d_k(p^2)d_k(m)\) and
 \(\max_{N\le x+2}d_l(N)\le x^{o(1)}\), we obtain
 \[
@@ -312,8 +316,9 @@ Summing over primes \(p>z\) gives
  \ll_{k,\alpha}x^{1-\alpha+o(1)}=o\!\left(\frac{x}{(\log x)^2}\right).
  \tag{4.12}
 \]
-The case \(p^2\mid n+2\) is the same after shifting \(n=p^2m-2\) and using,
-for fixed coprime \(a,b\), the linear-progression first moment
+The case \(p^2\mid n+2\) is the same after shifting \(n=p^2m-2\) — here the
+roughness of \(n+2\) is what guarantees \(p>z\) — and using, for fixed
+coprime \(a,b\), the linear-progression first moment
 \( \sum_{m\le X}d_k(am+b)\ll X(\log X)^{k-1}\). (This follows by writing
 \(d_k(N)=\sum_{e\mid N}d_{k-1}(N/e)\) and using
 \(\#\{m\le X:e\mid am+b\}\le X/e+O(1)\).) Thus only squarefree pairs

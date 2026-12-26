@@ -97,10 +97,9 @@ imposed the correlation is of exactly the shape treated by [W26].
 ## 2. The non-squarefree part is negligible
 
 **Lemma 2.1.** Let \(k,l\ge1\) be fixed, \(z=x^\alpha\) with fixed
-\(\alpha>0\), and let \(\mathcal S_z(x)\) be the set of \(n\le x\) such that
-\(n\) and \(n+2\) are \(z\)-rough and squarefree. Then the contribution of
-\(z\)-rough but non-squarefree \(n\le x\) to any fixed divisor-weighted sum
-is
+\(\alpha>0\). Consider \(n\le x\) with **both \(n\) and \(n+2\) \(z\)-rough**,
+but with \(n\) or \(n+2\) not squarefree. Their contribution to
+\(\sum_{n\le x}d_k(n)d_l(n+2)\) is
 \[
  \ll_{k,l}x(\log x)^{O(1)}\sum_{p>z}\frac1{p^2}
  \ll_{k,l,\alpha}x^{1-\alpha+o(1)}=o\!\left(\frac{x}{(\log x)^2}\right).
@@ -109,6 +108,14 @@ is
 
 This is the elementary estimate recorded in [D26, (4.10)–(4.12)], proved there
 by a first-moment bound for \(d_k\) and \(\max_{N\le x+2}d_l(N)\le x^{o(1)}\).
+**The hypothesis that both \(n\) and \(n+2\) are \(z\)-rough is essential**:
+if only \(n\) is required to be \(z\)-rough, the statement is false. Indeed
+take \(k=l=1\) and let \(n\le x\) run over primes with \(n>z\) and
+\(9\mid n+2\); by Dirichlet's theorem there are
+\(\sim\frac{x}{6\log x}\) such \(n\), and each has \(n+2\) non-squarefree, so
+the contribution is \(\gg x/\log x\), not \(o(x/\log^2x)\). (This corrects
+the abbreviated wording of [D26, (4.10)], where the proof itself uses
+\(p>z\) in both cases; see the erratum note there.)
 
 ## 3. Exact layer reduction
 
