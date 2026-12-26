@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/papers/detector-resolution-hierarchy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/papers/squarefree-collapse-layer-reduction.html</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
@@ -392,6 +397,11 @@
   </url>
   <url>
     <loc>https://maochen1980.github.io/twinsieve/docs/ROUND89-psw-averaged-short-interval-asymptotic.md</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maochen1980.github.io/twinsieve/docs/ROUND90-detector-delta-distillation.md</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>

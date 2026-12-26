@@ -18,10 +18,10 @@ keywords:
   - reproducibility
 preferred-citation:
   type: article
-  title: "Squarefree collapse: the layer reduction of the twin-prime count and the minimum missing input"
+  title: "Critical dichotomy, analytic escape, and a resolution hierarchy for prime detectors in divisor moments"
   authors:
     - family-names: "Chen"
       given-names: "Mao"
   year: 2026
-  url: "https://maochen1980.github.io/twinsieve/docs/papers/squarefree-collapse-layer-reduction.html"
+  url: "https://maochen1980.github.io/twinsieve/docs/papers/detector-resolution-hierarchy.html"
   notes: "Preprint (unreviewed); automatically updated to the newest non-retracted preprint in docs/papers/."

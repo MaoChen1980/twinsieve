@@ -58,6 +58,8 @@
 \[\sum_{X<x\le 2X}\sum_{1\le g\le G}\Bigl|\sum_{x<n\le x+H}d_2(n)d_2(n+g)-\frac{\sigma_{-1}(g)}{\zeta(2)}H(\log X)^2\Bigr|=o\bigl(XHG(\log X)^2\bigr),\]
 且对每个固定 \(\varepsilon\in(0,1)\)，除 \(o_{\delta,\varepsilon_1,\varepsilon_2,\varepsilon}(XG)\) 个 \((x,g)\) 外上式主项以相对误差 \(\le\varepsilon\) 成立（C1 量词形式，不得沿 \(\varepsilon\downarrow0\) 序列对角化）。主常数 \(\sigma_{-1}(g)/\zeta(2)\) **直接证明**：PSW 印刷版 (4.18) 系误印（第二乘积遗漏 \((n,q_1)=1\)；反例 \((2,3,3)\)：真实 8/9 vs 印刷 7/3），按其残差定义修正后 \(A_2(q)=1/q\)，再用 \(s=2\) 的经典 Ramanujan 和恒等式闭合（独立 Referee 精确有理验证 + Walsh/MRT-I–II 归一化旁证）。**仅 (x,g) 双重平均，非逐点、不含固定移位；P228 保持撤回。** 见 [`ROUND89-psw-averaged-short-interval-asymptotic.md`](docs/ROUND89-psw-averaged-short-interval-asymptotic.md)。
 
+**#90 detector-delta 蒸馏：临界二分与分辨力等级（Z6–Z11）**：round42 产线笔记的 **delta 部分**（核心定理已发表为 N26）经**独立 Referee 复核**（ACCEPT WITH CORRECTIONS，10 处修正全部入稿）并蒸馏为英文论文 [`docs/papers/detector-resolution-hierarchy.md`](docs/papers/detector-resolution-hierarchy.md)，六项结果：① **消没理想结构**——整数矩下多项式在复合 profile 上消没的空间恰为理想 J（同签名差生成），J 在素点处为零 ⇒ 复合 moment 曲线的 **Zariski 闭包含素点**（N26 的几何内核；生成元 `d₂²−d₄` 在全部平方自由数上恒零）；② **函数类两向**——有理函数（含 definedness）/ LRS 剖面（多项式前因子反向递推）/ 素性指示本身非 LRS（SML，周期步用 `f∈{0,1}`）全部排除；而任意剖面平凡存在、**Weil 1935 整函数插值**在全部平方自由整数上实现素性检测 ⇒ 不可能性**纯代数**，解析类可逃逸（Weil 引用补页码 C. R. 200 (1935) 918–920 + Math. Ann. 111 (1935) 178–182 + 现代锚点 arXiv:1802.03924v3；归属系间接多源确认）；③ **无穷矩级数**——指数衰减不可能，超多项式衰减**开放**（精确表述 = 整 Dirichlet 级数能否在 s=−2,−3,… 全零而 D(−1)=1）；④ **临界二分**——平方自由集 S∋素数上多项式检测存在 ⟺ Ω(S) 有限（Q_C **整层**正确性引 [Q26] (2.4)、唯一性引 [U26] Thm 1.1——原稿两处定理错挂已更正）；⑤ **临界计数**——`|B_P(x)| ≥ π(x)` 且尖锐（二分：全坏 profile 取等 / 某复合 profile 全坏；固定 r 平方自由计数常数 = **1**，Hardy–Wright Thm 437 / Montgomery–Vaughan MNT I Thm 7.19，**6/π² 被 10⁶ 实算 78498/209867/206964 排除**）；⑥ **分辨力三级 + 两屏障逻辑独立**——筛权重类在 sifted 集上常值 < 矩多项式类（有界层成功 / 全局失败）< 矩全函数类完全；双向显式分离集（有界层筛真/代假；未筛集 S={平方自由≤x}、z=x 代真/筛假）；H-3 半素数括注限定 **α<1/2**（原括注在 α≥1/2 为假）。台账新增 **Z6–Z11** 六行（268 → 274 条；台账 Z 组编号与 §2.27 产线步骤标签非同一空间，见 Z6 行编号说明）。**不证明孪生素数猜想，不改进任何 H₁ 上界。** 见 [`ROUND90-detector-delta-distillation.md`](docs/ROUND90-detector-delta-distillation.md)。
+
 完整报告见 [`docs/REPORT.md`](docs/REPORT.md)；复现清单（环境 / 逐条命令 / 期望值来源 / 产物 SHA-256）见 [`docs/REPRODUCE.md`](docs/REPRODUCE.md)。**公开状态：已公开于 GitHub（https://github.com/MaoChen1980/twinsieve，分支 `main`，首个 commit `9f982c5`）、无 DOI、未经外部评审**。
 
 **范围声明**：本项目覆盖孪生素数研究中的**计算 / 实验 / 筛法障碍量化**分支，**不是**解析数论全领域进展的综述；有界间隙（GPY / Maynard–Tao）、分布水平（BV / BFI / EH）、parity-breaking 与自守形式等主线未被系统覆盖。正确定位是「**孪生素数计算与筛法障碍的工程化现状**」这一分支的参考材料。
@@ -235,7 +237,7 @@ python run_interfaces.py \
 
 ## 五、命题台账（工程化的主体）
 
-猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **268 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
+猜想本身不可判真伪地"完成"，但可以拆成一批**可判真伪的原子小命题**。报告 **§9** 把整个工程拆成 **274 条**原子命题（组 0 / A / B / C / D / E / G / H / I / J / K / M / M2 / M2b / **M2c** / **R** / **S** / **U** / **V** / **W** / **X** / **Y** / **T** / N / **P** / **Z**），每条给：
 
 - **陈述**：可独立判真伪的一句话；
 - **状态**：已证 / 已证伪 / 开放 / 被阻塞（固定四词）；
@@ -377,6 +379,8 @@ docs/        REPORT.md（主报告，含 §4 文献与他人贡献归属章）
 | [`docs/ROUND87-local-singular-series-identification.md`](docs/ROUND87-local-singular-series-identification.md) | #87 轮报：P235——minorant 常数=局部奇异级数（p-adic 恒等式） |
 | [`docs/ROUND88-p228-erratum-nearfull-asymptotic.md`](docs/ROUND88-p228-erratum-nearfull-asymptotic.md) | #88 轮报：P228 指数方向错误撤回；P236 近全长区间两侧渐近 |
 | [`docs/ROUND89-psw-averaged-short-interval-asymptotic.md`](docs/ROUND89-psw-averaged-short-interval-asymptotic.md) | #89 轮报：P237——中段区间 (x,g) 双重平均双侧渐近（PSW 导入；PSW (4.18) 误印勘误；P228 保持撤回） |
+| [`docs/papers/detector-resolution-hierarchy.md`](docs/papers/detector-resolution-hierarchy.md) | 新论文（英文，#90 轮成稿，台账 Z6–Z11）：detector-delta 蒸馏——临界二分、解析逃逸与分辨力等级（含独立 Referee 修正与外部锚点实抓记录） |
+| [`docs/ROUND90-detector-delta-distillation.md`](docs/ROUND90-detector-delta-distillation.md) | #90 轮报：detector-delta 蒸馏——round42 笔记 delta 的六项结果、Referee 修正清单与外部锚点核验摘要 |
 
 **口径**：以上论文**未经外部评审、无 DOI**；引用时必须同时注明仓库 URL + commit hash + 「未经外部评审、无 DOI」。
 ## 七、须知（口径与纪律）

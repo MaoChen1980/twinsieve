@@ -1,6 +1,13 @@
 # Round 42：平方自由整数上多项式素性检测器的全局不可能性
 # ——独立重建、函数类加强、临界计数定理与筛法奇偶屏障的精确区分
 
+> **状态横幅（2026-12-26）**：本笔记的**核心定理已发表为 N26**
+> （`docs/papers/no-global-polynomial-prime-detector.md`，Theorems 1.1–1.3，
+> 台账 Z9）；本文件的全部 **delta** 已按独立 Referee 裁定（ACCEPT WITH
+> CORRECTIONS，`tmp/round42/referee-delta-audit.md`，修正清单 §11）逐条修正，
+> 并蒸馏为英文论文 **`docs/papers/detector-resolution-hierarchy.md`**
+> （2026-12-26；台账新增 Z6–Z11 六行）。
+
 - 只写 `tmp/round42/prover/`；未改 `docs/`。
 - **状态标记**：`[已证]` = 本文件给出完整证明；`[经典]` = 引用经典定理（给出文献，
   不重证）；`[开放]` = 未解决，给出精确表述。任何不确定处均已标注。
@@ -198,7 +205,9 @@ g(r)=\frac{g(r+D)-c_{D-1}g(r+D-1)-\cdots-c_1g(r+1)}{c_0}
 \(f\) 是 LRS。`[经典]` Skolem–Mahler–Lech 定理（特征 0）：LRS 的零集是有限个
 完整算术级数之并 \(\cup\) 有限集。于是 \(Z(f)=\{\text{复合数}\}\cup\{\text{有限}\}\)
 在某 \(N\) 后是有限个 AP 之并 \(U\)；取 \(D=\) 各周期的 lcm，\(U\) 在 \(+D\) 下
-不变，故 \(f\) 最终 \(D\)-周期：\(f(n+D)=f(n)\)（\(n\ge N'\)）。取素数
+不变，故 \(f\) 最终 \(D\)-周期：\(f(n+D)=f(n)\)（\(n\ge N'\)；这一步用到
+\(f\in\{0,1\}\)——零集周期对取值 \(\{0,1\}\) 的函数蕴含值周期，一般 LRS 不然）。
+取素数
 \(p\ge N'\)，反复用周期性得 \(f(p+pD)=f(p)=1\)，但 \(p+pD=p(1+D)\) 是复合数，
 \(f=0\)，矛盾。故素性指示不是 LRS。`（本证明只需 SML 的"零集最终是有限个
 AP 之并"部分。）`
@@ -220,9 +229,18 @@ AP 之并"部分。）`
 
 设 \(m\ge2\)。点集 \(E=\{w_r=(1,2^r,\dots,m^r):r\ge1\}\subset\mathbb C^m\)
 两两互异且无有限聚点，是**闭离散集**。`[经典]` Weil 整函数插值定理
-（A. Weil, *Sur certains théorèmes de M. Cartan*, 1935；\(m\ge2\) 时闭离散集上
+（A. Weil, *Sur certains théorèmes de M. Cartan*, C. R. Acad. Sci. Paris
+**200** (1935), 918–920；同卷另有主题不同的 Weil 注记 *Démonstration
+topologique d'un théorème fondamental de Cartan*（ibid. **200** (1935),
+518–520），引用时页码不可省略；姊妹篇 A. Weil, *L'intégrale de Cauchy et les
+fonctions de plusieurs variables*, Math. Ann. **111** (1935), 178–182；现代
+标准出处：Fornæss–Forstnerič–Wold 综述 *Holomorphic approximation*,
+arXiv:1802.03924v3（其 ref [171] 即上述 Math. Ann. 条目）。注意：原刊扫描本
+环境不可抓取，归属系**间接多源确认**（Zbl/JFM 记录 + 综述 + Audin 文档，见
+`tmp/round42/referee-delta-audit.md` §F.2）；\(m\ge2\) 时闭离散集上
 任意取值可被整函数实现）给出整函数 \(H:\mathbb C^m\to\mathbb C\) 使
-\(H(w_1)=1,\ H(w_r)=0\ (r\ge2)\)。取实部得 \(H:\mathbb R^m\to\mathbb R\)
+\(H(w_1)=1,\ H(w_r)=0\ (r\ge2)\)。取实部 \(\operatorname{Re}H|_{\mathbb R^m}
+:\mathbb R^m\to\mathbb R\)
 实解析且满足同一组值。于是
 \[
 1_{\{n\text{ prime}\}}=H(d_1(n),\dots,d_m(n))\qquad(\text{全部平方自由 }n\ge2)
@@ -307,7 +325,10 @@ Vandermonde \([\mu_j^{r_i}]\) 非奇异，标准事实；亦可由反复 Rolle �
 
 **推论（"恰好"的条件）.** 多项式检测的可能存在性**恰**由 profile 集的有限性
 决定：有界 \(\Omega\le C\)（\(\Omega(S)\subseteq\{1,\dots,C\}\) 有限）⇒ 存在
-（已知的 \(Q_C\) 是其中二次、且二次者唯一的特例）；无界（含全部平方自由数）
+（已知的 \(Q_C\) 是其中二次、且二次者唯一的特例——注意定理 E 只覆盖**平方自由
+层** \(S\)；\(Q_C\) 在**整层** \(\{n\ge2:\Omega(n)\le C\}\)（含非平方自由数）
+上的正确性来自 **[Q26] (2.4)**，其唯一性对每个 \(C\ge2\) 由 **U26
+Theorem 1.1**（REPORT §2.27.3 Z6）证明）；无界（含全部平方自由数）
 ⇒ 不存在（定理 B）。这就是临界线：**有限 profile ⇔ 可检测；无限 profile ⇔
 不可检测**（在 \(S\ni\) 素数的前提下；\(S\) 无素数时 \(P\equiv0\) 平凡正确）。
 
@@ -329,7 +350,14 @@ Vandermonde \([\mu_j^{r_i}]\) 非奇异，标准事实；亦可由反复 Rolle �
   尖锐。显式取等例：\(P=d_2^2-d_4\)（在所有平方自由数上恒零）。
 - **情形 A（存在复合 profile \(r_0\ge2\) 使 \(P(w_{r_0})\ne0\)）**：所有
   平方自由 \(n\) 且 \(\Omega(n)=r_0\) 都坏，由经典渐近 `[经典]`
-  （Sathe–Selberg；\(r\) 固定时
+  （固定 \(r\) 情形属 **Landau 型**经典估计（Sathe–Selberg 在 \(r\) 固定时的
+  退化），出处：Hardy–Wright *An Introduction to the Theory of Numbers*
+  Thm 437；均匀版见 Montgomery–Vaughan *Multiplicative Number Theory I*
+  §7.4 Thm 7.19——平方自由情形的生成因子满足 \(F(0)=1\)，故固定 \(r\) 的
+  **主项常数为 1**（\(r=1\) 时即 \(\pi(x)\sim x/\log x\)，这一 sanity check
+  决定性排除 \(6/\pi^2\)；10⁶ 处实算 \(\omega=1,2,3\)：78498 / 209867 /
+  206964，与常数 1 的慢收敛一致，见 `tmp/round42/referee-delta-audit.md`
+  §F.1）。\(r\) 固定时
   \(\#\{n\le x:\ n\text{ 平方自由},\ \omega(n)=r\}\sim
   \frac{x}{\log x}\frac{(\log\log x)^{r-1}}{(r-1)!}\)）
   \[
@@ -348,8 +376,10 @@ Vandermonde \([\mu_j^{r_i}]\) 非奇异，标准事实；亦可由反复 Rolle �
 恰为素数），但计数在**素数尺度**上——任何多项式检测器的失败集至少和它想识别
 的集合一样大。这是"临界"的定量含义。
 
-**具体例（有界层检测器的全局失败）.** 对 \(C\ge2\) 的 \(Q_C\)：由定理 E 它在
-\(\{1\le\Omega\le C\}\) 正确，但 \(\varphi_{Q_C}(r)\) 是正节点指数多项式，主导项
+**具体例（有界层检测器的全局失败）.** 对 \(C\ge2\) 的 \(Q_C\)：由 **[Q26]
+(2.4)** 它在整层 \(\{n\ge2:\Omega(n)\le C\}\) 正确（定理 E 只给平方自由层的
+插值检测器，此处引用系 Referee 更正）；但 \(\varphi_{Q_C}(r)\) 是正节点指数
+多项式，主导项
 使 \(\varphi_{Q_C}(r)\ne0\) 对一切大 \(r\)，故存在 \(R\ge2\) 使
 \(\{n\le x:\text{平方自由},\Omega(n)\ge R\}\subseteq B_{Q_C}(x)\)，其计数
 \(\sim\frac{6}{\pi^2}x\)：**\(Q_C\) 作为全局检测器在密度 \(6/\pi^2\) 的集合上
@@ -390,15 +420,26 @@ Iwaniec–Kowalski 2004 第 VII 章；本文件不重证。）
    **单射**（第 2 坐标严格增），故信息完备；
 2. 若 \(\bigcup_{x\ge x_0}\mathcal S_z(x)\) 含**无界** profile（例如 \(z\)
    增长慢于任何 \(x^\varepsilon\)，如 \(z=\log x\)：每个 \(r\ge2\) 最终都被
-   某 \(\mathcal S_z(x)\) 实现），则由定理 B **不存在单个**
-   \(P\in\mathcal P_m\) 对全部 \(x\ge x_0\) 正确；对单个固定 \(x\)，
+   某 \(\mathcal S_z(x)\) 实现），则**不存在单个**
+   \(P\in\mathcal P_m\) 对全部 \(x\ge x_0\) 正确——注意
+   \(S^*=\bigcup_x\mathcal S_z(x)\ne\) 全部平方自由数，故定理 B 的**陈述**
+   不直接适用；正确引用是**定理 E 的 (⇒) 方向**（\(S^*\) 含素数且
+   \(\Omega(S^*)\) 无限；证明思路与定理 B 相同——每个 \(r\ge2\) 在 \(S^*\)
+   中实现 ⟹ \(\varphi_P(r)=0\ \forall r\ge2\) ⟹ \(\varphi_P(1)=0\ne1\)；
+   引用归属系 Referee 更正）；对单个固定 \(x\)，
    \(\Omega(\mathcal S_z(x))\) 总是有限，插值（定理 E）给出依赖 \(x\) 的
    \(P_x\)，但这些 \(P_x\) 不能统一为一个多项式；
-3. 若 \(z=x^\alpha\)，则每个 \(n\in\mathcal S_z(x)\) 满足
+3. 若 \(z=x^\alpha\)（\(\alpha\in(0,1)\)），则每个 \(n\in\mathcal S_z(x)\)
+   的素因子均 \(>x^\alpha\)，故 \(x\ge n>x^{\alpha\Omega(n)}\)，即
    \(\Omega(n)<1/\alpha\)：取 \(C\ge1/\alpha\) 则**整层**
    \(\mathcal S_z(x)\subseteq\{\Omega\le C\}\)，此时**同一个固定多项式**
-   \(Q_C\) 对全部 \(x\) 在整个 \(\mathcal S_z(x)\) 上正确（该层同时含无穷多
-   素数与半素数，且筛权重仍常值——命题 G）。
+   \(Q_C\) 对全部 \(x\) 在整个 \(\mathcal S_z(x)\) 上正确（\(\alpha<1\) 时
+   该层含无穷多素数；\(\alpha<1/2\) 时并含无穷多半素数——半素数
+   \(pq\in\mathcal S_z(x)\) 要求 \(p,q>x^\alpha\) 且 \(pq\le x\)，即
+   \(x>x^{2\alpha}\)，故 \(\alpha\ge1/2\) 时该层**不含任何**半素数；
+   \(\alpha\ge1\) 时该层不含任何 \(n\ge2\)。筛权重仍常值——命题 G；
+   「无穷多素数与半素数」括注的原表述在 \(\alpha\ge1/2\) 为假，系 Referee
+   更正）。
 
 *证明.* 1 显式；2 是定理 B/F；3 是 \(Q_C\) 的已证性质（有限 profile 插值，
 定理 E 的特例）。\(\square\)
@@ -406,36 +447,60 @@ Iwaniec–Kowalski 2004 第 VII 章；本文件不重证。）
 **(c) 矩全函数类** \(\mathcal M=\{n\mapsto G(d_1(n),\dots,d_m(n)):G\text{ 任意}\}\)：
 由 1，\(G=\mathbf1_{\{x=(1,2,\dots,m)\}}\) 即是完全检测器，分辨力为 1。
 
-于是得到**按分辨力严格分级的三层**（注意：这是分辨力的比较，不是集合包含——
-\(\mathcal D_z\) 与 \(\mathcal P_m\) 建立在不同数据源上，作为函数类互不包含）：
+于是得到**按分辨力严格分级的三层**。分辨力记号（Referee 更正后）：对固定
+测试集 \(T\)（按 \(1_{\rm prime}\) 标定），令
+\(\operatorname{pow}(\mathcal C;T):=\sup_{f\in\mathcal C}\rho(f;T)\)，
+\(\rho(f;T)\) 为 \(f\) 在 \(T\) 上正确赋值的比例——**pow 相对测试集**，
+不是函数类的绝对数值，跨集合的「成功/失败」按逐层陈述读（注意：这是分辨力
+的比较，不是集合包含——\(\mathcal D_z\) 与 \(\mathcal P_m\) 建立在不同
+数据源上，作为函数类互不包含）：
 \[
-\operatorname{pow}(\mathcal D_z)=0
-\ <\ \operatorname{pow}(\mathcal P_m)
-\ (\text{有界层成功、全局失败})
-\ <\ \operatorname{pow}(\mathcal M)=1,
+\operatorname{pow}(\mathcal D_z;\mathcal S_z(x))=0\ \ (\forall x)
+\ <\
+\begin{array}{c}
+\operatorname{pow}(\mathcal P_m;\mathcal S_z(x))=1\ \ (\forall x,\ \text{且层有界时同一个 }Q_C\text{ 覆盖全部 }x)\\
+\operatorname{pow}(\mathcal P_m;S^*)=0\ (\text{无统一多项式})
+\end{array}
+\ <\
+\operatorname{pow}(\mathcal M;T)=1\ \ (\forall T),
 \tag{4.1}
 \]
-其中第一层由命题 G、第二层两端由命题 H-3 与定理 B/F、第三层由 §4.1(c) 给出。
+其中第一层由命题 G、第二层两端由命题 H-3 与定理 E(⇒)/F、第三层由 §4.1(c)
+给出。
 
 ### 4.2 两个屏障逻辑独立 `已证`
 
-**命题 I（独立性）.**
-1. **代数屏障不蕴含于筛法/解析输入**：定理 B 的证明只用"素数 \(\Omega=1\)、
-   复合平方自由数取遍 \(r\ge2\)"，对素数的分布规律**零依赖**——即使给定素数
-   的任何解析信息（甚至假设孪生素数猜想已证），该证明逐字不变。它是一个关于
-   moment 曲线的纯代数定理。
-2. **筛法屏障不蕴含于代数屏障**：在有界层
+**命题 I（独立性；语义统一为集合实例化——Referee 更正后）.** 记两个屏障的
+集合实例化陈述：**筛法屏障在 \(T\) 上为真** := 筛权重类 \(\mathcal D_z\) 在
+\(T\) 上分辨力为零；**代数屏障在 \(T\) 上为真** := 不存在矩多项式在 \(T\) 上
+检测素数。两个方向在同一语义下各有显式集合：
+
+1. **筛真 / 代假**：在有界层
    \(\mathcal S_z(x)\cap\{1\le\Omega\le C\}\) 上，筛权重类仍是常值（命题 G，
    因它是 \(\mathcal S_z(x)\) 的子集），分辨力为零；而矩多项式类在此层**成功**
    （\(Q_C\)）。故存在自然的集合使"筛法失败而矩多项式成功"：在该集合上代数
-   屏障为假而筛法屏障为真，说明**筛法屏障的真不依赖于代数屏障的真**；反向
-   由 1 给出（代数屏障的证明不使用任何筛法/解析输入）。
+   屏障为假而筛法屏障为真。
+2. **代真 / 筛假**（对称例，Referee 补）：取**未筛**测试集
+   \(S=\{n\le x:\ n\text{ 平方自由}\}\)、筛参数 \(z=x\)。此时除法数据向量
+   \((1_{d\mid n})_{d\mid P(x)}\) 编码 \(n\) 的完整素因子分解（平方自由
+   \(n\le x\) 的素因子全部 \(\le x\)），故 \(\mathcal D_x\) **含素性检测器**
+   （\(\Phi=\)「向量恰含两个 1」——两个 1 即 \(d=1\) 与 \(d=p\)，对应
+   \(n\) 恰有一个素因子，即素数）：
+   **筛法屏障在该集合上为假**；而矩多项式类在同一集合上不可检测
+   （\(\Omega(S)\) 无限且 \(S\) 含素数，定理 E 的 (⇒) 方向）：
+   **代数屏障为真**。
+3. **稳健性半边（证明论语义，另行标注，不与 1–2 混用）**：定理 B 的证明只用
+   "素数 \(\Omega=1\)、复合平方自由数取遍 \(r\ge2\)"，对素数的分布规律
+   **零依赖**——即使给定素数的任何解析信息（甚至假设孪生素数猜想已证），该
+   证明逐字不变。它是一个关于 moment 曲线的纯代数定理。
 
 两者共同的深层来源都是 profile \(\Omega=1\) vs \(\Omega\ge2\)（"奇偶"味道），
 但**机制不同**：筛法屏障是其权重类的**信息丧失**（sifted 集内数据恒同，由
 构造决定）；代数屏障是矩多项式类的**描述力丧失**（信息完好、单射可恢复
 \(\Omega\)，但多项式受 Zariski 闭包约束提取不出 \(1_{\{r=1\}}\)）。
-命题 I 的两个方向说明：任一陈述都不能作为另一陈述的推论引用。
+方向 1–2 说明：在集合实例化语义下，**任一屏障的成立都不能作为另一屏障成立的
+推论引用**——两个方向各有一个使「一真一假」的显式集合；方向 3 是关于证明
+输入的稳健性陈述，独立于该语义。
 
 ### 4.3 本节不意味着什么（明确不夸大）
 
@@ -454,29 +519,44 @@ Iwaniec–Kowalski 2004 第 VII 章；本文件不重证。）
 1. **无穷矩级数（§2.3(b)）**：是否存在超多项式衰减（非指数）的 \((a_k)\) 使
    \(\sum_k a_kk^n=\delta_{n,1}\) 对全部 \(n\ge1\)？等价：全平面收敛的整
    Dirichlet 级数 \(D(s)=\sum a_kk^{-s}\) 能否在 \(s=-2,-3,\dots\) 全为零而
-   \(D(-1)=1\)？指数衰减已证不可能；此范围未决。
-2. **有限层二次检测器唯一性的全 \(C\) 证明**：本仓库已验证"在 \(d_2,\dots,d_C\)
-   的 deg≤2 多项式中、在全部复合 profile 上消没的空间 = 1 维（模素数秩检验到
-   \(C=17\)）"；把 §1.4 的签名类方法推广到 deg≤2 的 profile 点集（各 profile
-   点 \(v_\lambda=(d_k(\lambda))_k\) 互异）应给出严格证明——本文件未做，属
-   独立问题。
+   \(D(-1)=1\)？指数衰减已证不可能；此范围未决。**[仍开放]**（Referee 复核：
+   截断解闭式 \(a_k=(-1)^{k+1}\binom Nk/k\) 随 \(N\) 指数爆炸、朴素取极限
+   失败；Referee 独立尝试的 Hankel 正性 / 赋值泛函 / Carlson 型唯一性三条否证
+   路线均失败，见 `tmp/round42/referee-delta-audit.md` §4.4）。
+2. **有限层二次检测器唯一性的全 \(C\) 证明**：**[已解决——U26 Theorem 1.1]**
+   （本条原标"开放"已过时，Referee 更正）。`docs/papers/unique-quadratic-prime-detector.md`
+   对**每个 \(C\ge2\)** 证明了唯一性（两族剖面点的二次 poisedness 归纳；顶层
+   仿射行列式闭式 \((-1)^{\lceil n/2\rceil}/(n+1)!\) 与 \(\pm1/C!\)），
+   REPORT §2.27.3（Z6）已记「已证」；本笔记参考文献本已列出 U26，正文却仍写
+   "本文件未做"，属内部不一致，现更正。本笔记 §1.4 签名类方法的推广建议已被
+   U26 的 poisedness 路线取代，留作另一证明的备注即可。
 3. **解析类的结构化子类**：在整函数插值反例（§2.2）之后，若对 \(H\) 加上
    乘性/增长阶/Dirichlet 级数结构等算术条件，是否存在仍可检测的非多项式类，
-   或反而恢复不可能性？未研究。
+   或反而恢复不可能性？未研究。**[仍开放]**（仓库内无后续工作触及）。
 
 ---
 
 ## 6. 参考文献
 
-- 本仓库：`docs/papers/quadratic-divisor-prime-detector.md`
-  （有界层唯一二次检测器 \(Q_C\)、SOS 次数 4）、
-  `docs/papers/unique-quadratic-prime-detector.md`（唯一性）、
+- 本仓库：`docs/papers/no-global-polynomial-prime-detector.md`（N26，核心定理）、
+  `docs/papers/detector-resolution-hierarchy.md`（本 delta 的论文成稿）、
+  `docs/papers/quadratic-divisor-prime-detector.md`
+  （[Q26] 有界层二次检测器 \(Q_C\)、(2.4) 整层正确性、SOS 次数 4）、
+  `docs/papers/unique-quadratic-prime-detector.md`（[U26] Theorem 1.1 唯一性）、
   `docs/papers/divisor-moment-parity-detectors.md`（平方自由 Lagrange 检测器、
   prime-power no-go、G1–G3）。
-- `[经典]` A. Skolem, B. Mahler, K. Lech：线性递推零集的结构（特征 0）。
-- `[经典]` A. Weil (1935)：\(\mathbb C^m\ (m\ge2)\) 闭离散集上的整函数插值。
-- `[经典]` Sathe–Selberg 型渐近：固定 \(\omega(n)=r\) 的平方自由计数
-  \(\sim\frac{x}{\log x}\frac{(\log\log x)^{r-1}}{(r-1)!}\)。
+- `[经典]` A. Skolem (1933), K. Mahler (1935), C. Lech, *A note on recurring
+  series*, Ark. Mat. **2** (1953)：线性递推零集的结构（特征 0，SML）。
+- `[经典]` A. Weil, *Sur certains théorèmes de M. Cartan*, C. R. Acad. Sci.
+  Paris **200** (1935), 918–920：\(\mathbb C^m\ (m\ge2)\) 闭离散集上的整函数
+  插值；姊妹篇 Math. Ann. **111** (1935), 178–182；现代出处 arXiv:1802.03924v3
+  （归属间接确认，见 `tmp/round42/referee-delta-audit.md` §F.2）。
+- `[经典]` 固定 \(\omega(n)=r\) 的平方自由计数
+  \(\sim\frac{x}{\log x}\frac{(\log\log x)^{r-1}}{(r-1)!}\)（常数 1；
+  Landau 型，Sathe–Selberg 的固定 \(r\) 退化）：Hardy & Wright,
+  *An Introduction to the Theory of Numbers*, Thm 437；均匀版 H. L.
+  Montgomery, R. C. Vaughan, *Multiplicative Number Theory I*, §7.4,
+  Thm 7.19（**不得**写 \(6/\pi^2\)——Referee 实抓与 10⁶ 实算双重排除）。
 - `[经典]` A. Selberg (1947) 上界筛；H. Iwaniec, E. Kowalski,
   *Analytic Number Theory* (2004), Ch. VII（奇偶屏障的经典陈述）。
 - 被本文件明确排除的路线：AP-Walsh 条件归约（已撤回，见
