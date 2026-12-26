@@ -156,7 +156,7 @@
         <strong>Scope notice:</strong> This document is <em>unreviewed</em> and claims no DOI or peer review. The project quantifies barriers and builds certificates — it makes <strong>no claim toward proving or disproving the twin prime conjecture</strong>.
       </div>
     </header>
-    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-setting-and-the-vanishing-ideal-of-the-composite-moment-curve">1. Setting, and the vanishing ideal of the composite moment curve</a></li><li class="level-2"><a href="#2-function-classes-what-is-excluded-what-escapes">2. Function classes: what is excluded, what escapes</a></li><li class="level-3"><a href="#21-rational-functions-excluded">2.1 Rational functions: excluded</a></li><li class="level-3"><a href="#22-linear-recurrence-profiles-excluded">2.2 Linear recurrence profiles: excluded</a></li><li class="level-3"><a href="#23-the-prime-indicator-itself-is-not-a-linear-recurrence-sequence">2.3 The prime indicator itself is not a linear recurrence sequence</a></li><li class="level-3"><a href="#24-what-escapes-arbitrary-profiles-exist-entire-functions-interpolate">2.4 What escapes: arbitrary profiles exist; entire functions interpolate</a></li><li class="level-3"><a href="#25-infinite-moment-series-a-partial-impossibility-and-an-open-residue">2.5 Infinite moment series: a partial impossibility and an open residue</a></li><li class="level-2"><a href="#3-the-critical-dichotomy-and-critical-counting">3. The critical dichotomy and critical counting</a></li><li class="level-3"><a href="#31-exact-criterion-for-a-squarefree-test-set">3.1 Exact criterion for a squarefree test set</a></li><li class="level-3"><a href="#32-the-failure-set-of-any-fixed-polynomial-is-at-least-as-large-as-the-primes">3.2 The failure set of any fixed polynomial is at least as large as the primes</a></li><li class="level-2"><a href="#4-the-resolution-hierarchy-and-the-independence-of-the-two-parity-barriers">4. The resolution hierarchy, and the independence of the two parity barriers</a></li><li class="level-3"><a href="#41-the-three-tiers">4.1 The three tiers</a></li><li class="level-3"><a href="#42-the-two-barriers-are-logically-independent">4.2 The two barriers are logically independent</a></li><li class="level-2"><a href="#5-what-this-note-does-not-mean">5. What this note does not mean</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p class="source-author">Twinsieve Working Group</p>
+    <main><div class="paper-layout"><aside class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li class="level-2"><a href="#abstract">Abstract</a></li><li class="level-2"><a href="#1-setting-and-the-vanishing-ideal-of-the-composite-moment-curve">1. Setting, and the vanishing ideal of the composite moment curve</a></li><li class="level-2"><a href="#2-function-classes-what-is-excluded-what-escapes">2. Function classes: what is excluded, what escapes</a></li><li class="level-3"><a href="#21-rational-functions-excluded">2.1 Rational functions: excluded</a></li><li class="level-3"><a href="#22-linear-recurrence-profiles-excluded">2.2 Linear recurrence profiles: excluded</a></li><li class="level-3"><a href="#23-the-prime-indicator-itself-is-not-a-linear-recurrence-sequence">2.3 The prime indicator itself is not a linear recurrence sequence</a></li><li class="level-3"><a href="#24-what-escapes-arbitrary-profiles-exist-entire-functions-interpolate">2.4 What escapes: arbitrary profiles exist; entire functions interpolate</a></li><li class="level-3"><a href="#25-infinite-moment-series-a-partial-impossibility-and-a-residue-closed-yes-round-98">2.5 Infinite moment series: a partial impossibility, and a residue closed YES (round 98)</a></li><li class="level-2"><a href="#3-the-critical-dichotomy-and-critical-counting">3. The critical dichotomy and critical counting</a></li><li class="level-3"><a href="#31-exact-criterion-for-a-squarefree-test-set">3.1 Exact criterion for a squarefree test set</a></li><li class="level-3"><a href="#32-the-failure-set-of-any-fixed-polynomial-is-at-least-as-large-as-the-primes">3.2 The failure set of any fixed polynomial is at least as large as the primes</a></li><li class="level-2"><a href="#4-the-resolution-hierarchy-and-the-independence-of-the-two-parity-barriers">4. The resolution hierarchy, and the independence of the two parity barriers</a></li><li class="level-3"><a href="#41-the-three-tiers">4.1 The three tiers</a></li><li class="level-3"><a href="#42-the-two-barriers-are-logically-independent">4.2 The two barriers are logically independent</a></li><li class="level-2"><a href="#5-what-this-note-does-not-mean">5. What this note does not mean</a></li><li class="level-2"><a href="#references">References</a></li></ol></aside><article class="paper-body"><p class="source-author">Twinsieve Working Group</p>
 <p class="source-status"><strong>Status:</strong> unreviewed research note, 2026-12-26. This note distills the delta
 of the round-42 programme beyond the global impossibility theorem already
 published as [N26]. It does not prove the twin-prime conjecture and gives no
@@ -164,8 +164,10 @@ new <span class="math-inline">\(H_1\)</span> bound. The mathematical content was
 referee (verdict: accept with corrections; all mandated corrections are
 incorporated here and in the source note). <em>Date-note (2026-12-26, later the
 same day): a dated postscript to §2 records the round-96 closure attempt
-(rejected) and two new proved results; the problem statement of §2.5 itself
-is unchanged and Problem 2.5 remains open.</em></p>
+(rejected) and two new proved results. Date-note (2026-12-27, round 98): a
+second dated postscript to §2 records the round-98 closure — Problem 2.5 is
+</em><em>closed with answer YES</em><em> by an explicit construction; the problem statement
+(2.3) is unchanged, and the §2.5 status line now reads closed.</em></p>
 <section class="abstract-box"><h2 id="abstract">Abstract<a class="heading-anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p><strong>Algebraic structure.</strong> On squarefree integers with <span class="math-inline">\(\Omega(n)=r\)</span> the
 divisor-moment vector is <span class="math-inline">\((d_1,\dots,d_m)(n)=(1,2^r,\dots,m^r)\)</span>. The
@@ -188,10 +190,15 @@ theorem of Weil there is an entire function <span class="math-inline">\(H\)</spa
 <span class="math-inline">\(n\ge2\)</span>. The obstruction is therefore purely algebraic (Zariski), not
 analytic.</p>
 <p><strong>Infinite moment series.</strong> For <span class="math-inline">\(f(n)=\sum_{k\ge1}a_kd_k(n)\)</span>, exponential
-decay of the coefficients is impossible (an identity-theorem argument).
-Whether superpolynomial decay suffices is open; we state the problem exactly
-(equivalently: can an entire Dirichlet series <span class="math-inline">\(\sum a_kk^{-s}\)</span> vanish at
-<span class="math-inline">\(s=-2,-3,\dots\)</span> while taking the value <span class="math-inline">\(1\)</span> at <span class="math-inline">\(s=-1\)</span>?).</p>
+decay of the coefficients is impossible (an identity-theorem argument,
+Prop. 2.4). Superpolynomial decay <strong>suffices</strong>: Problem 2.5 is closed (round
+98) with answer YES by the explicit solution
+<span class="math-inline">\(a_k=-r_k/k\ \in\mathbb Q\)</span>, where
+<span class="math-inline">\(r_k=[w^k]\exp(1-(1-w)^{-1/2})\)</span> — <span class="math-inline">\(e\)</span> times the coefficients of the
+round-96 kernel <span class="math-inline">\(Q(w)=\exp(-(1-w)^{-1/2})\)</span> — moved by the divide-by-<span class="math-inline">\(k\)</span>
+moment shift; all moments converge absolutely,
+<span class="math-inline">\(\limsup_k|a_k|^{1/k}=1\)</span>, and the only detector consequence is a
+squarefree-only, pointwise identity, recorded with its scope in [W98].</p>
 <p><strong>Critical dichotomy.</strong> For a set <span class="math-inline">\(S\)</span> of squarefree integers containing a
 prime, a polynomial detector in <span class="math-inline">\(d_1,\dots,d_m\)</span> exists on <span class="math-inline">\(S\)</span> if and only
 if the set of values <span class="math-inline">\(\Omega(n)\)</span>, <span class="math-inline">\(n\in S\)</span>, is finite. Finite profiles are
@@ -346,7 +353,7 @@ the referee audit for the full trail. The interpolation statement itself
 ("closed discrete subsets of <span class="math-inline">\(\mathbb C^m\)</span>, <span class="math-inline">\(m\ge2\)</span>, are interpolating
 sets for entire functions") is standard in the Cartan–Weil theory; see
 [FFW18] for the modern account.</p>
-<h3 id="25-infinite-moment-series-a-partial-impossibility-and-an-open-residue">2.5 Infinite moment series: a partial impossibility and an open residue<a class="heading-anchor" href="#25-infinite-moment-series-a-partial-impossibility-and-an-open-residue" aria-label="Link to this section">#</a></h3>
+<h3 id="25-infinite-moment-series-a-partial-impossibility-and-a-residue-closed-yes-round-98">2.5 Infinite moment series: a partial impossibility, and a residue closed YES (round 98)<a class="heading-anchor" href="#25-infinite-moment-series-a-partial-impossibility-and-a-residue-closed-yes-round-98" aria-label="Link to this section">#</a></h3>
 <p>Let</p>
 <div class="math-display">\[f(n)=\sum_{k\ge1}a_k\,d_k(n),\qquad g(r):=\sum_{k\ge1}a_k\,k^r . \tag{2.2}\]</div>
 <p>A detector on all squarefree integers would need <span class="math-inline">\(g(1)=1\)</span> and
@@ -362,8 +369,15 @@ exists.</p>
 term) converges absolutely for <span class="math-inline">\(|x|&lt;e^c\)</span> and equals <span class="math-inline">\(1\)</span> on the real
 interval <span class="math-inline">\((e^{-c},e^c)\)</span>. By the identity theorem <span class="math-inline">\(h\equiv1\)</span> on
 <span class="math-inline">\(|x|&lt;e^c\)</span>; comparing constant terms gives <span class="math-inline">\(0=1\)</span>. <span class="math-inline">\(\square\)</span></p>
-<p><strong>Problem 2.5 (superpolynomial decay — open).</strong> Does there exist a sequence
-<span class="math-inline">\((a_k)\)</span> with</p>
+<p><em>Annotation (round 98).</em> Proposition 2.4 is unchanged as a statement about
+exponential decay. It is superseded <strong>in scope only</strong> by the subexponential
+solution of Problem 2.5 constructed below: any solution is logically forced
+to satisfy <span class="math-inline">\(\limsup_k|a_k|^{1/k}\ge1\)</span>, and the round-98 solution attains
+<span class="math-inline">\(\limsup_k|a_k|^{1/k}=1\)</span> (its coefficients satisfy <span class="math-inline">\(|a_k|\le C_Nk^{-N}\)</span>
+for every <span class="math-inline">\(N\)</span>), so §2.5 sharpens to "exponential decay NO
+(Prop. 2.4), superpolynomial decay YES (postscript below)".</p>
+<p><strong>Problem 2.5 (superpolynomial decay — closed, round 98: YES).</strong> Does there
+exist a sequence <span class="math-inline">\((a_k)\)</span> with</p>
 <div class="math-display">\[\sum_k|a_k|\,k^R&lt;\infty\ \text{for every }R&gt;0 \quad\text{and}\quad \sum_k a_k\,k^{\,n}=\delta_{n,1}\ \ (n\ge1)\,? \tag{2.3}\]</div>
 <p>Equivalently: can an entire Dirichlet series
 <span class="math-inline">\(D(s)=\sum a_kk^{-s}\)</span> (convergent on all of <span class="math-inline">\(\mathbb C\)</span>) vanish at
@@ -372,10 +386,14 @@ interval <span class="math-inline">\((e^{-c},e^c)\)</span>. By the identity theo
 <span class="math-inline">\(\det[k^n]_{n,k=1..N}=N!\prod_{i&lt;j}(j-i)\neq0\)</span>, with the exact solution
 <span class="math-inline">\(a_k=(-1)^{k+1}\binom Nk/k\)</span>, whose coefficients grow like
 <span class="math-inline">\(2^N/N\)</span> — so the question is precisely whether the infinite system admits
-a superpolynomially decaying solution. We record that the problem is open;
-exponential decay is ruled out by Proposition 2.4, and known dense-subspace
-results (of Müntz–Szász type) give approximation, not exact infinite
-solutions, and are not claimed either way.</p>
+ a superpolynomially decaying solution. <strong>Status (round 98, 2026-12-27):
+CLOSED, answer YES.</strong> The explicit solution <span class="math-inline">\(a_k=-r_k/k\)</span> (exact
+rationals; <span class="math-inline">\(r=e\,q\)</span>, the <span class="math-inline">\(e\)</span>-multiple of the P244 kernel coefficients
+<span class="math-inline">\(q_k=[w^k]\exp(-(1-w)^{-1/2})\)</span>) satisfies (2.3) with every moment series
+absolutely convergent — see the round-98 postscript at the end of this §2.
+Exponential decay remains impossible by Proposition 2.4, so the combined
+statement is "exponential NO, superpolynomial YES"; the dense-subspace
+remark above was context only and is unaffected.</p>
 <blockquote>
 <p><strong>Postscript to §2 (2026-12-26, round 96).</strong> Round 96 attempted to close
 Problem 2.5 with answer NO via a left-half-plane Blaschke–Jensen uniqueness
@@ -410,7 +428,69 @@ formal particular solution, in whatever class one exists, can now be
 shifted by kernel elements of <span class="math-inline">\(T\)</span>, and whether the kernel can be used to
 build a genuine solution is itself open (Abel-summability variant
 unchanged). See <code>docs/ROUND96-moment-kernel-counterexample.md</code> and
-<code>tmp/round96/audit.md</code>.</p>
+<code>tmp/round96/audit.md</code>. <em>(Status update, 2026-12-27, round 98: this
+postscript's status line is superseded — Problem 2.5 is now closed with
+answer YES, and the Abel residue referenced above is closed too; see the
+postscript below. The erratum to the round-96 "necessarily
+<span class="math-inline">\(\sum_k|a_k|=\infty\)</span>" line is recorded there.)</em></p>
+<p><strong>Postscript to §2 (2026-12-27, round 98): Problem 2.5 CLOSED — answer
+YES.</strong> The honest arc completes here: round 96 attempted to close Problem
+2.5 with answer NO and was rejected by its referee; round 98 closes it
+with answer YES by explicit construction, independently audited (verdict:
+accept with corrections; all corrections applied). With
+</p>
+</blockquote>
+<div class="math-display">\[&gt;  R(w):=\exp\bigl(1-(1-w)^{-1/2}\bigr)=\sum_{k\ge0}r_kw^k &gt;\]</div>
+<blockquote>
+<p>(<span class="math-inline">\(r_k\)</span> exactly rational — <span class="math-inline">\(R\)</span> is the exponential of a
+<span class="math-inline">\(\mathbb Q[[w]]\)</span> series; <span class="math-inline">\(r_1=-\tfrac12,\ r_2=-\tfrac14,\ &gt; r_3=-\tfrac{7}{48},\ r_4=-\tfrac{35}{384}\)</span>) define
+</p>
+</blockquote>
+<div class="math-display">\[&gt;  a_k:=-\frac{r_k}{k}=-\,e\,\frac{q_k}{k}\in\mathbb Q\qquad(k\ge1), &gt;\]</div>
+<blockquote>
+<p>where <span class="math-inline">\(q_k=[w^k]Q(w)\)</span>, <span class="math-inline">\(Q(w)=\exp(-(1-w)^{-1/2})\)</span> is the P244 kernel
+function of the round-96 postscript above (<span class="math-inline">\(q_0=e^{-1}\)</span>, and <span class="math-inline">\(r=e\,q\)</span>;
+first values <span class="math-inline">\(a_1=\tfrac12,\ a_2=\tfrac18,\ a_3=\tfrac{7}{144},\ &gt; a_4=\tfrac{35}{1536}\)</span>). Then <span class="math-inline">\(\sum_k|a_k|k^R&lt;\infty\)</span> for every <span class="math-inline">\(R\ge0\)</span>
+(indeed <span class="math-inline">\(\limsup_k|a_k|^{1/k}=1\)</span>, exactly the subexponential rate
+Proposition 2.4 forces), every moment series converges absolutely, and
+<span class="math-inline">\(\sum_ka_kk^n=\delta_{n,1}\)</span> for all <span class="math-inline">\(n\ge1\)</span>. Equivalently,
+<span class="math-inline">\(D(s)=\sum_ka_kk^{-s}\)</span> is entire with <span class="math-inline">\(D(-1)=1\)</span> and <span class="math-inline">\(D(-n)=0\)</span>
+<span class="math-inline">\((n\ge2)\)</span>. <em>Mechanism</em> (two lines): dividing coefficients by <span class="math-inline">\(k\)</span>
+shifts the moment sequence down by one, and the P244 kernel element
+<span class="math-inline">\(c=(q_k)_{k\ge1}\)</span> has all <span class="math-inline">\(n\ge1\)</span> moments zero with nonzero sum
+<span class="math-inline">\(\sum_kc_k=-e^{-1}\)</span>; so <span class="math-inline">\(-e\cdot c/k\)</span> has moment profile
+<span class="math-inline">\(\delta_{n,1}\)</span>. The boundary input <span class="math-inline">\(\sum_{k\ge0}q_k=Q(1)=0\)</span> is
+justified by an exact route — <span class="math-inline">\(q\)</span> rapidly decaying (boundary flatness +
+integration by parts) ⟹ uniform convergence of the coefficient series on
+the closed disk (Weierstrass M-test) ⟹ its sum is continuous there — with
+<strong>no Abel summability, no analytic continuation, and no half-plane
+uniqueness</strong>: the failure mode that killed round 96 is absent. The round-96
+truncations <span class="math-inline">\(a_k^{(N)}=(-1)^{k+1}\binom Nk/k\)</span> are exactly the finitary
+model of this construction (their top-moment failure is what the flat
+infinite kernel removes); P245's escape laws, about the truncation family,
+are untouched. <em>Consequences and scope.</em> (i) The solution set is the
+affine space <span class="math-inline">\(a^0+\ker T\)</span>; every <span class="math-inline">\(\lambda=\sum_ka_k\in\mathbb C\)</span> is
+realized; the shift orbit of <span class="math-inline">\(Q\)</span> lies in the full <span class="math-inline">\((n\ge0)\)</span> kernel; a
+continuum <span class="math-inline">\(a^{(\alpha)}\)</span> (<span class="math-inline">\(\alpha\in(0,1)\)</span>) has <span class="math-inline">\(a_1=\alpha\)</span> exactly.
+(ii) <span class="math-inline">\(Q\)</span> itself is a Wiener-algebra function whose boundary jets at
+<span class="math-inline">\(w=1\)</span> all vanish, and the solution's <span class="math-inline">\(G(w)=\int_0^w(1-R(t))dt/t\)</span> has
+the exact boundary jet of <span class="math-inline">\(\lambda+\log w\)</span>: the round-96
+Abel-summability residue is <strong>closed, YES</strong> — with an erratum to that
+round's "necessarily <span class="math-inline">\(\sum_k|a_k|=\infty\)</span>" line, which used the
+non-existent converse of Abel's theorem (no exact converse exists —
+Tauberian direction; [A98]) and is false in fact, the present solution
+being in <span class="math-inline">\(\ell^1\)</span> with all moments classically convergent.
+(iii) On squarefree integers <span class="math-inline">\(n\ge2\)</span>,
+<span class="math-inline">\(f(n)=\sum_ka_kd_k(n)=\mathbf 1_{\{n\text{ prime}\}}\)</span> exactly, with
+absolutely convergent coefficients — a <strong>squarefree-only, pointwise</strong>
+consequence carrying no sieve content, no computational claim, and no
+statement on all integers; Proposition 2.4 stands as a statement about
+exponential decay, superseded in scope only by this subexponential
+solution. Open residues: is <span class="math-inline">\(\ker T\)</span> the (closed) linear span of the
+shift orbit? Is <span class="math-inline">\(T\)</span> on the rapid-decay class surjective onto
+<span class="math-inline">\(\mathbb C^{\mathbb N}\)</span>? Exact asymptotics of <span class="math-inline">\(r_k\)</span>; a closed form for
+<span class="math-inline">\(\lambda\)</span>. See <code>docs/ROUND98-moment-kernel-explicit-solution.md</code>,
+<code>tmp/round98/proof.md</code>, and <code>tmp/round98/audit.md</code> [W98].</p>
 </blockquote>
 <h2 id="3-the-critical-dichotomy-and-critical-counting">3. The critical dichotomy and critical counting<a class="heading-anchor" href="#3-the-critical-dichotomy-and-critical-counting" aria-label="Link to this section">#</a></h2>
 <h3 id="31-exact-criterion-for-a-squarefree-test-set">3.1 Exact criterion for a squarefree test set<a class="heading-anchor" href="#31-exact-criterion-for-a-squarefree-test-set" aria-label="Link to this section">#</a></h3>
@@ -650,11 +730,13 @@ of Corollary 1.2, cannot extract <span class="math-inline">\(\mathbf 1_{\{r=1\}}
   parity barrier; nothing here improves an upper-bound sieve constant, and
   the hierarchy (4.4) is a statement about function classes, not about
   sieve performance.</li>
-<li><strong>Open residue stated, not solved.</strong> Problem 2.5 (superpolynomial decay
-  for infinite moment series) is open; the Weil interpolation citation is
-  attribution-verified indirectly (primary text not fetchable), and the
-  fixed-<span class="math-inline">\(r\)</span> counting constant is <span class="math-inline">\(1\)</span>, not <span class="math-inline">\(6/\pi^2\)</span> — both recorded
-  to preempt misquotation.</li>
+<li><strong>Residue closed (round 98), scope honest.</strong> Problem 2.5 (superpolynomial
+  decay for infinite moment series) is closed with answer YES by an explicit
+  superpolynomially-decaying solution (postscript to §2; detector
+  consequence squarefree-only, pointwise, no sieve content); the Weil
+  interpolation citation is attribution-verified indirectly (primary text
+  not fetchable), and the fixed-<span class="math-inline">\(r\)</span> counting constant is <span class="math-inline">\(1\)</span>, not
+  <span class="math-inline">\(6/\pi^2\)</span> — both recorded to preempt misquotation.</li>
 </ul>
 <h2 id="references">References<a class="heading-anchor" href="#references" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -702,6 +784,18 @@ of Corollary 1.2, cannot extract <span class="math-inline">\(\mathbf 1_{\{r=1\}}
   classical parity statement.</li>
 <li>[IK04] H. Iwaniec, E. Kowalski, <em>Analytic Number Theory</em>, AMS Colloq.
   Publ. 53 (2004), Ch. VII — the parity barrier as quoted background.</li>
+<li>[W98] Twinsieve Working Group, <em>Round 98: Problem 2.5 closed YES — an
+  explicit superpolynomial moment solution from the P244 kernel</em>, this
+  repository (2026) — <code>docs/ROUND98-moment-kernel-explicit-solution.md</code>;
+  Prover note <code>tmp/round98/proof.md</code> and independent referee audit
+  <code>tmp/round98/audit.md</code> (verdict: accept with corrections). Theorem 98.3
+  (explicit solution of (2.3)), Lemma 98.5 (jets ⇄ Abel jets ⇄ moments
+  dictionary), Propositions 98.6/98.7 (Wiener realization and the closed
+  Abel residue), Corollary 98.3g (squarefree detector consequence).</li>
+<li>[A98] Abel's theorem (summability form; "Converses to a theorem like
+  Abel's are called Tauberian theorems: There is no exact converse"),
+  Wikipedia, fetched 2026-12-26 — <code>tmp/round98/sources/abel-summability.md</code>;
+  used only in the round-96 erratum recorded in [W98].</li>
 </ul></article></div></main>
     <footer>
       <p>Source: <a href="https://github.com/MaoChen1980/twinsieve/blob/main/docs/papers/detector-resolution-hierarchy.md">docs/papers/detector-resolution-hierarchy.md</a> (Markdown) &bull; <a href="https://maochen1980.github.io/twinsieve/">Back to the Twinsieve landing page</a></p>

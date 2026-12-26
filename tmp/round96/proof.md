@@ -682,6 +682,14 @@ available (the analytic object is controlled only at the boundary point t=1);
 the n≥2 vanishing sits in iterated logarithmic derivatives at a singularity
 rather than in point values. Recorded as OPEN; no verdict claimed.
 
+> **ROUND98 annotation (2026-12-26).** This (first) copy of the block already
+> omits the sentence retracted in the ROUND98 ERRATUM attached to the
+> duplicate copy below ("necessarily $\sum_k|a_k|=\infty$" — the non-existent
+> converse of Abel's theorem, false in fact). The residue itself is CLOSED,
+> answer YES: round 98's explicit solution ($\sum_k|a_k|k^R<\infty$ for all
+> $R$, $\sum_ka_kk^n=\delta_{n,1}$, ledger **P246**) satisfies the Abel form
+> of every constraint simultaneously (ledger **P248**).
+
 **NEW open question registered by the kernel discovery (ledger P244).** Can
 the kernel $\{c\in s:\ \sum_kc_kk^n=0\ \forall n\ge1\}$ be used to build a
 genuine solution of Problem 2.5 (or of the Abel variant)? Equivalently: is
@@ -707,6 +715,28 @@ restored by Abel's theorem.) Named obstacles: no half-plane boundedness is
 available (the analytic object is controlled only at the boundary point t=1);
 the n>=2 vanishing sits in iterated logarithmic derivatives at a singularity
 rather than in point values. Recorded as OPEN; no verdict claimed.
+
+> **ROUND98 ERRATUM (2026-12-26; round-98 audit §7; ledger P246/P248).** In
+> this block — the second, un-annotated copy of the "Sharpened open
+> formulation (round96 residue)" (lines ≈700–709 of this file) — the sentence
+> "Any such sequence necessarily has $\sum_k|a_k|=\infty$ — otherwise
+> Theorem A applies once classical convergence is restored by Abel's theorem"
+> is **RETRACTED** (sentence retained above verbatim; do not quote it). Two
+> defects: (i) it inverted the direction of Abel's theorem — Abel's theorem
+> concludes the radial limit *from* classical convergence, and the inference
+> needed the converse (Abel summability ⟹ convergence), which does not
+> exist: "Converses to a theorem like Abel's are called Tauberian theorems:
+> There is no exact converse, but results conditional on some hypothesis"
+> (Wikipedia, *Abel's theorem*, fetched 2026-12-26;
+> `tmp/round98/sources/abel-summability.md`; only Tauberian hypotheses such
+> as Tauber's o(1/n) give conditional converses, none available here);
+> ℓ¹ membership alone would not restore convergence of $\sum_ka_kk^n$
+> ($n\ge1$) either. (ii) The necessity claim is **false in fact**: round 98's
+> explicit solution (ledger **P246**) lies in ℓ¹ — indeed in the
+> rapid-decay class — with every moment series absolutely convergent and all
+> Abel jets correct simultaneously, so the Abel variant is CLOSED, answer
+> YES (ledger **P248**). The first copy of this block above (lines ≈668–683)
+> already omits the retracted sentence and needs no correction of its own.
 
 **Dependencies of Theorem A on fetched sources: none.** The main theorem and its
 two lemmas are fully self-contained; the fetched anchors (Carlson, PL, Muntz)

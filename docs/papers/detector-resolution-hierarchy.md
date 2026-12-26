@@ -9,8 +9,10 @@ new \(H_1\) bound. The mathematical content was audited by an independent
 referee (verdict: accept with corrections; all mandated corrections are
 incorporated here and in the source note). *Date-note (2026-12-26, later the
 same day): a dated postscript to §2 records the round-96 closure attempt
-(rejected) and two new proved results; the problem statement of §2.5 itself
-is unchanged and Problem 2.5 remains open.*
+(rejected) and two new proved results. Date-note (2026-12-27, round 98): a
+second dated postscript to §2 records the round-98 closure — Problem 2.5 is
+**closed with answer YES** by an explicit construction; the problem statement
+(2.3) is unchanged, and the §2.5 status line now reads closed.*
 
 ## Abstract
 
@@ -37,10 +39,15 @@ theorem of Weil there is an entire function \(H\) on \(\mathbb C^m\) with
 analytic.
 
 **Infinite moment series.** For \(f(n)=\sum_{k\ge1}a_kd_k(n)\), exponential
-decay of the coefficients is impossible (an identity-theorem argument).
-Whether superpolynomial decay suffices is open; we state the problem exactly
-(equivalently: can an entire Dirichlet series \(\sum a_kk^{-s}\) vanish at
-\(s=-2,-3,\dots\) while taking the value \(1\) at \(s=-1\)?).
+decay of the coefficients is impossible (an identity-theorem argument,
+Prop. 2.4). Superpolynomial decay **suffices**: Problem 2.5 is closed (round
+98) with answer YES by the explicit solution
+\(a_k=-r_k/k\ \in\mathbb Q\), where
+\(r_k=[w^k]\exp(1-(1-w)^{-1/2})\) — \(e\) times the coefficients of the
+round-96 kernel \(Q(w)=\exp(-(1-w)^{-1/2})\) — moved by the divide-by-\(k\)
+moment shift; all moments converge absolutely,
+\(\limsup_k|a_k|^{1/k}=1\), and the only detector consequence is a
+squarefree-only, pointwise identity, recorded with its scope in [W98].
 
 **Critical dichotomy.** For a set \(S\) of squarefree integers containing a
 prime, a polynomial detector in \(d_1,\dots,d_m\) exists on \(S\) if and only
@@ -252,7 +259,7 @@ the referee audit for the full trail. The interpolation statement itself
 sets for entire functions") is standard in the Cartan–Weil theory; see
 [FFW18] for the modern account.
 
-### 2.5 Infinite moment series: a partial impossibility and an open residue
+### 2.5 Infinite moment series: a partial impossibility, and a residue closed YES (round 98)
 
 Let
 \[
@@ -284,8 +291,16 @@ term) converges absolutely for \(|x|<e^c\) and equals \(1\) on the real
 interval \((e^{-c},e^c)\). By the identity theorem \(h\equiv1\) on
 \(|x|<e^c\); comparing constant terms gives \(0=1\). \(\square\)
 
-**Problem 2.5 (superpolynomial decay — open).** Does there exist a sequence
-\((a_k)\) with
+*Annotation (round 98).* Proposition 2.4 is unchanged as a statement about
+exponential decay. It is superseded **in scope only** by the subexponential
+solution of Problem 2.5 constructed below: any solution is logically forced
+to satisfy \(\limsup_k|a_k|^{1/k}\ge1\), and the round-98 solution attains
+\(\limsup_k|a_k|^{1/k}=1\) (its coefficients satisfy \(|a_k|\le C_Nk^{-N}\)
+for every \(N\)), so §2.5 sharpens to "exponential decay NO
+(Prop. 2.4), superpolynomial decay YES (postscript below)".
+
+**Problem 2.5 (superpolynomial decay — closed, round 98: YES).** Does there
+exist a sequence \((a_k)\) with
 \[
  \sum_k|a_k|\,k^R<\infty\ \text{for every }R>0
  \quad\text{and}\quad
@@ -299,10 +314,14 @@ Equivalently: can an entire Dirichlet series
 \(\det[k^n]_{n,k=1..N}=N!\prod_{i<j}(j-i)\neq0\), with the exact solution
 \(a_k=(-1)^{k+1}\binom Nk/k\), whose coefficients grow like
 \(2^N/N\) — so the question is precisely whether the infinite system admits
-a superpolynomially decaying solution. We record that the problem is open;
-exponential decay is ruled out by Proposition 2.4, and known dense-subspace
-results (of Müntz–Szász type) give approximation, not exact infinite
-solutions, and are not claimed either way.
+ a superpolynomially decaying solution. **Status (round 98, 2026-12-27):
+CLOSED, answer YES.** The explicit solution \(a_k=-r_k/k\) (exact
+rationals; \(r=e\,q\), the \(e\)-multiple of the P244 kernel coefficients
+\(q_k=[w^k]\exp(-(1-w)^{-1/2})\)) satisfies (2.3) with every moment series
+absolutely convergent — see the round-98 postscript at the end of this §2.
+Exponential decay remains impossible by Proposition 2.4, so the combined
+statement is "exponential NO, superpolynomial YES"; the dense-subspace
+remark above was context only and is unaffected.
 
 > **Postscript to §2 (2026-12-26, round 96).** Round 96 attempted to close
 > Problem 2.5 with answer NO via a left-half-plane Blaschke–Jensen uniqueness
@@ -337,7 +356,70 @@ solutions, and are not claimed either way.
 > shifted by kernel elements of \(T\), and whether the kernel can be used to
 > build a genuine solution is itself open (Abel-summability variant
 > unchanged). See `docs/ROUND96-moment-kernel-counterexample.md` and
-> `tmp/round96/audit.md`.
+> `tmp/round96/audit.md`. *(Status update, 2026-12-27, round 98: this
+> postscript's status line is superseded — Problem 2.5 is now closed with
+> answer YES, and the Abel residue referenced above is closed too; see the
+> postscript below. The erratum to the round-96 "necessarily
+> \(\sum_k|a_k|=\infty\)" line is recorded there.)*
+
+> **Postscript to §2 (2026-12-27, round 98): Problem 2.5 CLOSED — answer
+> YES.** The honest arc completes here: round 96 attempted to close Problem
+> 2.5 with answer NO and was rejected by its referee; round 98 closes it
+> with answer YES by explicit construction, independently audited (verdict:
+> accept with corrections; all corrections applied). With
+> \[
+>  R(w):=\exp\bigl(1-(1-w)^{-1/2}\bigr)=\sum_{k\ge0}r_kw^k
+> \]
+> (\(r_k\) exactly rational — \(R\) is the exponential of a
+> \(\mathbb Q[[w]]\) series; \(r_1=-\tfrac12,\ r_2=-\tfrac14,\
+> r_3=-\tfrac{7}{48},\ r_4=-\tfrac{35}{384}\)) define
+> \[
+>  a_k:=-\frac{r_k}{k}=-\,e\,\frac{q_k}{k}\in\mathbb Q\qquad(k\ge1),
+> \]
+> where \(q_k=[w^k]Q(w)\), \(Q(w)=\exp(-(1-w)^{-1/2})\) is the P244 kernel
+> function of the round-96 postscript above (\(q_0=e^{-1}\), and \(r=e\,q\);
+> first values \(a_1=\tfrac12,\ a_2=\tfrac18,\ a_3=\tfrac{7}{144},\
+> a_4=\tfrac{35}{1536}\)). Then \(\sum_k|a_k|k^R<\infty\) for every \(R\ge0\)
+> (indeed \(\limsup_k|a_k|^{1/k}=1\), exactly the subexponential rate
+> Proposition 2.4 forces), every moment series converges absolutely, and
+> \(\sum_ka_kk^n=\delta_{n,1}\) for all \(n\ge1\). Equivalently,
+> \(D(s)=\sum_ka_kk^{-s}\) is entire with \(D(-1)=1\) and \(D(-n)=0\)
+> \((n\ge2)\). *Mechanism* (two lines): dividing coefficients by \(k\)
+> shifts the moment sequence down by one, and the P244 kernel element
+> \(c=(q_k)_{k\ge1}\) has all \(n\ge1\) moments zero with nonzero sum
+> \(\sum_kc_k=-e^{-1}\); so \(-e\cdot c/k\) has moment profile
+> \(\delta_{n,1}\). The boundary input \(\sum_{k\ge0}q_k=Q(1)=0\) is
+> justified by an exact route — \(q\) rapidly decaying (boundary flatness +
+> integration by parts) ⟹ uniform convergence of the coefficient series on
+> the closed disk (Weierstrass M-test) ⟹ its sum is continuous there — with
+> **no Abel summability, no analytic continuation, and no half-plane
+> uniqueness**: the failure mode that killed round 96 is absent. The round-96
+> truncations \(a_k^{(N)}=(-1)^{k+1}\binom Nk/k\) are exactly the finitary
+> model of this construction (their top-moment failure is what the flat
+> infinite kernel removes); P245's escape laws, about the truncation family,
+> are untouched. *Consequences and scope.* (i) The solution set is the
+> affine space \(a^0+\ker T\); every \(\lambda=\sum_ka_k\in\mathbb C\) is
+> realized; the shift orbit of \(Q\) lies in the full \((n\ge0)\) kernel; a
+> continuum \(a^{(\alpha)}\) (\(\alpha\in(0,1)\)) has \(a_1=\alpha\) exactly.
+> (ii) \(Q\) itself is a Wiener-algebra function whose boundary jets at
+> \(w=1\) all vanish, and the solution's \(G(w)=\int_0^w(1-R(t))dt/t\) has
+> the exact boundary jet of \(\lambda+\log w\): the round-96
+> Abel-summability residue is **closed, YES** — with an erratum to that
+> round's "necessarily \(\sum_k|a_k|=\infty\)" line, which used the
+> non-existent converse of Abel's theorem (no exact converse exists —
+> Tauberian direction; [A98]) and is false in fact, the present solution
+> being in \(\ell^1\) with all moments classically convergent.
+> (iii) On squarefree integers \(n\ge2\),
+> \(f(n)=\sum_ka_kd_k(n)=\mathbf 1_{\{n\text{ prime}\}}\) exactly, with
+> absolutely convergent coefficients — a **squarefree-only, pointwise**
+> consequence carrying no sieve content, no computational claim, and no
+> statement on all integers; Proposition 2.4 stands as a statement about
+> exponential decay, superseded in scope only by this subexponential
+> solution. Open residues: is \(\ker T\) the (closed) linear span of the
+> shift orbit? Is \(T\) on the rapid-decay class surjective onto
+> \(\mathbb C^{\mathbb N}\)? Exact asymptotics of \(r_k\); a closed form for
+> \(\lambda\). See `docs/ROUND98-moment-kernel-explicit-solution.md`,
+> `tmp/round98/proof.md`, and `tmp/round98/audit.md` [W98].
 
 ## 3. The critical dichotomy and critical counting
 
@@ -635,11 +717,13 @@ of Corollary 1.2, cannot extract \(\mathbf 1_{\{r=1\}}\). By Proposition
   parity barrier; nothing here improves an upper-bound sieve constant, and
   the hierarchy (4.4) is a statement about function classes, not about
   sieve performance.
-- **Open residue stated, not solved.** Problem 2.5 (superpolynomial decay
-  for infinite moment series) is open; the Weil interpolation citation is
-  attribution-verified indirectly (primary text not fetchable), and the
-  fixed-\(r\) counting constant is \(1\), not \(6/\pi^2\) — both recorded
-  to preempt misquotation.
+- **Residue closed (round 98), scope honest.** Problem 2.5 (superpolynomial
+  decay for infinite moment series) is closed with answer YES by an explicit
+  superpolynomially-decaying solution (postscript to §2; detector
+  consequence squarefree-only, pointwise, no sieve content); the Weil
+  interpolation citation is attribution-verified indirectly (primary text
+  not fetchable), and the fixed-\(r\) counting constant is \(1\), not
+  \(6/\pi^2\) — both recorded to preempt misquotation.
 
 ## References
 
@@ -687,3 +771,15 @@ of Corollary 1.2, cannot extract \(\mathbf 1_{\{r=1\}}\). By Proposition
   classical parity statement.
 - [IK04] H. Iwaniec, E. Kowalski, *Analytic Number Theory*, AMS Colloq.
   Publ. 53 (2004), Ch. VII — the parity barrier as quoted background.
+- [W98] Twinsieve Working Group, *Round 98: Problem 2.5 closed YES — an
+  explicit superpolynomial moment solution from the P244 kernel*, this
+  repository (2026) — `docs/ROUND98-moment-kernel-explicit-solution.md`;
+  Prover note `tmp/round98/proof.md` and independent referee audit
+  `tmp/round98/audit.md` (verdict: accept with corrections). Theorem 98.3
+  (explicit solution of (2.3)), Lemma 98.5 (jets ⇄ Abel jets ⇄ moments
+  dictionary), Propositions 98.6/98.7 (Wiener realization and the closed
+  Abel residue), Corollary 98.3g (squarefree detector consequence).
+- [A98] Abel's theorem (summability form; "Converses to a theorem like
+  Abel's are called Tauberian theorems: There is no exact converse"),
+  Wikipedia, fetched 2026-12-26 — `tmp/round98/sources/abel-summability.md`;
+  used only in the round-96 erratum recorded in [W98].
