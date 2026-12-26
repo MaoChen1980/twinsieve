@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/YowD4sXddZiZKE2gJj4AGDbl6bo</id>
+  <title>arXiv Query: search_query=&amp;id_list=2612.09870,2006.07819,2103.11361,1304.3199&amp;start=0&amp;max_results=4</title>
+  <updated>2026-12-26T18:15:32Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=4&amp;id_list=2612.09870,2006.07819,2103.11361,1304.3199" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>4</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.09870v1</id>
+    <title>Subconvexity for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions in the $\mathrm{GL}(2)$ spectral aspect</title>
+    <updated>2026-12-06T16:48:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.09870v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.09870v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we prove a new subconvexity bound for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions in the $\mathrm{GL}(2)$ spectral aspect. More precisely, let $π$ be a fixed Hecke--Maass cusp form for $\mathrm{SL}(3,\mathbb{Z})$ and let $f$ be a Hecke--Maass cusp form for $\mathrm{SL}(2,\mathbb{Z})$ with Laplacian eigenvalue $1/4 + k^2$. Then for any $\varepsilon &gt; 0$, we have \begin{equation*}
+  L(1/2, π\otimes f) \ll_{π,\varepsilon} k^{9/7+\varepsilon}, \end{equation*} improving upon the exponent $27/20$ obtained by Huang. The main new ingredients are a scale-invariant variant of the Heath-Brown delta method and a bilinear form estimate for the nonzero frequencies after Poisson summation, established via an $\mathrm{SL}(2,\mathbb{Z})$ parametrization and an estimate for two-dimensional oscillatory integrals. The same approach also applies to holomorphic forms and extends uniformly to the $\mathrm{GL}(2)$ spectral and $t$-aspects.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-06T16:48:09Z</published>
+    <arxiv:comment>39 pages. Comments welcome!</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Aolin Han</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2006.07819v3</id>
+    <title>Subconvex bound for $\textrm{GL(3)} \times \textrm{GL(2)}$ $L$-functions: $\textrm{GL(3)}$-spectral aspect</title>
+    <updated>2023-03-11T12:11:58Z</updated>
+    <link href="https://arxiv.org/abs/2006.07819v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2006.07819v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $φ$ be a Hecke-Maass cusp form for $\mathrm{SL(3, \mathbb{Z})}$ with Langlands parameters $({\bf t}_{i})_{i=1}^{3}$ and $f$ be a holomorphic or Hecke-Maass cusp form for $\mathrm{SL(2,\mathbb{Z})}$. In this article, we prove the following subconvex bound
+  $$ L\left(φ\times f, 1/2\right) \ll_{f,ε} T^{ \frac{3}{2}-δ_ξ+ε},\ δ_ξ=\min\{ξ/4, \, (1-2ξ)/4 \}, $$
+  for the central value $ L\left(φ\times f, 1/2\right) $ in the $\mathrm{GL(3)}$-spectral aspect, where $({\bf t}_{i})_{i=1}^{3}$ satisfies
+  $$|{\bf t}_{3} - {\bf t}_{2}| \asymp T^{1-ξ}, \quad \, {\bf t}_{i} \asymp T, \quad \, \, i=1,\,2,\,3,$$
+  with $ξ$ a real number such that $0 &lt; ξ&lt;1/2$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-06-14T06:46:31Z</published>
+    <arxiv:comment>40 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Sumit Kumar</name>
+    </author>
+    <author>
+      <name>Kummari Mallesham</name>
+    </author>
+    <author>
+      <name>Saurabh Kumar Singh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2103.11361v2</id>
+    <title>Hybrid subconvexity bounds for twists of $\rm GL (3)\times GL(2)$ $L$-functions</title>
+    <updated>2021-12-31T04:56:34Z</updated>
+    <link href="https://arxiv.org/abs/2103.11361v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2103.11361v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we solve the hybrid subconvexity problem for $\rm GL (3)\times GL (2)$ $L$-functions twisted by a primtive Dirichlet charater modulo $M$ (prime) in the $M$- and $t$-aspects. We also improve hybrid subconvexity bounds for twists of $\rm GL(3)$ $L$-functions in the $M$- and $t$-aspects.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-03-21T10:41:18Z</published>
+    <arxiv:comment>36 pages. Incorporate the referee's comments and corrections. Comments welcome!</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Alg. Number Th. 17 (2023) 1715-1752</arxiv:journal_ref>
+    <author>
+      <name>Bingrong Huang</name>
+    </author>
+    <author>
+      <name>Zhao Xu</name>
+    </author>
+    <arxiv:doi>10.2140/ant.2023.17.1715</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2140/ant.2023.17.1715" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1304.3199v2</id>
+    <title>On the exponent of distribution of the ternary divisor function</title>
+    <updated>2014-01-27T15:15:53Z</updated>
+    <link href="https://arxiv.org/abs/1304.3199v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1304.3199v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that the exponent of distribution of the ternary divisor function $d_3$ in arithmetic progressions to prime moduli is at least 1/2+1/46, improving results of Heath-Brown and Friedlander--Iwaniec. Furthermore, when averaging over a fixed residue class, we prove that this exponent is increased to 1/2 +1/34.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-04-11T05:29:10Z</published>
+    <arxiv:comment>20 pages; minor corrections</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Mathematika 61 (2015) 121-144</arxiv:journal_ref>
+    <author>
+      <name>Étienne Fouvry</name>
+    </author>
+    <author>
+      <name>Emmanuel Kowalski</name>
+    </author>
+    <author>
+      <name>Philippe Michel</name>
+    </author>
+    <arxiv:doi>10.1112/S0025579314000096</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1112/S0025579314000096" title="doi"/>
+  </entry>
+</feed>

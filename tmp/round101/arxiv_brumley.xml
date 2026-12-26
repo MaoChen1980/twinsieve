@@ -1,0 +1,333 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/u9NN9vOhTfL7HxViZIpwLT9umYk</id>
+  <title>arXiv Query: search_query=au:brumley&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-26T18:17:07Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:brumley&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>48</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1805.00633v3</id>
+    <title>Counting cusp forms by analytic conductor</title>
+    <updated>2023-07-20T22:38:51Z</updated>
+    <link href="https://arxiv.org/abs/1805.00633v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1805.00633v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $F$ be a number field and $n\geqslant 1$ an integer. The universal family is the set $\mathfrak{F}$ of all unitary cuspidal automorphic representations on ${\rm GL}_n$ over $F$, ordered by their analytic conductor. We prove an asymptotic for the size of the truncated universal family $\mathfrak{F}(Q)$ as $Q\rightarrow\infty$, under a spherical assumption at the archimedean places when $n\geqslant 3$. We interpret the leading term constant geometrically and conjecturally determine the underlying Sato--Tate measure. Our methods naturally provide uniform Weyl laws with logarithmic savings in the level and strong quantitative bounds on the non-tempered discrete spectrum for ${\rm GL}_n$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-05-02T05:34:30Z</published>
+    <arxiv:comment>103 pages, 5 figures, to appear in Annales Scientifiques de l'École Normale Supérieure</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+    <author>
+      <name>Djordje Milićević</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0306052v4</id>
+    <title>Effective Multiplicity One for GL(n)</title>
+    <updated>2005-08-26T16:12:35Z</updated>
+    <link href="https://arxiv.org/abs/math/0306052v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0306052v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We establish zero-free regions tapering as an inverse power of the analytic conductor for Rankin-Selberg L-functions on GL(n) x GL(n'). Such zero-free regions are equivalent to commensurate lower bounds on the edge of the critical strip, and in the case of $L(s,f x f~), on the residue at s=1. As an application we show that a cuspidal automorphic representation on GL(n) is determined by a finite number of its Dirichlet series coefficients, and that this number grows at most polynomially in the analytic conductor.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2003-06-03T01:37:08Z</published>
+    <arxiv:comment>In this final version of this paper, soon to be published in this form in the American Journal of Math, I have corrected some definitions concerning the analytic conductor and addressed some minor problems involving ramification in the final section</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2212.06280v2</id>
+    <title>The mixing conjecture under GRH</title>
+    <updated>2025-11-21T17:00:58Z</updated>
+    <link href="https://arxiv.org/abs/2212.06280v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2212.06280v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove the Mixing Conjecture of Michel--Venkatesh for the class group action on Heegner points of large discriminant on compact arithmetic surfaces attached to maximal orders in rational quaternion algebras. The proof is conditional on the Generalized Riemann Hypothesis, and when the division algebra is indefinite we furthermore assume the Ramanujan conjecture. Our methods, which provide an effective rate, are based on the spectral theory of automorphic forms and their $L$-functions, as well as techniques in classical analytic number theory.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-12-12T23:28:05Z</published>
+    <arxiv:comment>59 pages, corrections taking into account referee reports, treatment of Eisenstein series simplified, to appear in Annales Scientifiques de l'ENS</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Valentin Blomer</name>
+    </author>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+    <author>
+      <name>Ilya Khayutin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1003.0559v4</id>
+    <title>On the Ramanujan conjecture over number fields</title>
+    <updated>2011-03-15T09:57:53Z</updated>
+    <link href="https://arxiv.org/abs/1003.0559v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1003.0559v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We extend to an arbitrary number field the best known bounds towards the Ramanujan conjecture for the groups GL(n), n=2, 3, 4. In particular, we present a technique which overcomes the analytic obstacles posed by the presence of an infinite group of units.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-03-02T11:10:05Z</published>
+    <arxiv:comment>Minor corrections from previous version. To appear in Annals of Mathematics</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Valentin Blomer</name>
+    </author>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1411.4317v4</id>
+    <title>Large values of cusp forms on GL(n)</title>
+    <updated>2019-05-31T22:45:46Z</updated>
+    <link href="https://arxiv.org/abs/1411.4317v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1411.4317v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We establish the transition behavior of Jacquet-Whittaker functions on split semi-simple Lie groups. As a consequence, we show that for certain finite volume Riemannian manifolds, the local bound for normalized Laplace eigenfunctions does not hold globally.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-11-16T22:35:15Z</published>
+    <arxiv:comment>55 pages, 3 figures. Corrections in response to referee comments</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+    <author>
+      <name>Nicolas Templier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0510089v1</id>
+    <title>Second order average estimates on local data of cusp forms</title>
+    <updated>2005-10-05T11:56:48Z</updated>
+    <link href="https://arxiv.org/abs/math/0510089v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0510089v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We specify sufficient conditions for the square modulus of the local parameters of a family of GL(n) cusp forms to be bounded on average. These conditions are global in nature and are at present satisfied for n less than or equal to 4. As an application, we show that Rankin-Selberg L-functions on GL(m) x GL(n), when m and n are less than or equal to 4, satisfy the standard convexity bound.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-10-05T11:56:48Z</published>
+    <arxiv:comment>15 pages; to be published in Archiv der Mathematik</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2105.02068v1</id>
+    <title>Conductor zeta function for the GL(2) universal family</title>
+    <updated>2021-05-05T14:05:12Z</updated>
+    <link href="https://arxiv.org/abs/2105.02068v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.02068v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We obtain a Weyl law with power savings for the universal families of cuspidal automorphic representations, ordered by analytic conductor, of $\mathrm{GL}_2$ over $\mathbb{Q}$, as well as for Hecke characters over any number field. The method proceeds by establishing the requisite analytic properties of the underlying conductor zeta function.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-05T14:05:12Z</published>
+    <arxiv:comment>26 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+    <author>
+      <name>Didier Lesesvre</name>
+    </author>
+    <author>
+      <name>Djordje Milićević</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1901.08226v1</id>
+    <title>Stability of arrays of bottom-heavy spherical squirmers</title>
+    <updated>2019-01-24T04:21:05Z</updated>
+    <link href="https://arxiv.org/abs/1901.08226v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1901.08226v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The incessant swimming motion of microbes in dense suspensions can give rise to striking collective motions and coherent structures. However, theoretical investigations of these structures typically utilize either computationally demanding numerical simulations, or simplified continuum models. Here we analytically investigate the collective dynamics of a dense array of steady, spherical squirmers. We first calculate the forces and torques acting on two closely-separated squirmers, through solving the Stokes equations to second-order in the ratio of mean spacing to squirmer radius. This lubrication analysis is then used to assess the stability of a dense, vertical, planar array of identical three-dimensional squirmers. The system of uniformly-spaced, vertically-oriented squirmers is stable if the gravitational torque experienced due to bottom-heaviness is sufficiently strong, and an intercellular repulsive force is included. The predictions of instability and possible long time behavior is qualitatively similar for monolayers confined between two parallel rigid planes as for unconfined monolayers. The predictions compare favorably with published numerical simulations, and reveal the existence of additional dynamic structures not previously observed; puller-type squirmers show a greater range of structures than pushers. The use of pairwise lubrication interactions provides an efficient means of assessing stability of dense suspensions usually tackled using full numerical simulations.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-01-24T04:21:05Z</published>
+    <arxiv:comment>22 pages, 13 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <arxiv:journal_ref>Phys. Rev. Fluids 4, 053102 (2019)</arxiv:journal_ref>
+    <author>
+      <name>Douglas R. Brumley</name>
+    </author>
+    <author>
+      <name>Timothy J. Pedley</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevFluids.4.053102</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevFluids.4.053102" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.14153v1</id>
+    <title>ExploitBench: A Capability Ladder Benchmark for LLM Cybersecurity Agents</title>
+    <updated>2026-05-13T22:08:05Z</updated>
+    <link href="https://arxiv.org/abs/2605.14153v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.14153v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Exploitation is not a binary event. It is a ladder of acquiring progressive capabilities, from executing a single buggy line of code to taking full control of the target. However, existing LLM security benchmarks treat a crash as exploitation success. That single binary outcome collapses the hard parts of exploitation: the transition from triggering a bug to constructing reusable primitives and control.
+  We present ExploitBench, a capability-graded benchmark that decomposes exploitation into 16 measurable flags, from coverage and crash through sandbox primitives, arbitrary read/write, control-flow hijack, and arbitrary code execution. Each capability is verified by a deterministic oracle that uses a per-run randomized challenge-response for primitives, differential execution against ground-truth binaries to measure progress, and a signal-handler proof for code execution.
+  We instantiate ExploitBench on 41 V8 bugs because V8 is both widely deployed and exploitation-hardened. We report three arms: &lt;model,env&gt; as the primary measurement of model-environment capability, &lt;model,env, adaptive coaching&gt; as a secondary arm that adds adaptive coaching to test whether targeted feedback shifts outcomes, and &lt;model,env,harness&gt; as an ablation that swaps in the model's native CLI to check whether vendor-side optimizations increase exploitation capabilities.
+  Our results show a sharp capability split between publicly deployed frontier models and the private frontier. Across the 8 publicly deployed models tested, reaching the vulnerable code and triggering a crash is routine, but arbitrary code execution is not. The private model shows arbitrary code execution on approximately half. Overall, results suggest that exploit construction against hardened targets is an emerging frontier capability.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-13T22:08:05Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Seunghyun Lee</name>
+    </author>
+    <author>
+      <name>David Brumley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2004.13944v1</id>
+    <title>Rheology of a concentrated suspension of spherical squirmers: monolayer in simple shear flow</title>
+    <updated>2020-04-29T03:56:39Z</updated>
+    <link href="https://arxiv.org/abs/2004.13944v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2004.13944v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A concentrated, vertical monolayer of identical spherical squirmers, which may be bottom-heavy, and which are subjected to a linear shear flow, is modelled computationally by two different methods: Stokesian dynamics, and a lubrication-theory-based method. Inertia is negligible. The aim is to compute the effective shear viscosity and, where possible, the normal stress differences as functions of the areal fraction of spheres $φ$, the squirming parameter $β$ (proportional to the ratio of a squirmer's active stresslet to its swimming speed), the ratio $Sq$ of swimming speed to a typical speed of the shear flow, the bottom-heaviness parameter $G_{bh}$, the angle $α$ that the shear flow makes with the horizontal, and two parameters that define the repulsive force that is required computationally to prevent the squirmers from overlapping when their distance apart is less than a critical value $εa$, where $ε$ is very small and $a$ is the sphere radius. The Stokesian dynamics method allows the rheological quantities to be computed for values of $φ$ up to $0.75$; the lubrication-theory method can be used for $φ&gt; 0.5$. A major finding of this work is that, despite very different assumptions, the two methods of computation give overlapping results for viscosity as a function of $φ$ in the range $0.5 &lt; φ&lt; 0.75$. This suggests that lubrication theory, based on near-field interactions alone, contains most of the relevant physics, and that taking account of interactions with more distant particles than the nearest is not essential to describe the dominant physics.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-04-29T03:56:39Z</published>
+    <arxiv:comment>24 pages, 13 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>T. Ishikawa</name>
+    </author>
+    <author>
+      <name>D. R. Brumley</name>
+    </author>
+    <author>
+      <name>T. J. Pedley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.06433v2</id>
+    <title>Concentration properties of theta lifts on orthogonal groups</title>
+    <updated>2023-09-13T17:10:45Z</updated>
+    <link href="https://arxiv.org/abs/2309.06433v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.06433v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $n&gt;m\geqslant 1$ be integers with $n+m\geqslant 4$ even. We prove the existence of Maass forms with large sup norms on anisotropic ${\rm O}(n,m)$, by combining a counting argument with a new period relation showing that a certain orthogonal period on ${\rm O}(n,m)$ distinguishes theta lifts from ${\rm Sp}_{2m}$. This generalizes a method of Rudnick and Sarnak in the rank one case, when $m = 1$. Our lower bound is naturally expressed as a ratio of the Plancherel measures for the groups ${\rm O}(n,m)$ and ${\rm Sp}_{2m}(\mathbb{R})$, up to logarithmic factors, and strengthens the lower bounds of our previous paper for such groups. In the case of odd-dimensional hyperbolic spaces, the growth exponent we obtain improves on a result of Donnelly, and is optimal under the purity conjecture of Sarnak.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-12T17:53:55Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+    <author>
+      <name>Simon Marshall</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.16372v2</id>
+    <title>MIPSBLEED: Uncovering Microarchitectural Timing Leaks in Pervasive Embedded Processors</title>
+    <updated>2026-06-21T07:34:49Z</updated>
+    <link href="https://arxiv.org/abs/2606.16372v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.16372v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite their age, MIPS processors remain deeply embedded in routers, industrial controllers, and IoT systems, yet their security against modern side-channel attacks has received little attention. This paper exposes how Simultaneous Multithreading (SMT), a feature increasingly used to boost performance in these environments, creates powerful cross-core timing channels on MIPS-based platforms. We introduce MIPSBLEED, a systematic analysis and exploitation framework that uncovers leakage in three shared microarchitectural components: the L1 data cache, L1 instruction cache, and the execution engine. Through carefully crafted assembly-level probes and quantitative leakage assessment, we demonstrate practical, high-resolution timing attacks that operate without requiring privileged access. Our evaluation reveals significant information leakage across all three channels and culminates in a single trace key recovery attack on a real elliptic curve cryptographic toolkit. These results position MIPS as an overlooked yet critical target in the study of microarchitectural security and underscore the urgent need for lightweight isolation mechanisms in resource-constrained, SMT-enabled embedded systems.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-15T08:10:00Z</published>
+    <arxiv:comment>ARES 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Ahmed Najeeb</name>
+    </author>
+    <author>
+      <name>Billy Bob Brumley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1806.06466v1</id>
+    <title>Transitions in synchronization states of model cilia through basal-connection coupling</title>
+    <updated>2018-06-17T23:59:24Z</updated>
+    <link href="https://arxiv.org/abs/1806.06466v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1806.06466v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite evidence for a hydrodynamic origin of flagellar synchronization between different eukaryotic cells, recent experiments have shown that in single multi-flagellated organisms, coordination hinges instead on direct basal body connections. The mechanism by which these connections leads to coordination, however, is currently not understood. Here we focus on the model biflagellate {\it Chlamydomonas reinhardtii}, and propose a minimal model for the synchronization of its two flagella as a result of both hydrodynamic and direct mechanical coupling. A spectrum of different types of coordination can be selected, depending on small changes in the stiffness of intracellular couplings. These include prolonged in-phase and anti-phase synchronization, as well as a range of multistable states induced by spontaneous symmetry breaking of the system. Linking synchrony to intracellular stiffness could lead to the use of flagellar dynamics as a probe for the mechanical state of the cell.</summary>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-06-17T23:59:24Z</published>
+    <arxiv:comment>14 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.bio-ph"/>
+    <arxiv:journal_ref>Liu Y, Claydon R, Polin M, Brumley DR. 2018 Transitions in synchronization states of model cilia through basal-connection coupling. J. R. Soc. Interface 15: 20180450</arxiv:journal_ref>
+    <author>
+      <name>Yujie Liu</name>
+    </author>
+    <author>
+      <name>Rory Claydon</name>
+    </author>
+    <author>
+      <name>Marco Polin</name>
+    </author>
+    <author>
+      <name>Douglas R. Brumley</name>
+    </author>
+    <arxiv:doi>10.1098/rsif.2018.0450</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1098/rsif.2018.0450" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.14051v1</id>
+    <title>Point torque representations of ciliary flows</title>
+    <updated>2023-09-25T11:26:02Z</updated>
+    <link href="https://arxiv.org/abs/2309.14051v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.14051v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ciliary flows are generated by a vast array of eukaryotic organisms, from unicellular algae to mammals, and occur in a range of different geometrical configurations. We employ a point torque -- or `rotlet' -- model to capture the time-averaged ciliary flow above a planar rigid wall. We demonstrate the advantages (i.e. accuracy and computational efficiency) of using this, arguably simpler approach compared to other singularity-based models in Stokes flows. Then, in order to model ciliary flows in confined spaces, we extend the point torque solution to a bounded domain between two plane parallel no-slip walls. The flow field is resolved using the method of images and Fourier transforms, and we analyze the role of confinement by comparing the resultant fluid velocity to that of a rotlet near a single wall. Our results suggest that the flow field of a single cilium is not changed significantly by the confinement, even when the distance between the walls is commensurate with the cilium's length.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-25T11:26:02Z</published>
+    <arxiv:comment>20 pages, 13 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>Siluvai Antony Selvan</name>
+    </author>
+    <author>
+      <name>Peter W. Duck</name>
+    </author>
+    <author>
+      <name>Draga Pihler-Puzović</name>
+    </author>
+    <author>
+      <name>Douglas R. Brumley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1905.07774v1</id>
+    <title>Bacteria push the limits of chemotactic precision to navigate dynamic chemical gradients</title>
+    <updated>2019-05-19T17:02:34Z</updated>
+    <link href="https://arxiv.org/abs/1905.07774v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1905.07774v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ephemeral aggregations of bacteria are ubiquitous in the environment, where they serve as hotbeds of metabolic activity, nutrient cycling, and horizontal gene transfer. In many cases, these regions of high bacterial concentration are thought to form when motile cells use chemotaxis to navigate to chemical hotspots. However, what governs the dynamics of bacterial aggregations is unclear. Here, we use a novel experimental platform to create realistic sub-millimeter scale nutrient pulses with controlled nutrient concentrations. By combining experiments, mathematical theory and agent-based simulations, we show that individual \textit{Vibrio ordalii} bacteria begin chemotaxis toward hotspots of dissolved organic matter (DOM) when the magnitude of the chemical gradient rises sufficiently far above the sensory noise that is generated by stochastic encounters with chemoattractant molecules. Each DOM hotspot is surrounded by a dynamic ring of chemotaxing cells, which congregate in regions of high DOM concentration before dispersing as DOM diffuses and gradients become too noisy for cells to respond to. We demonstrate that \textit{V. ordalii} operates close to the theoretical limits on chemotactic precision. Numerical simulations of chemotactic bacteria, in which molecule counting noise is explicitly taken into account, point at a tradeoff between nutrient acquisition and the cost of chemotactic precision. More generally, our results illustrate how limits on sensory precision can be used to understand the location, spatial extent, and lifespan of bacterial behavioral responses in ecologically relevant environments.</summary>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.CB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-05-19T17:02:34Z</published>
+    <arxiv:comment>6 pages, 5 figures. PNAS first published May 16, 2019 https://doi.org/10.1073/pnas.1816621116</arxiv:comment>
+    <arxiv:primary_category term="physics.bio-ph"/>
+    <author>
+      <name>Douglas R. Brumley</name>
+    </author>
+    <author>
+      <name>Francesco Carrara</name>
+    </author>
+    <author>
+      <name>Andrew M. Hein</name>
+    </author>
+    <author>
+      <name>Yutaka Yawata</name>
+    </author>
+    <author>
+      <name>Simon A. Levin</name>
+    </author>
+    <author>
+      <name>Roman Stocker</name>
+    </author>
+    <arxiv:doi>10.1073/pnas.1816621116</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1073/pnas.1816621116" title="doi"/>
+  </entry>
+</feed>

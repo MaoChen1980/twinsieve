@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/NG0rB1SM38CHLTYq6c2ZqnXStS8</id>
+  <title>arXiv Query: search_query=&amp;id_list=math/0510089,1411.4317,2102.02796,1505.02150&amp;start=0&amp;max_results=4</title>
+  <updated>2026-12-26T18:19:22Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=4&amp;id_list=math/0510089,1411.4317,2102.02796,1505.02150" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>4</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2102.02796v1</id>
+    <title>An improved spectral large sieve inequality for $SL_3(\mathbb{Z})$</title>
+    <updated>2021-02-04T18:33:34Z</updated>
+    <link href="https://arxiv.org/abs/2102.02796v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.02796v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove an improved spectral large sieve inequality for the family of $SL_3(\mathbb{Z})$ Hecke-Maass cusp forms. The method of proof uses duality and its structure reveals unexpected connections to Heath-Brown's large sieve for cubic characters.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-04T18:33:34Z</published>
+    <arxiv:comment>11 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Matthew P. Young</name>
+    </author>
+    <arxiv:doi>10.4064/aa211008-29-4</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.4064/aa211008-29-4" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0510089v1</id>
+    <title>Second order average estimates on local data of cusp forms</title>
+    <updated>2005-10-05T11:56:48Z</updated>
+    <link href="https://arxiv.org/abs/math/0510089v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0510089v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We specify sufficient conditions for the square modulus of the local parameters of a family of GL(n) cusp forms to be bounded on average. These conditions are global in nature and are at present satisfied for n less than or equal to 4. As an application, we show that Rankin-Selberg L-functions on GL(m) x GL(n), when m and n are less than or equal to 4, satisfy the standard convexity bound.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-10-05T11:56:48Z</published>
+    <arxiv:comment>15 pages; to be published in Archiv der Mathematik</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1505.02150v4</id>
+    <title>Bilinear forms with $GL_3$ Kloosterman sums and the spectral large sieve</title>
+    <updated>2016-09-07T18:13:50Z</updated>
+    <link href="https://arxiv.org/abs/1505.02150v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1505.02150v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We analyze certain bilinear forms involving $GL_3$ Kloosterman sums. As an application, we obtain an improved estimate for the $GL_3$ spectral large sieve inequality.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-05-08T19:45:58Z</published>
+    <arxiv:comment>v4. Version incorporating referee suggestions and corrections</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Matthew P. Young</name>
+    </author>
+    <arxiv:doi>10.1093/imrn/rnv347</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/imrn/rnv347" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1411.4317v4</id>
+    <title>Large values of cusp forms on GL(n)</title>
+    <updated>2019-05-31T22:45:46Z</updated>
+    <link href="https://arxiv.org/abs/1411.4317v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1411.4317v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We establish the transition behavior of Jacquet-Whittaker functions on split semi-simple Lie groups. As a consequence, we show that for certain finite volume Riemannian manifolds, the local bound for normalized Laplace eigenfunctions does not hold globally.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-11-16T22:35:15Z</published>
+    <arxiv:comment>55 pages, 3 figures. Corrections in response to referee comments</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Farrell Brumley</name>
+    </author>
+    <author>
+      <name>Nicolas Templier</name>
+    </author>
+  </entry>
+</feed>

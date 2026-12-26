@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/SZvrNOAMWma2AdW604hPFsp9XSg</id>
+  <title>arXiv Query: search_query=&amp;id_list=math/0409607&amp;start=0&amp;max_results=1</title>
+  <updated>2026-12-26T18:16:27Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=1&amp;id_list=math/0409607" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>1</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/math/0409607v1</id>
+    <title>Functorial products for $GL_2\times GL_3$ and the symmetric cube for $GL_2$</title>
+    <updated>2004-09-30T18:07:58Z</updated>
+    <link href="https://arxiv.org/abs/math/0409607v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0409607v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  In this paper we prove two new cases of Langlands functoriality. The first is a functorial product for cusp forms on $GL_2\times GL_3$ as automorphic forms on $GL_6$, from which we obtain our second case, the long awaited functorial symmetric cube map for cusp forms on $GL_2$. We prove these by applying a recent version of converse theorems of Cogdell and Piatetski-Shapiro to analytic properties of certain $L$-functions obtained from the method of Eisenstein series (Langlands-Shahidi method). As a consequence, we prove the bound 5/34 for Hecke eigenvalues of Maass forms over any number field and at every place, finite or infinite, breaking the crucial bound 1/6 (see below and Section 7 and 8) towards Ramanujan-Petersson and Selberg conjectures for $GL_2$. Many other applications are obtained.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2004-09-30T18:07:58Z</published>
+    <arxiv:comment>57 pages, published version. Appendix by Colin J. Bushnell and Guy Henniart</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Ann. of Math. (2), Vol. 155 (2002), no. 3, 837--893</arxiv:journal_ref>
+    <author>
+      <name>Henry H. Kim</name>
+    </author>
+    <author>
+      <name>Freydoon Shahidi</name>
+    </author>
+    <author>
+      <name>Colin J. Bushnell</name>
+    </author>
+    <author>
+      <name>Guy Henniart</name>
+    </author>
+  </entry>
+</feed>
